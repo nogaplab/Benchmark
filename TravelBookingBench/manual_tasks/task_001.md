@@ -205,7 +205,7 @@ The plan passes. The tight spot is the Lisbon → Frankfurt flight at 08:29: the
 Found while building this task. These are the changes the data needs.
 
 1. **Hotel prices ignore stars**, as known. A 2★ hotel can cost more than a 5★ one in the same city (Vienna: Lobster Bay Palace Resort, 3.5★, $1,104; Vienna Pearl Hotel 7, 5★, $60). Here all hotel prices were replaced by the star rule.
-2. **Broken characters** in names: "Sch�nbrunn Green Haven", "Adolfo Su�rez Madrid�Barajas", "El Pinar de los Sue�os", and "�" in place of "—" in task texts and attraction names.
+2. **Accented letters** in names ("Schönbrunn Green Haven", "Adolfo Suárez Madrid–Barajas", "El Pinar de los Sueños"). Correction (2026-10-27): these were first listed here as broken characters; they are stored correctly and only looked broken in the Windows terminal.
 3. **Some city names are airport towns:** "Schkeuditz" (Leipzig), "Zaventem" (Brussels), "Balice" (Kraków), "Spata-Artemida" (Athens).
 4. **Hotel names borrowed from other places:** "Lobster Bay Garden Retreat" and "Herald Square Garden Resort" are hotels in Vienna.
 5. **Attraction types are sometimes wrong:** "Azulejo Legacy Museum" in Lisbon and "Eternal Echoes Museum" in Vienna are typed "Historic Site/Landmark".
