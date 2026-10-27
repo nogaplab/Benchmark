@@ -8,7 +8,7 @@ TravelBookingBench lives in `TravelBookingBench/`. It is built from three parts:
 - **The group chat from GroupTravelBench**: several users in one chat, each with their own hidden preferences.
 - **A booking layer** on top: the agent has to book the trip, some bookings fail, and some bookings carry a cancellation fee.
 
-TREK's data has no dates, availability, room types, seats or cancellation fees; the booking layer adds them.
+TREK's data has no dates, availability, room types, seats or cancellation fees; the booking layer adds them. Every change to TREK's data, functions and tasks is listed in `TravelBookingBench/CHANGES_FROM_TREK.md`.
 
 ## Users and their preferences
 
