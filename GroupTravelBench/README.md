@@ -13,8 +13,8 @@ The framework runs as a three-way interaction among an **Agent**, a **User simul
 ### What We Provide
 
 - **Multi-user scenarios**: 650 tasks, each with several users and their individual preference profiles. The Agent must identify and balance those demands during interaction.
-- **Offline sandbox**: about 470K pre-collected real tool-call results ship with the repository. **Evaluation never calls any third-party tool API**, so results are reproducible.
-- **Tool library**: 10 travel tools covering geocoding, POI search, route planning, weather, flight/train lookup, and web search.
+- **Offline sandbox**: about 368K pre-collected real tool-call results ship with the repository. **Evaluation never calls any third-party tool API**, so results are reproducible.
+- **Tool library**: 9 travel tools covering geocoding, POI search, route planning, weather, and flight/train lookup.
 - **Multi-dimensional evaluation**: group fairness, group utility, plan validity, and preference completeness, combining rule-based scoring with an LLM-Judge.
 
 ## 📋 Table of Contents

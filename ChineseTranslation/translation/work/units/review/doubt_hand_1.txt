@@ -1,0 +1,58 @@
+I|L004235|Shangrao Wuyue Plaza Economic Development Zone Management Committee Branch|read 吾悦广 as 吾悦广场 (one character missing)
+T|L023555|Shaogong Road
+T|L030170|Dalang Fresh Beef Hot Pot Xiniupi Branch
+I|L040428|Guangzhou Park Hyatt Hotel Restaurant|read 柏悦酒 as 柏悦酒店 (one character missing)
+I|L045638|Chengdu Wenshu Monastery Liangjiaxiang Metro Station Branch|read 铁站 as 地铁站 (one character missing)
+I|L054214|Liuwu New Village Road Branch|read 枊 as 柳 (typing variant)
+I|L061567|Luoyi Ancient City Branch|first character is doubled by mistake
+I|L073862|Daocheng Yading Scenic Area Visitor Center Branch|read 稻城亚 as 稻城亚丁 (one character missing)
+I|L077908|Huaguoyuan Shopping Center White House Art Center Branch|read 物中心 as 购物中心 (one character missing)
+T|L082330|Xipi Road Branch
+T|L091762|Chenpi South Road Branch
+T|M099727|Kyochon1991 Xiaocun Fried Chicken
+T|M099728|Kyochon Xiaocun Fried Chicken
+T|M100468|Palm Music Zongyue Hotel
+T|M101725|“Erqi” Pitou Conference Former Site
+T|M110310|Xiapitou Park
+T|M116543|Zhongshan Dongfeng Mashui Vegetarian Restaurant
+T|M118010|Wancang Wagyu Yakiniku
+T|M118011|Wancang Wagyu Yakiniku Specialty Shop
+T|M119676|Yaogecun Restaurant
+T|M119677|Yaozi Grilled Meat Chaojishao
+T|M119679|Yaosi Grilled Meat
+T|M146361|Beihuang Temple
+T|M149278|Huabuzhu Square
+T|M151703|Nan Garden
+I|M156085|Xiamen Zengcuo'an|read 庴 as 厝 (the well-known Xiamen village 曾厝垵)
+T|M160331|Ji'an Yingzhe Guesthouse
+T|M161382|Tongfu Niutala
+T|M162204|Xiawei Haomen Hot Pot
+T|M162205|Xiatubo Food Stall
+T|M162206|Xiatubo Oysters
+T|M162207|Xiatuzhu Steamed Bun Shop
+T|M162208|Xiabaofeng Food Stall
+T|M163580|Zhouyang Village Water Park
+T|M172448|Weidun Village Fitness Square
+T|M172449|Weidun Ruins Park
+T|M172450|Getaying Jile Temple
+T|M172451|Geliangliang Pancake House
+T|M172452|Gejiuxia Fried Noodle House
+T|M172660|Qizhuang Village Xiejiatou Ecological Wetland Park
+T|M172942|Chuiji'ertage Mountain Rock Paintings
+T|M172953|Aobei Station
+T|M172964|Yang'er Noodle House
+T|M173813|Gangcheng Dam Yuan Dynasty Ruins
+T|M173850|Tale'entaqi
+T|M173890|Ta'erlang Tieliegu
+T|M174076|Bangshang Courtyard Rustic Cuisine Restaurant
+T|M174235|Yantou Liao Dynasty Brick Pagoda
+T|M177370|Dashanna Forest Park
+T|M185206|Zhashanyan
+T|M185207|Zhashan Square
+T|M185208|Zhashan Taoist Temple
+T|M187723|Lousheng Benbang Private Kitchen
+T|M188514|Niaosai de Hunan Restaurant
+T|M188515|Niaosai de Hunan Restaurant·Barbecue
+T|M188744|Kongwang Mountain Qu Garden
+T|M188815|Mabao Kitchen
+T|M188816|Mabao Manor

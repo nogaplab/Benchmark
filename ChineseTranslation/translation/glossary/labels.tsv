@@ -1,0 +1,152 @@
+kind	zh	en
+full	暂停营业	Temporarily Closed
+full	暂停开放	Temporarily Closed
+full	装修中	Under Renovation
+full	建设中	Under Construction
+full	不对外开放	Not Open to the Public
+full	清真	Halal
+full	公交站	Bus Stop
+full	地铁站	Metro Station
+full	入口	Entrance
+full	出口	Exit
+full	出入口	Entrance and Exit
+full	进站口	Station Entrance
+full	出站口	Station Exit
+full	正门	Main Gate
+full	南门	South Gate
+full	北门	North Gate
+full	东门	East Gate
+full	西门	West Gate
+full	东南门	Southeast Gate
+full	西南门	Southwest Gate
+full	东北门	Northeast Gate
+full	西北门	Northwest Gate
+full	总店	Main Branch
+full	老店	Original Branch
+full	旗舰店	Flagship Branch
+full	二店	Second Branch
+full	古城店	Ancient City Branch
+full	步行街店	Pedestrian Street Branch
+full	火车站店	Railway Station Branch
+full	高铁站店	High-Speed Railway Station Branch
+full	大学城店	University Town Branch
+full	开发区店	Development Zone Branch
+full	高新店	High-Tech Zone Branch
+full	新城店	New Town Branch
+end	店	Branch
+end	分店	Branch
+end	总店	Main Branch
+end	旗舰店	Flagship Branch
+end	直营店	Directly Operated Branch
+end	首店	First Branch
+end	老店	Original Branch
+end	门店	Branch
+end	号店	No. {n} Branch
+end	号分店	No. {n} Branch
+end	号门	Gate {n}
+end	门	Gate
+end	入口	Entrance
+end	出口	Exit
+end	站口	Station Entrance
+end	期	Phase {n}
+place	广场	Plaza
+place	万达广场	Wanda Plaza
+place	万达	Wanda
+place	万象城	MixC
+place	万象汇	MixC World
+place	吾悦广场	Wuyue Plaza
+place	大悦城	Joy City
+place	天街	Paradise Walk
+place	新天地	Xintiandi
+place	大润发	RT-Mart
+place	购物中心	Shopping Center
+place	购物广场	Shopping Plaza
+place	商业广场	Commercial Plaza
+place	时代广场	Times Square
+place	人民广场	People's Square
+place	市民广场	Citizens' Square
+place	商业街	Commercial Street
+place	步行街	Pedestrian Street
+place	美食街	Food Street
+place	老街	Old Street
+place	夜市	Night Market
+place	市场	Market
+place	商城	Mall
+place	商贸城	Trade City
+place	国际商贸城	International Trade City
+place	会展中心	Convention and Exhibition Center
+place	中心	Center
+place	路	Road
+place	东路	East Road
+place	西路	West Road
+place	南路	South Road
+place	北路	North Road
+place	中路	Middle Road
+place	大道	Avenue
+place	街	Street
+place	大街	Street
+place	巷	Alley
+place	道	Road
+place	桥	Bridge
+place	地铁站	Metro Station
+place	火车站	Railway Station
+place	高铁站	High-Speed Railway Station
+place	汽车站	Bus Station
+place	客运站	Bus Station
+place	东站	East Railway Station
+place	西站	West Railway Station
+place	南站	South Railway Station
+place	北站	North Railway Station
+place	站	Station
+place	机场	Airport
+place	国际机场	International Airport
+place	码头	Wharf
+place	景区	Scenic Area
+place	风景区	Scenic Area
+place	度假区	Resort
+place	公园	Park
+place	森林公园	Forest Park
+place	古城	Ancient City
+place	古镇	Ancient Town
+place	小镇	Town
+place	沙滩	Beach
+place	浴场	Bathing Beach
+place	博物馆	Museum
+place	大学	University
+place	学院	College
+place	校区	Campus
+place	大学城	University Town
+place	医院	Hospital
+place	人民医院	People's Hospital
+place	政府	Government Office
+place	市政府	Municipal Government
+place	小区	Residential Community
+place	花园	Garden
+place	家园	Residences
+place	大厦	Building
+place	国际	International
+place	世界	World
+place	游客中心	Visitor Center
+place	开发区	Development Zone
+place	新区	New District
+place	新城	New Town
+place	区	District
+place	县	County
+place	市	City
+place	镇	Town
+place	村	Village
+place	岛	Island
+place	湖	Lake
+place	江	River
+place	河	River
+place	山	Mountain
+place	海	Sea
+place	湾	Bay
+place	港	Port
+place	寺	Temple
+place	庙	Temple
+place	宫	Palace
+place	塔	Tower
+place	楼	Tower
+place	钟楼	Bell Tower
+place	鼓楼	Drum Tower

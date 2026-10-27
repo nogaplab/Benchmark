@@ -1,0 +1,603 @@
+id	group	kind	chinese	names_using_it	example	why
+M127373	1 fragment left by a bracket inside a name	main	五	1	任富贵重庆老火锅(杭州东站店)五	single character left over from another name, not a place name
+M147755	1 fragment left by a bracket inside a name	main	区	1	苦水丹霞观光农业(示范)区	fragment of a longer name (single character for District/Zone), not a place name on its own
+M170990	1 fragment left by a bracket inside a name	main	园	2	刚果(金)园	the example (刚果(金)园) is unrelated and the unit is a single character; cannot tell the intended name
+M201197	1 fragment left by a bracket inside a name	main	局植物园	1	乌鲁木齐市林业(园林管理)局植物园(南园区)	Fragment of a longer name (Urumqi forestry bureau botanical garden); the text is cut off, so the full name cannot be confirmed
+M204997	1 fragment left by a bracket inside a name	main	川	1	川(康)藏公路巴河会师点	Single-character main part; the full name is unclear
+L046124	1 fragment left by a bracket inside a name	label	打造U站生活园金凤站	1	中度石化加油站(打造U站生活园金凤站)	not a place name; looks like a slogan fragment before a station name
+M255310	1 fragment left by a bracket inside a name	main	梵	1	梵	single character 梵 with no clear name; unclear if it is a full name
+L057199	1 fragment left by a bracket inside a name	label	残	1	张家口冬(残)奥村	a single-character fragment taken from inside another name (冬(残)奥村), not a place name on its own
+M317302	1 fragment left by a bracket inside a name	main	義	1	義(义)渡禅寺	Rare character form of 义 and the main part is unclear; skipped
+M099364	2 damaged or cut-off text	main	Galsang荷悦·格桑云朵|新中式度|旅居花园美宿	1	Galsang荷悦·格桑云朵|新中式度|旅居花园美宿(丽江古城店)	text looks cut off (新中式度)
+M101747	2 damaged or cut-off text	main	㹧犭茶湖避塘	2	㹧犭茶湖避塘	rare characters 㹧犭, pronunciation unknown; text looks damaged
+M104240	2 damaged or cut-off text	main	万宁市店阿二农家庄海鲜糟粕醋·椰子鸡·香草鸭	1	万宁市店阿二农家庄海鲜糟粕醋·椰子鸡·香草鸭	unclear where the proper name ends (店阿二农家庄); text may be damaged
+M104522	2 damaged or cut-off text	main	万家福宜面馆北门店	1	万家福宜面馆北门店	text looks damaged (宜面馆, probably 宜宾面馆 cut short)
+M105267	2 damaged or cut-off text	main	万里长城第	1	万里长城第(1口)	text is cut off (万里长城第…)
+M107042	2 damaged or cut-off text	main	三明翠叠峰七	1	三明翠叠峰七	text looks cut off (ends in 七)
+M110278	2 damaged or cut-off text	main	下禾小院野生菌火锅十围炉烤肉·酸菜牛肉火锅	1	下禾小院野生菌火锅十围炉烤肉·酸菜牛肉火锅	text looks damaged: 十 in the middle is probably a plus sign
+M113525	2 damaged or cut-off text	main	东莞市林则徐销烟和虎门炮台旧址保护利用	1	东莞市林则徐销烟和虎门炮台旧址保护利用(虎门段)项目项目经理部	not a place name; cut-off name of a project office (the rest is in the bracket and after it)
+M116957	2 damaged or cut-off text	main	中江兆万亩麦田观景地	1	中江兆万亩麦田观景地	unclear where the proper name ends (中江兆 or 中江 + 兆万亩); text may be damaged
+M117195	2 damaged or cut-off text	main	中铁博览城公寓日	2	中铁博览城公寓日(西海岸度假区1号店)	text looks cut off or damaged (ends in 公寓日)
+M118726	2 damaged or cut-off text	main	丽水九龙国家湿地公园新	1	丽水九龙国家湿地公园新(主入口)	text looks cut off: ends with a stray 新 after the park name
+M119851	2 damaged or cut-off text	main	义璇楼厅六	1	义璇楼厅六	text looks damaged or garbled; cannot tell what the name is
+M124613	2 damaged or cut-off text	main	二郎庙德经	1	二郎庙德经	text after the temple name looks cut off (possibly part of Daodejing); meaning unclear
+L010628	2 damaged or cut-off text	label	云祥酒驾	1	麦地坪和尚餐馆(云祥酒驾)	"""last two characters read as """"drunk driving""""; probably a typo for a restaurant word, meaning unclear"""
+L011909	2 damaged or cut-off text	label	仙游仙榜大道的露宿DT餐厅	1	麦当劳(仙游仙榜大道的露宿DT餐厅)	text looks damaged: 的露宿 is probably a mistyped 得来速 (Drive-Thru)
+M132655	2 damaged or cut-off text	main	低簸村文桀蛇璐化广场	1	低簸村文桀蛇璐化广场	"""text looks damaged (garbled characters inside """"village cultural square"""")"""
+M134550	2 damaged or cut-off text	main	俊嘤套靶娃广场	1	俊嘤套靶娃广场	text looks damaged, name part not readable as a place name
+M138342	2 damaged or cut-off text	main	兰州嘉峪关身公寓	1	兰州嘉峪关身公寓	text looks damaged (嘉峪关身公寓 is not a readable name)
+M143246	2 damaged or cut-off text	main	刘家大院的坑上	1	刘家大院的坑上	text unclear (last two characters look like a typo), cannot translate reliably
+L016504	2 damaged or cut-off text	label	包头富力城一期府店	1	采栗人(包头富力城一期府店)	一期府店 is unclear (possibly cut off or garbled after 富力城一期)
+L016639	2 damaged or cut-off text	label	化火车站新天地广店	1	柏曼店(化火车站新天地广店)	text looks damaged (化火车站新天地广店: characters missing at start and in 广场)
+M148568	2 damaged or cut-off text	main	千工坪镇栋肉狗	1	千工坪镇栋肉狗	text after the town name is unclear, possibly damaged; cannot tell the meaning
+M149406	2 damaged or cut-off text	main	华仔碳烤生蚝金	1	华仔碳烤生蚝金(金冠花园店)	text looks cut off (stray 金 at the end)
+M150254	2 damaged or cut-off text	main	华街道办事处甲秀楼	1	华街道办事处甲秀楼	text looks cut off at the start (华街道办事处)
+M151951	2 damaged or cut-off text	main	南宁寺大血战英烈纪念碑	1	南宁寺大血战英烈纪念碑	cannot tell where the place name ends; the text may be damaged
+M152378	2 damaged or cut-off text	main	南岳山莲花塔愿	1	南岳山莲花塔愿	ending unclear, text may be damaged or cut off
+L022082	2 damaged or cut-off text	label	南风广盬街店	1	运城铜大酒店(南风广盬街店)	text looks damaged: a character seems to be missing
+M159014	2 damaged or cut-off text	main	台州植物	1	台州植物(雕塑)园	skipped: 台州植物 is unclear (the bracket part was cut, and 植物 alone could be a name or a sculpture garden)
+M161651	2 damaged or cut-off text	main	后厝烤牛右	1	后厝烤牛右	text looks damaged or cut off (烤牛右), meaning unclear
+M170243	2 damaged or cut-off text	main	四川坝树晁苑神坪阿大卧龙忒华猫熊中基地	1	四川坝树晁苑神坪阿大卧龙忒华猫熊中基地	unclear name (looks garbled; cannot split the Chinese reliably)
+L028495	2 damaged or cut-off text	label	场小吃城店	1	小董烤肉(场小吃城店)	looks cut off at the start (场小吃城); cannot tell the name
+L034088	2 damaged or cut-off text	label	子仿古街店	1	粮贸餐厅(子仿古街店)	text looks cut off at the start (子仿古街); cannot tell the name
+M201445	2 damaged or cut-off text	main	屯李任齐齐哈尔烤右	2	屯李任齐齐哈尔烤右(晶融汇店)	Last word 烤右 looks like a typo (possibly 烤友); the name cannot be confirmed
+L038827	2 damaged or cut-off text	label	市烤肉店	1	元祖李朝(市烤肉店)	looks cut off (市烤肉店 with no place name before 市)
+M211955	2 damaged or cut-off text	main	店)	4	丽江人家斑鱼火锅(民族东路(南段)店)	skipped: text looks damaged (unclosed bracket)
+L041889	2 damaged or cut-off text	label	延安绽小区店	1	东东烧烤小院(延安绽小区店)	text looks damaged: 延安绽小区 is not a recognisable estate name
+M224647	2 damaged or cut-off text	main	成都旅游总	1	成都旅游总(入口)	name looks cut off (成都旅游总 followed by 入口), not a complete place name
+L046937	2 damaged or cut-off text	label	掌拉市六队马场	1	拉市海湿地(掌拉市六队马场)	cannot tell where the name divides; 掌 before 拉市 may be a typo
+M232093	2 damaged or cut-off text	main	新泼人水邪广场	1	新泼人水邪广场	Name not recognisable (泼人水邪); text may be damaged
+M240974	2 damaged or cut-off text	main	景洪玉儿叫勐海傣味烧	1	景洪玉儿叫勐海傣味烧	Name appears cut off (ends in 烧); to check the full name
+M264238	2 damaged or cut-off text	main	江苏东海经济开发区南茂中央广	1	江苏东海经济开发区南茂中央广	name cut off in the source text (中央广), cannot translate safely
+L059158	2 damaged or cut-off text	label	江路江湾大桥北华东校店	1	丽枫酒店(江路江湾大桥北华东校店)	"""text looks cut off at the start (begins with a bare """"Jiang Road""""); cannot tell the road or city name"""
+L060370	2 damaged or cut-off text	label	河山街縫店	1	撒哈达姆兰州辣子牛肉面(河山街縫店)	text looks damaged: stray character 縫 between 河山街 and 店
+L062628	2 damaged or cut-off text	label	浒路敦路店	1	达美乐比萨(浒路敦路店)	text looks damaged; road name unclear and first character's pronunciation uncertain
+M279035	2 damaged or cut-off text	main	清锦伊穆旋转火锅贵德旗舰店	1	清锦伊穆旋转火锅贵德旗舰店	looks damaged: probably the Halal prefix with one character missing, before Jinyimu Rotating Hot Pot Guide Flagship Branch
+L066580	2 damaged or cut-off text	label	湛江麻瑞云中路章步行街高铁西站店	1	城市便捷酒店(湛江麻瑞云中路章步行街高铁西站店)	text looks damaged: two place names (Mazhang Pedestrian Street and Ruiyun Middle Road) are interleaved
+M288096	2 damaged or cut-off text	main	炖煌衍派	1	炖煌衍派	possible typo: 炖煌 may be 敦煌 (Dunhuang); unsure
+L070668	2 damaged or cut-off text	label	番禺户外护展店	1	大夫山开心农庄团建烧烤场(番禺户外护展店)	护展 unclear, possibly a typo for 拓展 (outdoor team-building)
+L074300	2 damaged or cut-off text	label	糖酒大厦屋	1	糖酒煎饼屋(糖酒大厦屋)(暂停营业)	label ends in 屋 not 店 (糖酒大厦屋); looks like a damaged or mistyped branch label
+L075742	2 damaged or cut-off text	label	罗非觉父	1	成兴酒楼.顺德菜(罗非觉父)	not a place or branch name; meaning unclear (possibly damaged text)
+M319349	2 damaged or cut-off text	main	老家厨家常菜尚龙名苑店)	1	老家厨家常菜尚龙名苑店)	damaged text: unmatched closing bracket; decide with user
+M333735	2 damaged or cut-off text	main	莼卫太空中露讹舱营地	1	莼卫太空中露讹舱营地	text looks garbled (characters out of order); not a readable place name
+M334296	2 damaged or cut-off text	main	萧峰镱崖处	1	萧峰镱崖处	third character is rare and the text looks like a typo; cannot read reliably
+M334338	2 damaged or cut-off text	main	萨嘎周瓜瓢米三鲜线	1	萨嘎周瓜瓢米三鲜线	characters look scrambled (a rice-noodle name out of order); cannot split reliably
+M334464	2 damaged or cut-off text	main	落撇营露卖祗日贩	1	落撇营露卖祗日贩	text looks damaged
+L081718	2 damaged or cut-off text	label	西昌旅月亮湖湿地公园店	1	月城大酒店(西昌旅月亮湖湿地公园店)	text looks cut off: 西昌旅 appears to be a truncated word before Moon Lake Wetland Park
+M342447	2 damaged or cut-off text	main	西藏点旱斩视摄拍频葱拔嚎地	1	西藏点旱斩视摄拍频葱拔嚎地	text looks garbled and not a place name; skipped
+L084239	2 damaged or cut-off text	label	边那总监大厦店	1	虾佬火锅(边那总监大厦店)	text looks damaged; cannot tell the name
+M350642	2 damaged or cut-off text	main	连二里市旅游景区	1	连二里市旅游景区	unclear place name (连二里市), cannot tell where the proper name ends; text may be damaged
+L085129	2 damaged or cut-off text	label	通科技园店	1	网宿酒店(通科技园店)	text looks cut off at the start; cannot tell the name
+M352651	2 damaged or cut-off text	main	遥傈又恭平瘪见	1	遥傈又恭平瘪见	name looks garbled or not a known place name; cannot tell the pronunciation
+M354848	2 damaged or cut-off text	main	鄱营运网刖约车霭中心	1	鄱营运网刖约车霭中心	Garbled text, not a readable place name
+L087233	2 damaged or cut-off text	label	金山新	1	华莱士·全鸡汉堡(金山新)	looks cut off after the last character
+M363872	2 damaged or cut-off text	main	镅千古情螗	1	镅千古情螗	rare characters (镅, 螗) and not a clear place name; text may be damaged
+L089435	2 damaged or cut-off text	label	镇江万科新	1	华莱士·全鸡汉堡(镇江万科新)	text looks cut off (ends at 万科新)
+L090327	2 damaged or cut-off text	label	长江长店	1	一碗炒饭(长江长店)	unclear: 长江长店 looks like a typo or cut-off name; cannot tell what the second 长 stands for
+L090370	2 damaged or cut-off text	label	长沙东怡外国	1	汉堡王(长沙东怡外国)	text looks cut off: 东怡外国 is probably the start of a longer name (foreign language school)
+M370043	2 damaged or cut-off text	main	附近店)	5	一喵故里公寓(火车北站(成都站)附近店)	"""Text looks cut off (""""附近店)""""), not a clear place name"""
+M373226	2 damaged or cut-off text	main	雨点公寓(火车北站	1	雨点公寓(火车北站(成都站)附近店)	name cut off in the source (unclosed bracket after 火车北站).
+M373227	2 damaged or cut-off text	main	雨点恬然公寓(火车北站	1	雨点恬然公寓(火车北站(成都站)附近店)	name cut off in the source (unclosed bracket after 火车北站).
+M373228	2 damaged or cut-off text	main	雨点辰光公寓(火车北站	1	雨点辰光公寓(火车北站(成都站)附近店)	name cut off in the source (unclosed bracket after 火车北站).
+M373229	2 damaged or cut-off text	main	雨点雅居公寓(火车北站	1	雨点雅居公寓(火车北站(成都站)附近店)	name cut off in the source (unclosed bracket after 火车北站).
+L093925	2 damaged or cut-off text	label	风味0北京市小规模北京博瑞国兵餐馆	1	西安小吃大盘鸡刀削面(风味0北京市小规模北京博瑞国兵餐馆)	looks like damaged data (a business-registration string), not a place label
+L093926	2 damaged or cut-off text	label	风味1北京西华孙占小吃店	1	正宗土家酱香饼(风味1北京西华孙占小吃店)	looks like damaged data (a business-registration string), not a place label
+M244226	3 hotel or restaurant	main	朝鲜族饭店	1	朝鲜族饭店	Hotel or restaurant cannot be decided: place_type unknown and the name does not say which
+M244478	3 hotel or restaurant	main	木桥头饭店	1	木桥头饭店	Hotel or restaurant cannot be decided: place_type empty
+M244503	3 hotel or restaurant	main	木楼饭店	1	木楼饭店	Hotel or restaurant cannot be decided: place_type empty
+M244739	3 hotel or restaurant	main	本乡饭店.烧烤	1	本乡饭店.烧烤	Hotel or restaurant cannot be decided: place_type unknown
+M245377	3 hotel or restaurant	main	朴老五延边朝族饭店总店	1	朴老五延边朝族饭店总店	Hotel or restaurant cannot be decided: place_type unknown
+M247522	3 hotel or restaurant	main	杨顺饭店	1	杨顺饭店	Unclear 饭店 with no food or lodging hint; needs a decision
+M263649	3 hotel or restaurant	main	江口活鲜饭店	1	江口活鲜饭店(枝江店)	饭店 with unknown place type, Hotel or Restaurant cannot be decided
+M264306	3 hotel or restaurant	main	江苏饭店	2	江苏饭店	饭店 with unknown place type, Hotel or Restaurant cannot be decided
+M264445	3 hotel or restaurant	main	江西饭店	6	江西饭店	饭店 with unknown place type, Hotel or Restaurant cannot be decided
+M267244	3 hotel or restaurant	main	河南周口饭店	1	河南周口饭店	SKIP: 饭店 with no type clue (hotel or restaurant); needs a decision
+M267727	3 hotel or restaurant	main	沿江饭店	1	沿江饭店(龙昆北路店)	SKIP: 饭店 with no type clue (hotel or restaurant); needs a decision
+M269799	3 hotel or restaurant	main	泸州建国饭店	1	泸州建国饭店(泸州站泸州职业技术学院店)	Place type is empty and 饭店 can be a hotel or a restaurant. Not decided.
+M269932	3 hotel or restaurant	main	泸州饭店	1	泸州饭店(沙湾古镇店)	Place type is unknown and 饭店 can mean hotel or restaurant. Not decided.
+M270367	3 hotel or restaurant	main	洋湖饭店	1	洋湖饭店	Place type is empty and 饭店 can be a hotel or a restaurant. Not decided.
+M271351	3 hotel or restaurant	main	洪轩饭店	1	洪轩饭店	饭店 type unknown (hotel or restaurant), skipped
+M271546	3 hotel or restaurant	main	派友饭店	1	派友饭店	饭店 type unknown (hotel or restaurant), skipped
+M273001	3 hotel or restaurant	main	海丰饭店	1	海丰饭店(海滨路店)	饭店 here could be a hotel or a restaurant and the name does not show which; needs a decision
+M273179	3 hotel or restaurant	main	海军饭店	2	海军饭店	饭店 here could be a hotel or a restaurant and the name does not show which; needs a decision
+M274475	3 hotel or restaurant	main	海旺达饭店	1	海旺达饭店	饭店 with unknown place type; cannot tell if lodging or restaurant
+M372627	3 hotel or restaurant	main	雅康饭店	1	雅康饭店(安昌古镇店)	饭店 (hotel or restaurant) cannot be decided; place type is unknown.
+M372730	3 hotel or restaurant	main	雅江成都饭店	1	雅江成都饭店(沪聂线店)	饭店 (hotel or restaurant) cannot be decided; place type is unknown.
+M376885	3 hotel or restaurant	main	静雅居饭店	1	静雅居饭店	Skipped: 静雅居饭店 is 饭店 with place_type unknown and no other clue, so Hotel or Restaurant cannot be decided
+M378167	3 hotel or restaurant	main	顺捷饭店	1	顺捷饭店	Skipped: 顺捷饭店 is 饭店 with no place_type or other clue, so Hotel or Restaurant cannot be decided
+M378299	3 hotel or restaurant	main	顺达饭店	1	顺达饭店	place type empty, 饭店 cannot be decided (hotel or restaurant)
+M378352	3 hotel or restaurant	main	顺风饭店	1	顺风饭店	place type empty, 饭店 cannot be decided (hotel or restaurant)
+M378388	3 hotel or restaurant	main	顾乡饭店	2	顾乡饭店(乡里街店)	place type unknown, 饭店 cannot be decided (hotel or restaurant)
+M378863	3 hotel or restaurant	main	风味饭店	1	风味饭店	place type unknown, 饭店 cannot be decided (hotel or restaurant)
+M379251	3 hotel or restaurant	main	飞隆饭店民宿	1	飞隆饭店民宿	place type empty, 饭店 cannot be decided (hotel or restaurant)
+M379349	3 hotel or restaurant	main	食为天饭店	1	食为天饭店(石林秘地大酒店店)	place type food but 饭店 with 石林秘地大酒店 name; 饭店 cannot be decided with confidence
+M380271	3 hotel or restaurant	main	香居饭店	1	香居饭店	饭店 could be Hotel or Restaurant and no place type is given; ask user
+M380365	3 hotel or restaurant	main	香府饭店	1	香府饭店	饭店 could be Hotel or Restaurant and no place type is given; ask user
+M381113	3 hotel or restaurant	main	香珍饭店	1	香珍饭店	饭店 could be Hotel or Restaurant and no place type is given; ask user
+M388928	3 hotel or restaurant	main	黎记大饭店	1	黎记大饭店	"""Skipped: 大饭店 is """"Grand Hotel"""" in the glossary but the place type is food, so 饭店 meaning is unclear"""
+M391910	3 hotel or restaurant	main	龙胜长发村饭店	1	龙胜长发村饭店	Hotel or restaurant unclear (饭店 with no type hint, village name)
+M391925	3 hotel or restaurant	main	龙脊昌明饭店	1	龙脊昌明饭店	Hotel or restaurant unclear (饭店 with no type hint)
+M391941	3 hotel or restaurant	main	龙脊瑶乡饭店	1	龙脊瑶乡饭店	Hotel or restaurant unclear (饭店 with no type hint)
+M392549	3 hotel or restaurant	main	𨫎隆村饭店	1	𨫎隆村饭店	Rare character 𨫎 in 𨫎隆村饭店; not recognised
+M101737	4 rare character	main	お箸	1	お箸(睿珑广场店)	Japanese text, not a Chinese name; cannot be written without the character
+M101740	4 rare character	main	㖦㖦渝正宗重庆冷锅鱼	1	㖦㖦渝正宗重庆冷锅鱼	rare character 㖦, pronunciation unknown
+M101741	4 rare character	main	㠭烎台式红烧牛肉面	1	㠭烎台式红烧牛肉面(滨北建兴路店)	rare characters 㠭烎, pronunciation uncertain
+M101750	4 rare character	main	䲆鱻䲜青花椒鱼火锅	1	䲆鱻䲜青花椒鱼火锅	rare characters 䲆鱻䲜, pronunciation unknown
+M106624	4 rare character	main	三娒奶海鲜楼	1	三娒奶海鲜楼(龙湾大院店)	rare character 娒 (dialect): pronunciation in this name uncertain
+M106886	4 rare character	main	三嵨里·咖喱蛋包饭	1	三嵨里·咖喱蛋包饭(世贸银泰店)	rare character 嵨, pronunciation uncertain
+M107465	4 rare character	main	三清山茗圸居	1	三清山茗圸居	rare character 圸, pronunciation uncertain
+M109325	4 rare character	main	上海玐玥海青年旅舍	1	上海玐玥海青年旅舍	rare character 玐, pronunciation uncertain
+M117538	4 rare character	main	丰褆公馆	1	丰褆公馆(平遥古城城隍庙店)	rare character 褆, pronunciation uncertain
+M118002	4 rare character	main	临隩公园	1	临隩公园	rare character 隩, pronunciation uncertain (yu or ao)
+M118443	4 rare character	main	丼坊	1	丼坊(熙梦里店)	丼 has no settled Chinese reading (dan, jing or Japanese don)
+M124471	4 rare character	main	二朴炸鸡社	1	二朴炸鸡社(中商广场店)	unsure whether the second character is read pu or piao (Korean surname) in this name
+M124767	4 rare character	main	云㭤·燔·鲜鸡串烧·深夜食堂	1	云㭤·燔·鲜鸡串烧·深夜食堂(上海路店)	second character is a rare character I cannot read with confidence
+M129869	4 rare character	main	亼春茗黄山云雾茶博物馆	1	亼春茗黄山云雾茶博物馆	rare first character (亼), pronunciation in this name uncertain
+M134462	4 rare character	main	侽神阁	1	侽神阁	rare first character, pronunciation not certain
+M143496	4 rare character	main	刘訫姐云南山系鲜切牛肉自助火锅	1	刘訫姐云南山系鲜切牛肉自助火锅(寮步旗舰店)	rare character in the name, pronunciation not certain
+M147313	4 rare character	main	北海鱼䲆鱻䲜农家乐.十条鱼餐馆	1	北海鱼䲆鱻䲜农家乐.十条鱼餐馆	Rare characters 䲆 and 䲜 in the name, reading cannot be determined
+M148856	4 rare character	main	千鮨千寻料理	1	千鮨千寻料理	second character is a rare sushi character; cannot tell how it is pronounced in this name
+M155249	4 rare character	main	即木刹	1	即木刹	Rare character 刹 in name; reading not certain
+M155658	4 rare character	main	原辷寿司	1	原辷寿司	Rare character 辷 in name; reading not certain
+M156337	4 rare character	main	厦门鹭江·佲家酒店	1	厦门鹭江·佲家酒店(环岛路厦门大学店)	Rare character 佲 in name; not recognised
+M156446	4 rare character	main	厵村国家森林乡村	1	厵村国家森林乡村	Rare character 厵 in name; not recognised
+M163415	4 rare character	main	吾食·涬烩	1	吾食·涬烩	Rare character 涬 in 吾食·涬烩; reading not certain
+M165627	4 rare character	main	品宜淐·成都麻椒肥肠锅	1	品宜淐·成都麻椒肥肠锅	rare character 淐, pronunciation uncertain
+M166874	4 rare character	main	唐粩丫	1	唐粩丫	rare character 粩, pronunciation uncertain
+M167160	4 rare character	main	啢啢小館	1	啢啢小館	Rare character 啢; pronunciation not known
+M167161	4 rare character	main	啢啢茶寮	1	啢啢茶寮	Rare character 啢; pronunciation not known
+M169591	4 rare character	main	嘛蒲마포 韩式烤肉	1	嘛蒲마포 韩式烤肉	contains Korean script; not a Chinese place name to translate
+M172444	4 rare character	main	圩丰公园	1	圩丰公园	rare character 圩 (xu or wei), not sure of the pronunciation
+M172445	4 rare character	main	圩圩谷精灵部落	1	圩圩谷精灵部落	rare character 圩 (xu or wei), not sure of the pronunciation
+M172446	4 rare character	main	圩地村文化广场	1	圩地村文化广场	rare character 圩 (xu or wei), not sure of the pronunciation
+M172447	4 rare character	main	圩坝凉亭	1	圩坝凉亭	rare character 圩 (xu or wei), not sure of the pronunciation
+L028435	4 rare character	label	圩镇蓓蕾街店	1	7天住宿(圩镇蓓蕾街店)	unsure how 圩 is read here (wei or xu); location unknown
+M172645	4 rare character	main	地露燥嵫爪营镇樱花小	1	地露燥嵫爪营镇樱花小	rare characters in the name (嵫, 燥), not sure how to read it
+L028576	4 rare character	label	坪山悦阾店	1	青松宇大汗·碳烤羊腿(坪山悦阾店)	rare character 阾, unsure of its reading
+M172937	4 rare character	main	坽尾古宫	1	坽尾古宫	rare character 坽, not sure of the pronunciation
+M173729	4 rare character	main	埽街齐家羊头羊蹄烤全羊	1	埽街齐家羊头羊蹄烤全羊	SKIP: rare character 埽; pronunciation not certain
+L028951	4 rare character	label	堡镇	1	正新鸡排(堡镇)	unsure how 堡 is read in this town name (bao, bu or pu); location unknown
+M176310	4 rare character	main	大别山南七彩白帽	1	大别山南七彩白帽	Name unclear: 大别山南七彩白帽 may be a place, a dish or a product; the characters are not recognised with confidence.
+M176861	4 rare character	main	大唐天竺使出铭	1	大唐天竺使出铭	Name unclear: 大唐天竺使出铭 is a rare phrase and its meaning is not clear enough to translate.
+M176894	4 rare character	main	大唘尔宇	1	大唘尔宇	Character unrecognised: 大唘尔宇 uses a rare character and the pronunciation cannot be confirmed.
+M176936	4 rare character	main	大嘻咹biangbiang面	1	大嘻咹biangbiang面(北大街店)(暂停营业)	Character unrecognised: 大嘻咹biangbiang面 contains a rare character whose pronunciation cannot be confirmed.
+M177079	4 rare character	main	大堀公庙	1	大堀公庙	Character unrecognised: 大堀公庙 uses a character whose pronunciation in this name cannot be confirmed.
+M178796	4 rare character	main	大理御彡皓亖海景民宿	1	大理御彡皓亖海景民宿	御彡皓亖 contains rare characters I cannot read reliably; skipped
+M180865	4 rare character	main	天主堂圪㙩沟	1	天主堂圪㙩沟	rare character 㙩 in the name, pronunciation not known
+M183203	4 rare character	main	天箤饭店	1	天箤饭店	rare character in the first word, not recognised
+M186656	4 rare character	main	如湙阁	1	如湙阁	rare character 湙 in place name; pronunciation not certain
+M193289	4 rare character	main	宜昌㱏江阁民宿	1	宜昌㱏江阁民宿(三峡人家店)	rare character 㱏 in 宜昌㱏江阁民宿 is not recognised
+M195519	4 rare character	main	宿璟·峖缦花园度假酒店	1	宿璟·峖缦花园度假酒店	Skipped: rare character (峖) whose reading I cannot confirm
+M195555	4 rare character	main	寀卢农博园	1	寀卢农博园	Skipped: rare character (寀) whose reading I cannot confirm
+M195813	4 rare character	main	富春彡野	1	富春彡野	Rare character 彡 in the name; reading not known
+M197964	4 rare character	main	小怣面线糊	1	小怣面线糊	rare character 怣, pronunciation not known
+M197969	4 rare character	main	小悦澋	1	小悦澋(中海国际中心店)	rare character 澋, pronunciation not known
+M203915	4 rare character	main	岳麓书院-前晏门畛佗	1	岳麓书院-前晏门畛佗	Label contains rare characters that are not recognised; check the source
+M203916	4 rare character	main	岳麓书院-郄大门申	1	岳麓书院-郄大门申	Label contains rare characters that are not recognised; check the source
+M204019	4 rare character	main	峆垆寺	1	峆垆寺	Rare characters in the name; reading not known
+M204025	4 rare character	main	峖亚酒店	1	峖亚酒店(贵阳黔灵山公园延安西路地铁站店)	Rare character in the name; reading not known
+M204224	4 rare character	main	峨眉山淓雲积民宿	1	峨眉山淓雲积民宿	Rare character in the name; reading not known
+M204777	4 rare character	main	崬陽小館·始于2001	1	崬陽小館·始于2001(马塍路店)	Rare character in the name; reading not known
+M204778	4 rare character	main	崯宏宾馆	1	崯宏宾馆(嘉峪关雄关广场大唐美食街店)	Rare character in the name; reading not known
+M204781	4 rare character	main	嵄林泉酒店	1	嵄林泉酒店(保定高碑店白沟店)	Rare character in the name; reading not known
+M204966	4 rare character	main	嶀山古道	1	嶀山古道	Rare character 嶀 with unsure pronunciation
+M204996	4 rare character	main	巛仨·辣小馆	1	巛仨·辣小馆(华庭天下店)	Rare character 巛 with unsure pronunciation
+M214639	4 rare character	main	开臣忆汸·平阳院子	1	开臣忆汸·平阳院子	Unsure of how the rare character 汸 is read in this name
+M214747	4 rare character	main	弌弍素素食料理	2	弌弍素素食料理(康桥里店)	Rare characters 弌 and 弍 in this name
+M214748	4 rare character	main	弎歺招友所	1	弎歺招友所(武汉天地店)	Rare character 弎 and 歺 in this name
+M214832	4 rare character	main	弘璂·家有小吃	1	弘璂·家有小吃(滇池海鸥岛店)	Rare character 璂 in this name
+M216908	4 rare character	main	彡生民宿	1	彡生民宿(美景路分店)	rare character 彡 not recognised
+M216909	4 rare character	main	彡酉小局老贵阳烧烤火锅排挡	1	彡酉小局老贵阳烧烤火锅排挡(欢乐颂店)	rare character 彡 not recognised
+M216982	4 rare character	main	彩楼招亲	1	彩楼招亲	folk-event name not known well enough to translate
+M217703	4 rare character	main	徐府牪涮烤选自助	1	徐府牪涮烤选自助	rare character 牪 not recognised
+M217859	4 rare character	main	徐闻瞐喆小镇民宿	1	徐闻瞐喆小镇民宿(中国大陆南极村店)	rare character 瞐 not recognised
+M221007	4 rare character	main	怣北盐鸡饭店	1	怣北盐鸡饭店	first character is rare; pronunciation not known
+M226880	4 rare character	main	抲鱼人沙滩	1	抲鱼人沙滩	rare character 抲 in the name, pronunciation not known; skipped
+M227511	4 rare character	main	拜然汖栖民宿	1	拜然汖栖民宿	Rare character 汖 in a lodging name; cannot check its pronunciation
+M233729	4 rare character	main	无它杺舍民宿	1	无它杺舍民宿(开封清明上河园星光店)	Unsure how 杺 is pronounced (rare character)
+M235073	4 rare character	main	旭囸抹茶面馆	1	旭囸抹茶面馆	rare character 囸 in 旭囸, pronunciation unknown
+M235142	4 rare character	main	旵山月亮湾滑雪乐园	1	旵山月亮湾滑雪乐园(暂停营业)	rare character 旵 in the name, pronunciation unknown
+M235753	4 rare character	main	昆山灜颂国际酒店	1	昆山灜颂国际酒店(白马泾路地铁站店)	rare character 灜 in the name, pronunciation unknown
+M240520	4 rare character	main	景德惒器陶瓷艺术馆	1	景德惒器陶瓷艺术馆	Rare character 惒 in name; reading not known
+M243545	4 rare character	main	朋囗雅颂居民宿馆	1	朋囗雅颂居民宿馆	unrecognised character in the name (囗), needs checking
+M244488	4 rare character	main	木梨硔	1	木梨硔	Rare character 硔 in the name; pronunciation not confirmed
+M244489	4 rare character	main	木梨硔观景台	1	木梨硔观景台	Rare character 硔 in the name; pronunciation not confirmed
+M244540	4 rare character	main	木炻园新徽菜	1	木炻园新徽菜	Rare character 炻 in the name; pronunciation not confirmed
+M246807	4 rare character	main	来古毜温泉	1	来古毜温泉	Rare character in 来古毜温泉; reading not certain
+M247535	4 rare character	main	杬味铁帽烤肉	2	杬味铁帽烤肉(东联店)	Rare character 杬 not recognised; cannot give a reliable pronunciation
+M248852	4 rare character	main	杺匠西餐	1	杺匠西餐	Rare character 杺 in the name, pronunciation not known
+M256059	4 rare character	main	椛柒酒店	1	椛柒酒店(东莞大朗松山湖店)	椛 is a rare character; pronunciation not certain
+M257551	4 rare character	main	檺林祖庙三王府	1	檺林祖庙三王府	Rare character 檺; its pronunciation in this name could not be confirmed. Skipped.
+M257819	4 rare character	main	欢歖	1	欢歖(中山路步行街轮渡码头店)	Rare character with unclear pronunciation; skipped.
+M258221	4 rare character	main	歖山小院	1	歖山小院	Rare character with unclear pronunciation; skipped.
+M260840	4 rare character	main	水恧亲台勉	1	水恧亲台勉	Rare character in the name (nu), pronunciation not confirmed
+M260990	4 rare character	main	水漫金山	1	水漫金山	Legend title; established English name unknown
+M261071	4 rare character	main	水磨汸	1	水磨汸(二环店)	Rare character in the name, not recognised
+M262200	4 rare character	main	汀㳕酒店	1	汀㳕酒店(锡场揭阳站店)	rare character 㳕, pronunciation not known
+M263315	4 rare character	main	汖瀑布	1	汖瀑布	rare character 汖, pronunciation not known
+M264292	4 rare character	main	江苏第一方庆丰稻花香	1	江苏第一方庆丰稻花香	'Fangqingfeng' brand name unclear, cannot confirm pinyin or English form
+M264984	4 rare character	main	汫平关	1	汫平关	汫 is a rare character, pronunciation not known with confidence
+M267052	4 rare character	main	沨渡酒店	1	沨渡酒店(韶关始兴站人民政府店)	SKIP: 沨 is a rare character whose pronunciation I cannot confirm
+M267680	4 rare character	main	沺纪餐馆	1	沺纪餐馆	SKIP: 沺 is a rare character whose pronunciation I cannot confirm
+M268057	4 rare character	main	泉州鸡腿怣	1	泉州鸡腿怣	SKIP: 怣 is a rare character whose pronunciation I cannot confirm
+M270428	4 rare character	main	洚卧涯佛桀	1	洚卧涯佛桀	Name is rare characters I cannot read reliably.
+M270856	4 rare character	main	洛阳谷㮈Goodnight酒店	1	洛阳谷㮈Goodnight酒店(隋唐应天门洛邑古城店)	Rare character 㮈 in the name. Not sure how to read it.
+M274203	4 rare character	main	海岛机地	1	海岛机地	机地 is not a clear word; meaning of the whole name unknown
+M274261	4 rare character	main	海川·渼樹	1	海川·渼樹(涠洲岛店)	rare character 渼 (mei) in the name; reading not certain
+M274940	4 rare character	main	海漟会跳舞的老板娘民宿	1	海漟会跳舞的老板娘民宿(万宁店)	rare character 漟 in the name; reading not certain
+M274941	4 rare character	main	海漟花园民宿	1	海漟花园民宿	rare character 漟 in the name; reading not certain
+M275188	4 rare character	main	海苃酒店	1	海苃酒店(大连海事大学高新万达广场店)	rare character 苃 in the name; reading not certain
+M277408	4 rare character	main	淲咬狮金牌马来餐室	1	淲咬狮金牌马来餐室(同华店)	Rare character 淲 in the first word; its pronunciation is not known for certain
+M278050	4 rare character	main	清流苮韵宾馆	1	清流苮韵宾馆	Rare character 苮 in the second word; its pronunciation is not known for certain
+M280521	4 rare character	main	温𢤦红树林 新豫菜 三十年老字号	1	温𢤦红树林 新豫菜 三十年老字号(东司门店)	second character is a rare character I do not recognise
+M283287	4 rare character	main	滇绗草哈尼族传统文化体验式博物馆	1	滇绗草哈尼族传统文化体验式博物馆	ASK: rare character 绗 in name, pronunciation not certain
+M283468	4 rare character	main	满丼肉剧场	2	满丼肉剧场	ASK: rare character 丼 in name, pronunciation not certain
+L066927	4 rare character	label	滨江华府大亼店	1	海底捞火锅(滨江华府大亼店)	rare character 亼 in the name; cannot tell how it is read here
+M285373	4 rare character	main	潇湴湖广场	1	潇湴湖广场	Rare character 湴 in 潇湴湖广场; pronunciation not confirmed, skip
+M285542	4 rare character	main	潩溪园	1	潩溪园	Rare character 潩 in 潩溪园; pronunciation not confirmed, skip
+M285923	4 rare character	main	潮州牌坊街·浤湉居	1	潮州牌坊街·浤湉居(古城内近广济桥)	Rare character 浤 in 浤湉居; pronunciation not confirmed, skip
+M287785	4 rare character	main	灵白线	1	灵白线	unclear: 灵白线 (白线 meaning unknown)
+M288072	4 rare character	main	炑子里烧烤	1	炑子里烧烤	rare character 炑 (reading unknown)
+M288073	4 rare character	main	炑庄新土菜	1	炑庄新土菜	rare character 炑 (reading unknown)
+M288146	4 rare character	main	炙酙·山葵烤肉	2	炙酙·山葵烤肉(万象城店)	rare character 酙 (reading unknown)
+M288180	4 rare character	main	炭上瑝烧烤	1	炭上瑝烧烤	rare character 瑝 (reading unknown)
+M289593	4 rare character	main	煻熎云南菜·蒸汽石锅鱼·云南烧烤	1	煻熎云南菜·蒸汽石锅鱼·云南烧烤(中关村食之榜店)	rare characters in the proper name (first two characters); pronunciation uncertain
+M291467	4 rare character	main	牛烎烤肉.只为一口新鲜牛肉	1	牛烎烤肉.只为一口新鲜牛肉(横店店)	rare character, reading not certain
+M291502	4 rare character	main	牛牪犇	1	牛牪犇	rare character, reading not certain
+M295916	4 rare character	main	琂川.经典川菜.二十四味	1	琂川.经典川菜.二十四味	Rare character 琂 in the name, not recognised; pronunciation unclear.
+M296264	4 rare character	main	琻岽店小吃牛肉米线	1	琻岽店小吃牛肉米线	Rare character 琻 in the name, not recognised; pronunciation unclear.
+M296388	4 rare character	main	瑝沁楼镇江本土菜店	1	瑝沁楼镇江本土菜店(华都店)	Rare character 瑝 in the name, not recognised; pronunciation unclear.
+M296822	4 rare character	main	瑞接五台	1	瑞接五台	Unclear whether 五台 here refers to Mount Wutai; name not recognised, skipped
+M296921	4 rare character	main	瑞玺叶星訸酒店	1	瑞玺叶星訸酒店(栾川老君山景区中灵索道店)	Contains rare character 訸 whose pronunciation I cannot confirm
+M297310	4 rare character	main	璞瑅酒店	1	璞瑅酒店(中山广场人民路东港商务区)	rare character 瑅 whose pronunciation I cannot confirm
+M301376	4 rare character	main	益丰·外滩源	1	益丰·外滩源	established English form of 外滩源 not known; 外滩 is The Bund but this complex is not confirmed
+M301868	4 rare character	main	盛媺幽光	1	盛媺幽光	rare character 媺 in the name; reading not certain
+M302090	4 rare character	main	盬街民宿	1	盬街民宿	rare character 盬 in the name; reading not certain
+M302686	4 rare character	main	矅天眼景区	1	矅天眼景区	rare character 矅 in the name; reading not certain
+M302690	4 rare character	main	矞周莫重庆烧烤	1	矞周莫重庆烧烤(兴贤路店)	rare character 矞 in the name; reading not certain
+M304031	4 rare character	main	矴步头自然风景区	1	矴步头自然风景区	Skipped: 矴 is a rare character whose reading I cannot confirm
+M304174	4 rare character	main	破锣垰垰·成都烧烤烧菜	1	破锣垰垰·成都烧烤烧菜(福州首店)	Skipped: 垰 is a rare character whose reading I cannot confirm
+M307803	4 rare character	main	秀嫂挞餜	1	秀嫂挞餜(非遗传承店)	rare character 餜 in 挞餜; pronunciation not certain
+M308317	4 rare character	main	秦䩊会·陕西biangbiang面	1	秦䩊会·陕西biangbiang面(东郊店)	rare character 䩊 in 秦䩊会 (biangbiang); pronunciation of the name not certain
+M308771	4 rare character	main	秴秴宾馆	1	秴秴宾馆(长春二店)	rare character 秴 in 秴秴宾馆; reading not certain
+M311889	4 rare character	main	糸巷记忆馆	1	糸巷记忆馆	Skipped: rare character 糸 in place name; reading not certain
+M311890	4 rare character	main	系马禅寺	1	系马禅寺	Skipped: reading of 系 in 系马 uncertain (xi or ji); temple name not known
+M312873	4 rare character	main	红墣假日酒店	1	红墣假日酒店	Skipped: rare character 墣 in place name; reading not certain
+M324593	4 rare character	main	臝苑	1	臝苑	Skipped: rare character 臝 with no reliable pronunciation in this name
+M329697	4 rare character	main	芷江花间亭·侗㵲	1	芷江花间亭·侗㵲	Rare character 㵲 in 侗㵲 (Dong part of the name); cannot confirm the pronunciation
+M329751	4 rare character	main	芸芝萳野生菌火锅	1	芸芝萳野生菌火锅	Rare character 萳 in the name; cannot confirm the pronunciation
+M331537	4 rare character	main	茆䒟苑	1	茆䒟苑(牡丹园)	Rare character (䒟) in name; cannot confirm pronunciation
+M331918	4 rare character	main	茶马古道𢑥柴口古盐道	1	茶马古道𢑥柴口古盐道	Rare character (𢑥) in name; cannot confirm pronunciation
+M334860	4 rare character	main	蒎酒店	1	蒎酒店(玉山汽车站店)	rare character not recognised
+M335603	4 rare character	main	蓝灜客语美居	1	蓝灜客语美居(广州白云国际机场店)	rare character not recognised
+M335895	4 rare character	main	蔄山新广场	1	蔄山新广场	rare character not recognised
+M338429	4 rare character	main	蟹廾子	1	蟹廾子(顺德绿地中心店)	rare second character; cannot tell how it is read in this name
+M342086	4 rare character	main	西湖漾	1	西湖漾	"""""""漾"""" has no settled English reading (lake or ripple); skipped"""
+M342100	4 rare character	main	西湖赶海	1	西湖赶海	"""""""赶海"""" (seafood gathering at low tide) has no settled English form; skipped"""
+M342218	4 rare character	main	西炑一烤肉	1	西炑一烤肉(江畔店)	rare character 炑 in this name; reading not known
+M343729	4 rare character	main	詹行烍塑像	1	詹行烍塑像	the character 烍 is rare and its pronunciation is not known to me; skipped
+M345378	4 rare character	main	賩会乡风公议碑	1	賩会乡风公议碑	rare character 賩; cannot confirm pronunciation
+M345465	4 rare character	main	贝楒酒店	1	贝楒酒店(燕赵街)	rare character 楒; cannot confirm pronunciation
+M346425	4 rare character	main	贵阳天樉民宿	1	贵阳天樉民宿	rare character 樉; cannot confirm pronunciation
+M347917	4 rare character	main	赵子禠墓	1	赵子禠墓	rare character 禠 in 赵子禠墓; pronunciation not certain, so skipped
+M347966	4 rare character	main	赵州云瑧酒店	1	赵州云瑧酒店	rare character 瑧 in 赵州云瑧酒店; pronunciation not certain, so skipped
+M349782	4 rare character	main	达拉特旗韾悦酒店	1	达拉特旗韾悦酒店	rare character 韾, pronunciation uncertain
+M352665	4 rare character	main	遥髟新桥篙广场	1	遥髟新桥篙广场	rare character 髟 in the name; cannot tell the pronunciation
+M355097	4 rare character	main	酙味野菜村日式火锅放题	1	酙味野菜村日式火锅放题(呼得木林大街店)	Rare character 酙 in the name; pronunciation not certain
+M355560	4 rare character	main	釆陔公祠	1	釆陔公祠	Rare character 釆 in the name; pronunciation not certain
+M358843	4 rare character	main	金焀酒店	1	金焀酒店	焀 is a rare character I do not recognise
+M359094	4 rare character	main	金碃岭体育公园	1	金碃岭体育公园	碃 is a rare character I do not recognise
+M360169	4 rare character	main	釧氏宗祠	1	釧氏宗祠	skipped: rare character 釧 in surname, reading not certain
+L088465	4 rare character	label	钰毜大厦东南	1	金龙饭店(钰毜大厦东南)	rare character 毜, pronunciation uncertain
+M361696	4 rare character	main	铂枟酒店	1	铂枟酒店(泸州技术学院店)	skipped: rare character 枟, pronunciation not known
+M362992	4 rare character	main	锊闶牛肉世家	1	锊闶牛肉世家(总店)	skipped: rare character 锊, pronunciation not known
+M363036	4 rare character	main	锠鸿火锅酸汤牛肉大排档	1	锠鸿火锅酸汤牛肉大排档(星宸国际店)	skipped: rare character 锠, pronunciation not known
+M363937	4 rare character	main	镇平朥粕粥	1	镇平朥粕粥	rare character 朥 in 镇平朥粕粥; cannot read the pronunciation with confidence
+M367117	4 rare character	main	闽侯莯茪民宿	1	闽侯莯茪民宿	Skipped: rare characters (莯茪) not recognised
+M369909	4 rare character	main	阿里郎朝族馆	1	阿里郎朝族馆(青岛街店)	阿里郎朝族馆: 朝族 (Korean ethnic) + 馆 type unclear, not sure of the English form
+M370612	4 rare character	main	陈羍雕像	1	陈羍雕像	Rare character 羍 in the name; not sure of its pronunciation
+M372210	4 rare character	main	雅乐酒店	1	雅乐酒店(卾尔多斯中心医院康巴什区政府店)	rare character 卾 in the branch label (probably a variant of 鄂, Ordos); not safe to guess.
+M373156	4 rare character	main	雧·Kitchen	1	雧·Kitchen	rare character 雧 in the name; not sure of its pronunciation.
+M373579	4 rare character	main	雲亼·散花精舍	1	雲亼·散花精舍	rare character 亼 in the name; not sure of its pronunciation.
+M373580	4 rare character	main	雲亼·曙光里	1	雲亼·曙光里	rare character 亼 in the name; not sure of its pronunciation.
+M373581	4 rare character	main	雲亼·狮林崖舍	1	雲亼·狮林崖舍	rare character 亼 in the name; not sure of its pronunciation.
+M375776	4 rare character	main	青柇花集	1	青柇花集	rare character 柇 (qing); pronunciation not confirmed
+M378207	4 rare character	main	顺沨甄选厦门慕璟度假酒店	1	顺沨甄选厦门慕璟度假酒店(蘑菇厝巷分店)	rare character 沨 in the name, cannot read it reliably
+M378239	4 rare character	main	顺澋温泉民宿	1	顺澋温泉民宿	rare character 澋 in the name, cannot read it reliably
+M378967	4 rare character	main	风葛猎年大锩童车	1	风葛猎年大锩童车	rare character 锩 in the name, cannot read it reliably
+M379747	4 rare character	main	飶香居	1	飶香居(省博店)	rare character 飶; pronunciation not certain
+M379979	4 rare character	main	馋唞自助烤肉	1	馋唞自助烤肉	rare character 唞; pronunciation not certain
+M380602	4 rare character	main	香格里拉峖柏设计师供氧民宿	1	香格里拉峖柏设计师供氧民宿	rare character 峖; pronunciation not certain
+M380718	4 rare character	main	香格里拉沄淜酒店	1	香格里拉沄淜酒店(独克宗古城店)	rare character 淜; pronunciation not certain
+M380936	4 rare character	main	香江姳苑	1	香江姳苑(静安店)	rare character 姳; pronunciation not certain
+M380937	4 rare character	main	香江姳苑粥饭	1	香江姳苑粥饭(人民广场店)	rare character 姳; pronunciation not certain
+M381693	4 rare character	main	马国蔃美食城	1	马国蔃美食城	Rare character 蔃 in the name; pronunciation not certain
+M382985	4 rare character	main	高园街菜头籺	1	高园街菜头籺(廉江旧百货风情街店)	Rare character 籺 (Caitou Ke snack), pronunciation not certain
+M383584	4 rare character	main	鬲山	1	鬲山	Rare character 鬲, pronunciation not certain
+M383585	4 rare character	main	鬲山寺	1	鬲山寺	Rare character 鬲, pronunciation not certain
+M385892	4 rare character	main	鹏客徍酒店	1	鹏客徍酒店(四季新城金典店)	rare character 徍 in 鹏客徍酒店; pronunciation not certain
+L096095	4 rare character	label	黄蒿坬住宅小区店	1	李师烧烤(黄蒿坬住宅小区店)	rare character 坬, reading uncertain
+M391742	4 rare character	main	龙王辿遗址景区	1	龙王辿遗址景区	Rare character 辿 in 龙王辿遗址; pronunciation not known
+M392548	4 rare character	main	𧒽岗公园	1	𧒽岗公园	Rare character 𧒽 in 𧒽岗公园; not recognised
+M099588	5 common character with two readings	main	IS長·超级电竞酒店	1	IS長·超级电竞酒店(五一广场IFS国金中心店)	cannot tell how 長 is read here (chang or zhang)
+M099869	5 common character with two readings	main	Luminous·谷予|东诗一隅藏奢设计民宿	1	Luminous·谷予|东诗一隅藏奢设计民宿(香格里拉独克宗古城店)	cannot tell whether 藏 is read zang (Tibetan) or cang (hidden) here
+M100884	5 common character with two readings	main	Sushi Aki鮨秋·丹青	1	Sushi Aki鮨秋·丹青	unsure how 鮨 is pronounced in this name
+M100886	5 common character with two readings	main	Sushi Land 鮨·上海寿司	1	Sushi Land 鮨·上海寿司(上海博物馆东馆店)	unsure how 鮨 is pronounced in this name
+M101311	5 common character with two readings	main	XXQ解栖梦民宿	1	XXQ解栖梦民宿(三峡大学店)	unsure how 解 is pronounced here (Xie as a surname or Jie)
+M101312	5 common character with two readings	main	XXQ解民宿	1	XXQ解民宿(三峡大学1号店)	unsure how 解 is pronounced here (Xie as a surname or Jie)
+M102834	5 common character with two readings	main	一线天车行	1	一线天车行	chehang: unclear whether vehicle passage or a car business; readings give different English
+M102888	5 common character with two readings	main	一行瀑	1	一行瀑	cannot tell whether the second character reads xing or hang in this name
+M103745	5 common character with two readings	main	七秒鱼参鱼片火锅	1	七秒鱼参鱼片火锅	cannot tell how the fourth character reads here (shen or can) or how the name divides
+L001696	5 common character with two readings	label	万行广场店	1	烟台喆家酒店式公寓(万行广场店)	unsure how 行 is pronounced in 万行 (hang or xing)
+L001697	5 common character with two readings	label	万行店	1	韩香福烤肉庄园(万行店)	unsure how 行 is pronounced in 万行 (hang or xing)
+L001698	5 common character with two readings	label	万行爱琴海店	1	海底捞火锅(万行爱琴海店)	unsure how 行 is pronounced in 万行 (hang or xing)
+M107144	5 common character with two readings	main	三柏圩武帝庙	1	三柏圩武帝庙	圩 may be read xu or wei, cannot tell
+M107641	5 common character with two readings	main	三省亭	1	三省亭	省 may be read sheng or xing, cannot tell
+M107911	5 common character with two readings	main	三里堡侯记鸡血汤	1	三里堡侯记鸡血汤(国控中州新城西区店)	堡 may be read bao, bu or pu, cannot tell
+M107938	5 common character with two readings	main	三长公园	1	三长公园	长 may be read chang or zhang, cannot tell
+M109862	5 common character with two readings	main	上荨楫夏·中式风古镇老街亲子度假湖景观鸥民宿	1	上荨楫夏·中式风古镇老街亲子度假湖景观鸥民宿(昆明民族村店)	unsure how 荨 is read in this name (qian or xun)
+M110273	5 common character with two readings	main	下甘藏清真寺	1	下甘藏清真寺	unsure how 藏 is read in this place name (zang or cang)
+M110596	5 common character with two readings	main	且兰文化广场	1	且兰文化广场	unsure how 且 is read in the historical name 且兰 (qie or ju)
+M110597	5 common character with two readings	main	且兰花海	1	且兰花海	unsure how 且 is read in the historical name 且兰 (qie or ju)
+M114776	5 common character with two readings	main	中卫市王珲游乐场	1	中卫市王珲游乐场	unsure how 珲 is read in this personal name (hun or hui)
+M114979	5 common character with two readings	main	中吖民宿	1	中吖民宿	unsure how 吖 is read in this name (a or ya)
+M115553	5 common character with two readings	main	中国石化北翟加油站	1	中国石化北翟加油站	unsure how 翟 is read in this place name (zhai or di)
+M117618	5 common character with two readings	main	串小参很忙	1	串小参很忙	参 could be read shen or can in this name
+M118148	5 common character with two readings	main	丹巴藏云谷山舍	1	丹巴藏云谷山舍	藏 could be read zang (Tibetan) or cang (hidden) in this name
+M119673	5 common character with two readings	main	么么山山云南Bistro	1	么么山山云南Bistro	cannot tell how the first character (me/mo/yao) is read in this name
+M119674	5 common character with two readings	main	么利酒店	1	么利酒店(张家界天门山索道店)	cannot tell how the first character (me/mo/yao) is read in this name
+M119678	5 common character with two readings	main	么尔力大盘鸡	1	么尔力大盘鸡(宁礼院店)	cannot tell how the first character (me/mo/yao) is read in this name
+L008888	5 common character with two readings	label	么龙路1号分店	1	雨林云想度假酒店(么龙路1号分店)	cannot tell how the first character is pronounced in this road name (Me/Yao/Mo)
+M121139	5 common character with two readings	main	乐成公园	1	乐成公园	cannot tell whether 乐成 here is the Yueqing place name (Yuecheng) or read Lecheng
+M121202	5 common character with two readings	main	乐正次坞打面	1	乐正次坞打面(九江店)	cannot tell whether 乐正 is the surname Yuezheng or read Lezheng
+M121287	5 common character with two readings	main	乐王古殿	1	乐王古殿	cannot tell how 乐 is read in 乐王 (Le or Yue)
+M121317	5 common character with two readings	main	乐羊楼记徽派火锅	1	乐羊楼记徽派火锅(金鑫世贸广场店)	cannot tell how 乐羊 is read (likely Yueyang as a pun on 岳阳楼记, or Leyang)
+M121551	5 common character with two readings	main	乜料·local泰式食堂	2	乜料·local泰式食堂(五山店)	cannot tell how 乜 is pronounced in this name (mie or nie)
+M121552	5 common character with two readings	main	乜记饭店•湛江菜	1	乜记饭店•湛江菜(深圳首店)	cannot tell how 乜 is pronounced in this name (mie or nie)
+M121553	5 common character with two readings	main	乜那塔	1	乜那塔	cannot tell how 乜 is pronounced in this name (mie or nie)
+M121554	5 common character with two readings	main	乜那寺	1	乜那寺	cannot tell how 乜 is pronounced in this name (mie or nie)
+M121555	5 common character with two readings	main	乜龙寺	1	乜龙寺	cannot tell how 乜 is pronounced in this name (mie or nie)
+M125121	5 common character with two readings	main	云南昆明朵藏民宿	1	云南昆明朵藏民宿(翠湖店)	unsure of reading of 藏 in 朵藏 (cang or zang)
+M127827	5 common character with two readings	main	五堡公园	1	五堡公园	the second character can be read bao, bu or pu in place names and I cannot tell which applies here
+M128693	5 common character with two readings	main	亚丁了鱼府	1	亚丁了鱼府	cannot tell how 了 is read or where the name ends in 亚丁了鱼府
+M130390	5 common character with two readings	main	他子戛	1	他子戛	pronunciation of 戛 in this place name uncertain (ga or jia)
+M130601	5 common character with two readings	main	仙居县伽清寺	1	仙居县伽清寺	pronunciation of 伽 in this temple name uncertain (jia or qie)
+L012000	5 common character with two readings	label	仪莘路店	1	御森燕·燕窝餐厅(仪莘路店)	cannot tell how 莘 is read in this road name (xin or shen)
+M133121	5 common character with two readings	main	余鮨匠日式料理	1	余鮨匠日式料理(仓巷店)	not sure how the second character (a sushi character) is pronounced in this name
+M134994	5 common character with two readings	main	保昌堡西寺	1	保昌堡西寺	cannot tell how the third character is read in this place name (bu, bao or pu)
+M135601	5 common character with two readings	main	傣小吖小锅米线	1	傣小吖小锅米线(勐捧路店)	unsure how the character 吖 is read in this name (a or ya)
+L013996	5 common character with two readings	label	八涧堡地铁站店	1	芬明酒店(八涧堡地铁站店)	pronunciation of 堡 in 八涧堡 unclear (bao/pu/bu)
+L013997	5 common character with two readings	label	八涧堡路店	1	莹姐姐·叮叮唐鱼蛙自助火锅(八涧堡路店)	pronunciation of 堡 in 八涧堡 unclear (bao/pu/bu)
+M137876	5 common character with two readings	main	六和行民宿	1	六和行民宿	行 could be read hang or xing in this name
+M138063	5 common character with two readings	main	六衖天坛	1	六衖天坛	衖 could be read long or xiang in this name
+M140078	5 common character with two readings	main	具弄神仙沟	1	具弄神仙沟	unsure of reading of 弄 (nong or long) in this place name
+M141189	5 common character with two readings	main	准格尔旗奘源铁帽烤肉店	1	准格尔旗奘源铁帽烤肉店	unsure of reading of 奘 (zang or zhuang) in this name
+M143495	5 common character with two readings	main	刘行二重庆老灶火锅	1	刘行二重庆老灶火锅(张江店)	cannot tell how the second character is pronounced in this name (xing/hang)
+M147799	5 common character with two readings	main	十三小炸炸店	1	十三小炸炸店	two readings: No. 13 Primary School fried-snack shop, or a proper name Shisanxiao
+M148781	5 common character with two readings	main	千荨寿司料理	1	千荨寿司料理	cannot tell how the second character is pronounced in this name (qian or xun)
+M149108	5 common character with two readings	main	半山荥境观景平台	1	半山荥境观景平台	unsure how 荥 is read here (ying or xing)
+M149399	5 common character with two readings	main	华仂鱼馆	1	华仂鱼馆(凯翔外滩国际店)	unsure how 仂 is read in this name (le or li)
+M150476	5 common character with two readings	main	卓卡厦	1	卓卡厦	unsure how 厦 is read in this name (xia or sha)
+M150478	5 common character with two readings	main	卓呷民宿	1	卓呷民宿	unsure how 呷 is read in this name (xia or ga)
+M150640	5 common character with two readings	main	单四烧烤	1	单四烧烤(金兰苑小区店)	cannot tell whether the first character is read Shan (surname) or Dan here
+M150641	5 common character with two readings	main	单堠石旗杆关帝庙	1	单堠石旗杆关帝庙	cannot tell how the place name's first character is read (Dan or Shan)
+M150644	5 common character with two readings	main	单山天然海水浴场	1	单山天然海水浴场	cannot tell how the place name's first character is read (Dan or Shan)
+M150661	5 common character with two readings	main	单阳龙潭瀑布	1	单阳龙潭瀑布	cannot tell how the place name's first character is read (Dan or Shan)
+M150689	5 common character with two readings	main	南么旺客栈	1	南么旺客栈(普洱高铁站店)	cannot tell how the second character is read in this name (me, mo or yao)
+M153213	5 common character with two readings	main	南浦芾	1	南浦芾	cannot tell how 芾 is pronounced in this name
+M154731	5 common character with two readings	main	卢侗墓园	1	卢侗墓园	unsure how 侗 is read in this personal name (Tong or Dong)
+M155004	5 common character with two readings	main	卯家美食仔俩闷荷花饭馆	1	卯家美食仔俩闷荷花饭馆	name unclear: cannot parse 仔俩闷荷花 or its reading
+L023020	5 common character with two readings	label	双堡店	1	温州面馆(双堡店)	堡 can be read bao, bu or pu in this place name; cannot tell which
+M161135	5 common character with two readings	main	吉首湘西宸茜主题酒店	1	吉首湘西宸茜主题酒店	茜 can be read qian or xi in this name
+M161674	5 common character with two readings	main	后堡公园	1	后堡公园	堡 can be read bao, bu or pu in this place name
+M162286	5 common character with two readings	main	吖叔靓汤	1	吖叔靓汤	吖 can be read ya or a in this name
+M162287	5 common character with two readings	main	吖口老寨	1	吖口老寨(润城店)	吖 can be read ya or a in this name
+M162288	5 common character with two readings	main	吖呼·鸭货干锅	2	吖呼·鸭货干锅(恒顺·紫御澜园店)	吖 can be read ya or a in this name
+M162289	5 common character with two readings	main	吖啦嗦·八廓房子	1	吖啦嗦·八廓房子	吖 can be read ya or a in this name
+M162290	5 common character with two readings	main	吖记武汉牛肉面馆	1	吖记武汉牛肉面馆	吖 can be read ya or a in this name
+M163786	5 common character with two readings	main	周粿粿正宗水萩粿	1	周粿粿正宗水萩粿(学府雅居店)	Uncertain local food name 水萩粿 in 周粿粿正宗水萩粿; not certain of the reading
+M164106	5 common character with two readings	main	味柁主老火锅	1	味柁主老火锅(前桥店)	柁 can be read tuo or duo (variant of 舵); pronunciation unclear
+M164314	5 common character with two readings	main	呷论藏餐厅	1	呷论藏餐厅	呷 in a Tibetan name may be read ga or xia; pronunciation unclear
+M164635	5 common character with two readings	main	呼和浩特茜芒酒店	1	呼和浩特茜芒酒店	茜 can be read qian or xi in this name; pronunciation unclear
+M164702	5 common character with two readings	main	咀爽爽	1	咀爽爽(禅城店)	咀 may be read ju or zui (Cantonese usage for 嘴); pronunciation unclear
+M165457	5 common character with two readings	main	咯姐美食	1	咯姐美食	咯 can be read ge, ka or lo; pronunciation unclear in this name
+M165458	5 common character with two readings	main	咯尔观景台	1	咯尔观景台	咯 can be read ge or ka in this transliterated name; pronunciation unclear
+M165534	5 common character with two readings	main	咸宁庄宗祠	1	咸宁庄宗祠	unclear whether 咸宁庄 is a village name (Xianningzhuang) or 咸宁 plus the Zhuang clan; readings give different English
+M165832	5 common character with two readings	main	哆吖吉	1	哆吖吉(韩国烤肉)	character 吖 has two readings (a / ya), cannot tell which
+M166271	5 common character with two readings	main	哈尔滨莲花泺锡伯小镇	1	哈尔滨莲花泺锡伯小镇	cannot tell how 泺 is pronounced in this place name (luo / po / pao)
+M166427	5 common character with two readings	main	哈甲咯藏餐吧	1	哈甲咯藏餐吧	cannot tell how 咯 is pronounced in this name (luo / ge / ka)
+M166515	5 common character with two readings	main	哎吖吖社长烤肉拌饭店	1	哎吖吖社长烤肉拌饭店	character 吖 has two readings (a / ya), cannot tell which
+M166517	5 common character with two readings	main	哎咯咋唐记鱼杂三下锅	1	哎咯咋唐记鱼杂三下锅(南庄路店)	cannot tell how 咯 is pronounced in this dialect name (luo / ge / ka)
+M166518	5 common character with two readings	main	哎咯咋的唐记土菜	1	哎咯咋的唐记土菜	cannot tell how 咯 is pronounced in this dialect name (luo / ge / ka)
+M166519	5 common character with two readings	main	哎咯咋的唐记鱼杂	2	哎咯咋的唐记鱼杂(张家界公园一号店)	cannot tell how 咯 is pronounced in this dialect name (luo / ge / ka)
+M166520	5 common character with two readings	main	哎咯咋的田米土菜	1	哎咯咋的田米土菜	cannot tell how 咯 is pronounced in this dialect name (luo / ge / ka)
+M166548	5 common character with two readings	main	哥们好酒店	1	哥们好酒店(武威路店)	cannot tell whether this is a hotel (酒店) or a liquor shop (好酒 + 店); the two readings give different English
+M166804	5 common character with two readings	main	唐族居俊太祖墓道	1	唐族居俊太祖墓道	cannot tell where the names divide (唐族居俊太祖墓道); readings differ
+M166953	5 common character with two readings	main	唐靓的春夏秋冬·非遗植物染工作室	1	唐靓的春夏秋冬·非遗植物染工作室	cannot tell how 靓 is pronounced in this personal name (liang / jing)
+M166967	5 common character with two readings	main	唐鮨本味	1	唐鮨本味	cannot tell how 鮨 is pronounced in this name
+M166979	5 common character with two readings	main	唞妞	1	唞妞(山西省忻州市忻府区新建路店)	cannot tell how 唞 is pronounced in this name
+M166980	5 common character with two readings	main	唞妞·豆花鱼火锅	9	唞妞·豆花鱼火锅(山西忻州市五台县唐龙街店)	cannot tell how 唞 is pronounced in this name
+M166981	5 common character with two readings	main	唞妞豆花鱼火锅	1	唞妞豆花鱼火锅(建设西街店)	cannot tell how 唞 is pronounced in this name
+M171682	5 common character with two readings	main	圆粘西餐厅	1	圆粘西餐厅	uncertain pronunciation of 粘 (nian or zhan)
+L028950	5 common character with two readings	label	堡旭大道店	2	兰棱杀猪菜(堡旭大道店)	unsure how 堡 is read in this road name (bao, bu or pu)
+L029380	5 common character with two readings	label	大东老瓜堡第15店	1	焯牛潮汕牛肉火锅(大东老瓜堡第15店)	unsure how 堡 is read in 老瓜堡 (bao or pu)
+M193576	5 common character with two readings	main	宜绱酒店	1	宜绱酒店(长沙德思勤省政府店)	not sure how 绱 is pronounced in this name
+L037635	5 common character with two readings	label	山东堡社区店	1	铜锅涮肉(山东堡社区店)	cannot tell how 堡 is pronounced in this place name (bao/bu/pu)
+M214125	5 common character with two readings	main	建行林	1	建行林	Unsure of the reading of 行林 in this name
+M218432	5 common character with two readings	main	徵园	1	徵园	Ambiguous reading of 徵 (zhi or zheng); skipped
+L045843	5 common character with two readings	label	成都美行中心店	1	库迪咖啡(成都美行中心店)	cannot tell whether 行 is read xing or hang in this name
+M225403	5 common character with two readings	main	户闷树包佛	1	户闷树包佛	name unclear: 户闷树包佛 is not a recognisable place name and its reading is uncertain
+L048293	5 common character with two readings	label	新堡店	1	鸿福楼(新堡店)	cannot tell the reading of the second character here (bao, bu or pu)
+L048294	5 common character with two readings	label	新堡西街店	1	吴忠香满城餐厅(新堡西街店)	cannot tell the reading of the second character here (bao, bu or pu)
+M237717	5 common character with two readings	main	星期天的电球引换所	1	星期天的电球引换所(星期天公园店)	Text unclear: 星期天的电球引换所 does not read as a clear place name
+M241481	5 common character with two readings	main	智町·栖筑优品酒店	1	智町·栖筑优品酒店	Uncertain pronunciation of 町 (Zhi-ding/ting?); also would collide with 智厅/智廷 if read as Zhiting
+M241561	5 common character with two readings	main	暖山町民宿	1	暖山町民宿(黄山风景区南大门换乘中心店)	Uncertain pronunciation of 町 (same issue as 智町)
+L052628	5 common character with two readings	label	朝云街餐厅	1	麦当劳(朝云街餐厅)	cannot tell whether the first character is read zhao or chao in this street name
+L052630	5 common character with two readings	label	朝华园店	1	源宗盛粽子汤圆麻花(朝华园店)	cannot tell whether the first character is read zhao or chao in this estate name
+L052651	5 common character with two readings	label	朝日宫廷酒店店	1	袁记云饺(朝日宫廷酒店店)	cannot tell whether the first character is read zhao or chao in this hotel name
+M245518	5 common character with two readings	main	杂尕查关	1	杂尕查关	Tibetan-style place name; reading of 杂尕查关 not certain
+M246445	5 common character with two readings	main	杏满小承	1	杏满小承	Name unclear; cannot tell the reading of 杏满小承
+M249616	5 common character with two readings	main	枇鲤杷辣	1	枇鲤杷辣(老将军分店)	Name is unclear; cannot tell how the characters are read
+L057131	5 common character with two readings	label	武调	1	关帝庙(武调)	unclear what this label refers to; reading of 调 (diao/tiao) cannot be decided
+L059812	5 common character with two readings	label	沈阳新立堡农业大学店	1	如家酒店(沈阳新立堡农业大学店)	"""unsure how 堡 is read in 新立堡 (bao/pu/bu); rest would be """"Shenyang ... Agricultural University Branch"""""""
+L062156	5 common character with two readings	label	济南八涧堡地铁站环联夜市店	1	尚庭酒店(济南八涧堡地铁站环联夜市店)	unsure how the place name before the metro station is pronounced (the last character has two local readings)
+L062627	5 common character with two readings	label	浒新158生活广场店	1	九莲快捷宾馆(浒新158生活广场店)	cannot tell how the first character is pronounced in this name (Xu or Hu)
+M275673	5 common character with two readings	main	涌村人家小海鲜馆	1	涌村人家小海鲜馆	first character can be read yong or chong (Cantonese-area place name); cannot tell which
+M276089	5 common character with two readings	main	涧沟堡城址	1	涧沟堡城址	third character (bao/bu/pu in fort place names) cannot be read with confidence
+M280426	5 common character with two readings	main	温泉堡1号温泉	1	温泉堡1号温泉	堡 in this place name may be read bao, bu or pu; cannot tell
+M280427	5 common character with two readings	main	温泉堡国防园	1	温泉堡国防园	堡 in this place name may be read bao, bu or pu; cannot tell
+L067329	5 common character with two readings	label	漳州莘园店	1	毛三旺·重庆毛血旺(漳州莘园店)	莘 can be read shen or xin in this estate name; cannot tell
+M289950	5 common character with two readings	main	熙閤酒店	1	熙閤酒店(乌鲁木齐天山国际机场店)	second character is a variant form readable as ge or he; pronunciation uncertain
+M290323	5 common character with two readings	main	爪营基督教堂	1	爪营基督教堂	first character of the place name can be read zhao or zhua; pronunciation uncertain
+M290324	5 common character with two readings	main	爪营龙王庙	1	爪营龙王庙	first character of the place name can be read zhao or zhua; pronunciation uncertain
+L069121	5 common character with two readings	label	王家堡子铁锅炖南阳花园店	1	东北海鲜烧烤·铁锅炖(王家堡子铁锅炖南阳花园店)	unsure how 堡 is pronounced in 王家堡子 (pu, bu or bao)
+L073258	5 common character with two readings	label	福晟钱隆学府莘园小区西区店	1	漳小厨(福晟钱隆学府莘园小区西区店)	cannot tell whether 莘 is read shen or xin in this estate name
+M308682	5 common character with two readings	main	秦胖子肉陀良心店	1	秦胖子肉陀良心店	'肉陀' in this name is not a word I can read with confidence
+L076046	5 common character with two readings	label	翟家堡店	1	田家大院东北农家菜铁锅炖(翟家堡店)	pronunciation of 堡 in this place name is uncertain (bao/bu/pu)
+M320952	5 common character with two readings	main	老街绿海恼寂上云台山步道	1	老街绿海恼寂上云台山步道(栈道)	Name not clear: 绿海恼寂 cannot be read with confidence
+M326163	5 common character with two readings	main	良仂饭店	1	良仂饭店	仂 can be read le or li
+M333072	5 common character with two readings	main	莘园学生餐厅	1	东南大学(四牌楼校区)莘园学生餐厅	first character can be read Shen or Xin in this campus name; cannot tell
+M337480	5 common character with two readings	main	蛤岭村门楼	1	蛤岭村门楼	cannot tell whether the first character is read ha or ge in this village name
+M337481	5 common character with two readings	main	蛤游电竞酒店	1	蛤游电竞酒店(佛罗伦萨小镇店)	cannot tell whether the first character is read ha or ge in this business name
+M337517	5 common character with two readings	main	蛸满屋餐饮店	1	蛸满屋餐饮店	cannot tell how the first character (xiao or shao) is read in this name
+M342821	5 common character with two readings	main	覃安饭店	1	覃安饭店	覃 as a surname is read Qin or Tan
+M344162	5 common character with two readings	main	诰秘曼探虫鹭咛掌昆馆	1	诰秘曼探虫鹭咛掌昆馆	the name has no clear word boundary and several characters (诰, 咛, 鹭, 掌昆) I cannot read with confidence; skipped
+M345559	5 common character with two readings	main	贡巴空	1	贡巴空	unsure of the meaning and reading of 空 in this name
+M350447	5 common character with two readings	main	还来芒市民族边境小吃店	1	还来芒市民族边境小吃店	还 can be read hai or huan in this name, cannot tell
+L085936	5 common character with two readings	label	郝圩社区卫生服务站东南	1	基督教堂(郝圩社区卫生服务站东南)	unsure how 圩 is pronounced in this place name (wei or xu)
+M354732	5 common character with two readings	main	鄣山村香树榧古璃韵	1	鄣山村香树榧古璃韵	Unclear name ending 古璃韵; not sure of the reading
+L086738	5 common character with two readings	label	重才里店	1	老武汉风味小吃(重才里店)	first character could be read zhong or chong; cannot tell
+L086747	5 common character with two readings	label	重邦·尚城店	1	邓记幸福煎饼屋(重邦·尚城店)	first character could be read zhong or chong; cannot tell
+L091478	5 common character with two readings	label	阳翟店	2	久佳饭店(阳翟店)	翟 can be read zhai or di in this place name; cannot tell which
+L096059	5 common character with two readings	label	黄涌大路店	1	佛山万泊公寓(黄涌大路店)	unsure of reading of 涌 (yong/chong) and how to render 大路
+L096575	5 common character with two readings	label	龙华茜街店	1	串小白烧烤(龙华茜街店)	unsure of reading of 茜 (qian/xi) in this street name
+M102060	6 two possible ways to split or understand the name	main	一品潮正和牛肉火锅	1	一品潮正和牛肉火锅	cannot tell where the name ends (Zhenghe Beef Hot Pot or Wagyu Hot Pot)
+M112033	6 two possible ways to split or understand the name	main	东山岛屿心情海景公寓	2	东山岛屿心情海景公寓	cannot tell the split: 东山岛 + 屿心情 or 东山 + 岛屿心情; the two give different English
+M113005	6 two possible ways to split or understand the name	main	东海鲜面	1	东海鲜面(果园路店)	cannot tell whether this is Donghai + fresh noodles or Dong + seafood noodles
+L005758	6 two possible ways to split or understand the name	label	东玺门店	2	大碗先生(东玺门店)	unclear split: Dongximen + Branch or Dongxi + Branch (门店)
+L006663	6 two possible ways to split or understand the name	label	中医药店	1	黑马座小灶锅包肉(中医药店)	unclear split: Chinese medicine (university) branch or a Chinese medicine pharmacy
+M116484	6 two possible ways to split or understand the name	main	中山古镇	1	中山古镇	"""ambiguous: Guzhen Town in Zhongshan city, or an """"ancient town"""" named Zhongshan"""
+M117422	6 two possible ways to split or understand the name	main	丰徽菜馆	1	丰徽菜馆(聚业小区店)	unclear split: Fenghui + Restaurant or Feng + Anhui Restaurant
+M120476	6 two possible ways to split or understand the name	main	乌鲁木齐海大酒店	1	乌鲁木齐海大酒店	cannot tell whether the name is Haida + Hotel or Hai + Grand Hotel
+M126784	6 two possible ways to split or understand the name	main	云苟氏婆墓园	1	云苟氏婆墓园	unclear how to split the personal name in this tomb-garden name
+L011148	6 two possible ways to split or understand the name	label	五里店	1	老灶房乡村菜(五里店)	"""ambiguous: either """"Wuli Branch"""" or the place name Wulidian with no branch word"""
+L011781	6 two possible ways to split or understand the name	label	仁里河南路分店	1	三亚湾那波里主题民宿(仁里河南路分店)	"""cannot tell where the name divides: """"Renlihe South Road"""" or """"Renli Henan Road"""""""
+M133157	6 two possible ways to split or understand the name	main	佛堂	1	佛堂	"""cannot tell whether this is the place name Fotang or the plain words """"Buddha hall"""""""
+M135301	6 two possible ways to split or understand the name	main	倪桂路边门坊	1	倪桂路边门坊	cannot tell where the name ends: a road name plus side gate archway, or a person's name plus roadside archway
+M143171	6 two possible ways to split or understand the name	main	刘双香辣牛筋面馆	1	刘双香辣牛筋面馆	cannot tell where the personal name ends (Liu Shuang / Liu Shuangxiang)
+M143189	6 two possible ways to split or understand the name	main	刘嘉陵	1	刘嘉陵	cannot tell if this is a person's name or a mausoleum (ling)
+M144167	6 two possible ways to split or understand the name	main	前小邾弄散盘	1	前小邾弄散盘	cannot tell what this name means or where its parts divide
+M147760	6 two possible ways to split or understand the name	main	医明经院门诊	1	医明经院门诊	cannot tell where the proper name ends; meaning of the name unclear
+M150344	6 two possible ways to split or understand the name	main	华里西西顾庵	1	华里西西顾庵	cannot tell where the name divides (华里西 / 西顾庵 or otherwise)
+M152828	6 two possible ways to split or understand the name	main	南昌西绿萝芳精品公寓	1	南昌西绿萝芳精品公寓	cannot tell where the proper name begins (Nanchang West + name, or Nanchang + name starting with Xi)
+M153230	6 two possible ways to split or understand the name	main	南海底饭先生	1	南海底饭先生(汉阳三角湖店)	cannot tell where the proper name ends (Nanhai + Difan, or Nanhaidi + Fan Xiansheng)
+M162235	6 two possible ways to split or understand the name	main	吕小川菜馆	1	吕小川菜馆	cannot tell whether the name is 吕小川 + 菜馆 or 吕小 + 川菜馆 (Sichuan Restaurant)
+M175085	6 two possible ways to split or understand the name	main	夏日救火龙	1	夏日救火龙(车站路店)	Unsure whether this is a place or a name (Xiari Jiuhuolong); not translated
+L033596	6 two possible ways to split or understand the name	label	如意茶店	1	华莱士·全鸡汉堡(如意茶店)	unclear whether 如意茶 is a place name or 茶店 means tea shop
+L034135	6 two possible ways to split or understand the name	label	孙小店	1	十年老友的饭馆(孙小店)	unclear whether 孙小 is an abbreviated school name or 孙小店 is a place name
+M204090	6 two possible ways to split or understand the name	main	峨崀回马革委清真饭店	1	峨崀回马革委清真饭店	cannot tell where the words divide in 峨崀回马革委
+L038834	6 two possible ways to split or understand the name	label	市花店公园店	1	北部湾鼎盛茶楼(市花店公园店)	unclear how to parse 市花店公园店; cannot tell where the name ends
+M206993	6 two possible ways to split or understand the name	main	布拉格冰煮羊火锅	1	布拉格冰煮羊火锅	Not sure whether 布拉格 here is Prague or a local place name; needs checking
+M206994	6 two possible ways to split or understand the name	main	布拉格出行	1	布拉格出行	Not sure whether 布拉格 here is Prague or a local place name; needs checking
+M206995	6 two possible ways to split or understand the name	main	布拉格大酒店	1	布拉格大酒店	Not sure whether 布拉格 here is Prague or a local place name; needs checking
+M206996	6 two possible ways to split or understand the name	main	布拉格小镇主题酒店	1	布拉格小镇主题酒店	Not sure whether 布拉格 here is Prague or a local place name; needs checking
+M206997	6 two possible ways to split or understand the name	main	布拉格草原旅游区	1	布拉格草原旅游区	Not sure whether 布拉格 here is Prague or a local place name; needs checking
+M206998	6 two possible ways to split or understand the name	main	布拉格餐厅	2	布拉格餐厅	Not sure whether 布拉格 here is Prague or a local place name; needs checking
+L041663	6 two possible ways to split or understand the name	label	延二店	1	盆四喜黏糊麻辣烫(延二店)	"""cannot tell whether 延二 is a place name (Yan'er) or """"Yan... Second Branch"""""""
+L046175	6 two possible ways to split or understand the name	label	扬子河北路店	1	锦江之星(扬子河北路店)	cannot tell whether this is Yangzihe North Road or Yangzi plus Hebei Road
+M228037	6 two possible ways to split or understand the name	main	捎钟楼撕	1	捎钟楼撕	Unclear whether 撕 belongs to the name 捎钟楼撕; not sure of the place
+M228785	6 two possible ways to split or understand the name	main	收藏	1	收藏	Single generic word (collect); unclear whether it is a place name
+M231680	6 two possible ways to split or understand the name	main	新店	1	美味轩老火锅(天梭家园店)新店	Ambiguous: 新店 is either new branch or Xindian place name; decide with user
+L051770	6 two possible ways to split or understand the name	label	景兴新区和七区东区店	1	绝味烧烤(景兴新区和七区东区店)	"""unclear whether 和七区 is a proper name (Heqi Zone) or """"He Zone 7"""""""
+L060051	6 two possible ways to split or understand the name	label	沙坡头景区水车门店	1	沙坡头桃源山庄(沙坡头景区水车门店)	cannot tell whether this is 水车门 + 店 (Waterwheel Gate Branch) or 水车 + 门店 (Waterwheel Branch)
+M278711	6 two possible ways to split or understand the name	main	清真源红汤牛肉面	1	清真源红汤牛肉面	unclear split: Halal + Yuan, or the name Qingzhenyuan, before Red Soup Beef Noodles
+L068528	6 two possible ways to split or understand the name	label	爬金山	1	粤顺私房菜(爬金山)	"""unclear whether this is a place name or a phrase (""""climb Jinshan"""")"""
+L073203	6 two possible ways to split or understand the name	label	福帝门店	1	张嫂子锅盖面(福帝门店)	cannot tell whether this is Fudi Gate + Branch or Fudi + Branch
+L076251	6 two possible ways to split or understand the name	label	老十九道门店	1	三把手寒菜面(老十九道门店)	unclear split: 老十九道门+店 or 老十九道+门店
+M324711	6 two possible ways to split or understand the name	main	自由女神	1	自由女神(建设中路店)	Skipped: 自由女神 may be the Statue of Liberty or a shop name; not sure which, ask user
+M338930	6 two possible ways to split or understand the name	main	裕快餐厅	1	裕快餐厅	cannot tell whether the name is Yu + fast food restaurant or Yukuai + restaurant
+L081492	6 two possible ways to split or understand the name	label	西安门店	3	华天新川面馆(西安门店)	cannot tell whether this is Xi'an + 门店 (Xi'an Branch) or 西安门 + 店 (Xi'an Gate Branch)
+M350433	6 two possible ways to split or understand the name	main	近花厅好旺夜市	1	近花厅好旺夜市	"""cannot tell whether 近 means """"near"""" (near Huating) or is part of the name"""
+L086977	6 two possible ways to split or understand the name	label	金华联百货广场店	1	麦当劳(金华联百货广场店)	cannot tell where the name divides (Jinhua + Lian, or Jin + Hualian department store)
+M389136	6 two possible ways to split or understand the name	main	黑猩猩	1	黑猩猩	Skipped: 黑猩猩 may be an animal name or a venue name; cannot tell if it is a place
+L004171	7 unclear meaning, or may have an established English name	label	上里古镇君乐饭店	1	蔚景云汽车充电站(上里古镇君乐饭店)	cannot tell hotel from restaurant: not in the place records, and the only record that mentions it is a charging station
+M115201	7 unclear meaning, or may have an established English name	main	中国商会博物馆轿车	1	中国商会博物馆轿车	unclear what 轿车 refers to here (car or sedan-chair carriage exhibit); not clearly a place name
+M129032	7 unclear meaning, or may have an established English name	main	亚龙湾瑞士及美爵酒店	1	亚龙湾瑞士及美爵酒店	unsure which hotel brands 瑞士及美爵 refers to; a wrong brand name would matter
+M137644	7 unclear meaning, or may have an established English name	main	公关	1	公关	meaning unclear (could be a pass name or not a place name)
+L014178	7 unclear meaning, or may have an established English name	label	六合店	1	华莱士·全鸡汉堡(六合店)	六合 could be Luhe (Nanjing district) or Liuhe; cannot tell from context
+M139568	7 unclear meaning, or may have an established English name	main	兴大酒店	1	兴大酒店(自贡汽车总站店)	"""cannot tell if this is """"Xingda Hotel"""" or """"Xing Grand Hotel"""""""
+M140716	7 unclear meaning, or may have an established English name	main	冠岭山景迷文人	1	冠岭山景迷文人	unclear phrase, cannot tell which part is the name
+M141129	7 unclear meaning, or may have an established English name	main	净月潭国家森林公园-关注	1	净月潭国家森林公园-关注	"""text after the dash (关注, """"follow"""") looks like page residue, not a place name"""
+L016347	7 unclear meaning, or may have an established English name	label	劲脆烧肉	1	小成记劲脆烧肉(劲脆烧肉)	烧肉 here means Cantonese crispy roast pork, but the glossary fixes 烧肉 as Yakiniku; cannot follow both
+L018244	7 unclear meaning, or may have an established English name	label	医附一店	1	怀化嘉星精品酒店(医附一店)	unclear abbreviation 医附一 (probably a medical college's first affiliated hospital)
+M149673	7 unclear meaning, or may have an established English name	main	华大酒店	1	华大酒店	cannot tell if this is 华大 + 酒店 (Huada Hotel) or 华 + 大酒店 (Hua Grand Hotel)
+M150441	7 unclear meaning, or may have an established English name	main	协兴村对1160号楼	1	协兴村对1160号楼	unclear text (对 before the building number); looks like an address, not a place name
+M150442	7 unclear meaning, or may have an established English name	main	协兴村对1249号楼	1	协兴村对1249号楼	unclear text (对 before the building number); looks like an address, not a place name
+L020158	7 unclear meaning, or may have an established English name	label	南城门店	1	回真楼(南城门店)	"""cannot tell: """"South City Gate Branch"""" (南城门+店) or """"Nancheng Branch"""" (南城+门店)"""
+M151829	7 unclear meaning, or may have an established English name	main	南境经济饭店	1	南境经济饭店	cannot tell hotel from restaurant: the place records do not say
+M170464	7 unclear meaning, or may have an established English name	main	四明堂险工遗址	1	四明堂险工遗址	term 险工 (dangerous embankment work) unclear; not confident of the English
+M171567	7 unclear meaning, or may have an established English name	main	国际非物质文化遗产博览园-西城事	1	国际非物质文化遗产博览园-西城事	the suffix 西城事 is unclear; not translated
+M172138	7 unclear meaning, or may have an established English name	main	圣山抹	1	圣山抹	two unclear characters (抹), not sure what the name is
+M175367	7 unclear meaning, or may have an established English name	main	外伤病泉	1	外伤病泉	Unsure of this place name; not translated
+M177133	7 unclear meaning, or may have an established English name	main	大太太院贴身丫鬟	1	大太太院贴身丫鬟	Name unclear: 大太太院贴身丫鬟 could not be parsed with confidence.
+M177668	7 unclear meaning, or may have an established English name	main	大拈花湾大有秋·友居	1	大拈花湾大有秋·友居	unsure of 大拈花湾 (possibly a place name), not confident
+M181276	7 unclear meaning, or may have an established English name	main	天地重孝孝当先	1	天地重孝孝当先	unclear phrase 天地重孝孝当先, not a recognisable place name
+M185487	7 unclear meaning, or may have an established English name	main	女子犬独白	1	女子犬独白	not a place name or unclear text
+M188814	7 unclear meaning, or may have an established English name	main	孖乐晏城南	1	孖乐晏城南	Cantonese character 孖 (Ma); no agreed Mandarin pinyin, discuss with user
+M194038	7 unclear meaning, or may have an established English name	main	宝瓶山·旱地拔葱网红S湾打卡点	1	宝瓶山·旱地拔葱网红S湾打卡点	skip: idiomatic slogan 旱地拔葱 in the name is not clear enough to translate with confidence
+L038749	7 unclear meaning, or may have an established English name	label	市师鸡专门店	1	味食家(市师鸡专门店)	unclear how to parse 市师鸡专门店; proper name and meaning words cannot be separated
+M208557	7 unclear meaning, or may have an established English name	main	平沙落雁	1	平沙落雁	Famous scenic name (平沙落雁) with no confirmed English form; discuss
+M209246	7 unclear meaning, or may have an established English name	main	平遥礼物	1	平遥礼物(又见平遥文化园区店)	Name 礼物 (gift) is unclear as a place name; discuss
+M214511	7 unclear meaning, or may have an established English name	main	开席咧上面	1	开席咧上面	Unsure of the meaning of 咧 and 上面 in this name
+M224754	7 unclear meaning, or may have an established English name	main	成都海滨运业	1	成都海滨运业	name unclear: 海滨运业 may be a company rather than a place, and the meaning of 运业 is uncertain
+M230589	7 unclear meaning, or may have an established English name	main	文豹	1	文豹	Unclear character 豹 in name (Wenbao Leopard?); not sure of meaning
+M233798	7 unclear meaning, or may have an established English name	main	无添寿司商品城店	1	无添寿司商品城店	Unsure of the established English name for 无添 (sushi chain)
+M237617	7 unclear meaning, or may have an established English name	main	星星产房	1	星星产房	Text unclear: 星星产房 is not clearly a place name (maybe a historic site); not sure of the meaning
+M238064	7 unclear meaning, or may have an established English name	main	星角冰锅创造者	1	星角冰锅创造者	"""unsure of the meaning of the """"ice pot"""" term in this name"""
+M238549	7 unclear meaning, or may have an established English name	main	春弦护手	1	春弦护手(夫子庙步行街店)	"""unsure of the meaning of """"hand guard"""" in this name"""
+M241396	7 unclear meaning, or may have an established English name	main	晶间腐蚀间	1	晶间腐蚀间	Not a place name (looks like a technical term, 晶间腐蚀间); skipped
+M249698	7 unclear meaning, or may have an established English name	main	林依嫩名牌猪血化	1	林依嫩名牌猪血化(富商世家店)	Name ends in an unclear character 化 in a brand-like form
+M251014	7 unclear meaning, or may have an established English name	main	某某寺广场	1	某某寺广场	"""Placeholder text (某某 means """"so-and-so""""), not a real place name; please confirm with the user"""
+M251015	7 unclear meaning, or may have an established English name	main	某间酒店	1	某间酒店(花果园双子塔方圆荟海豚广场店)	"""Placeholder text (某间 means """"a certain""""), not a real hotel name; please confirm with the user"""
+M255998	7 unclear meaning, or may have an established English name	main	植物根劈	1	植物根劈	植物根劈 is not a term I can confirm; unclear meaning
+M258677	7 unclear meaning, or may have an established English name	main	正意置换	1	正意置换	Unclear, probably not a place name; skipped.
+M265006	7 unclear meaning, or may have an established English name	main	汴梁地陪	1	汴梁地陪	汴梁地陪 is not clearly a place name
+M268881	7 unclear meaning, or may have an established English name	main	泰园主题文化酒店	1	泰园主题文化酒店(天全318国道店)	spelling would equal Taiyuan (太原); discuss
+M269948	7 unclear meaning, or may have an established English name	main	泸永红鹅府	1	泸永红鹅府	Name contains 红鹅府; the meaning of 鹅府 is unclear. Not sure.
+M270200	7 unclear meaning, or may have an established English name	main	泾县琴溪镇全脑	1	泾县琴溪镇全脑	Name 琴溪镇全脑 has a part (全脑) I cannot place. Not sure.
+M270404	7 unclear meaning, or may have an established English name	main	洗手间	4	洗手间(大同市博物馆)	Not a place name (restroom).
+M270518	7 unclear meaning, or may have an established English name	main	洛汗国梅社赛德尔金殿	1	洛汗国梅社赛德尔金殿	Name contains 赛德尔金殿 and 梅社 which I cannot place. Not sure.
+M270657	7 unclear meaning, or may have an established English name	main	洛阳南昌路王府井店	1	如家商旅(金标)洛阳南昌路王府井店	Name is a branch 王府井店 with no main part. Not sure what the main part is.
+L061844	7 unclear meaning, or may have an established English name	label	洛阳首区	1	正谈炸鸡(洛阳首区)	unclear meaning of the last two characters (shouqu); not a clear branch or place label
+M271123	7 unclear meaning, or may have an established English name	main	洪东海岩衣胶冻	1	洪东海岩衣胶冻(闻宅步行街店)	Name 洪东海岩衣胶冻 has parts (海岩衣, 胶冻) I cannot place. Not sure.
+M271510	7 unclear meaning, or may have an established English name	main	活动旧址	1	大韩民国临时政府(长沙)活动旧址	unclear short name (活动旧址), discuss
+L064059	7 unclear meaning, or may have an established English name	label	海鲜浑锅荤锅	1	志刚涮园(海鲜浑锅荤锅)	unclear wording: two same-sounding pot words run together, cannot tell the intended dish name
+M288945	7 unclear meaning, or may have an established English name	main	烧火棍土窑坑烤	1	烧火棍土窑坑烤(东丽店)	unclear: 烧火棍土窑坑烤 (name not clear)
+M301566	7 unclear meaning, or may have an established English name	main	盐涛和港一·廿惨案纪念碑	1	盐涛和港一·廿惨案纪念碑	廿 in the name (廿惨案) is unclear; name not confirmed
+M314290	7 unclear meaning, or may have an established English name	main	绍兴班	1	绍兴班	unclear name (班 alone); decide with user
+M315384	7 unclear meaning, or may have an established English name	main	缙云县壶镇镇煌健农家大院饭	1	缙云县壶镇镇煌健农家大院饭	Ends in 饭 with no clear type word (restaurant or hotel); meaning unclear, ask user
+M334796	7 unclear meaning, or may have an established English name	main	蒋公古道	1	蒋公古道	may refer to Chiang Kai-shek; unclear
+M334797	7 unclear meaning, or may have an established English name	main	蒋公祠	1	蒋公祠	may refer to Chiang Kai-shek; unclear
+M334798	7 unclear meaning, or may have an established English name	main	蒋公馆	1	蒋公馆	may refer to Chiang Kai-shek; unclear
+M342809	7 unclear meaning, or may have an established English name	main	要乜有乜•香港飯店	1	要乜有乜•香港飯店(华联·星光大道2期店)	name mixes Cantonese characters (乜, 飯) and is not clearly a place name; skipped
+M348120	7 unclear meaning, or may have an established English name	main	赶海海鲜餐厅-老威海菜-蒸汽海鲜大咖	1	赶海海鲜餐厅-老威海菜-蒸汽海鲜大咖(火炬八街店)	Skipped: unsure of the meaning of 大咖 in 蒸汽海鲜大咖 (dish name)
+M348528	7 unclear meaning, or may have an established English name	main	路姐海鲜大咖·烧烤总店	1	路姐海鲜大咖·烧烤总店	Skipped: 路姐海鲜大咖 contains 大咖, same unclear word as 蒸汽海鲜大咖
+M349887	7 unclear meaning, or may have an established English name	main	达菲好友欢庆堂	1	达菲好友欢庆堂	possible established English name (Disney Duffy and Friends venue), not sure of official form
+M351718	7 unclear meaning, or may have an established English name	main	通天崩	1	通天崩	Meaning of 崩 in this name is unclear (cliff or collapse); skipped
+M352472	7 unclear meaning, or may have an established English name	main	遇难同胞纪念碑	1	遇难同胞纪念碑	Famous memorial; English name not certain, do not guess; skipped
+M357348	7 unclear meaning, or may have an established English name	main	金华油边王白某	1	金华油边王白某	Skipped: 油边王白某 is not a recognisable place name
+M357617	7 unclear meaning, or may have an established English name	main	金塔银塔/新玩厂	1	金塔银塔/新玩厂	Skipped: 金塔银塔/新玩厂 is an unclear compound of several names
+M358794	7 unclear meaning, or may have an established English name	main	金满堂·桑拿菜·香草鹅	1	金满堂·桑拿菜·香草鹅	桑拿菜 is a dish name I cannot confidently translate
+M359092	7 unclear meaning, or may have an established English name	main	金砂阿洲鱼册店	1	金砂阿洲鱼册店	金砂阿洲鱼册店: 鱼册 is a word I cannot confidently translate
+M370126	7 unclear meaning, or may have an established English name	main	陆藜·开了个方子	1	陆藜·开了个方子(鄂尔多斯小火车商业街店)	Phrase 开了个方子 unclear, not a clear place name
+M372526	7 unclear meaning, or may have an established English name	main	雅安雅庐别院民宿	1	雅安雅庐别院民宿	"""""""雅庐"""" would be spelled Yalu, the same as 雅鲁 (glossary: Yalu Rapids Adventure Scenic Area). Needs a decision from the user."""
+M372615	7 unclear meaning, or may have an established English name	main	雅庐酒店	1	雅庐酒店(吉安人民广场中心人民医院店)	"""""""雅庐"""" would be spelled Yalu, the same as 雅鲁 (glossary: Yalu Rapids Adventure Scenic Area). Needs a decision from the user."""
+M372943	7 unclear meaning, or may have an established English name	main	雅露植物园	1	雅露植物园	雅露 would be spelled Yalu, the same as 雅鲁 (glossary: Yalu Rapids Adventure Scenic Area). Needs a decision from the user.
+M373141	7 unclear meaning, or may have an established English name	main	雒阳宴	1	雒阳宴(牡丹城新区店)	雒阳 would be spelled Luoyang, the same as the city 洛阳. Needs a decision from the user.
+M373168	7 unclear meaning, or may have an established English name	main	雨城·三雅文化主题餐厅	1	雨城·三雅文化主题餐厅	三雅 would be spelled Sanya, the same as the city 三亚. Needs a decision from the user.
+M377889	7 unclear meaning, or may have an established English name	main	项目	1	起步区中心应急防灾基础设施工程(平急两用防灾公园)项目	"""Skipped: 项目 is the generic word """"project"""", not a place name"""
+M377890	7 unclear meaning, or may have an established English name	main	项目项目经理部	1	东莞市林则徐销烟和虎门炮台旧址保护利用(虎门段)项目项目经理部	Skipped: 项目项目经理部 is a project management office, not a place name
+L093810	7 unclear meaning, or may have an established English name	label	顾家店	1	U+凯丽酒店(顾家店)	"""cannot tell if this is the town name Gujiadian or """"Gujia Branch"""""""
+M383305	7 unclear meaning, or may have an established English name	main	高温质变研究所	1	高温质变研究所(富邦学苑四期店)	Unclear: 高温质变研究所 is not a food place; name meaning unclear
+M387019	7 unclear meaning, or may have an established English name	main	麻袋毛精神发祥地	1	麻袋毛精神发祥地	unclear name (麻袋毛) and unclear meaning of 精神发祥地
+M389310	7 unclear meaning, or may have an established English name	main	黒猩猩	1	黒猩猩	Skipped: 黒猩猩 is the same word as 黑猩猩 (chimpanzee) and cannot tell if it is a venue name; left for the decision on 黑猩猩

@@ -7,7 +7,7 @@
 #
 # What gets packed is controlled by the INCLUDE_* whitelist below.
 # Only files actually needed for evaluation are included:
-#   - sandbox_cache/*_cache.json         sandbox tool-call cache (10 tools)
+#   - sandbox_cache/*_cache.json         sandbox tool-call cache (9 tools)
 #   - poi2category/all_poi_by_city.json  POI metadata (read during evaluation)
 #
 # Everything else (*_missed.json, *_embeddings.npz, intermediates, logs)

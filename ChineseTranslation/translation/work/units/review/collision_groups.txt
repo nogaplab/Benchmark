@@ -1,0 +1,1615 @@
+0|zhijiang hotel|之江饭店 / 芷江宾馆
+1|lingyin temple|灵隐寺 / 灵音寺
+2|zhongshan hotel|中山宾馆 / 钟山宾馆
+3|garden hotel|花园宾馆 / 花园酒店 / 花园饭店
+4|minjiang hotel|岷江酒店 / 闽江饭店
+5|chen clan ancestral hall|陈家祠 / 陈家祠堂
+6|huafu hotel|华府酒店 / 华福酒店
+7|catholic church|天主堂 / 天主教 / 天主教会
+8|jinhe hotel|金河宾馆 / 金鹤宾馆
+9|guandi temple|关帝寺 / 关帝庙
+10|christian church|基督教会 / 基督教堂
+11|jinjiang grand hotel|昆明锦江大酒店 / 锦江大酒店
+12|yuehai hotel|悦海宾馆 / 粤海酒店
+13|hanshan temple|寒山寺 / 憨山寺 / 韩山寺
+14|confucius temple|夫子庙 / 孔子庙 / 孔庙
+15|huatai hotel|华太酒店 / 华泰宾馆
+16|zhongshan park|中山公园 / 忠山公园
+17|tiantai hotel|天台宾馆 / 天泰宾馆
+18|he garden|何园 / 和园 / 河园
+19|tengchong rehai scenic area (main gate)|(大门) / (正门)
+20|chang'an hotel|昌安酒店 / 长安酒店
+21|shiquan shimei|食全十美 / 食全食美
+22|jinshan park|金山公园 / 锦山公园
+23|sofitel grand hotel|昆明索菲特大酒店 / 索菲特大酒店
+24|sichuan jianchuan museum cluster (main gate)|(大门) / (正门)
+25|chaozhou ancient city|巢州古城 / 潮州古城
+26|lanwan hotel|岚湾酒店 / 蓝湾酒店
+27|yuyuan grand hotel|愉园大酒店 / 裕元大酒店
+28|huoyan big plate chicken|火宴大盘鸡 / 火焰大盘鸡
+29|boyue hotel|博悦酒店 / 泊悦酒店 / 铂悦酒店
+30|lijing grand hotel|丽景大酒店 / 丽晶大酒店
+31|guanyin hall|观音堂 / 观音殿
+32|huangguoshu scenic area|黄果树旅游景区 / 黄果树风景名胜区
+33|yijia hotel|一家宾馆 / 宜家宾馆 / 宜家酒店 / 忆家酒店 / 怡嘉酒店 / 溢家酒店 / 益家宾馆 / 逸佳宾馆 / 逸佳酒店 / 逸家宾馆 / 驿家宾馆
+34|golden beach|金沙滩 / 黄金沙滩
+35|daming food street|大明美食街 / 达明美食街
+36|fengyue qingshang hotel (guangzhou baiyun airport renhe metro station branch)|凤悦轻尚酒店 / 枫悦轻尚酒店
+37|laomao barbecue|老毛烧烤 / 老猫烧烤
+38|yuantong temple|元通寺 / 园通寺 / 圆通寺
+39|yijia guesthouse|依佳民宿 / 依家民宿 / 怡家民宿 / 益家民宿 / 逸家民宿 / 驿家民宿
+40|youyi hotel|优逸宾馆 / 友意宾馆 / 友谊宾馆
+41|donglin temple|东林寺 / 洞林寺
+42|li-ning sports park|李宁体育公园 / 李宁体育园
+43|haixia hotel|海厦宾馆 / 海霞酒店
+44|xinyue hotel|心悦宾馆 / 心悦酒店 / 新月宾馆 / 芯悦酒店 / 鑫悦宾馆
+45|tianyuan hotel|天元酒店 / 天原宾馆 / 天源宾馆 / 天缘酒店 / 添源宾馆 / 田园宾馆
+46|jinchen hotel|金晨宾馆 / 锦宸酒店 / 锦晨宾馆 / 锦辰酒店
+47|kaifeng museum (west gate)|开封博物馆 / 开封市博物馆
+48|saint sophia cathedral (bus stop)|圣·索菲亚教堂 / 索菲亚教堂
+49|laochang barbecue|老厂烧烤 / 老常烧烤
+50|yunji hotel|云季酒店 / 云际酒店
+51|yi garden|伊园 / 宜园 / 忆园 / 怡园 / 谊园 / 颐园
+52|dongguan roast goose|东莞烧鹅 / 東莞烧鹅
+53|lingshan temple|灵山寺 / 灵山庙 / 靈山寺
+54|feilai peak|飞来峰 / 飞来峰顶
+55|yunjing hotel|云境酒店 / 云景酒店 / 云璟酒店
+56|central park|中央公园 / 中心公园
+57|guomao hotel|国茂宾馆 / 国贸酒店
+58|lanshan park|岚山公园 / 览山公园
+59|tongcheng international grand hotel|桐城国际大酒店 / 通程国际大酒店
+60|yihao grand hotel|亿豪大酒店 / 怡豪大饭店
+61|huangguoshu scenic area huangguoshu waterfall|黄果树旅游景区黄果树瀑布 / 黄果树风景名胜区黄果树瀑布
+62|youth square|青年广场 / 青春广场
+63|tianhao hotel|天皓酒店 / 天豪酒店
+64|chengkan village|呈坎 / 呈坎村
+65|jinyuan hotel|金元宾馆 / 金源宾馆 / 金苑宾馆 / 锦源宾馆 / 锦苑酒店
+66|wenyue hotel|文玥酒店 / 温悦酒店
+67|jiaoshan scenic area|焦山景区 / 角山风景区
+68|jiaxin business hotel|佳信商务酒店 / 嘉信商务酒店 / 嘉鑫商务酒店 / 嘉馨商务宾馆
+69|yijia business hotel|宜家商务宾馆 / 忆家商务宾馆 / 谊家商务宾馆 / 驿嘉商务宾馆
+70|nongjia restaurant|侬家食府 / 农家餐馆 / 农家饭庄 / 农家饭店
+71|yiju hotel|宜居宾馆 / 宜居酒店 / 怡居宾馆 / 易居酒店 / 艺居酒店 / 颐居酒店 / 驿居酒店
+72|mingdu hotel|名都酒店 / 明都宾馆
+73|hongshan park|洪山公园 / 红山公园 / 红杉公园 / 鸿山公园
+74|mingyuan hotel|名苑酒店 / 明源酒店 / 明苑宾馆 / 铭源酒店
+75|jade emperor temple|玉皇大帝庙 / 玉皇庙
+76|shimian jinzhi barbecue|石棉今知烧烤 / 石棉金枝烧烤
+77|shanxi noodle house|山西面食馆 / 山西面馆
+78|meiji hotel|渼季酒店 / 美季酒店
+79|railway station (bus stop)|火车站 / 高铁站
+80|kubuqi desert|库布其沙漠 / 库布齐沙漠
+81|shen garden|沈氏园 / 申园
+82|huilong temple|会龙寺 / 回龙寺 / 慧隆寺 / 迴龙寺
+83|yulong river scenic area|御龙河风景区 / 遇龙河景区
+84|fujia guesthouse|福佳民宿 / 福家民宿
+85|kaiyue hotel|凯悦宾馆 / 凯悦酒店 / 凯越酒店 / 铠越宾馆
+86|jiaoxi ancient village|焦溪古村 / 蕉溪古村落
+87|shuyue · daqidi hotel (shenshuping panda base branch)|蜀悦·大栖地酒店 / 蜀悦·大栖地酒店
+88|huaiyang restaurant|淮扬菜馆 / 淮扬饭店 / 淮杨酒家
+89|days hotel by wyndham|戴斯温德姆 / 戴斯温德姆酒店
+90|pingliang museum (south gate)|平凉博物馆 / 平凉市博物馆
+91|dongsheng grand hotel|东升大酒店 / 东胜大酒店
+92|jianfeng mountain|剑峰山 / 尖峰山
+93|shimei hotel|时美酒店 / 石美宾馆
+94|shengtai hotel|晟泰宾馆 / 盛泰宾馆
+95|chongqing sichuan restaurant|重庆川菜饭店 / 重庆川菜馆
+96|hongyun hotel|红运宾馆 / 鸿云宾馆 / 鸿运酒店
+97|suzhou amusement land forest world surface parking lot|苏州乐园森林世界地上停车场 / 苏州乐园森林世界地面停车场
+98|lushan museum|庐山博物馆 / 庐山市博物馆
+99|dongsheng hotel|东升宾馆 / 东升酒店 / 东昇酒店 / 岽昇酒店
+100|mazu temple|妈祖庙 / 马祖寺
+101|likeng village|李坑 / 李坑村
+102|tuyuan sea view audio-visual hotel (weihai huoju 8th street shandong university branch)|(威吼炬八街山东大学店) / (威海火炬八街山东大学店)
+103|yatai grand hotel|亚太大酒店 / 亚泰大酒店
+104|hu xueyan's former residence (exit)|胡雪岩故居 / 胡雪岩旧居
+105|sichuan restaurant|四川川菜馆 / 四川菜馆 / 四川饭店 / 川菜馆
+106|inner mongolia kemu shengya aquarium|内蒙古科幕生涯海洋馆 / 内蒙古科幕生漄海洋馆
+107|lanting|岚廷 / 澜庭
+108|feifan esports hotel|非帆电竞酒店 / 非梵电竞酒店
+109|xuzhou garden expo park (gate 1)|徐州园博园 / 徐州市园博园
+110|xingchen hotel|星宸酒店 / 星辰宾馆 / 星辰酒店
+111|cherry blossom garden|樱园 / 樱花园
+112|yinghua restaurant|樱花餐厅 / 英华饭店
+113|hongguan village|虹关 / 虹关村
+114|longshan park|隆山公园 / 龙山公园
+115|haiyan grand hotel|海晏大酒店 / 海烟大酒店
+116|xiangzi barbecue|巷子烧烤 / 祥子烧烤 / 翔子烧烤
+117|lotus pond|荷花塘 / 荷花池
+118|food street|美食一条街 / 美食街 / 食品一条街
+119|jincheng park|金城公园 / 锦城公园 / 锦程公园
+120|luoyang museum east parking lot|洛阳博物馆东侧停车场 / 洛阳博物馆东停车场
+121|haigeng dam parking lot (bus stop)|海埂大坝停车场 / 海埂大坝车场
+122|yuelai guesthouse|悦来民宿 / 悦来美宿 / 月来招待所
+123|huangguoshu scenic area east parking lot|黄果树旅游景区东停车场 / 黄果树风景名胜区东停车场
+124|wanghu park|旺湖公园 / 望湖公园
+125|yuzhou hotel|渝州宾馆 / 蔚州饭店
+126|god of wealth hall|财神堂 / 财神殿
+127|jincheng grand hotel|金城大酒店 / 锦城大酒店
+128|wuzhen guesthouse|乌镇民宿 / 婺珍民宿
+129|chuanwei restaurant|川味食府 / 川味餐馆 / 川味饭店
+130|bangchui mountain|棒槌山 / 棒锤山
+131|motel 168 (xining west street wangfujing branch)|莫泰168 / 莫泰酒店
+132|jiuhao hot spring|九号汤泉 / 九号温泉
+133|shujia compound traditional hot pot|舒家大院老火锅 / 舒家大院老火锅利川店
+134|xiyue hotel|喜悦酒店 / 希悦酒店 / 玺悦酒店 / 禧悦酒店 / 禧玥酒店
+135|jinli snack street|锦里小吃一条街 / 锦里小吃街
+136|niangniang temple|娘娘庙 / 娘嬢庙
+137|zhengjue temple|正觉寺 / 证觉寺
+138|yueting holiday hotel|悦庭假日酒店 / 玥庭假日酒店
+139|ruyuan restaurant|如愿餐厅 / 如院食府 / 如院餐厅
+140|lingyan temple|灵岩寺 / 灵验庙
+141|jiujiujiu restaurant|九九韭酒家 / 酒九久饭店
+142|wenbo park|文博公园 / 文博园
+143|longxing temple|隆兴寺 / 龙兴寺 / 龙兴庙
+144|guilin botanical garden|桂林园林植物园 / 桂林植物园
+145|laiyuan hotel|徕远宾馆 / 来远宾馆
+146|lotus lake|荷花湖 / 莲花湖
+147|xiangshan temple|湘山寺 / 香山寺
+148|guoqing temple|国庆寺 / 国清寺
+149|xiaoliang barbecue|小梁烧烤 / 晓亮烧烤
+150|jijing esports hotel|极境电竞酒店 / 极竞电竞酒店
+151|fulin grand hotel|富临大酒店 / 富林大酒店 / 福临大酒店
+152|chengxin apartment|橙心公寓 / 橙芯公寓 / 诚信公寓
+153|juxiangyuan restaurant|聚相源酒楼 / 聚香园食府 / 聚香园餐馆
+154|yangguang hotel|昆明阳光酒店 / 阳光宾馆 / 阳光酒店
+155|huangguoshu scenic area third visitor center|黄果树旅游景区第三游客中心 / 黄果树风景名胜区第三游客中心
+156|tashan scenic area|塔山旅游风景区 / 塔山风景区
+157|shuxiang hotel|书香酒店 / 树巷酒店
+158|landu hotel|兰都饭店 / 岚渡酒店
+159|sihai restaurant|似海食府 / 四海饭店
+160|kelong hotel|客隆宾馆 / 科隆酒店
+161|charcoal barbecue|炭火烧烤 / 碳火烧烤
+162|jing'an temple|净安寺 / 静安寺
+163|fengya hotel|枫雅酒店 / 风雅酒店
+164|qianling mountain|千灵山 / 黔灵山
+165|tongxiang holiday hotel|桐乡假日宾馆 / 桐乡市假日酒店
+166|peony garden|牡丹园 / 芍药园
+167|hanyuan hotel|汉园宾馆 / 翰苑宾馆
+168|longshan temple|笼山寺 / 隆善寺 / 龙山寺
+169|huangshan martyrs' cemetery|黄山市烈士陵园 / 黄山烈士陵园
+170|yipinxuan restaurant|一品轩酒楼 / 伊品轩餐厅 / 怡品轩饭店
+171|tianhe grand hotel|天和大酒店 / 天河大酒店 / 天禾大酒店
+172|sansheng temple|三圣寺 / 三圣庙 / 三聖寺
+173|guiyuan inn|桂园客栈 / 贵苑旅馆
+174|xingshe · serviced apartment (yinxing science park branch)|星舍·服务公寓 / 星舍·酒店公寓
+175|chengyue hotel|橙悦酒店 / 诚悦酒店
+176|huangguoshu scenic area (west main gate)|黄果树旅游景区 / 黄果树风景名胜区
+177|erjie barbecue|二姐烧烤 / 二街烧烤
+178|seaside bathing beach|海滨泳场 / 海滨浴场
+179|yihe hotel|义和宾馆 / 怡和酒店 / 谊和酒店 / 逸和宾馆 / 颐和宾馆 / 颐和酒店 / 驿禾酒店
+180|lanting hotel|兰亭酒店 / 兰庭宾馆 / 兰庭酒店 / 岚庭宾馆 / 澜庭酒店
+181|haiyue business hotel|海悦商务酒店 / 海跃商务宾馆
+182|hunan restaurant|湖南菜馆 / 湘菜馆
+183|laoyou restaurant|老友餐厅 / 老有酒家
+184|zhenwu temple|真武庙 / 镇武庙 / 震武寺
+185|longtan waterfall|龙潭瀑 / 龙潭瀑布
+186|fulin business hotel|府林商务酒店 / 福临商务酒店
+187|puji temple|普偈寺 / 普极寺 / 普济寺 / 普济庙
+188|julong hotel|聚隆宾馆 / 聚龙酒店
+189|lianhua temple|莲华寺 / 莲花寺
+190|zhuji grand hotel|珠玑大酒店 / 诸暨大酒店
+191|memorial hall of the eighth route army lanzhou office|八路军兰州办事处纪念馆 / 八路军驻兰办事处纪念馆
+192|xinyuan grand hotel|新苑大酒店 / 欣源大酒店 / 鑫园大酒店 / 鑫源大酒店
+193|xinyuan hotel|新园酒店 / 新苑酒店 / 鑫源宾馆
+194|qingfeng park|庆丰公园 / 清风公园 / 青枫公园
+195|yipin barbecue|一品烧烤 / 壹品烧烤
+196|yijia apartment|亦家公寓 / 壹加公寓 / 怡家公寓 / 逸家公寓
+197|panlong mountain forest park|盘龙山森林公园 / 蟠龙山森林公园
+198|qinglan guaijiu valley national geopark fanhua lake|青岚怪臼谷国家地质公园繁华湖 / 青岚怪臼谷国家地质公园繁花湖
+199|junyue hotel|君悦酒店 / 君越酒店
+200|wenfeng pagoda|文峰塔 / 文峰宝塔
+201|fanjia kitchen|范家厨房 / 饭家厨房
+202|gushan forest park|古山森林公园 / 谷山森林公园
+203|yantan park|沿滩公园 / 雁滩公园
+204|farmhouse cuisine restaurant|农家菜饭店 / 农家菜馆
+205|guoxin hotel|国信酒店 / 国鑫宾馆
+206|jiayue hotel|佳悦宾馆 / 嘉悦宾馆 / 嘉悦酒店
+207|ice and snow world|冰雪世界 / 冰雪大世界
+208|chishan lake national wetland park|池杉湖国家湿地公园 / 赤山湖国家湿地公园
+209|hunan botanical garden west gate surface parking lot|湖南省植物园西门地上停车场 / 湖南省植物园西门地面停车场
+210|chongqing mamayu|重庆麻麻渔 / 重庆麻麻鱼
+211|jiahe hotel|佳禾酒店 / 嘉河酒店 / 家和宾馆
+212|hongfu temple|弘福寺 / 洪福寺 / 鸿福寺
+213|jinsheng hotel|金盛宾馆 / 锦晟宾馆 / 锦盛宾馆
+214|jingjue temple|净觉寺 / 静觉寺
+215|tianyi hotel|天一酒店 / 天亿酒店
+216|huxin hotel|湖心宾馆 / 胡新宾馆
+217|baihua garden|百花园 / 百花苑
+218|xichu restaurant|囍厨餐厅 / 禧厨餐厅
+219|laobeishi|老北市 / 老北食
+220|qingyuan mountain scenic area|清源山风景区 / 青原山风景名胜区
+221|tiancheng hotel|天城宾馆 / 天成酒店
+222|luoma holiday hotel|昆明罗马假日酒店 / 罗马假日酒店
+223|xinghu park|星湖公园 / 杏湖公园
+224|central square|中央广场 / 中心广场
+225|tianxin park|天心公园 / 田心公园
+226|yixing hotel|宜兴宾馆 / 颐兴宾馆
+227|lijing hotel|丽景酒店 / 丽晶酒店 / 栎境酒店
+228|xinyue restaurant|心悦餐厅 / 欣悦楼饭店 / 鑫月饭店 / 鑫玥饭店
+229|wuhan yihaoyuan guesthouse|武汉壹号苑民宿 / 武汉壹號苑民宿
+230|mufeng hotel|沐枫宾馆 / 沐枫酒店 / 沐风酒店
+231|tiantian barbecue|天天烧烤 / 甜甜烧烤
+232|huangshi ancestral hall|黄氏宗祠 / 黄氏祠 / 黄氏祠堂
+233|halal restaurant|清真食府 / 清真食馆 / 清真饭店
+234|jinying hotel|金樱宾馆 / 金鹰酒店
+235|pudu temple|普度寺 / 普渡寺
+236|chengbin apartment|诚彬公寓 / 铖彬公寓
+237|gushan temple|古山寺 / 孤山寺 / 孤山庙 / 鼓山寺
+238|wenshu temple scenic area ticket office|文殊寺旅游景区售票处 / 文殊寺景区售票处
+239|jingyuan hotel|景源酒店 / 景苑宾馆 / 静园宾馆
+240|mingdu grand hotel|名都大酒店 / 明都大酒店 / 明都大饭店
+241|yixin hotel|怡鑫酒店 / 怡馨宾馆 / 逸鑫宾馆 / 颐馨宾馆
+242|jingxiu park|净秀公园 / 景秀公园
+243|kaiyuan business hotel|凯园商务宾馆 / 凯源商务宾馆
+244|yizhai guesthouse|一宅民宿 / 宜宅民宿
+245|xinzhou museum|忻州市博物馆 / 新州博物馆
+246|songzhou ancient city|嵩州古城 / 松州古城
+247|guanhai pavilion|观海亭 / 观海阁
+248|yishan park|谊山公园 / 遗山公园
+249|yihe grand hotel|义和大酒店 / 颐和大酒店
+250|xiangyan temple|香严寺 / 香岩寺
+251|kuixing pavilion|奎星阁 / 魁星阁
+252|fengshan park|凤山公园 / 峰山公园 / 蜂山公园
+253|bailuzhou park|白露洲公园 / 白鹭洲公园 / 白鹿洲公园
+254|youth park|青少年公园 / 青年公园 / 青春公园
+255|xiyue apartment|喜悦公寓 / 希悦公寓 / 禧悦公寓
+256|yueji guesthouse|悦季民宿 / 悦己民宿
+257|lizhuang ancient town inn|李庄古镇古镇客栈 / 李庄古镇旅馆
+258|shuxiangyuan|蜀湘源 / 蜀湘苑 / 蜀香园
+259|yujian guesthouse|寓见民宿 / 遇见民宿
+260|jingxi hotel|京西宾馆 / 晶喜酒店
+261|kaiyuan hotel|凯源宾馆 / 开元宾馆 / 开元酒店
+262|changchun zoological and botanical park (west gate)|长春动植物公园 / 长春市动植物公园
+263|xingyue hotel|兴悦宾馆 / 星悦宾馆 / 星悦酒店 / 星月宾馆
+264|youjia inn|优家客栈 / 友家客栈
+265|wujiang hotel|乌江酒店 / 吴江宾馆
+266|daguan park|大关公园 / 大观公园
+267|xinshiji square|新世纪广场 / 新市基广场
+268|zhijia guesthouse|智佳民宿 / 知家招待所
+269|yongfu temple|永福寺 / 涌福寺
+270|ruihao hotel|瑞豪酒店 / 睿豪酒店
+271|huzi private kitchen|胡子私房菜 / 虎仔私厨
+272|jinsha park|金沙公园 / 金砂公园
+273|xiangji temple|香吉寺 / 香积寺
+274|guansheng temple|关圣寺 / 关圣庙 / 观圣庙
+275|shanli restaurant|山里的饭店 / 山里菜馆
+276|chuanyu home-style cuisine|川渝家常菜 / 川豫家常菜
+277|zhongge barbecue|忠哥烧烤 / 钟哥烧烤
+278|siya apartment|思雅公寓 / 斯雅公寓
+279|dinosaur park|恐龙乐园 / 恐龙园
+280|mingdu apartment|名都公寓 / 明都公寓
+281|lishi ancestral hall|李氏宗祠 / 李氏祠堂 / 黎氏宗祠
+282|mengli water town|梦漓水乡 / 梦里水乡 / 梦里水鄉
+283|wangjia private kitchen|汪家私房菜 / 王家私房菜
+284|chongqing restaurant|重庆餐厅 / 重庆饭店
+285|jinyuan grand hotel|金苑大酒店 / 锦源大酒店
+286|qi garden|启园 / 绮园 / 齐园
+287|yijian hotel|一见酒店 / 一间酒店 / 仪简酒店
+288|central lake park|中央湖公园 / 中心湖公园
+289|tongle garden|同乐园 / 桐乐园 / 童乐乐游园
+290|jingshan temple|径山寺 / 敬山寺 / 荆山寺
+291|xushi ancestral hall|徐氏宗祠 / 许氏宗祠
+292|yanggang inn|扬港客栈 / 杨港客栈
+293|aijia hotel|爱佳宾馆 / 爱家宾馆
+294|jinxin hotel|瑾馨酒店 / 金鑫宾馆
+295|penglaiju|朋来居 / 朋来聚
+296|guishan park|圭山公园 / 桂山公园 / 龟山公园
+297|jiayuan hotel|佳园宾馆 / 佳源宾馆
+298|yijia youth hostel|伊家青年旅社 / 宜佳青年旅舍 / 宜家青年旅舍 / 驿家青旅
+299|wanhua park|万花公园 / 湾华公园
+300|sanhe restaurant|三合餐馆 / 三和酒楼
+301|sanqing hall|三清堂 / 三清殿
+302|dongyuan guesthouse|东园民宿 / 东源民宿
+303|huamao grand hotel|华茂大酒店 / 华贸大酒店
+304|baolin temple|宝林寺 / 寳林寺
+305|ping'an temple|平安寺 / 平安寺庙
+306|guangsheng temple|广圣寺 / 广胜寺
+307|qifeng park|旗峰公园 / 栖凤公园
+308|yongsheng restaurant|永盛酒楼 / 永盛饭店
+309|zhan garden|瞻园 / 詹园
+310|shibo garden|石博园 / 诗博园
+311|laodifang barbecue|老地坊烧烤 / 老地方烧烤
+312|lotus lake park|荷湖公园 / 莲花湖公园
+313|hongxing hotel|红星宾馆 / 鸿兴宾馆
+314|lihua hotel|丽华宾馆 / 梨华酒店 / 梨花宾馆
+315|liu shaoqi's former residence|刘少奇故居 / 刘少奇旧居
+316|xincheng hotel|信诚宾馆 / 新城宾馆 / 鑫城宾馆
+317|old street noodle house|老街粉馆 / 老街面馆
+318|zhoushan xingyuan hotel|舟山星圆宾馆 / 舟山星缘宾馆
+319|jianshan guesthouse|建山民宿 / 见山民宿
+320|xinle hotel|心乐宾馆 / 鑫乐宾馆
+321|penglai restaurant|蓬莱饭店 / 鹏来酒楼
+322|qiyun mountain|栖云山 / 齐云山
+323|snack street|小吃一条街 / 小吃街
+324|guoyi hotel|国谊宾馆 / 果邑酒店
+325|wangshi ancestral hall|王氏宗祠 / 王氏祠 / 王氏祠堂
+326|wanli hotel|万丽酒店 / 万利酒店 / 万里酒店
+327|dongyuan hotel|东元宾馆 / 东源宾馆 / 东苑宾馆
+328|yunhe hotel|云和宾馆 / 云禾酒店
+329|jinyu hotel|金域酒店 / 金宇饭店 / 锦御酒店 / 锦玉酒店 / 锦羽宾馆 / 锦裕酒店
+330|triangle garden|三角游园 / 三角花园
+331|yunfeng temple|云峯寺 / 云峰寺
+332|yijian guesthouse|一间民宿 / 亦见民宿
+333|phoenix pavilion|凤凰亭 / 凤凰阁
+334|nanyuan restaurant|南园酒家 / 南院餐厅
+335|tianxi restaurant|天禧酒楼 / 天禧饭店
+336|miaoxiang tiankongzhijing hotel (romance park scenic area branch)|妙享天空之境酒店 / 妙享天空之镜酒店
+337|chongxin hotel|崇信宾馆 / 崇鑫宾馆
+338|yuebin restaurant|悦宾楼 / 悦宾食府
+339|xinjiang restaurant|新疆菜馆 / 新疆饭店
+340|lingying temple|灵应寺 / 灵鹰寺
+341|yulong temple|玉龙寺 / 钰龙寺
+342|jiujiayi hotel|玖佳壹宾馆 / 玖佳怡宾馆
+343|bainiao garden|百鸟园 / 百鸟苑
+344|kfc (mancheng branch)|(曼城店) / (满城店)
+345|hushi ancestral hall|胡氏公祠 / 胡氏宗祠
+346|guanhai garden|观海园 / 观海苑
+347|yujiang grand hotel|余江大酒店 / 郁江大酒店
+348|jingang temple|金刚寺 / 金港寺
+349|changchun restaurant|常春酒楼 / 长春饭店
+350|changqing park|长青公园 / 长青游园
+351|qinglong ancient temple|青龙古寺 / 青龙古庙
+352|youjia guesthouse|优家民宿 / 友嘉民宿 / 游家民宿
+353|huacheng temple|化城寺 / 化成寺
+354|banshan hotel|伴山宾馆 / 半山酒店
+355|huayu business hotel|华宇商务宾馆 / 华禹商务宾馆
+356|xinya business hotel|昆明鑫雅商务宾馆 / 馨雅商务宾馆
+357|mingyuan guesthouse|名苑民宿 / 明苑民宿
+358|beef bone hot pot|牛骨头火锅 / 牛骨火锅
+359|panlong temple|盘龙寺 / 蟠龙寺
+360|juyuan hotel|居源宾馆 / 居苑宾馆 / 聚源酒店
+361|lantian business hotel|兰天商务宾馆 / 蓝天商务宾馆
+362|jinlong grand hotel|金龙大酒店 / 锦龙大酒店
+363|longxiang hotel|龙祥宾馆 / 龙翔宾馆 / 龙骧宾馆
+364|donglaishun restaurant|东来顺饭庄 / 东来顺饭店 / 冬来顺饭馆
+365|jiahe barbecue|嘉禾烧烤 / 家和烧烤
+366|chuanyu restaurant|川渔饭店 / 川渝饭店 / 川鱼饭店
+367|huihuang business hotel|徽煌商务宾馆 / 辉煌商务酒店
+368|yijia barbecue|一家烧烤 / 易家烧烤
+369|wutong temple|五同庙 / 五通庙 / 梧桐寺
+370|xiangwei renjia|乡味人家 / 湘味人家
+371|mantang hakka walled village surface parking lot|满堂客家大围地上停车场 / 满堂客家大围地面停车场
+372|yuhe hotel|玉禾宾馆 / 裕禾宾馆
+373|ganzhou hotel|甘州宾馆 / 赣州宾馆
+374|huanggang mountain park|皇岗山公园 / 黄岗山公园
+375|xiangyue hotel|相约宾馆 / 相约酒店 / 祥悦宾馆 / 祥悦酒店
+376|hongfu hotel|宏府酒店 / 宏福酒店 / 红府宾馆
+377|huashan park|华山公园 / 花山公园
+378|lianhua zen temple|莲华禅院 / 莲花禅寺
+379|fengjian water village surface parking lot|逢简水乡地上停车场 / 逢简水乡地面停车场
+380|huangshan|黄山 / 黄山市
+381|huaqiao hotel|华侨宾馆 / 华侨饭店 / 华桥酒店 / 画桥宾馆
+382|dabei zen temple|大悲禅寺 / 大悲禅院
+383|guanshan park|关山公园 / 冠山公园 / 观山公园
+384|huangguoshu scenic area (south gate)|黄果树旅游景区 / 黄果树风景名胜区
+385|qi culture museum (bus stop)|齐文化博物院 / 齐文化博物馆
+386|longxiang grand hotel|龙祥大酒店 / 龙翔大酒店 / 龙骧大酒店
+387|yijia private kitchen|壹家私厨 / 壹家私房菜 / 忆家私房菜
+388|huasheng hotel|华盛宾馆 / 华盛酒店 / 华笙酒店 / 桦盛酒店
+389|dongfeng park|东凤公园 / 东风公园
+390|lanting grand hotel|兰庭大酒店 / 澜庭大酒店
+391|wolong temple|卧龙寺 / 阳山村卧龙观
+392|feifan hotel|啡梵酒店 / 非凡酒店
+393|fuxing park|复兴公园 / 福星公园
+394|juxiange restaurant|居贤阁酒楼 / 聚贤阁餐厅
+395|chuanwei noodle house|川味面庄 / 川味面馆
+396|guangji temple|广吉寺 / 广济寺
+397|xinghai park|兴海公园 / 星海公园
+398|wanyi hotel|万怡宾馆 / 晚艺酒店
+399|pusu guesthouse|朴宿民宿 / 璞宿民宿
+400|qicheng inn|启程客栈 / 栖城旅店
+401|liuyuan|柳园 / 榴园
+402|xinxin guesthouse|新欣招待所 / 欣欣民宿
+403|haihui temple|海会寺 / 海慧寺
+404|yucheng hotel|煜成酒店 / 玉成宾馆
+405|shijia compound|施家大院 / 石家大院
+406|meilun hotel|美仑酒店 / 美伦酒店
+407|cai yuanpei's former residence|蔡元培先生故居 / 蔡元培故居
+408|jiaoding mountain|教顶山 / 轿顶山
+409|jincheng hotel|锦城酒店 / 锦程酒店
+410|revolutionary martyrs monument|革命烈士紀念碑 / 革命烈士纪念碑
+411|yingwu hall|英武殿 / 鹦鹉馆
+412|wanjia hotel|万嘉酒店 / 万家宾馆
+413|sanguan hall|三官殿 / 三观堂
+414|xiankelai restaurant|仙客来饭店 / 仙客莱饭莊 / 贤客来酒楼
+415|weixuan hotel|伟轩酒店 / 蔚轩宾馆
+416|wallace · whole chicken burger (guxiang branch)|(古巷店) / (顾乡店)
+417|weisidun hotel|威斯顿酒店 / 维斯顿酒店
+418|guangfu temple|光福寺 / 广福寺
+419|love rooftop|恋爱天台 / 爱情天台
+420|yangzhou restaurant|扬州菜馆 / 扬州饭店
+421|xinghua park|兴华公园 / 杏花公园
+422|xinyuan lodging|欣缘住宿 / 鑫源住房
+423|pilu temple|毗卢寺 / 毘卢寺
+424|haikou jinyu hotel|海口金钰宾馆 / 海口锦玉宾馆
+425|baihe park|百合公园 / 百荷公园
+426|zushi hall|祖市殿 / 祖师堂 / 祖师殿
+427|juxiangyuan|聚香园 / 聚香源
+428|west gate tower|西门城楼 / 西门楼
+429|zhuanjiao seafood food stall|转角海鲜大排档 / 转角海鲜大牌档
+430|juncheng hotel|君成宾馆 / 郡城宾馆
+431|men hot pot (jinyuan south zone branch)|門火锅 / 门火锅
+432|longfeng villa film resort|龙凤山庄影视度假村 / 龙凤山庄影视渡假村
+433|yaji hotel|亚季酒店 / 雅季酒店 / 雅集酒店
+434|jiacheng hotel|佳程宾馆 / 嘉程宾馆 / 嘉诚宾馆
+435|zhunti temple|准提寺 / 凖提寺 / 厦门准提寺
+436|tianxiang park|天祥公园 / 天香公园
+437|cihang jing garden|慈航净苑 / 慈航浄苑
+438|zhijia hotel|智家宾馆 / 智家酒店 / 至家宾馆
+439|statue of mao zedong|毛泽东塑像 / 毛泽东雕像
+440|taifei thai cuisine|泰妃泰国料理 / 泰妃泰国菜
+441|huangguoshu scenic area (east gate)|黄果树旅游景区 / 黄果树风景名胜区
+442|jiaxin hotel|佳欣宾馆 / 加欣酒店 / 家新宾馆 / 家馨宾馆
+443|xiangyu|巷遇 / 湘屿 / 湘语
+444|hongxing restaurant|宏兴饭店 / 洪興饭店 / 红兴饭店 / 红星饭店
+445|hongyue hotel|弘悦酒店 / 泓悦宾馆 / 红月宾馆 / 鸿月酒店
+446|youth hostel|青年旅社 / 青年旅舍 / 青春旅社
+447|xinyi hotel|信谊酒店 / 心怡酒店 / 鑫怡宾馆 / 鑫意宾馆
+448|jixiang restaurant|吉祥楼 / 吉祥菜馆 / 吉祥餐厅 / 吉祥餐馆 / 吉祥饭店
+449|yijia express hotel|宜家快捷宾馆 / 忆家快捷宾馆 / 忆家快捷酒店 / 易家快捷宾馆 / 驿家快捷酒店
+450|sanqing palace|三清宫 / 三清宮
+451|dongli park|东丽公园 / 东篱公园
+452|wulong mountain|乌龙山 / 五龙山
+453|liangshan barbecue|凉山烧烤 / 梁山烧烤
+454|beijiao park|北滘公园 / 北郊公园
+455|junhao hotel|军豪酒店 / 君豪酒店
+456|the lonely tree|孤独的一棵树 / 孤独的树
+457|fubei square|富北广场 / 符北广场
+458|chengdu restaurant|成都食府 / 成都饭店
+459|xincheng square|新城广场 / 新诚广场
+460|xinfeng temple|新丰寺 / 新峰寺
+461|xingyue inn|兴玥客栈 / 星悦客栈
+462|wangjiang pavilion|望江亭 / 望江阁
+463|fayun temple|法云寺 / 法雲寺
+464|haizhou park|海州公园 / 海洲公园
+465|yuhu park|玉壶公园 / 玉湖公园
+466|yuqilin hotel|昱麒麟酒店 / 玉麒麟宾馆
+467|yulong square|宇隆广场 / 玉龙广场
+468|zhan garden (west gate)|瞻园 / 詹园
+469|liyuan hotel|丽缘宾馆 / 礼源酒店
+470|fuman tower restaurant|福满楼酒家 / 福满楼饭店
+471|yuehai restaurant|悦海食府 / 粤海楼
+472|juxinyuan restaurant|聚鑫缘酒楼 / 聚馨园酒楼
+473|mile esports hotel|米乐电竞酒店 / 觅乐电竞酒店
+474|yiting hotel|怡庭酒店 / 逸庭酒店
+475|zheng clan ancestral hall|郑氏宗祠 / 郑氏祖祠
+476|jinhui hotel|金汇酒店 / 金辉宾馆
+477|yangguang lawn|阳光草地 / 阳光草坪
+478|chen jiageng statue|陈嘉庚先生雕像 / 陈嘉庚雕像
+479|xiangming holiday hotel|向明假日酒店 / 香茗假日酒店
+480|luxi family banquet|鲁禧家宴 / 鹿喜家宴
+481|yunxiang hotel|云享酒店 / 云祥宾馆 / 云香宾馆
+482|renhe square|人和广场 / 仁和广场
+483|jiamei hotel|佳美酒店 / 嘉美宾馆 / 嘉美酒店
+484|wallace · whole chicken burger (dalad banner branch)|(达拉特旗店) / (达旗店)
+485|nan garden|南园 / 楠园
+486|fuxing hotel|富兴酒店 / 福星酒店
+487|fenglin restaurant|凤林食府 / 峰林餐厅 / 枫林餐厅
+488|zhihe hotel|志和酒店 / 智和酒店
+489|ruixin themed hotel|昆明瑞馨主题酒店 / 瑞馨主题酒店
+490|xingji hotel|星季酒店 / 星际酒店
+491|shenjiamen night food stall|沈家门夜排挡 / 沈家门夜排档
+492|hongshan temple|洪山寺 / 红山庙 / 鸿山寺
+493|yu hot pot|御火锅 / 愚火锅 / 玉火锅
+494|fushan temple|浮山寺 / 福善寺
+495|yangshan park|仰山公园 / 羊山公园
+496|meili hotel|美丽宾馆 / 美力酒店
+497|laixi xiangjian lishe hotel|莱西乡间丽舍宾馆 / 莱西市乡间丽舍宾馆
+498|lianhua ancient temple|莲华古寺 / 莲花古寺
+499|yushan national forest park|虞山国家森林公园 / 郁山国家森林公园
+500|chongqing noodle house|重庆面庄 / 重庆面馆
+501|xiangmanyuan|香满园 / 香满苑
+502|dongshan scenic area|东山景区 / 东山风景区 / 洞山风景区
+503|junfeng restaurant|俊冯酒楼 / 骏丰酒楼
+504|tianranju guesthouse|天然居民宿 / 恬然居民宿
+505|chuanxiang renjia|川湘人家 / 川香人家
+506|buluweisi cruise ship (bus stop)|布鲁威斯号游轮 / 布鲁维斯号邮轮
+507|fushan park|傅山公园 / 府山公园 / 福山公园
+508|yuelai hotel|悦来宾馆 / 悦来酒店 / 悦莱宾馆
+509|xinyue guesthouse|新悦民宿 / 馨悦民宿
+510|shengyuan hotel|晟原宾馆 / 盛源宾馆 / 胜元宾馆
+511|chairman mao statue|毛主席像 / 毛主席塑像 / 毛主席雕像
+512|yushui garden|玉水苑 / 雨水花园
+513|jufengyuan restaurant|聚丰园酒楼 / 聚丰园餐厅 / 聚丰园饭店 / 聚丰苑酒楼
+514|jinyuan international grand hotel|金源国际大酒店 / 锦园国际大酒店
+515|hongxin hotel|宏欣宾馆 / 宏鑫宾馆 / 鸿鑫宾馆
+516|huangguoshu scenic area second visitor center|黄果树旅游景区第二游客中心 / 黄果树风景名胜区第二游客中心
+517|jiayan restaurant|佳宴食府 / 佳宴饭店 / 嘉宴餐厅 / 家宴饭庄
+518|xingfu hotel|兴福宾馆 / 幸福宾馆 / 幸福酒店
+519|huayi hotel|华义酒店 / 华怡宾馆 / 华谊宾馆 / 华邑宾馆 / 华驿酒店
+520|tianfu restaurant|天府餐厅 / 天府饭店 / 天福酒家 / 添福酒楼
+521|yu garden|庾园 / 豫园 / 隅园
+522|hengxin business hotel|恒信商务酒店 / 恒新商务酒店 / 恒鑫商务宾馆 / 恒鑫商务酒店
+523|jinghu park|景湖公园 / 镜湖公园 / 静湖公园
+524|yiyuan hotel|怡苑宾馆 / 沂源宾馆 / 溢源酒店 / 艺缘酒店 / 逸园酒店 / 颐园宾馆
+525|yishengyuan hotel|一生缘宾馆 / 怡生园宾馆
+526|linxia muslim restaurant|临夏穆斯林餐厅 / 临夏穆斯林饭店
+527|lixin inn|丽新旅馆 / 丽鑫客栈
+528|wufeng park|五凤公园 / 五峰公园
+529|xing'an restaurant|兴安餐厅 / 星岸餐厅
+530|xingfu zen temple|兴福禅寺 / 幸福禅寺
+531|xinglong park|兴隆公园 / 兴龙公园
+532|xinglong temple|兴隆寺 / 兴龙寺
+533|thousand buddha hall|千佛堂 / 千佛殿
+534|huaxing hotel|华兴宾馆 / 华星酒店
+535|huayi select hotel (rizhao suning plaza branch)|华谊精选酒店 / 华驿精选酒店
+536|huayu hotel|华誉酒店 / 华遇酒店
+537|yihao guesthouse|亿豪民宿 / 壹号民宿
+538|tiansheng hotel|天升宾馆 / 天盛酒店
+539|taiping zen temple|太平禅寺 / 泰平禅寺
+540|rulai zen temple|儒来禅院 / 如来禅寺
+541|ruyu esports hotel (sichuan agricultural university branch)|(四川农业大学店) / (川农大店)
+542|yuanxin hotel|元鑫宾馆 / 媛馨宾馆
+543|sun yat-sen memorial park|中山纪念公园 / 孙文纪念公园
+544|baoshan temple|宝善寺 / 宝山寺
+545|yaodu park|尧渡公园 / 药都公园
+546|lanshan courtyard|岚山庭 / 榄山院子
+547|guanghua temple|光华寺 / 广化寺
+548|qiyuan hotel|憩园宾馆 / 琦源宾馆
+549|dunhuang|敦煌 / 敦煌市
+550|wenhui hotel|文慧宾馆 / 文汇酒店
+551|xinfuyuan|新福苑 / 鑫富源
+552|xinda hotel|新达宾馆 / 鑫达宾馆
+553|shibing fresh beef restaurant|施秉鲜牛肉馆 / 施秉鲜牛馆
+554|xingyue lake park|星悦湖公园 / 星月湖公园
+555|jinghe hotel|敬和酒店 / 景和酒店
+556|jingyuan grand hotel|景园大酒店 / 景源大酒店
+557|qufu three confucian sites scenic area parking lot|曲阜三孔景区停车场 / 曲阜市三孔景区停车场
+558|songyuan hotel|松源酒店 / 松苑宾馆
+559|taohua valley|桃花溪谷 / 桃花谷
+560|wudi temple|五帝庙 / 武帝庙
+561|fushan forest park|富山森林公园 / 浮山森林公园
+562|yongquan temple|永泉寺 / 涌泉寺
+563|qingjing temple|清净寺 / 清凈寺
+564|pujin grand hotel|濮锦大酒店 / 蒲津大酒店
+565|muxing valley|木星谷 / 牧星谷
+566|bailu park|白鹭公园 / 白鹿公园
+567|bailong pool|白龙池 / 白龙潭
+568|fuying hotel|富盈酒店 / 福盈酒店
+569|kfc (xicheng branch)|(熙成店) / (西城店)
+570|zhishan park|峙山公园 / 芝山公园
+571|lotus pond park|荷塘公园 / 荷花池公园
+572|lanfu family banquet|蓝府家宴 / 蘭府家宴
+573|hongshan lake|红山湖 / 虹山湖
+574|xilin park|西林公园 / 锡林公园
+575|haotian grand hotel|昊天大酒店 / 豪天大酒店
+576|yingbin restaurant|迎宾酒楼 / 迎宾饭店
+577|yuncheng flower field|云城花海 / 运城花海
+578|jincheng business hotel|金城商务宾馆 / 金诚商务宾馆
+579|jintai business hotel|金泰商务宾馆 / 锦泰商务宾馆
+580|chenshi ancestral hall|陈氏祖祠 / 陈氏祠堂
+581|youth garden|青少年游园 / 青年园
+582|qingxi garden|清溪园 / 青溪园
+583|feishan temple|非山庙 / 飞山庙
+584|lijing guesthouse|丽景民宿 / 丽璟民宿
+585|jiuyuan restaurant|九原饭店 / 九源饭店
+586|yungang heyueli hotel (lianyungang high-speed railway station yanhe ancient alley branch)|云港和悦里酒店 / 雲港和悦里酒店
+587|youjia hotel|优佳宾馆 / 优家宾馆 / 友家宾馆
+588|jiawei restaurant|佳味餐厅 / 家味馆
+589|youjian guesthouse|侑涧民宿 / 又见民宿 / 友间民宿
+590|huating hotel|华亭宾馆 / 华亭酒店 / 华庭宾馆
+591|taishan park|台山公园 / 太山公园 / 苔山公园
+592|junyi hotel|俊怡宾馆 / 俊益宾馆 / 君驿酒店
+593|xiyingmen restaurant|喜盈门酒楼 / 喜迎门酒楼
+594|yangkuo tibetan restaurant|央廓藏餐 / 央阔藏餐馆
+595|ningbo kaixin hotel|宁波凯信宾馆 / 宁波开心宾馆
+596|hongyuan hotel|宏苑宾馆 / 宏远酒店 / 鸿源宾馆
+597|chuanxiang restaurant|川湘菜馆 / 川香饭店
+598|hengyi guesthouse|恒毅民宿 / 恒益招待所 / 恒逸民宿
+599|chengdu xinyi business hotel|成都心意商务酒店 / 成都馨逸商务宾馆
+600|lamu tibetan cuisine|拉姆藏餐 / 拉木藏餐
+601|xinnong restaurant|新农菜馆 / 新农菜馆后营路店
+602|yuanchuangyi hotel (fuwai cardiovascular hospital branch)|昆明缘创谊酒店 / 缘创谊酒店
+603|zhixing hotel|志兴宾馆 / 智兴宾馆
+604|qiyue hotel|柒月酒店 / 栖悦酒店 / 栖樾酒店
+605|meilin restaurant|梅林酒楼 / 梅林饭店
+606|tingyunxuan boutique guesthouse (wolong academy branch)|汀云轩精品民宿 / 汀雲轩精品民宿
+607|chaoshan fresh beef hot pot|潮汕鲜牛肉火锅 / 潮膳鲜牛肉火锅
+608|shigong temple|石公庙 / 石宫寺 / 石拱寺
+609|fude temple|福德寺 / 福德庙 / 福德廟
+610|xitang restaurant|喜糖酒家 / 禧棠酒楼 / 禧棠餐厅
+611|zhangyan ancient town|张堰古镇 / 章堰古镇
+612|geiheihei rotating mini hot pot|给嘿嘿旋转小火锅 / 给黑黑旋转小火锅
+613|victoria business hotel|维多利亚商务酒店 / 维多利商务酒店
+614|laoli barbecue|老李烧烤 / 老立烧烤
+615|huijing hotel|惠景宾馆 / 汇璟酒店 / 荟景酒店
+616|jiangshi ancestral hall|江氏宗祠 / 蒋氏宗祠
+617|lanyuan hotel|兰苑宾馆 / 蓝苑酒店
+618|yucai small restaurant|豫菜小馆 / 豫菜小馆子
+619|shimen temple|石门寺 / 释门寺
+620|jinhua hotel|金华宾馆 / 金华酒店 / 金花酒店
+621|jinling temple|金岭寺 / 金陵寺
+622|tongren kaixin hotel|铜仁凯鑫宾馆 / 铜仁开心宾馆
+623|jinyue business hotel|金悦商务宾馆 / 锦悦商务宾馆
+624|yanshan park|堰山公园 / 燕山公园 / 雁山公园
+625|xiangshan lake park|象山湖公园 / 香山湖公园
+626|longyuan hotel|垅塬宾馆 / 隆源宾馆 / 龙园宾馆
+627|longtai hotel|隆泰宾馆 / 龙泰酒店
+628|longyin temple|龙隐寺 / 龙音寺
+629|seaside boardwalk|亲海栈道 / 海滨栈道 / 海边栈道
+630|jiahua hotel|嘉华宾馆 / 嘉华酒店 / 家华酒店
+631|tianhong hotel|天宏酒店 / 天洪宾馆 / 天鸿宾馆 / 天鸿酒店
+632|hongfu business hotel|宏福商务宾馆 / 鸿孚商务酒店 / 鸿福商务宾馆
+633|jiayi hotel|嘉乙酒店 / 家易酒店 / 家驿酒店 / 甲乙酒店
+634|fushan restaurant|府山食府 / 福善饭店 / 福山酒楼
+635|xuji noodle house|徐记粉面馆 / 徐记面馆 / 徐记麵馆
+636|xincheng restaurant|新城酒楼 / 新城食府 / 欣诚酒家
+637|lidu grand hotel|丽都大酒店 / 梨都大酒店 / 黎都大酒店
+638|juyuan restaurant|聚源菜馆 / 聚源餐馆 / 聚源饭店 / 聚缘酒楼
+639|xinyuan restaurant|心园餐厅 / 鑫源酒楼 / 鑫源餐厅 / 馨园餐厅
+640|jinyuan restaurant|晋园食府 / 金园饭店 / 金源餐厅 / 锦园饭店 / 锦源餐厅
+641|kongkiang thai restaurant|KongKiang泰館 / kongkiang泰馆
+642|yipinxiang restaurant|一品香餐厅 / 一品香饭店
+643|qixing square|七星广场 / 柒星广场
+644|sansheng hall|三圣堂 / 三圣殿
+645|shangceng hotel (colorful danxia scenic area branch)|上层酒店 / 上層酒店
+646|donghe park|东河公园 / 董和公园
+647|jiujiu apartment|久久公寓 / 玖玖公寓
+648|yunhai restaurant|云海酒家 / 云海饭店
+649|yunhu park|云湖公园 / 韵湖公园
+650|wuyue temple|五岳庙 / 武岳庙
+651|wulong pool park|乌龙潭公园 / 五龙潭公园
+652|yaxuan business hotel|亚轩商务酒店 / 雅轩商务酒店
+653|hengtong restaurant|亨通酒家 / 恒通酒家
+654|jiahe apartment|佳和公寓 / 嘉禾公寓
+655|ji hotel (guangzhou beijing road pedestrian street branch)|全季 / 全季酒店
+656|liuhe park|六和公园 / 柳荷公园
+657|xingfu inn|兴富旅店 / 幸福客栈
+658|nanyuan park|南园公园 / 南苑公园
+659|sanli restaurant|三利饭店 / 叁里餐厅
+660|shuanghe hotel|双和宾馆 / 双荷宾馆
+661|gulute buffet grilled meat|古鲁特烤肉自助 / 古鲁特自助烤肉
+662|nezha temple|哪叱庙 / 哪吒庙
+663|tang clan ancestral hall|唐氏宗祠 / 汤氏宗祠
+664|jiarui apartment|嘉瑞公寓 / 嘉睿公寓
+665|dalong clay pot vermicelli|大龍砂锅粉丝 / 大龙砂锅粉丝
+666|tianheng mountain|天恒山 / 田横山
+667|yitong hotel|亿通宾馆 / 奕彤宾馆
+668|mazu statue|妈祖像 / 妈祖雕像
+669|laojia daguotai|姥家大锅台 / 老家大锅台
+670|tingyuan barbecue|婷缘烧烤 / 庭院烧烤
+671|yijie hotel|宜捷酒店 / 易捷宾馆
+672|xiaohong restaurant|小洪餐馆 / 笑红饭庄
+673|guanghui temple|广惠寺 / 广慧寺
+674|yanji shengyuan inn|延吉圣缘旅店 / 延吉盛源旅店
+675|deyi restaurant|得意楼 / 得艺楼
+676|yuxiang restaurant|御香酒楼 / 昱香酒楼
+677|deming restaurant|德明酒家 / 德明饭店
+678|yixin pavilion|一心阁 / 怡心亭
+679|hengda hotel|亨达酒店 / 恒大酒店
+680|fufeng restaurant|扶凤酒楼 / 扶风菜馆
+681|culture and sports square|文体广场 / 文化体育广场
+682|xinhua square|新化广场 / 新华广场
+683|xinjiayuan business hotel|新家园商务宾馆 / 欣佳苑商务宾馆
+684|xingqitian hotel|星七天酒店 / 星期天宾馆
+685|xingxuan hotel|星炫宾馆 / 星选酒店
+686|puzhao zen temple|普昭禅寺 / 普照禅寺
+687|chinese rose garden|月季园 / 月季苑
+688|wanghu pavilion|望湖亭 / 望湖阁
+689|mulan garden|慕兰苑 / 木兰园
+690|qizhen zen temple|栖真禅寺 / 棲真禅寺
+691|liyuan park|丽园公园 / 梨园公园
+692|qishan forest park|棋山森林公园 / 绮山森林公园
+693|shuixiang ancient town|水乡古鎮 / 水乡古镇
+694|huichang hotel|会昌宾馆 / 汇昌酒店
+695|qinyuan hotel|沁园宾馆 / 沁圆宾馆
+696|haitian park|海天公园 / 海田公园
+697|haifeng hotel|海丰酒店 / 海峰宾馆
+698|lanshe hotel|兰舍酒店 / 澜舍酒店
+699|liyang hotel|丽阳酒店 / 澧阳宾馆
+700|xiongmao restaurant|熊猫餐馆 / 熊猫饭店
+701|yulong cave scenic area|玉龙洞景区 / 鱼龙洞风景区
+702|meigui garden|玫瑰园 / 玫瑰花园
+703|xiyan|玺宴 / 禧宴
+704|jingyi hotel|璟逸酒店 / 竟逸酒店
+705|baita temple|柏塔寺 / 百塔寺
+706|baixing inn|百兴客栈 / 百姓客栈
+707|huangting hotel|皇庭酒店 / 皇廷酒店
+708|shengtang hotel|盛唐酒店 / 盛堂宾馆
+709|fuyan restaurant|福宴楼 / 福宴楼饭庄
+710|fuyuan private kitchen|福缘私房菜 / 福苑私房菜
+711|zhushan academy|杼山书院 / 竹山书院
+712|zijing hotel|紫旌宾馆 / 紫荆宾馆
+713|jixiang noodle house|吉祥面馆 / 继祥面馆
+714|kfc (hongshan branch)|(红山店) / (鸿山店)
+715|lanshan holiday hotel|兰山假日酒店 / 蓝山假日酒店
+716|manhattan hotel|曼哈顿酒店 / 蔓哈顿酒店
+717|xixi park|溪西公园 / 西溪公园
+718|guanyin ancient temple|观音古刹 / 观音古庙
+719|distance education cultural square|远教文化广场 / 远程教育文化广场
+720|yuyuan garden|愈园 / 遇园
+721|jinshan lake|堇山湖 / 金山湖
+722|jinhao holiday hotel|金昊假日宾馆 / 锦豪假日酒店
+723|jinhui business hotel|金汇商务宾馆 / 锦汇商务宾馆
+724|xinsheng hotel|鑫圣达宾馆 / 鑫盛宾馆
+725|xinxin inn|欣欣旅店 / 鑫鑫客栈
+726|tongren hongxin hotel|铜仁宏鑫宾馆 / 铜仁虹鑫宾馆
+727|jinhong restaurant|金泓酒楼 / 锦鸿饭店
+728|adong seafood|阿东海鲜 / 阿董海鲜
+729|afeng food stall|阿丰排档 / 阿锋大排档
+730|longsheng business hotel|隆晟商务宾馆 / 隆盛商务酒店
+731|suiyuan guesthouse|隋缘民宿 / 随园民宿
+732|qinghua palace|清华宫 / 青华宫
+733|qingxi ancient town|清溪古镇 / 青溪古镇
+734|hanshi 8090 barbecue|韩氏8090烧烤 / 韩氏捌零玖零烧烤
+735|shunxin hotel|顺心宾馆 / 顺馨酒店
+736|yanshi hotel|偃师宾馆 / 颜氏酒店
+737|shangri-la|香格里拉 / 香格里拉市
+738|shangri-la fulai business hotel|香格里拉市福来商务酒店 / 香格里拉福来商务酒店
+739|xianglu temple|香炉寺 / 香露寺
+740|xiangyu park|翔宇公园 / 香隅公园
+741|xiangyunge|湘芸阁 / 香韵阁
+742|ostrich|鸵羊 / 鸵鸟
+743|huanglong temple|皇隆寺 / 黄龙寺
+744|dingsheng hotel|鼎盛宾馆 / 鼎盛酒店宾馆
+745|longyuan|龙园 / 龙源
+746|longwang hall|龙王堂 / 龙王殿
+747|yijia inn|一佳旅馆 / 怡佳旅店
+748|chuanxiaoxian barbecue|串小仙烧烤 / 串小鲜烧烤
+749|yunduo smart hotel|云朵智慧酒店 / 雲朵智慧酒店
+750|jiaolong temple|交龙寺 / 蛟龙寺
+751|yizhou hotel|亿舟宾馆 / 忆洲酒店 / 逸舟酒店
+752|yipinxiang|一品香 / 伊品香 / 忆品香
+753|huixian pavilion|会仙阁 / 惠贤亭
+754|jiajia restaurant|佳佳酒楼 / 佳佳饭店
+755|ji hotel parking lot|全季停车场 / 全季酒店停车场
+756|quanzhou south railway station|全州南站 / 泉州南站
+757|guandi ancient temple|关帝古刹 / 关帝古庙
+758|huating|华庭 / 花亭 / 花厅
+759|lishan park|历山公园 / 梨山公园 / 立善公园
+760|tongxin apartment|同馨公寓 / 桐心公寓
+761|junyi international hotel|君怡国际酒店 / 君逸国际酒店
+762|wushan scenic area|乌山景区 / 乌山风景名胜区 / 吴山景区
+763|chengjia apartment hotel (shanghai new international expo center branch)|城家公寓酒店 / 橙家公寓酒店
+764|tianfu temple|天府寺 / 天府庙 / 天福寺
+765|tianzhu grand hotel|天柱大酒店 / 天筑大酒店
+766|hongfu restaurant|宏福楼食府 / 宏福酒楼 / 红福餐厅
+767|hongyuan grand hotel|宏远大酒店 / 泓远大酒店
+768|hongyuan restaurant|宏远酒楼 / 泓源餐厅 / 鸿缘饭店
+769|west bus station (bus stop)|客运西站 / 汽车西站
+770|snack house|小吃之家 / 小吃屋
+771|xiaohe restaurant|小合菜馆 / 小河餐厅
+772|songyang academy|嵩阳书院 / 郑州大学新校区嵩阳书院
+773|chuanhui grand hotel|川惠大酒店 / 川汇大酒店
+774|chuanxiangyuan restaurant|川湘源菜馆 / 川湘源饭店
+775|zhangjiajie|张家界 / 张家界市
+776|yixin garden|怡心园 / 怡馨园 / 艺馨花园
+777|yuexiang car rental|悦享租车 / 越翔租车
+778|cishan temple|慈善寺 / 慈山寺 / 祠山寺
+779|lashihai tea horse ancient road ticket office|拉市海茶马古道售票处 / 拉市海茶马古道售票室
+780|xinli guesthouse|新丽民宿 / 新利招待所
+781|xinxingyuan dumpling house|新兴园饺子馆 / 新兴园饺子馆临江门店 / 新兴园饺子馆吉林制造博物馆中东店
+782|wumingyuan rice noodles|无名缘米粉 / 无茗缘米线
+783|xingyu esports hotel|星域电竞酒店 / 星语电竞酒店
+784|chunyuan restaurant|春园饭店 / 春沅饭店
+785|dushe noodle house|毒蛇面馆 / 独舌面馆
+786|yongqing temple|永庆寺 / 永清寺
+787|shantou|汕头市 / 汕頭
+788|henan restaurant|河南食府 / 河南馆
+789|hongshi park|洪石公园 / 红石公园
+790|halal beef restaurant|清真牛肉餐馆 / 清真牛肉馆
+791|xiangjiang park|湘江公园 / 香江公园
+792|yanhuo barbecue|烟火烧烤 / 焱火烧烤
+793|wangjia restaurant|王家菜馆 / 王家食府 / 王家饭店
+794|ruichen hotel|瑞辰酒店 / 睿辰宾馆
+795|jinting hotel|瑾庭酒店 / 金庭宾馆 / 锦庭宾馆
+796|shengji chaoshan beef hot pot|生记潮汕牛肉火锅 / 胜记潮汕牛肉火锅
+797|baiyi temple|白衣寺 / 白邑寺
+798|baizhang falls|百丈漈 / 百丈瀑
+799|meishan restaurant|梅山餐馆 / 眉山饭店 / 美山饭店
+800|lookout platform|了望台 / 眺望台 / 瞭望台
+801|yanhu park|砚湖公园 / 雁湖公园
+802|qiyuan temple|祇园寺 / 祈园寺
+803|fuyuan garden|福园 / 馥园
+804|zhuxi park|珠溪公园 / 竹溪公园 / 竹西公园
+805|lüyuan private kitchen|绿缘私房菜 / 驴园私房菜
+806|meicheng hotel|煤城酒店 / 美橙酒店 / 美程酒店
+807|laochuanzhang seafood restaurant|老船长海鲜楼 / 老船长海鲜餐厅
+808|pangda esports hotel|胖哒电竞酒店 / 胖达电竞酒店
+809|lotus garden restaurant|荷花园食府 / 荷花园餐厅
+810|yuxi park|玉溪公园 / 裕西公园 / 语溪公园
+811|xishuangbanna tropical flower garden (main gate)|(大门) / (正大门)
+812|xiyan temple|西严寺 / 西岩寺 / 西岩寺庙
+813|linjia restaurant|林家食府 / 邻家菜馆 / 邻家饭店
+814|jinyi grand hotel|金亿大酒店 / 锦义大酒店 / 锦怡大酒店
+815|jinhong grand hotel|金宏大酒店 / 锦宏大酒店
+816|jinzun hotel|金尊宾馆 / 金尊酒店 / 金樽酒店
+817|jinjiang business hotel|金江商务酒店 / 锦江商务酒店
+818|jinjiang restaurant|金江酒楼 / 金江饭店
+819|jinhe park|金河公园 / 金鹤公园 / 锦和公园
+820|xinyao hotel|鑫垚酒店 / 馨瑶宾馆
+821|zhenyuan bus station|镇沅客运站 / 镇远汽车站
+822|yanshi ancestral hall|闫氏宗祠 / 颜氏宗祠 / 颜氏祠堂
+823|longxiang inn|隆翔客栈 / 龙香旅馆
+824|xiangshan scenic area|象山景区 / 香山景区
+825|xinyi guesthouse|鑫屿民宿 / 鑫怡民宿 / 馨怡民宿
+826|huangguoshu scenic area first visitor center|黄果树旅游景区第一游客中心 / 黄果树风景名胜区第一游客中心
+827|jiayuan restaurant|佳园菜馆 / 家园餐厅 / 家园饭店 / 家圆饭店
+828|jiahao hotel|佳昊宾馆 / 佳豪宾馆 / 佳豪酒店 / 嘉豪宾馆
+829|tianyuan restaurant|天缘饭庄 / 田元饭店 / 田园菜馆 / 田园饭庄
+830|xinyue inn|心悦旅馆 / 新悦客栈 / 欣悦客栈 / 鑫悦旅馆
+831|xinyuan square|心愿广场 / 心缘广场 / 新元广场 / 鑫园广场
+832|yile barbecue|一乐烧烤 / 一楽烧烤
+833|yijiaren restaurant|一家人饭庄 / 一家人饭店
+834|yixi guesthouse|一夕民宿 / 一溪民宿
+835|yitan lamian noodles|一譚拉面 / 一谭拉面
+836|wanquan park|万全公园 / 万泉公园
+837|sanyuan temple|三元寺 / 三缘寺
+838|sangong temple|三公庙 / 三宫庙
+839|sanhuang temple|三皇庙 / 三隍庙
+840|sanjian mountain|三尖山 / 三见山
+841|northeastern restaurant iron pot stew|东北菜馆铁锅炖 / 东北餐馆铁锅炖
+842|dongsheng park|东升公园 / 东胜公园
+843|dongtang inn|东堂客栈 / 东汤旅馆
+844|donghai dragon palace|东海龍宫 / 东海龙宫
+845|yiyuan inn|义源客栈 / 忆源旅馆
+846|jiufeng temple|九峰寺 / 鹫峰寺
+847|jiulong square|九隆广场 / 九龙广场
+848|xiangcun renjia|乡村人家 / 湘村人家
+849|xiangye restaurant|乡野酒楼 / 香野食庄
+850|yunzhiwei restaurant|云之味酒楼 / 云之味饭店
+851|yunlin temple|云林寺 / 云霖寺
+852|wuyi restaurant|五一餐厅 / 武夷饭店
+853|waterfront platform|亲水台 / 亲水平台
+854|heshan park|何山公园 / 合山公园
+855|yuzhu restaurant|余渚菜馆 / 玉竹酒楼
+856|houwang temple|侯王庙 / 候王庙
+857|yu island|俞岛 / 遇岛
+858|liubenmu|六本木 / 六本目
+859|xingye square|兴业广场 / 星叶广场
+860|xingtang park|兴塘公园 / 星堂公园
+861|xingfu temple|兴福寺 / 幸福寺
+862|junshan temple|军山庙 / 君山寺
+863|guanshan temple|冠山寺 / 观山寺
+864|jinglian temple|净莲寺 / 浄莲寺
+865|kaiyi hotel|凯谊酒店 / 凯逸酒店
+866|limin restaurant|利民酒家 / 利民饭店
+867|liqun hotel|利群饭店 / 立群酒店
+868|huacheng zen temple|化城禅寺 / 化成禅寺
+869|beidi ancient temple|北帝古寺 / 北帝古庙
+870|thousand-hand thousand-eye guanyin temple|千手千眼观音寺 / 千手千眼观音院
+871|huayan ancient temple|华严古刹 / 华严古寺
+872|nanguan park|南关公园 / 南馆公园
+873|nanshan ancient temple|南山古寺 / 南山古庙
+874|nan'an park|南安公园 / 南岸公园
+875|boya hotel|博雅酒店 / 铂雅饭店
+876|ancient ginkgo tree|古银杏树 / 银杏古树
+877|ye garden|冶园 / 叶园
+878|hejiahuan restaurant|合家欢餐厅 / 和家欢餐馆
+879|tongnian barbecue|同年烧烤 / 童年烧烤
+880|mingren restaurant|名人酒楼 / 明人餐馆
+881|xiangyang barbecue|像样烧烤 / 向阳烧烤
+882|wushan temple|吴山寺 / 吾山庙
+883|heshun restaurant|和顺食府 / 和顺饭店
+884|dongxin restaurant|东鑫饭店 / 咚馨酒家
+885|miaojia stone pot fish|喵家石锅鱼 / 苗家石锅鱼
+886|haiwei restaurant|嗨味饭店 / 海味馆
+887|jiahe restaurant|嘉和食府 / 家和饭店
+888|jiaxin inn|佳鑫旅店 / 嘉新旅馆
+889|jiafu restaurant|嘉福酒楼 / 家福饭店
+890|jiaxin restaurant|嘉鑫酒楼 / 家馨酒楼
+891|siji restaurant|四季餐馆 / 四季饭店
+892|yuanming temple|园明寺 / 圆明寺
+893|yuanlin restaurant|园林餐厅 / 圆林饭店
+894|shengmu palace|圣母宫 / 胜母宫
+895|shengjie hotel|圣杰宾馆 / 圣洁宾馆
+896|hushan forest park|壶山森林公园 / 湖山森林公园
+897|yijia esports hotel|壹迦电竞酒店 / 逸嘉电竞宾馆
+898|dafa temple|大发廟 / 大法寺
+899|dagang park|大岗公园 / 大港公园
+900|tiansheng boutique hotel|天圣精品酒店 / 天盛精品酒店
+901|taiping ancient temple|太平古寺 / 太平古庙
+902|taihe park|太鹤公园 / 泰和公园
+903|confucius temple ticket office|夫子庙售票处 / 孔庙售票处
+904|qifeng mountain|奇峰山 / 起凤山
+905|qifeng square|启封广场 / 奇峰广场
+906|qixiang restaurant|奇祥酒家 / 奇香菜馆
+907|qiji garden|七迹园 / 奇迹花园
+908|haojia hotel|好家宾馆 / 豪佳酒店
+909|ruyijia hotel|如宜家宾馆 / 如意家宾馆
+910|sun yat-sen statue|孙中山像 / 孙中山雕像
+911|anxin guesthouse|安心民宿 / 安馨民宿
+912|songcheng no. 1 cultural and creative industrial park b18 building|宋城1号文化创意产业园B18栋 / 宋城壹号文化创意产业园B18栋
+913|hongrui hotel|宏瑞宾馆 / 鸿瑞酒店
+914|hakka bojiban|客家簸箕板 / 客家簸箕粄
+915|fushun hotel|富顺宾馆 / 福顺酒店
+916|shangpin family banquet|上品家宴 / 尚品家宴
+917|shangyue tower|尚玥楼 / 赏月楼
+918|youli youth hostel|尤里青年旅舍 / 有力青旅
+919|yuyuan ranzhi nail and lash salon (three museums square branch)|屿园染指美甲美睫 / 屿圆染指美甲美睫
+920|chuanxiang ju|川湘居 / 川湘聚
+921|chuanxiang tower|川湘楼 / 川香楼
+922|changlai restaurant|常来酒楼 / 常来饭店
+923|xingyun hotel|幸运宾馆 / 星韵酒店
+924|illusion museum|幻觉博物馆 / 错觉博物馆
+925|guangyuan guesthouse|广源招待所 / 广缘民宿
+926|guangming temple|光明寺 / 广鸣寺
+927|qingyun terrace|庆云台 / 清云台
+928|yixianglou catering|伊香楼餐饮 / 异香楼餐饮
+929|hongyuan guesthouse|弘远民宿 / 洪源民宿
+930|zhang erwa fresh fish restaurant|张二娃渔鲜馆 / 张二娃鲜鱼府
+931|yujing hotel|屿境酒店 / 御景酒店
+932|yihai park|怡海公园 / 艺海公园
+933|yixuan business hotel|宜宣商务宾馆 / 怡轩商务宾馆
+934|strange stone forest|奇石怪林 / 怪石林
+935|hengyang hotel|恒扬宾馆 / 恒洋酒店
+936|huishan temple|会善寺 / 惠山寺
+937|huiming temple|惠明寺 / 慧明寺
+938|chengdu home-style restaurant|成都家常饭店 / 诚都家常菜饭店
+939|shiguang themed hotel|拾光主题宾馆 / 时光主题宾馆
+940|shiguang courtyard guesthouse|拾光庭院民宿 / 时光小院民宿
+941|jinjin youwei|斤斤有味 / 津津有味
+942|xinfeng county museum|信丰县博物馆 / 新丰县博物馆
+943|xinjia express hotel|新佳快捷宾馆 / 新家快捷酒店
+944|xin'an park|心安公园 / 新安公园
+945|xinhe restaurant|信和饭馆 / 新河饭店
+946|xinfuyuan hotel|新福源酒店 / 鑫福源宾馆
+947|fangcun hotel|方寸酒店 / 方村宾馆
+948|wuliang temple|无梁庙 / 无量寺
+949|wangwang restaurant|旺旺酒家 / 旺旺饭店
+950|xilaideng hotel|喜莱登酒店 / 昆明希莱登酒店
+951|mingshan zen temple|明善禅寺 / 鸣山禅寺
+952|xingchen youth hostel|星晨青年旅舍 / 星辰青年旅舍
+953|chunyuan hotel|春源宾馆 / 春苑宾馆
+954|jinxiangge private kitchen|晋湘阁私房菜馆 / 锦香阁私房菜
+955|xiaowu restaurant|小武餐厅 / 晓屋餐厅
+956|nuanshi restaurant|暖柿餐厅 / 暖食餐厅
+957|manzhou hotel|曼洲酒店 / 曼舟酒店
+958|yuetan park|月坛公园 / 月潭公园
+959|youju barbecue|友局烧烤 / 有焗烧烤
+960|youjian grilled meat|又见烤肉 / 有间烤肉
+961|wanglong hotel|旺龙酒店 / 望隆宾馆
+962|zhaoyun temple|朝云寺 / 赵云庙
+963|yangpu park|杨浦公园 / 洋浦公园
+964|biaoge barbecue|标哥烧烤 / 表哥烧烤
+965|genyuan hotel|根源酒店 / 根缘宾馆
+966|taotao restaurant|桃桃餐馆 / 涛涛饭店
+967|tongwei restaurant|桐伟酒楼 / 桐味食府
+968|tangji restaurant|唐记饭店 / 棠集餐厅
+969|zhazha noodles|榨榨面 / 渣渣面
+970|yinghua square|映华广场 / 樱花广场
+971|xinyang hotel|欣洋宾馆 / 馨阳宾馆
+972|wusheng palace|五圣宫 / 武圣宫
+973|wulong park|五龙公园 / 武龙公园
+974|shuisheng garden|水生园 / 水生花园
+975|han river park|汉水公园 / 汉江公园
+976|jiangxia park|江厦公园 / 江夏公园
+977|jiangjia ancestral hall|江家祠堂 / 蒋家祠堂
+978|qinyuan restaurant|沁园酒家 / 琴园酒家
+979|qinxiangyuan|沁湘园 / 沁湘源
+980|shenshi ancestral hall|沈氏宗祠 / 申氏宗祠
+981|shadiye shejian noodle slices|沙迪耶舌尖上的面片 / 沙迪耶舌尖面片
+982|hexi park|河系公园 / 河西公园
+983|ocean theme park|海洋主题乐园 / 海洋主题公园
+984|haiyuan temple|海渊寺 / 海源寺
+985|runzeyuan hotel|润泽园酒店 / 润泽源宾馆
+986|qingxin inn|清心旅馆 / 清馨旅店
+987|qingyuan square|清源广场 / 清苑广场
+988|qingfeng courtyard|清凤小院 / 清风小院
+989|qingfeng guesthouse|清枫民宿 / 清风民宿
+990|yuxiangyuan restaurant|渔香苑饭店 / 鱼香源餐厅
+991|yumatou fish restaurant|渝码头鱼庄 / 鱼码头鱼庄
+992|zhanjiang grilled oyster|湛江烤蚝 / 湛江烧蚝
+993|ziwei restaurant|淄味食府 / 滋味食府
+994|manzhouli taowa hotel|满洲里套娃酒店 / 满洲里套娃酒店B座
+995|binjiang garden|滨江游园 / 滨江花园
+996|manting hotel|漫庭酒店 / 漫廷酒店
+997|lanting courtyard|澜亭小院 / 澜庭小院
+998|xiyue restaurant|熙悦餐厅 / 禧悦酒楼
+999|xuanmiao taoist temple|玄妙观 / 玄妙道观
+1000|yulong hotel|玉龙酒店 / 雨龙宾馆
+1001|langya mountain scenic area|狼牙山景区 / 琅琊山景区
+1002|qinhu park|琴湖公园 / 秦湖公园
+1003|baixing hotel|百姓宾馆 / 百星酒店
+1004|yanbang restaurant|盐帮食府 / 盐邦食府
+1005|shilai yunzhuan|石来运转 / 食来运转
+1006|socialist core values theme park|社会主义核心价值观主题公园 / 社会主义核心价值观主题园
+1007|qilian jinhui hotel|祁连金汇宾馆 / 祁连金辉宾馆
+1008|xianghua restaurant|向华饭店 / 祥华饭庄
+1009|xianghe park|祥和公园 / 香河公园
+1010|fuhui temple|福会寺 / 福慧寺
+1011|xiyuelou|熙月楼 / 禧悦楼
+1012|yujia restaurant|渔家酒楼 / 禹家餐馆
+1013|heyuan private kitchen|禾苑私厨 / 禾院私厨
+1014|zhuyuan temple|珠源寺 / 竹园寺
+1015|zhukezhen former residence|竺可桢故居 / 竺可桢旧居
+1016|ziyun pavilion|紫云亭 / 紫云阁
+1017|zijing park|紫晶公园 / 紫荆公园
+1018|honghua mountain park|红化山体公园 / 红花山公园
+1019|weijing business travel hotel|维景商旅宾馆 / 维景商旅酒店
+1020|weiya hotel|唯亚酒店 / 维雅酒店
+1021|green restaurant|绿色餐厅 / 绿色饭店
+1022|meiwei restaurant|美味餐厅 / 美味饭店
+1023|qunle restaurant|群乐酒楼 / 群乐饭店
+1024|laowu restaurant|老五酒楼 / 老屋饭店
+1025|laobing restaurant|老兵酒楼 / 老兵饭店
+1026|time-honored restaurant|老字号酒家 / 老字号饭店
+1027|laosuiyuan shaomai|老绥元烧卖 / 老绥元烧麦
+1028|laopang skewer shop|老庞串店 / 老胖串店
+1029|yijiang hotel|忆江酒店 / 舣江酒店
+1030|huaqian valley scenic area|花千谷景区 / 花阡谷风景区
+1031|garden restaurant|花园餐厅 / 花园饭庄
+1032|huahai park|华海公园 / 花海公园
+1033|dongjie luosifen noodles|冬姐螺蛳粉 / 董姐螺蛳粉
+1034|lanyue valley|蓝月山谷 / 蓝月谷
+1035|shuxiangyuan sichuan restaurant|蜀香园川菜馆 / 蜀香苑川菜馆
+1036|xihua garden|西华园 / 西花园
+1037|xifeng temple|西峰寺 / 西风庙
+1038|xiyuan restaurant|西源餐厅 / 西苑酒家
+1039|ximei hotel|曦美酒店 / 西美酒店
+1040|xuji restaurant|许记饭店 / 许记饭馆
+1041|xiangshan park|响山公园 / 象山公园
+1042|roadside parking lot|路侧停车场 / 路边停车场
+1043|dalad banner chunju guesthouse|达拉特旗春居名宿 / 达拉特旗春居民宿
+1044|yunting hotel|云庭宾馆 / 运亭宾馆
+1045|yiyuan guesthouse|易源招待所 / 逸源民宿
+1046|yujian apartment|寓见公寓 / 遇见公寓
+1047|qionglai xiaocai restaurant|邛崃小菜饭 / 邛崃小菜饭馆
+1048|linhe hotel|林河宾馆 / 邻河宾馆
+1049|zhengxin park|郑信公园 / 郑新公园
+1050|guogong temple|国公庙 / 郭公庙
+1051|jinyun restaurant|金云饭店 / 金运饭店
+1052|jinguan hotel|金关酒店 / 金冠酒店
+1053|jinhua temple|金华寺 / 金花寺
+1054|jincheng international grand hotel|金城国际大酒店 / 金诚国际大酒店
+1055|jincheng square|金城广场 / 金橙广场
+1056|jinji hotel|金季酒店 / 金鸡宾馆
+1057|jin'an park|晋安公园 / 金岸公园
+1058|jinsha mutton and goose rice noodle house (fenghuang main branch)|金沙羊肉鹅肉粉馆 / 金沙羊鹅肉粉馆
+1059|xinrui guesthouse|欣锐民宿 / 鑫瑞招待所
+1060|zhongshan temple|中山寺 / 钟山寺
+1061|mingsheng hotel|明生宾馆 / 铭晟酒店
+1062|jinchun grand hotel|金春大酒店 / 锦春大酒店
+1063|jinxiu holiday hotel|锦秀假日宾馆 / 锦绣假日宾馆
+1064|changshan temple|常山寺 / 长山寺
+1065|yangjia courtyard|杨家小院 / 阳家院子
+1066|awa mountain village|阿佤山寨 / 阿瓦山寨
+1067|taoyuan restaurant|桃源餐厅 / 陶苑酒楼
+1068|longde temple|隆德庙 / 龙德寺
+1069|yinxianju farmhouse restaurant|隐鲜居农家乐 / 隐鲜居农家乐餐馆
+1070|sculpture park|雕刻公园 / 雕塑公园
+1071|qingfeng temple|清风寺 / 青峰寺
+1072|jingjing guesthouse|晶晶民宿 / 静静民宿
+1073|feijie esports hotel|非界电竞酒店 / 飞界电竞宾馆
+1074|xianghai · forest park|翔海·森林公园 / 香海·森林公园
+1075|xinran inn|鑫然旅馆 / 馨然旅馆
+1076|ma hongxing·sichuan bistro (xinjiekou branch)|馬鸿興·川小馆 / 马鸿兴·川小馆
+1077|ma liping fresh meat tongpiao house (20-year original branch)|马丽苹鲜肉铜瓢馆 / 马丽萍鲜肉铜瓢馆
+1078|marco polo statue|马可·波罗塑像 / 马可波罗雕像
+1079|ma li halal copper ladle beef restaurant|马立清真铜瓢牛肉菜馆 / 马立清真铜瓢牛肉馆
+1080|gaoshi famous mountain|高仕名山 / 高士名山
+1081|ouya western restaurant|欧雅西餐厅 / 鸥亚西餐厅
+1082|yahu park|鸦湖公园 / 鸭湖公园
+1083|hongsheng grand hotel|红圣大酒店 / 鸿盛大酒店
+1084|hongxin business hotel|宏馨商务宾馆 / 鸿鑫商务酒店
+1085|lu mountain park|鹿山公园 / 麓山公园
+1086|luyuan|鹿苑 / 麓院
+1087|maike esports hotel|麦克电竞酒店 / 麦客电竞酒店
+1088|huangpu park|黄圃公园 / 黄浦公园
+1089|qiqihar charcoal grilled meat|齐齐哈尔炭火烤肉 / 齐齐哈尔碳火烤肉
+1090|longfeng square|龙凤广场 / 龙峰广场
+1091|longquan valley|龙泉溪谷 / 龙泉谷
+1092|longyuan temple|龙源寺 / 龙缘寺
+1093|longxiang square|龙祥广场 / 龙翔广场
+1094|longdu hotel|陇都宾馆 / 龙都宾馆
+1095|guishan temple|桂山寺 / 龟山寺
+1096|xin'an temple|心安寺 / 新安寺
+1097|jiulong taoist temple|九龙观 / 九龙道观
+1098|baili hotel|柏丽酒店 / 百利宾馆
+1099|sanjiangyuan hotel|三江源宾馆 / 三江源酒店 / 三江苑宾馆
+1100|jiuxian temple|九仙寺 / 九仙庙 / 酒仙庙
+1101|yunyi hotel|云逸酒店 / 云驿宾馆 / 云驿酒店
+1102|yihao hotel|亿豪酒店 / 怡好酒店 / 逸豪酒店
+1103|yishui garden|伊水游园 / 宜水园 / 怡水园
+1104|baijia restaurant|佰佳食府 / 柏家饭庄 / 白家馆子
+1105|gufeng temple|古峰寺 / 孤峰寺 / 鼓峰寺
+1106|hulunbuir yijia hotel|呼伦贝尔一佳宾馆 / 呼伦贝尔宜家宾馆 / 呼伦贝尔驿家宾馆
+1107|fuxing square|复兴广场 / 富兴广场 / 福兴广场
+1108|fusheng temple|复圣庙 / 福圣庙 / 福胜寺
+1109|dazhong restaurant|大众酒楼 / 大众餐厅 / 大众饭店
+1110|tianhe hotel|天合宾馆 / 天和宾馆 / 天和酒店
+1111|haozailai restaurant|好再来饭店 / 好再来饭菜馆 / 好再来饭馆
+1112|hongxiang business hotel|宏祥商务宾馆 / 宏翔商务宾馆 / 鸿祥商务宾馆
+1113|xirui hotel|希瑞酒店 / 熙芮酒店 / 西汭宾馆
+1114|zhangjia restaurant|张家酒楼 / 张家饭店 / 张家馆子
+1115|yulan garden|御兰园 / 榆澜园 / 玉兰园
+1116|xinyue park|心月公园 / 新月公园 / 馨悦公园
+1117|shiji restaurant|拾季餐厅 / 石记餐厅 / 石记餐馆
+1118|qingyun pavilion|晴云阁 / 清韵阁 / 青云阁
+1119|liji restaurant|李记菜馆 / 礼季饭店 / 立记餐馆
+1120|taoyuan park|桃园公园 / 桃源公园 / 桃苑公园
+1121|qingfeng pavilion|清峰阁 / 清风亭 / 清风阁
+1122|xishan courtyard|溪山庭院 / 西山院 / 西山院子
+1123|lingxian temple|灵仙寺 / 灵显寺 / 灵显庙
+1124|jufu restaurant|聚福酒楼 / 聚福餐馆 / 聚福饭店
+1125|fan zhongyan statue|范仲淹像 / 范仲淹塑像 / 范仲淹雕像
+1126|jinyuan square|金元广场 / 金塬广场 / 金源广场
+1127|jinrui hotel|金汭宾馆 / 金瑞宾馆 / 锦汭酒店
+1128|jintai hotel|金泰宾馆 / 金泰酒店 / 锦泰酒店
+1129|chenjia restaurant|陈家菜馆 / 陈家饭庄 / 陈家饭店
+1130|heyuan restaurant|和园餐厅 / 禾园餐厅
+1131|xianghe square|祥和广场 / 翔鹤广场
+1132|qiyun tower|起云塔 / 齐云塔
+1133|jiaoshan viewing platform|焦山观景台 / 蛟山观景台
+1134|colorful beach|七彩沙滩 / 彩色沙滩
+1135|fuquan hotel|福全宾馆 / 福泉酒店
+1136|huiyou restaurant|惠友食府 / 惠友饭店
+1137|yinlian waterfall|银链瀑 / 银链瀑布
+1138|qige barbecue|七个烧烤 / 七個烧烤
+1139|qiyun zen temple|七云禅寺 / 栖云禅寺
+1140|qifeng temple|七峰寺 / 栖峰寺
+1141|wanshan temple|万善寺 / 万杉寺
+1142|sanbao temple|三保庙 / 三宝寺
+1143|xiadong park|下东公园 / 霞东公园
+1144|xiaqiao park|下桥公园 / 夏桥公园
+1145|qiushi park|丘石公园 / 秋实公园
+1146|dongli square|东丽广场 / 动力广场
+1147|dongxiang hand-grabbed mutton restaurant|东乡手抓羊肉餐厅 / 东乡手抓馆
+1148|dongyuan restaurant|东元饭店 / 东园饭店
+1149|dongshan ancient temple|东山古寺 / 东山古庙
+1150|dongsheng restaurant|东昇酒家 / 东晟酒楼
+1151|dongling temple|东灵寺 / 洞灵寺
+1152|yan fengying's former residence|严凤英故居 / 严凤英旧居
+1153|zhongwu park|中坞公园 / 钟吾公园
+1154|zhongxin inn|中心客栈 / 中鑫旅馆
+1155|fengxi square|丰溪广场 / 枫溪广场
+1156|fengsheng restaurant|丰盛食府 / 丰盛饭店
+1157|fenghe farm|丰禾农庄 / 丰荷农庄
+1158|linjiang temple|临江寺 / 林江庙
+1159|linhe park|临河公园 / 麟河公园
+1160|danshan park|丹山公园 / 旦山公园
+1161|liyuan instant-boiled mutton|丽垣涮肉 / 梨园涮肉
+1162|lijing restaurant|丽景食府 / 俪璟酒楼
+1163|licheng restaurant|丽程饭店 / 立成饭店
+1164|yihai restaurant|义海饭店 / 艺海餐厅
+1165|wulong temple|乌龙寺 / 五龙寺
+1166|wulong cave|乌龙洞 / 五龙洞
+1167|wulong pool|乌龙潭 / 五龙潭
+1168|jiudaoguai|九倒拐 / 九道拐
+1169|jiuhao hot spring life hall|九号汤泉生活馆 / 九号温泉生活馆
+1170|jiuzhou business hotel|九州商务宾馆 / 九洲商务宾馆
+1171|jiuzhou square|九州广场 / 九洲广场
+1172|jiuyue square|九悦广场 / 九月广场
+1173|jiuzhou restaurant|九洲食府 / 旧州食府
+1174|yunji temple|云寂寺 / 云际寺
+1175|yunlai inn|云来客栈 / 运来旅馆
+1176|yunmeng mountain|云梦山 / 云蒙山
+1177|yunchen hotel|云臣酒店 / 云辰酒店
+1178|yunlu park|云路公园 / 云麓公园
+1179|yunhong hotel|云鸿酒店 / 运弘宾馆
+1180|wushan park|五山公园 / 武山公园
+1181|wulian square|五联广场 / 五莲广场
+1182|jingshan zen temple|京山禅寺 / 荆山禅寺
+1183|jingcheng restaurant|京承食府 / 景成餐厅
+1184|xianshan park|仙山公园 / 岘山公园
+1185|xianling temple|仙灵庙 / 显灵寺
+1186|xianlu island|仙鹿岛 / 贤鲁岛
+1187|yidong hotel|伊东酒店 / 逸东酒店
+1188|yishui park|伊水公园 / 易水公园
+1189|yilan restaurant|伊澜餐厅 / 伊澜饭店
+1190|fuxi cultural square|伏羲文化广场 / 符溪文化广场
+1191|fulong temple|伏龙寺 / 福龙寺
+1192|zhongjia restaurant|众嘉酒楼 / 钟家馆子
+1193|youquan hotel|优全酒店 / 友全酒店
+1194|youjia business hotel|优家商务宾馆 / 尤佳商务酒店
+1195|huiji gate|会极门 / 惠吉门
+1196|huilong zen temple|会龙禅寺 / 迴龙禅寺
+1197|banshanju guesthouse|伴山居民宿 / 半山居民宿
+1198|yu clan ancestral hall|余氏宗祠 / 俞氏宗祠
+1199|baoji temple|保吉寺 / 宝吉寺
+1200|xinyi square|信义广场 / 新怡广场
+1201|bowang mountain|僰王山 / 博望山
+1202|ruyuan hotel|儒源宾馆 / 如缘宾馆
+1203|yuanyuan restaurant|元元餐馆 / 缘源餐厅
+1204|yuanyuan malatang|元元麻辣烫 / 圆圆麻辣烫
+1205|tu'er mountain|兔儿山 / 兔耳山
+1206|dangjia temple|党家寺 / 当家寺
+1207|bayin park|八音公园 / 巴音公园
+1208|gongzhu temple|公主寺 / 宫主庙
+1209|gongyuan square|公园广场 / 贡院广场
+1210|liuhe garden|六和园 / 柳河园
+1211|lanxi hotel|兰希酒店 / 澜西酒店
+1212|guanshi ancestral hall|关氏宗祠 / 管氏祠堂
+1213|xinghua square|兴华广场 / 杏花广场
+1214|xingyuan hotel|兴原宾馆 / 兴圆酒店
+1215|xingzhou square|兴州广场 / 星舟广场
+1216|xingyue restaurant|兴悦饭店 / 星月饭店
+1217|xingwang apartment|兴旺公寓 / 行旺公寓
+1218|xingcheng hotel|兴程宾馆 / 星成酒店
+1219|xinglong palace|兴隆宫 / 兴龙宫
+1220|junjie hotel|军杰酒店 / 君杰宾馆
+1221|jingfeng temple|净峰寺 / 经峰寺
+1222|phoenix mountain temple|凤凰山寺 / 凤凰山寺庙
+1223|fenghuang hotel|凤凰酒店 / 凤皇酒店
+1224|huanggang memorial archway|凰冈牌坊 / 皇岗牌坊
+1225|gangcha temple|刚刹寺 / 岗岔寺院
+1226|baozheng statue|包拯塑像 / 包拯雕像
+1227|hualong hotel|化隆宾馆 / 华隆宾馆
+1228|beichen park|北宸公园 / 北辰公园
+1229|northern square|北方广场 / 北部广场
+1230|north latitude 30 park|北纬30度公园 / 北纬三十度公园
+1231|ten-mile flower corridor|十里花卉长廊 / 十里花廊
+1232|shengshan temple|升山寺 / 胜山庙
+1233|huayuan hotel|华元宾馆 / 华苑酒店
+1234|huasheng temple|华圣寺 / 华盛寺
+1235|huazong dedan business hotel|华宗德丹商务宾馆 / 华综德丹商务宾馆
+1236|huayan hotel|华宴酒店 / 华砚宾馆
+1237|huachen grand hotel|华宸大酒店 / 华辰大酒店
+1238|huaping square|华平广场 / 花坪广场
+1239|nanpu park|南普公园 / 南浦公园
+1240|nanmu temple|南木寺 / 楠木寺
+1241|boyuan hotel|博源宾馆 / 博苑宾馆
+1242|boya park|博雅公园 / 铂雅公园
+1243|houchu|厚厨 / 后厨
+1244|yuanye restaurant|原野餐厅 / 源野餐厅
+1245|chuhe courtyard|厨和小院 / 厨禾小院
+1246|faxian square|发现广场 / 法显广场
+1247|guyuan temple|古元寺 / 古院寺
+1248|hecheng park|合成公园 / 鹤城公园
+1249|hejiang juyuan hotel|合江剧苑宾馆 / 合江聚缘宾馆
+1250|jiqing temple|吉庆寺 / 积庆寺
+1251|jimei hotel|吉美家酒店 / 吉美宾馆
+1252|tongtian temple|同天寺 / 通天寺
+1253|tongzhou island|同舟岛 / 桐洲岛
+1254|xiangshan square|向善广场 / 香山广场
+1255|xiangxi park|向西公园 / 湘溪公园
+1256|xiangyang park|向阳公园 / 襄阳公园
+1257|mani temple|吗呢庙 / 嘛尼寺
+1258|hanshan scenic area|含山风景区 / 寒山景区
+1259|hanbi garden|含碧园 / 涵碧园
+1260|tingquan pavilion|听泉亭 / 听泉阁
+1261|tingyu pavilion|听雨轩 / 听雨阁
+1262|wuchuan museum|吴川市博物馆 / 武川博物馆
+1263|hulunbuir haoyue hotel|呼伦贝尔市皓悦酒店 / 呼伦贝尔皓月宾馆
+1264|heyue restaurant|和悦饭店 / 禾粤餐厅
+1265|tanghe park|唐河公园 / 汤河公园
+1266|aliu barbecue|啊溜烧烤 / 阿留烧烤
+1267|xiyan grand restaurant|喜宴大酒楼 / 禧宴大酒楼
+1268|xiyan restaurant|喜宴酒楼 / 禧宴酒家
+1269|himalaya hotel|喜马拉雅酒店 / 定日喜马拉雅宾馆
+1270|sixi hot pot|四喜火锅 / 肆喜火锅
+1271|sixi barbecue restaurant|四喜烧烤店 / 四喜烧烤餐厅
+1272|sijichun restaurant|四季春餐馆 / 四季春饭店
+1273|siwang temple|四王庙 / 泗王庙
+1274|huilong park|回龙公园 / 迴龙公园
+1275|shengyan temple|圣严寺 / 圣岩寺
+1276|shengfo temple|圣佛寺 / 生佛寺
+1277|shengtang temple|圣堂寺 / 圣塘庙
+1278|shengting hotel|圣廷酒店 / 盛庭酒店
+1279|immaculate conception church|圣母无原罪堂 / 圣母无染原罪堂
+1280|shenghe hotel|圣荷酒店 / 盛和宾馆
+1281|pingshan square|坪山广场 / 平山广场
+1282|aiwang temple|埃旺寺 / 艾旺寺
+1283|tashan forest park|塔山山林公园 / 塔山森林公园
+1284|saihan temple|塞罕庙 / 赛罕庙
+1285|mobai guesthouse|墨白民宿 / 漠白民宿
+1286|yelang valley|夜郎谷 / 野浪谷
+1287|dachang food stall|大厂排档 / 大昌排档
+1288|dalang sports park|大朗体育公园 / 大浪体育公园
+1289|dali park|大沥公园 / 大理公园
+1290|tianyuan park|天元公园 / 田园公园
+1291|tianxing restaurant|天兴餐厅 / 天星饭店
+1292|tiantai temple|天台寺 / 天臺寺
+1293|tianzhu rock|天柱岩 / 天竺岩
+1294|tianjin binhai first avenue atour hotel|天津滨海一大街亚朵酒店 / 天津滨海第一大街亚朵酒店
+1295|tianji pavilion|天玑阁 / 天际阁
+1296|tianyi international hotel|天逸国际酒店 / 天邑国际酒店
+1297|taihua temple|太华寺 / 泰华庙
+1298|taihe temple|太和庙 / 泰和寺
+1299|taiping taoist temple|太平观 / 太平道观
+1300|fantasy forest|奇幻森林 / 魔幻森林
+1301|yixuan guesthouse|奕璇民宿 / 艺选民宿
+1302|mazu hall|妈祖堂 / 妈祖殿
+1303|miaogao temple|妙高寺 / 庙高寺
+1304|jiguang zen temple|姬光禅寺 / 寂光禅寺
+1305|weilan guesthouse|威兰民宿 / 蔚蓝民宿
+1306|ziwu park|子午公园 / 紫舞公园
+1307|zhuge liang statue|孔明像 / 诸葛亮像
+1308|ninghua food stall|宁化大排档 / 宁化大牌档
+1309|anan restaurant|安安餐馆 / 阿楠饭店
+1310|songyang park|宋洋公园 / 嵩阳公园
+1311|hongtai grand hotel|宏泰大酒店 / 鸿泰大酒店
+1312|hongling temple|宏灵寺 / 红灵山寺
+1313|hongshi garden|宏石园林 / 红石园
+1314|yijia holiday hotel|宜佳假日宾馆 / 逸嘉假日酒店
+1315|yijia smart hotel|宜佳智能宾馆 / 宜家智能酒店
+1316|yijing hotel|宜景宾馆 / 怡景宾馆
+1317|baoyan temple|宝严寺 / 豹岩观
+1318|baoshan park|宝善公园 / 鲍山公园
+1319|shihua hotel|实华酒店 / 石化宾馆
+1320|youzhou ancient city|宥州古城 / 酉州古城
+1321|yan'an restaurant|宴安餐厅 / 延安食府
+1322|jiachang restaurant|家常菜馆 / 家常酒家
+1323|xiaodingxiang fentang gedao meat huoshao|小丁香粉汤圪垛肉火烧 / 小丁香粉汤疙垛肉火烧
+1324|xiaowu food stall|小伍排档 / 小武排档
+1325|xiaoye restaurant|小叶酒楼 / 小野菜馆
+1326|xiaowu pan-fried buns|小吴生煎包 / 晓午生煎
+1327|xiaotou rustic restaurant|小头土菜馆 / 校头土菜馆
+1328|xiaoshan park|小山公园 / 肖山公园
+1329|xiaoli restaurant|小李餐馆 / 小立饭店
+1330|xiaotaoyuan|小桃园 / 筱桃塬
+1331|xiaoyu village|小渔村 / 晓渔村
+1332|little yellow duck theme park (temporarily closed)|小黄鸭主题乐园 / 小黄鸭主题公园 ; (暂停开放) / (暂停营业)
+1333|jianshan park|尖山公园 / 鉴山公园
+1334|jianshan temple|尖山寺 / 鉴山寺
+1335|changming hotel|尝铭酒店 / 昌明酒店
+1336|jujia guesthouse|居家民宿 / 聚佳民宿
+1337|lanyue hotel|岚悦酒店 / 澜悦酒店
+1338|yanxiang temple|岩香寺 / 眼香庙
+1339|eling temple|峨岭寺 / 鹅翎寺
+1340|chongzhen taoist temple|崇祯观 / 崇贞观
+1341|kunxi palace|崑溪宫 / 昆溪宫
+1342|fanying square|帆影广场 / 繁樱广场
+1343|changlin hotel|常临宾馆 / 长林酒店
+1344|chang'an temple|常安寺 / 长安寺
+1345|changqing garden|常青园 / 长青园
+1346|changqing guesthouse|常青民宿 / 长青民宿
+1347|ganzhu temple|干珠庙 / 甘珠庙
+1348|guangfuji dry mix maocai|广福记冒菜干拌冒菜 / 广福记干拌冒菜
+1349|qingfengyuan restaurant|庆丰园饭店 / 庆沣源酒楼
+1350|qingfu zen temple|庆復禅寺 / 清福禅寺
+1351|qingfu temple|庆福寺 / 清福寺
+1352|qingyuan temple|庆缘寺 / 清源寺
+1353|yongle palace|庸乐宫 / 永乐宫
+1354|yanchang grilled meat|延长烤肉 / 烟厂烤肉
+1355|yanshan garden|弇山园 / 雁山园
+1356|hongfu temple ruins|弘福寺遗址 / 洪福寺遗址
+1357|hongda restaurant|弘达饭店 / 鸿达餐馆
+1358|zhanggong temple|张公庙 / 樟公寺
+1359|zhang wentian former residence|张闻天故居 / 张闻天旧居
+1360|yixiang restaurant|彝乡饭店 / 溢香酒楼
+1361|caihong restaurant|彩虹餐馆 / 彩虹饭店
+1362|yujing park|御景公园 / 誉璟公园
+1363|yuhe wetland park|御河湿地公园 / 玉河湿地公园
+1364|yumian noodle house|御面面馆 / 遇面面馆
+1365|desheng restaurant|德胜酒楼 / 德胜饭店
+1366|huizhou grassland|徽州大草原 / 徽洲大草原
+1367|xinyi inn|心意客栈 / 欣意客栈
+1368|yixuan hotel|怡轩宾馆 / 逸轩宾馆
+1369|yixian guesthouse|怡闲民宿 / 逸闲民宿
+1370|huiyu hotel|惠余酒店 / 辉宇酒店
+1371|huishan trailhead|惠山登山口 / 辉山登山口
+1372|huiyuan temple|惠远寺 / 慧圆寺
+1373|cishan ancient temple|慈善古寺 / 慈山古庙
+1374|huifu temple|慧福寺 / 荟福寺
+1375|xilu pavilion|戏鹿亭 / 西麓阁
+1376|zhala temple|扎喇寺 / 扎拉寺
+1377|zhenfu tower|振福楼 / 镇福楼
+1378|sheshen cliff|摄身崖 / 舍身崖
+1379|guyu business hotel|故屿商务酒店 / 谷遇商务宾馆
+1380|culture and sports park|文体公园 / 文化体育公园
+1381|cultural and creative square|文创广场 / 文化创意广场
+1382|xinxing restaurant|新兴饭店 / 新星饭店
+1383|xinzhuang park|新庄公园 / 莘庄公园
+1384|xingang park|新港公园 / 新钢公园
+1385|xinyi business hotel|新溢商务酒店 / 馨怡商务酒店
+1386|xinling palace|新灵宫 / 新陵宫
+1387|xintianyuan hotel|新田园酒店 / 鑫天源酒店
+1388|xinyue mountain resort|新跃山庄 / 欣悦山庄
+1389|xinya restaurant|新雅饭店 / 馨雅酒楼
+1390|jingshan pavilion|旌善亭 / 静善阁
+1391|qishan lake park|旗山湖公园 / 栖山湖公园
+1392|wuya sea|无崖海 / 无涯海
+1393|shiguang courtyard|时光小院 / 食光小院
+1394|changhe grand hotel|昌和大酒店 / 长合大酒店
+1395|changhe park|昌河公园 / 长河公园
+1396|changfu zen temple|昌福禅寺 / 长福禅寺
+1397|mingbo hotel|明博宾馆 / 铭博酒店
+1398|mingjing lake|明经湖 / 明镜湖
+1399|xingyu hotel|星宇宾馆 / 星雨酒店
+1400|xingyue smart hotel|星悦智慧酒店 / 星月智能酒店
+1401|xinglan hotel|星澜酒店 / 星蘭酒店
+1402|chunfeng restaurant|春丰饭店 / 春风饭店
+1403|chunxi park|春曦公园 / 春溪公园
+1404|chunxi restaurant|春熙小酒楼 / 春熙酒楼
+1405|jin'an square|晋安广场 / 金岸广场
+1406|jinyu restaurant|晋禹食府 / 金玉餐馆
+1407|jinlin temple|晋霖寺 / 锦林寺
+1408|puhui temple|普会寺 / 普惠寺
+1409|pudu temple (bus stop)|普度寺 / 普渡寺
+1410|jingxian gate|景仙门 / 景贤门
+1411|jingdezhen|景德镇 / 景德镇市
+1412|jingxin hotel|景鑫宾馆 / 景馨宾馆
+1413|zhihui park|智慧公园 / 智汇公园
+1414|quding temple|曲丁寺 / 曲定寺
+1415|quyang park|曲阳公园 / 朐阳公园
+1416|wangyue tower|望岳楼 / 望月楼
+1417|wei garden|未园 / 魏园
+1418|weilai hotel|未来宾馆 / 蔚徕酒店
+1419|li gongpu former residence|李公朴故居 / 李公朴旧居
+1420|dujuan valley viewing platform|杜鹃山谷观景台 / 杜鹃谷观景台
+1421|yanghu park|杨湖公园 / 羊祜公园
+1422|zhi garden|枝园 / 止园
+1423|fenglin mountain lodge guesthouse (flagship branch)|枫林山居民宿 / 枫林山居的民宿
+1424|bailin park|柏林公园 / 百林公园
+1425|bailin hotel|柏林酒店 / 柏霖酒店
+1426|qifeng tower|栖凤楼 / 齐风塔
+1427|ge'er di temple|格尔底寺 / 格尔迪寺
+1428|gelan hotel|格澜酒店 / 格蓝酒店
+1429|taoyuan central park|桃园中央公园 / 桃源中央公园
+1430|taohua village|桃花寨 / 桃花村
+1431|taohua stream|桃花涧 / 桃花溪
+1432|tongbao temple|桐宝寺 / 通宝寺
+1433|tongshan temple|桐山寺 / 铜山寺
+1434|qiaotou restaurant|桥头餐厅 / 桥头饭店
+1435|meilu|梅庐 / 美庐
+1436|meilin park|梅林公园 / 美林公园
+1437|meihua dog meat restaurant|梅花狗肉馆 / 美花狗肉馆
+1438|tanghu park|棠湖公园 / 汤湖公园
+1439|jiaoshan park|椒山公园 / 蛟山公园
+1440|yushu park|榆树公园 / 玉树公园
+1441|fan clan ancestral hall|樊氏宗祠 / 范氏宗祠
+1442|zhengguo temple|正果寺 / 证果寺
+1443|minle park|民乐公园 / 民乐园
+1444|minfeng dujia courtyard villa|民风独佳别院 / 民风独家别院
+1445|shuilian pavilion|水莲亭 / 水莲阁
+1446|yongfu park|永福公园 / 永阜公园
+1447|jiangnan small kitchen|江南小厨 / 江南小灶
+1448|jiangwei park|江尾公园 / 江维公园
+1449|jiangling pavilion|江岭亭 / 江陵亭
+1450|jiangzhou square|江洲广场 / 绛州广场
+1451|wangjia courtyard|汪家小院 / 王家院子
+1452|hecun park|河村公园 / 荷村公园
+1453|yanfeng park|沿风公园 / 砚峰公园
+1454|bojin hotel|泊金酒店 / 铂锦酒店
+1455|fayin temple|法印寺 / 法音寺
+1456|taihe business hotel|泰和商务酒店 / 泰禾商务酒店
+1457|lu mountain|泸山 / 鹿山
+1458|hongsheng hotel|洪昇宾馆 / 鸿晟宾馆
+1459|hongbo guesthouse|洪波民宿 / 鸿博民宿
+1460|liuyun ridge|流云岭 / 留云岭
+1461|jinan botanical garden|济南市植物园 / 济南植物园
+1462|puzhu temple|浦珠庙 / 蒲竺寺
+1463|yuquan hermitage|浴泉庵 / 玉泉庵
+1464|haixing restaurant|海兴餐厅 / 海兴饭店
+1465|haikou square|海南省海口市广场 / 海口广场
+1466|haiyuan hotel|海原宾馆 / 海苑宾馆
+1467|haifeng restaurant|海峰饭店 / 海风餐厅
+1468|haixin business hotel|海心商务宾馆 / 海新商务酒店
+1469|haiyan hotel|海燕宾馆 / 海盐宾馆
+1470|haishi square|海石广场 / 海誓广场
+1471|cape no. 1|海角1号 / 海角一号
+1472|qingxiu temple|清修寺 / 清秀寺
+1473|qinglian pavilion|清廉亭 / 清莲阁
+1474|qinglian garden|清廉园 / 清莲园
+1475|qinghe park|清河公园 / 清荷公园
+1476|qingquan hotel|清泉宾馆 / 青泉宾馆
+1477|qingyang square|清阳广场 / 青阳广场
+1478|yujia kitchen|渔家厨房 / 渝家小厨
+1479|xiangjiayuan|湘家园 / 湘家圆
+1480|xiangquan square|湘泉广场 / 项圈广场
+1481|xiyuan palace|溪源宫 / 羲元宫
+1482|xipan park|溪畔公园 / 西畔公园
+1483|manzhouli bidebao hotel|满洲里彼得堡酒店 / 满洲里彼得堡酒店C座
+1484|mohe yunqi hotel (beijixing plaza branch)|漠河云麒宾馆 / 漠河雲麒宾馆
+1485|lianjiang academy|潋江书院 / 濂江书院
+1486|lianxi park|濂溪公园 / 练溪公园
+1487|huitailang barbecue|灰太狼烧烤 / 辉太狼烧烤
+1488|lingyue temple|灵岳寺 / 灵悦寺
+1489|linglong temple|灵龙寺 / 玲珑寺
+1490|huangchao international grand hotel|煌朝国际大酒店 / 皇朝国际大酒店
+1491|panda garden|熊猫园 / 熊猫苑
+1492|munan park|牧南公园 / 睦南公园
+1493|xiniu pool|犀牛沱 / 犀牛潭
+1494|yuxian restaurant|玉仙饭店 / 鱼鲜馆
+1495|yuhai square|玉海广场 / 郁海广场
+1496|yuyang park|玉阳公园 / 雨阳公园
+1497|yulong grand hotel|玉隆大酒店 / 玉龙大酒店
+1498|xianhe park|现河公园 / 蚬河公园
+1499|zhenwei bistro|珍味小馆 / 真味小馆
+1500|qiuji restaurant|球记饭店 / 秋记饭店
+1501|ruifeng international hotel|瑞丰国际酒店 / 瑞峰国际酒店
+1502|ruixi hotel|瑞禧酒店 / 睿希酒店
+1503|jingyuan|璟园 / 静园
+1504|baiyan park|白岩公园 / 白燕公园
+1505|baiyu temple|白玉寺 / 白鱼寺
+1506|bailu island|白鹭岛 / 白鹿岛
+1507|baige bridge|百舸桥 / 百鸽桥
+1508|yingbin inn|盈宾客栈 / 迎宾客栈
+1509|yingfu restaurant|盈福楼 / 迎福饭店
+1510|zhenji temple|真寂之寺 / 真际寺
+1511|zhiyin hall|知印厅 / 知音殿
+1512|shishi rock|石室岩 / 石狮岩
+1513|shiling temple|石岭寺 / 石灵寺
+1514|shitan temple|石檀庙 / 石潭寺
+1515|wanwanxiang|碗椀香 / 碗碗香
+1516|bishan temple|碧山寺 / 笔山庙
+1517|lihe park|礼盒公园 / 黎河公园
+1518|shengui pool|神龟池 / 神龟潭
+1519|xiangyun taoist temple|祥云观 / 香雲观
+1520|xiangguang temple|祥光寺 / 香光寺
+1521|fuyuan restaurant|福园饭店 / 福源餐厅
+1522|fujia restaurant|福家餐馆 / 福家饭店
+1523|fuzhou square|福州广场 / 鄜州广场
+1524|fuyu restaurant|福裕酒家 / 福钰菜馆
+1525|xiyue grand hotel|禧悦大酒店 / 禧玥大酒店
+1526|xiyue liyan|禧悦礼宴 / 禧樾礼宴
+1527|xiushan park|秀山公园 / 绣山公园
+1528|chenghai lake|程海 / 程海湖
+1529|liming square|立名广场 / 黎明广场
+1530|ziyun taoist temple|紫云观 / 紫芸道院
+1531|zifu temple|紫府寺 / 资福寺
+1532|ziwei garden|紫微园 / 紫薇园
+1533|ziteng garden|紫藤园 / 紫藤花园
+1534|hongyuan inn|红园旅馆 / 鸿远旅店
+1535|hongyu hotel|红宇宾馆 / 鸿宇宾馆
+1536|honghai hotel|红海酒店 / 鸿海宾馆
+1537|jingkai riverside park|经开河畔公园 / 经开滨河公园
+1538|lü island|绿岛 / 驴岛
+1539|jinyun pavilion|缙云阁 / 锦云亭
+1540|luoshi ancestral hall|罗氏祠堂 / 骆氏宗祠
+1541|weng clan ancestral hall|翁氏宗祠 / 翁氏祖祠
+1542|lingyue hotel|翎悦酒店 / 领越酒店
+1543|laoyang restaurant|老杨餐厅 / 老杨饭店
+1544|laowang restaurant|老汪餐馆 / 老王饭店
+1545|laoshe former residence|老舍故居 / 老舍旧居
+1546|kfc (dongyuan branch)|(东园店) / (东源店)
+1547|kfc (baobai branch)|(保百店) / (包百店)
+1548|kfc (huixing branch)|(惠兴店) / (汇星店)
+1549|kfc (luocheng branch)|(洛城店) / (螺城店)
+1550|kfc (qingyuan branch)|(清源店) / (清苑店)
+1551|huayuhai sea view holiday apartment (wanning shimei bay branch)|花语海海景度假公寓 / 花遇海海景度假公寓
+1552|fangyuan|芳园 / 芳園
+1553|yingjun park|英俊公园 / 鹰骏公园
+1554|mingshan temple|茗山寺 / 鸣山寺
+1555|rongcheng great swan national nature reserve|荣成大天鹅国家级自然保护区 / 荣成大天鹅国家自然保护区
+1556|yingjia hotel|莹佳宾馆 / 赢嘉宾馆
+1557|feiying pagoda|蜚英塔 / 飞英塔
+1558|xishuangbanna national nature reserve|西双版纳国家级自然保护区 / 西双版纳国家自然保护区
+1559|xiyuan garden|西园 / 西园游园
+1560|xizhang park|西张游园 / 西漳公园
+1561|xichang xingping hotel ##|西昌兴平宾馆 / 西昌星萍宾馆
+1562|xihe catholic church|西河天主教堂 / 西河河天主堂
+1563|xizhu temple ##|西竹寺 / 西竺寺
+1564|guanhai garden hotel|观海园酒店 / 观海苑酒店
+1565|guanhu terrace|观湖台 / 观狐台
+1566|shiyu hotel|诗语酒店 / 食御酒店
+1567|jin garden|谨园 / 近园
+1568|xiangshan garden|象山园 / 香山园
+1569|zhao family ancestral hall|赵氏宗祠 / 赵氏祖祠
+1570|yingchun restaurant|迎春酒楼 / 迎春饭店
+1571|yuncheng jiye esports hotel|运城极夜电竞酒店 / 运城極夜电竞酒店
+1572|jintian temple|近天寺 / 金田寺
+1573|tongyuan temple|通元庙 / 通园寺
+1574|suiyuan restaurant|遂园食府 / 随园餐厅
+1575|guoshi ancestral hall|郭氏宗祠 / 郭氏祖祠
+1576|jinfengyuan restaurant|金丰园饭店 / 锦峰源食府
+1577|jinxing apartment|金兴公寓 / 金星公寓
+1578|jinzhou park|金州公园 / 金洲公园
+1579|jinzhou hotel|金州宾馆 / 金洲酒店
+1580|jinde hotel|金得酒店 / 金德酒店
+1581|jinzhuyuan restaurant|金竹园酒家 / 锦竹园餐厅
+1582|jindu grand hotel|金都大酒店 / 锦都大酒店
+1583|jinlin park|金麟公园 / 锦林公园
+1584|jinxiang garden|锦祥游园 / 锦香园
+1585|jinhao restaurant|锦豪饭庄 / 锦颢饭店
+1586|yinzhu square|阴主广场 / 隐珠广场
+1587|aqing restaurant|阿卿饭店 / 阿清饭店
+1588|arxan yijia hotel|阿尔山一家宾馆 / 阿尔山市怡家宾馆
+1589|arxan yixin hotel|阿尔山一新宾馆 / 阿尔山颐馨宾馆
+1590|arxan yida hotel|阿尔山亿达宾馆 / 阿尔山伊达宾馆
+1591|arxan tianyuan hotel|阿尔山天源酒店 / 阿尔山天缘宾馆
+1592|ahong private kitchen|阿红私房菜 / 阿鸿私房菜
+1593|longxin grand hotel|陇鑫大酒店 / 龙信大酒店
+1594|longhe square|隆合广场 / 龙河广场
+1595|longshou temple|隆寿寺 / 龙首庙
+1596|junyi select hotel|隽怡精选酒店 / 骏怡精选酒店
+1597|sculpture square|雕刻广场 / 雕塑广场
+1598|yutan temple|雨坛寺 / 雨潭寺
+1599|qingshan garden|青山园 / 青山苑
+1600|qingyang park|青杨公园 / 青阳公园
+1601|qinglong mountain temple|青龙山寺 / 青龙山寺庙
+1602|shunhe restaurant|顺和酒楼 / 顺禾饭店
+1603|xiangzhang garden|香樟园 / 香樟花园
+1604|gaoshan ancient temple|高山古刹 / 高山古寺
+1605|mogongfang esports hotel|魔工坊电竞宾馆 / 魔工坊电竞酒店
+1606|luyuan park|鲁园 / 鹿苑公园
+1607|luzhen square|鲁镇广场 / 麓镇广场
+1608|huangguoshu jiayuan hotel|黄果树佳园酒店 / 黄果树佳源酒店
+1609|dingshihui|鼎食惠 / 鼎食汇
+1610|longyan park|龙岩公园 / 龙眼公园
+1611|longyan museum|龙岩博物馆 / 龙岩市博物馆
+1612|longjiang temple|龙江公庙 / 龙江寺
+1613|longpan palace|龙盘宫 / 龙蟠宫
+1614|longzhen palace|龙真宫 / 龙镇宫

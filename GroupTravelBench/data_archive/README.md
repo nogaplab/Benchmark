@@ -4,10 +4,10 @@ The two data directories needed for evaluation are large (hundreds of MB combine
 
 | Restored directory | Contents                                                     | Unpacked size | Consumed by |
 | ------------------ | ------------------------------------------------------------ | ------------- | ----------- |
-| `sandbox_cache/`   | Real tool-call caches (`*_cache.json`, ~470K entries, 10 tools) | ~880 MB       | Inference   |
+| `sandbox_cache/`   | Real tool-call caches (`*_cache.json`, 9 tools) | ~715 MB       | Inference   |
 | `poi2category/`    | POI metadata `all_poi_by_city.json` (392 cities)             | ~360 MB       | Evaluation  |
 
-Shards total about 260 MB and unpack to about 1.2 GB. Please reserve enough disk space.
+Shards total about 200 MB and unpack to about 1.1 GB. Please reserve enough disk space.
 
 ## Layout
 

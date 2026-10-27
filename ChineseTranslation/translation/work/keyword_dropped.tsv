@@ -1,0 +1,9 @@
+group	value_in_data	occurrences	reason
+meta_custom	类别：typecode:220000	1	a type code with no category word
+meta_mini	类别：typecode:220000	1	a type code with no category word
+meta_small	评分0.3	1	a rating, not a category
+meta_small	评分3.1	1	a rating, not a category
+meta_small	评分4.7(37条评论)	1	a rating, not a category
+search_category	typecode:140000	1	a type code with no category word
+search_category	typecode:220000	1	a type code with no category word
+search_category	typecode:220100	1	a type code with no category word

@@ -1,0 +1,1501 @@
+id	kind	chinese	place_type	example
+M114334	main	个山园	attractions	个山园
+M114335	main	个旧小香烧烤	unknown	个旧小香烧烤
+M114336	main	丫丫厨娘	food	丫丫厨娘(工人文化宫店)
+M114337	main	丫丫厨娘·柠檬鸭	food	丫丫厨娘·柠檬鸭(航洋国际广场店)
+M114338	main	丫丫对夹手擀面	unknown	丫丫对夹手擀面(锦绣店)
+M114339	main	丫丫搓面馆	food	丫丫搓面馆(宏达小区店)
+M114340	main	丫丫椰树下椰子鸡	unknown	丫丫椰树下椰子鸡(大魔方店)
+M114341	main	丫丫特色凉皮店	food	丫丫特色凉皮店
+M114342	main	丫丫特色烧烤老汤拉面板面	unknown	丫丫特色烧烤老汤拉面板面(葫芦垡店)
+M114343	main	丫丫麻辣烫	food	丫丫麻辣烫(忠义巷店)
+M114344	main	丫头家	food	丫头家
+M114345	main	丫头江西烧烤	food	丫头江西烧烤
+M114346	main	丫头烤肉	food	丫头烤肉
+M114347	main	丫头烧烤	unknown	丫头烧烤
+M114348	main	丫头记	food	丫头记(青塘路店)
+M114349	main	丫头饭店	food	丫头饭店(龙安花鸟城店)
+M114350	main	丫好住青年公寓	unknown	丫好住青年公寓(中海寰宇天下店)
+M114351	main	丫山独龙峡景区	attractions	丫山独龙峡景区
+M114352	main	丫山花海石林风景区	attractions	丫山花海石林风景区
+M114353	main	丫潮鸭	unknown	丫潮鸭
+M114354	main	丫热丫椒麻鸡店	food	丫热丫椒麻鸡店
+M114355	main	丫脚卤鹅卤肉饭	food	丫脚卤鹅卤肉饭
+M114356	main	丫蛋东北海鲜烧烤	food	丫蛋东北海鲜烧烤
+M114357	main	丫髻山旅游风景区	attractions	丫髻山旅游风景区
+M114358	main	丫髻山景区	attractions	丫髻山景区
+M114359	main	丫髻山森林公园	attractions	丫髻山森林公园
+M114360	main	中一烧烤	unknown	中一烧烤(日月星城店)
+M114361	main	中万充电站	unknown	中万充电站(迪士尼万信酒店超充站)
+M114362	main	中下滩龙王庙	attractions	中下滩龙王庙
+M114363	main	中东人家明叶饭馆	food	中东人家明叶饭馆
+M114364	main	中东路事件忠烈碑遗址	attractions	中东路事件忠烈碑遗址
+M114365	main	中东酒店	hotels	中东酒店(平坝中山中路店)
+M114366	main	中东铁路中央电话局旧址	attractions	中东铁路中央电话局旧址
+M114367	main	中东铁路公园	attractions	中东铁路公园(江北段)
+M114368	main	中东铁路历史文化广场	attractions	中东铁路历史文化广场
+M114369	main	中东铁路局旅馆旧址	attractions	中东铁路局旅馆旧址
+M114370	main	中东铁路建筑群	attractions	中东铁路建筑群
+M114371	main	中东铁路扎兰屯站旧址	attractions	中东铁路扎兰屯站旧址
+M114372	main	中东铁路桥	attractions	中东铁路桥
+M114373	main	中东铁路桥头堡	attractions	中东铁路桥头堡
+M114374	main	中东铁路水上公园	attractions	中东铁路水上公园
+M114375	main	中东铁路百年段长办公室旧址	attractions	中东铁路百年段长办公室旧址
+M114376	main	中东铁路管理局局长官邸旧址	attractions	中东铁路管理局局长官邸旧址
+M114377	main	中东铁路遗址博物馆	attractions	中东铁路遗址博物馆
+M114378	main	中丝园	attractions	中丝园
+M114379	main	中义石油加油站		中义石油加油站
+M114380	main	中乐六星酒店	hotels	中乐六星酒店
+M114381	main	中二披萨	food	中二披萨(榕荫路店)
+M114382	main	中云台生态观光园	attractions	中云台生态观光园
+M114383	main	中云市民广场	attractions	中云市民广场
+M114384	main	中云文化广场	attractions	中云文化广场
+M114385	main	中云特色肉饼早餐店	food	中云特色肉饼早餐店
+M114386	main	中亘西流湖游乐园	attractions	中亘西流湖游乐园
+M114387	main	中亚五马酒店	hotels	中亚五马酒店(温州五马步行街店)
+M114388	main	中亚公园	attractions	中亚公园
+M114389	main	中亚楠木林风景区	attractions	中亚楠木林风景区(暂停开放)
+M114390	main	中亚至宝药业文创园	attractions	中亚至宝药业文创园
+M114391	main	中亚风情街东牌坊	attractions	中亚风情街东牌坊
+M114392	main	中交凤凰岛	unknown	中交凤凰岛(东北门)
+M114393	main	中京体育公园	attractions	中京体育公园
+M114394	main	中京小镇	attractions	中京小镇
+M114395	main	中京广场	attractions	中京广场
+M114396	main	中京面馆	unknown	中京面馆(新城佳园C区店)
+M114397	main	中以农科小镇	attractions	中以农科小镇
+M114398	main	中传国际酒店	hotels	中传国际酒店(中国传媒大学店)
+M114399	main	中俄138号界碑	attractions	中俄138号界碑
+M114400	main	中俄第一桥	attractions	中俄第一桥
+M114401	main	中俄老码头风情街景区	unknown	中俄老码头风情街景区
+M114402	main	中俄蒙国际冰雪乐园	attractions	中俄蒙国际冰雪乐园
+M114403	main	中俄蒙婚俗馆	attractions	中俄蒙婚俗馆
+M114404	main	中俄边境湿地景区	attractions	中俄边境湿地景区
+M114405	main	中俄边境陆游区	attractions	中俄边境陆游区
+M114406	main	中信五牛城酒店公寓	unknown	中信五牛城酒店公寓(浦东大道)
+M114407	main	中信井冈山会议中心酒店	hotels	中信井冈山会议中心酒店
+M114408	main	中信城开金沙湾	attractions	中信城开金沙湾
+M114409	main	中信宁波国际大酒店	hotels	中信宁波国际大酒店
+M114410	main	中信普陀大酒店	hotels	中信普陀大酒店
+M114411	main	中信泰富朱家角锦江酒店	hotels	中信泰富朱家角锦江酒店
+M114412	main	中健威海酒店	hotels	中健威海酒店(威海站韩乐坊店)
+M114413	main	中元大酒店	hotels	中元大酒店
+M114414	main	中元宾馆	unknown	中元宾馆
+M114415	main	中免集团揭阳潮汕机场免税店	unknown	中免集团揭阳潮汕机场免税店(潮汕国际机场22号登机口店)
+M114416	main	中免集团昆明机场免税品有限公司	unknown	中免集团昆明机场免税品有限公司
+M114417	main	中共一大纪念馆一大广场	attractions	中共一大纪念馆一大广场
+M114418	main	中共三大会址纪念馆	attractions	中共三大会址纪念馆
+M114419	main	中共上海地下组织斗争史陈列馆	attractions	中共上海地下组织斗争史陈列馆
+M114420	main	中共中央东南分局旧址	attractions	中共中央东南分局旧址
+M114421	main	中共中央书记处旧址	attractions	中共中央书记处旧址
+M114422	main	中共中央党校-北院南门地面停车场		中共中央党校-北院南门地面停车场
+M114423	main	中共中央党校出版社停车场	unknown	中共中央党校出版社停车场
+M114424	main	中共中央党校旧址	attractions	中共中央党校旧址
+M114425	main	中共中央办公厅旧址	attractions	中共中央办公厅旧址
+M114426	main	中共中央北方局旧址纪念馆	attractions	中共中央北方局旧址纪念馆
+M114427	main	中共中央政治局旧址	attractions	中共中央政治局旧址
+M114428	main	中共中央机关旧址	attractions	中共中央机关旧址
+M114429	main	中共中央秘书处机关旧址纪念馆	attractions	中共中央秘书处机关旧址纪念馆
+M114430	main	中共中央组织部旧址	attractions	中共中央组织部旧址
+M114431	main	中共中央行政办公室旧址	attractions	中共中央行政办公室旧址
+M114432	main	中共中央西北局	attractions	中共中央西北局
+M114433	main	中共中央西北局旧址	attractions	中共中央西北局旧址
+M114434	main	中共中央西北局洮州会议纪念馆	attractions	中共中央西北局洮州会议纪念馆
+M114435	main	中共丰县县委旧址	attractions	中共丰县县委旧址
+M114436	main	中共义乌县委旧址	attractions	中共义乌县委旧址
+M114437	main	中共乌审旗委办公旧址	attractions	中共乌审旗委办公旧址
+M114438	main	中共二大会址纪念馆	unknown	中共二大会址纪念馆
+M114439	main	中共云南地下党建党旧址	attractions	中共云南地下党建党旧址
+M114440	main	中共五大会址纪念馆	attractions	中共五大会址纪念馆
+M114441	main	中共井冈山市委红色教育基地-财苑酒店		中共井冈山市委红色教育基地-财苑酒店
+M114442	main	中共代表团梅园新村纪念馆	attractions	中共代表团梅园新村纪念馆
+M114443	main	中共代表团梅园新村纪念馆-51号民国住宅		中共代表团梅园新村纪念馆-51号民国住宅(南门)
+M114444	main	中共代表团梅园新村纪念馆18号楼	unknown	中共代表团梅园新村纪念馆18号楼
+M114445	main	中共代表团梅园新村纪念馆地上停车场	unknown	中共代表团梅园新村纪念馆地上停车场
+M114446	main	中共仪征党组织诞生地旧址	attractions	中共仪征党组织诞生地旧址
+M114447	main	中共保山市纪委高黎贡山旅游度假区工作委员会	unknown	中共保山市纪委高黎贡山旅游度假区工作委员会
+M114448	main	中共六届六中全会旧址	attractions	中共六届六中全会旧址
+M114449	main	中共包头市委旧址	attractions	中共包头市委旧址
+M114450	main	中共北京路商业步行街支部委员会	unknown	中共北京路商业步行街支部委员会
+M114451	main	中共华亭县第一党支部旧址	attractions	中共华亭县第一党支部旧址
+M114452	main	中共南三花工委旧址	attractions	中共南三花工委旧址
+M114453	main	中共南海县委旧址	attractions	中共南海县委旧址
+M114454	main	中共合浦中心县委旧址	attractions	中共合浦中心县委旧址
+M114455	main	中共合肥北乡支部纪念馆	unknown	中共合肥北乡支部纪念馆
+M114456	main	中共四大纪念馆	attractions	中共四大纪念馆
+M114457	main	中共奉贤县委旧址展示馆	attractions	中共奉贤县委旧址展示馆
+M114458	main	中共婺源县思口镇委员会	unknown	中共婺源县思口镇委员会
+M114459	main	中共安庆建党会议旧址	attractions	中共安庆建党会议旧址
+M114460	main	中共定海县工委旧址	attractions	中共定海县工委旧址
+M114461	main	中共宝安县第一次党员代表大会旧址	attractions	中共宝安县第一次党员代表大会旧址
+M114462	main	中共山东省工委旧址	attractions	中共山东省工委旧址
+M114463	main	中共山东省工委旧址陈列馆	attractions	中共山东省工委旧址陈列馆
+M114464	main	中共崇明县委机关旧址	attractions	中共崇明县委机关旧址
+M114465	main	中共川南特委陈列馆	attractions	中共川南特委陈列馆
+M114466	main	中共平阴县委旧址	attractions	中共平阴县委旧址
+M114467	main	中共扎西寺管理委员会支部委员会	attractions	中共扎西寺管理委员会支部委员会
+M114468	main	中共新丰县抗日游击大队旧址	attractions	中共新丰县抗日游击大队旧址
+M114469	main	中共杭州市西湖区委员会	unknown	中共杭州市西湖区委员会
+M114470	main	中共江北特委纪念碑	attractions	中共江北特委纪念碑
+M114471	main	中共沂源县委旧址	attractions	中共沂源县委旧址
+M114472	main	中共沿江中心县委纪念馆	attractions	中共沿江中心县委纪念馆
+M114473	main	中共洛阳组诞生地纪念馆	attractions	中共洛阳组诞生地纪念馆
+M114474	main	中共浙东区党委成立旧址	attractions	中共浙东区党委成立旧址
+M114475	main	中共浙南一大会址	attractions	中共浙南一大会址
+M114476	main	中共浙南第一次代表大会纪念馆	attractions	中共浙南第一次代表大会纪念馆
+M114477	main	中共浙江省一大纪念园	attractions	中共浙江省一大纪念园
+M114478	main	中共浮梁县委旧址	attractions	中共浮梁县委旧址
+M114479	main	中共淄博特委常委会议室旧址	attractions	中共淄博特委常委会议室旧址
+M114480	main	中共湖南米粉街支部委员会	unknown	中共湖南米粉街支部委员会
+M114481	main	中共湘区委员会旧址	attractions	中共湘区委员会旧址
+M114482	main	中共湘赣边界第二次代表大会会址	attractions	中共湘赣边界第二次代表大会会址
+M114483	main	中共潜山市第一党小组旧址	attractions	中共潜山市第一党小组旧址
+M114484	main	中共琼崖一大旧址管理处	attractions	中共琼崖一大旧址管理处
+M114485	main	中共琼崖第一次代表大会旧址	attractions	中共琼崖第一次代表大会旧址
+M114486	main	中共福建临时省委旧址	attractions	中共福建临时省委旧址(暂停开放)
+M114487	main	中共福建省委旧址	attractions	中共福建省委旧址
+M114488	main	中共福建省委旧址暨周恩来旧居	attractions	中共福建省委旧址暨周恩来旧居
+M114489	main	中共红军教导师旧址	unknown	中共红军教导师旧址
+M114490	main	中共红军第四军黄洋界哨口营房旧址	attractions	中共红军第四军黄洋界哨口营房旧址
+M114491	main	中共绍兴独立支部纪念馆	attractions	中共绍兴独立支部纪念馆
+M114492	main	中共苏区第一次反围剿纪念馆	attractions	中共苏区第一次反围剿纪念馆
+M114493	main	中共苏州独立支部旧址	attractions	中共苏州独立支部旧址
+M114494	main	中共苏皖区一大会址	attractions	中共苏皖区一大会址
+M114495	main	中共贵州省工委旧址	attractions	中共贵州省工委旧址
+M114496	main	中共赣东北特委旧址	attractions	中共赣东北特委旧址
+M114497	main	中共重庆市委重庆市人民政府信访办公室	unknown	中共重庆市委重庆市人民政府信访办公室
+M114498	main	中共长桓临益四边县委驻地旧址	attractions	中共长桓临益四边县委驻地旧址
+M114499	main	中共青岛党史纪念馆	attractions	中共青岛党史纪念馆
+M114500	main	中共鸭兰村支部旧址	attractions	中共鸭兰村支部旧址
+M114501	main	中关村公园	attractions	中关村公园
+M114502	main	中兴公园	attractions	中兴公园
+M114503	main	中兴公寓	unknown	中兴公寓
+M114504	main	中兴和泰酒店	hotels	中兴和泰酒店
+M114505	main	中兴园猪肠涨糯米	food	中兴园猪肠涨糯米(东二店)
+M114506	main	中兴天香牛肉面	food	中兴天香牛肉面
+M114507	main	中兴寺	attractions	中兴寺
+M114508	main	中兴小游园	attractions	中兴小游园
+M114509	main	中兴广场	attractions	中兴广场
+M114510	main	中兴文化广场	attractions	中兴文化广场
+M114511	main	中兴旅馆		中兴旅馆(驿亭镇五夫社区卫生服务站西北)
+M114512	main	中兴楼	food	中兴楼(汴京路店)
+M114513	main	中兴王肥肠	food	中兴王肥肠(中兴店)
+M114514	main	中兴老桥土豆花	food	中兴老桥土豆花
+M114515	main	中兴镇歆喜小院麻辣烫	food	中兴镇歆喜小院麻辣烫
+M114516	main	中兴饭店	food	中兴饭店
+M114517	main	中凯国际酒店	hotels	中凯国际酒店
+M114518	main	中凯酒店	hotels	中凯酒店(吉林中东购物广场玄天岭公园店)
+M114519	main	中出行郑州	unknown	中出行郑州
+M114520	main	中化石油加油站		中化石油加油站
+M114521	main	中化石油悦翔加油站		中化石油悦翔加油站
+M114522	main	中化石油晋江社店加油站		中化石油晋江社店加油站
+M114523	main	中化石油石鼓加油站		中化石油石鼓加油站
+M114524	main	中化石油边岩加油站		中化石油边岩加油站
+M114525	main	中化道达尔东坝河加油站		中化道达尔东坝河加油站
+M114526	main	中化道达尔樟木桥加油站		中化道达尔樟木桥加油站
+M114527	main	中化道达尔江阴市峭岐加油站		中化道达尔江阴市峭岐加油站
+M114528	main	中化道达尔红菱加油站		中化道达尔红菱加油站
+M114529	main	中化道达尔西溪加油站		中化道达尔西溪加油站
+M114530	main	中北·西湖酒店	unknown	中北·西湖酒店(杭州西湖湖滨银泰in77店)
+M114531	main	中北大学铁路主题公园	attractions	中北大学铁路主题公园
+M114532	main	中北大学龙山公园	attractions	中北大学龙山公园
+M114533	main	中北宾馆	hotels	中北宾馆(大同古城店)
+M114534	main	中医文化广场	attractions	中医文化广场
+M114535	main	中医文旅城	attractions	中医文旅城
+M114536	main	中医药科技创意博物馆	attractions	中医药科技创意博物馆
+M114537	main	中医院夜市	food	中医院夜市
+M114538	main	中华世纪坛	attractions	中华世纪坛
+M114539	main	中华书山二酉山风景名胜区	attractions	中华书山二酉山风景名胜区
+M114540	main	中华傅山园	attractions	中华傅山园
+M114541	main	中华全国总工会厦门安养中心	hotels	中华全国总工会厦门安养中心(环岛路店)
+M114542	main	中华兰州马孜禄牛肉拉面	food	中华兰州马孜禄牛肉拉面(伏羲路步行街店)
+M114543	main	中华北村电竞房民宿	unknown	中华北村电竞房民宿(火车站店)
+M114544	main	中华医学文化园	attractions	中华医学文化园
+M114545	main	中华名吃凤岐把子肉	food	中华名吃凤岐把子肉(站南路店)
+M114546	main	中华名特优植物园	attractions	中华名特优植物园(暂停开放)
+M114547	main	中华商务宾馆	hotels	中华商务宾馆
+M114548	main	中华园大饭店	hotels	中华园大饭店
+M114549	main	中华圣公会天恩堂	attractions	中华圣公会天恩堂
+M114550	main	中华城北区	unknown	中华城北区
+M114551	main	中华大熊猫苑蝶泉园	attractions	中华大熊猫苑蝶泉园
+M114552	main	中华大爱精神长墙	attractions	中华大爱精神长墙
+M114553	main	中华大酒店	hotels	中华大酒店
+M114554	main	中华妈祖白屋忠顺候王庙天后宫	attractions	中华妈祖白屋忠顺候王庙天后宫
+M114555	main	中华始祖堂	attractions	中华始祖堂
+M114556	main	中华姓氏文化园	attractions	中华姓氏文化园
+M114557	main	中华孔雀苑	attractions	中华孔雀苑
+M114558	main	中华孝德园	attractions	中华孝德园
+M114559	main	中华孝道园	attractions	中华孝道园
+M114560	main	中华宾馆	unknown	中华宾馆(郑州青年路店)
+M114561	main	中华山	attractions	中华山
+M114562	main	中华巨马	attractions	中华巨马
+M114563	main	中华巴洛克·尔滨故事	unknown	中华巴洛克·尔滨故事
+M114564	main	中华巴洛克历史文化保护街区招商运营中心	unknown	中华巴洛克历史文化保护街区招商运营中心
+M114565	main	中华巴洛克地面停车场	unknown	中华巴洛克地面停车场
+M114566	main	中华巴洛克民宿	unknown	中华巴洛克民宿(中华巴洛克老道外文化区三店)
+M114567	main	中华巴洛克街区	unknown	中华巴洛克街区(地铁站)
+M114568	main	中华广场	attractions	中华广场
+M114570	main	中华彩灯大世界P2立体停车场	unknown	中华彩灯大世界P2立体停车场
+M114571	main	中华彩灯大世界北广场	attractions	中华彩灯大世界北广场
+M114572	main	中华彩灯大世界指挥中心	unknown	中华彩灯大世界指挥中心
+M114573	main	中华彩灯大世界文化产业园1期	attractions	中华彩灯大世界文化产业园1期
+M114574	main	中华彩灯宾馆	hotels	中华彩灯宾馆
+M114576	main	中华恐龙园-东门岗		中华恐龙园-东门岗
+M114577	main	中华恐龙园-售卖亭		中华恐龙园-售卖亭
+M114578	main	中华恐龙园-雷龙过山车		中华恐龙园-雷龙过山车
+M114579	main	中华恐龙馆	attractions	中华恐龙馆
+M114580	main	中华慈善博物馆	attractions	中华慈善博物馆
+M114581	main	中华普洱茶博物馆	attractions	中华普洱茶博物馆
+M114582	main	中华普洱茶博览苑-休息亭		中华普洱茶博览苑-休息亭
+M114583	main	中华普洱茶博览苑-售票亭		中华普洱茶博览苑-售票亭
+M114584	main	中华普洱茶博览苑-电瓶车乘览点		中华普洱茶博览苑-电瓶车乘览点
+M114585	main	中华暗夜星空保护地葛源	attractions	中华暗夜星空保护地葛源
+M114586	main	中华曙猿地质公园	attractions	中华曙猿地质公园
+M114587	main	中华月季园	attractions	中华月季园
+M114588	main	中华朱砂馆	attractions	中华朱砂馆
+M114589	main	中华枸杞养生苑	attractions	中华枸杞养生苑
+M114590	main	中华桂花文化园	attractions	中华桂花文化园
+M114591	main	中华梁氏大宗祠	attractions	中华梁氏大宗祠
+M114592	main	中华民族博物院	attractions	中华民族博物院
+M114593	main	中华民族园北园	attractions	中华民族园北园
+M114594	main	中华汉字主题文化公园	attractions	中华汉字主题文化公园(装修中)
+M114595	main	中华汉字文化体验园	attractions	中华汉字文化体验园(山西老家研学基地)
+M114596	main	中华泰山封禅大典	attractions	中华泰山封禅大典
+M114597	main	中华湖	attractions	中华湖
+M114598	main	中华猕猴园	unknown	中华猕猴园
+M114599	main	中华环境保护基金会桂林代表处	unknown	中华环境保护基金会桂林代表处
+M114600	main	中华石园	attractions	中华石园
+M114601	main	中华神天鼎	attractions	中华神天鼎
+M114602	main	中华神猴	attractions	中华神猴
+M114603	main	中华福运轮	attractions	中华福运轮
+M114604	main	中华福运轮停车场	unknown	中华福运轮停车场
+M114605	main	中华秋沙鸭公园	attractions	中华秋沙鸭公园
+M114606	main	中华秋沙鸭婺源渡头摄鸟观测站	attractions	中华秋沙鸭婺源渡头摄鸟观测站
+M114607	main	中华第一关	attractions	中华第一关
+M114608	main	中华第一同心锁	attractions	中华第一同心锁
+M114609	main	中华第一文财神殿	attractions	中华第一文财神殿
+M114610	main	中华第一枪	attractions	中华第一枪
+M114611	main	中华第一龙	attractions	中华第一龙
+M114612	main	中华素食自助餐	unknown	中华素食自助餐
+M114613	main	中华美德公园	attractions	中华美德公园
+M114614	main	中华美食城	food	中华美食城(南村店)
+M114615	main	中华美食黄焖鸡米饭	food	中华美食黄焖鸡米饭
+M114616	main	中华老字号	unknown	中华老字号(昆明老街钱王街店)
+M114618	main	中华艺术宫-安检处		中华艺术宫-安检处
+M114619	main	中华艺术宫内部地下停车场	unknown	中华艺术宫内部地下停车场
+M114620	main	中华艺术宫艺术剧场	unknown	中华艺术宫艺术剧场
+M114621	main	中华苏维埃中央人民政府旧址	attractions	中华苏维埃中央人民政府旧址
+M114622	main	中华苏维埃共和国中央政府旧址	attractions	中华苏维埃共和国中央政府旧址
+M114623	main	中华苏维埃共和国中央革命军事委员会旧址	attractions	中华苏维埃共和国中央革命军事委员会旧址
+M114624	main	中华苏维埃纪念园	attractions	中华苏维埃纪念园
+M114625	main	中华苏维埃龙山县革命委员会旧址	attractions	中华苏维埃龙山县革命委员会旧址
+M114626	main	中华茉莉园	attractions	中华茉莉园
+M114627	main	中华茉莉谷	attractions	中华茉莉谷
+M114628	main	中华茶博园	attractions	中华茶博园
+M114629	main	中华茶楼	food	中华茶楼(罗州店)
+M114630	main	中华荷园	attractions	中华荷园
+M114631	main	中华蒙山派	attractions	中华蒙山派
+M114632	main	中华裕固文化风情苑	attractions	中华裕固文化风情苑
+M114633	main	中华裕固风情走廊景区	attractions	中华裕固风情走廊景区
+M114634	main	中华裕固风情走廊景区游客中心	attractions	中华裕固风情走廊景区游客中心
+M114635	main	中华詹氏大宗祠	attractions	中华詹氏大宗祠
+M114636	main	中华财神庙	attractions	中华财神庙
+M114637	main	中华贤母园	attractions	中华贤母园
+M114638	main	中华赏石园	attractions	中华赏石园
+M114639	main	中华路·三山街	unknown	中华路·三山街(公交站)
+M114640	main	中华邱氏文化园	attractions	中华邱氏文化园
+M114641	main	中华门	attractions	中华门
+M114642	main	中华门渔具店	attractions	中华门渔具店(将乐县七星步行街店)
+M114643	main	中华门瓮城	attractions	中华门瓮城
+M114644	main	中华陶艺村	attractions	中华陶艺村
+M114645	main	中华面馆	unknown	中华面馆
+M114646	main	中华风景旅游区	attractions	中华风景旅游区
+M114647	main	中华鲟梦园	unknown	中华鲟梦园
+M114648	main	中华黄酒博物馆	attractions	中华黄酒博物馆
+M114649	main	中华齐梁文化旅游区	attractions	中华齐梁文化旅游区
+M114650	main	中华龙乐园	attractions	中华龙乐园
+M114651	main	中华龙林	attractions	中华龙林
+M114652	main	中南公园	attractions	中南公园
+M114653	main	中南创客真爱公寓	unknown	中南创客真爱公寓(工业大学店)
+M114654	main	中南剧场	unknown	中南剧场
+M114655	main	中南商务宾馆	unknown	中南商务宾馆
+M114656	main	中南夜市	food	中南夜市(方圆荟长江广场店)
+M114657	main	中南大地音乐广场	attractions	中南大地音乐广场
+M114658	main	中南大学校友之家	unknown	中南大学校友之家
+M114659	main	中南寺	attractions	中南寺
+M114660	main	中南山明观寺	attractions	中南山明观寺
+M114661	main	中南度假·东非草原酒店	hotels	中南度假·东非草原酒店
+M114662	main	中南度假酒店	hotels	中南度假酒店
+M114663	main	中南旅社	hotels	中南旅社
+M114664	main	中南欢乐世界	attractions	中南欢乐世界
+M114665	main	中南欧洲牧场	attractions	中南欧洲牧场
+M114666	main	中南欧洲牧场观光火车	attractions	中南欧洲牧场观光火车
+M114667	main	中南石油冲口加油站		中南石油冲口加油站
+M114668	main	中南融创玖华台公寓	unknown	中南融创玖华台公寓(成都东郊记忆公园店)
+M114669	main	中南金砖dreamer电竞酒店	unknown	中南金砖dreamer电竞酒店
+M114670	main	中南门	attractions	中南门
+M114671	main	中南门历史文化旅游区	unknown	中南门历史文化旅游区
+M114672	main	中南门历史文化旅游区东北侧停车场	unknown	中南门历史文化旅游区东北侧停车场
+M114673	main	中南门历史文化旅游区地下停车场	unknown	中南门历史文化旅游区地下停车场
+M114674	main	中南门历史文化旅游区游客服务中心	unknown	中南门历史文化旅游区游客服务中心
+M114675	main	中南门古城停车场	unknown	中南门古城停车场
+M114676	main	中南门客栈	hotels	中南门客栈(铜仁古城店)
+M114677	main	中南门街牌坊	attractions	中南门街牌坊
+M114678	main	中博第一家麻辣烫	food	中博第一家麻辣烫(凯里店)
+M114679	main	中博雅致酒店	hotels	中博雅致酒店(潮州潮安店)
+M114680	main	中卫S帐篷酒店	hotels	中卫S帐篷酒店
+M114681	main	中卫·漠上繁星丨starry sky沙漠观星民宿	hotels	中卫·漠上繁星丨starry sky沙漠观星民宿
+M114682	main	中卫东先生民宿	hotels	中卫东先生民宿
+M114683	main	中卫东台全景图	attractions	中卫东台全景图
+M114684	main	中卫东来商务酒店	hotels	中卫东来商务酒店
+M114685	main	中卫东来顺招待所	hotels	中卫东来顺招待所
+M114686	main	中卫东辉商务宾馆	hotels	中卫东辉商务宾馆
+M114687	main	中卫东骏龙宾馆		中卫东骏龙宾馆
+M114688	main	中卫两颗枣树民宿	hotels	中卫两颗枣树民宿(黄河沙坡头景区店)
+M114689	main	中卫丰茂源酒店	hotels	中卫丰茂源酒店
+M114690	main	中卫乐家宾馆	hotels	中卫乐家宾馆(建材城店)
+M114691	main	中卫乐美途帐篷露营地	hotels	中卫乐美途帐篷露营地
+M114692	main	中卫九漏鱼电竞公寓	unknown	中卫九漏鱼电竞公寓
+M114693	main	中卫云上歌欢乐王国	attractions	中卫云上歌欢乐王国
+M114694	main	中卫云数据中心职工餐厅	food	中卫云数据中心职工餐厅
+M114695	main	中卫云熙酒店	hotels	中卫云熙酒店
+M114696	main	中卫伊丁·铂曼智慧酒店	hotels	中卫伊丁·铂曼智慧酒店(沙坡头区店)
+M114697	main	中卫优悦智享酒店	hotels	中卫优悦智享酒店(沙坡头区店)
+M114698	main	中卫六十八号民宿	hotels	中卫六十八号民宿(沙坡头景区店)
+M114699	main	中卫兴仁镇春晖商务宾馆	hotels	中卫兴仁镇春晖商务宾馆
+M114700	main	中卫兴拓酒店	hotels	中卫兴拓酒店
+M114701	main	中卫凯天农庄	hotels	中卫凯天农庄(沙坡头景区店)
+M114702	main	中卫凯汇泊尔酒店	hotels	中卫凯汇泊尔酒店
+M114703	main	中卫凯莱登酒店	hotels	中卫凯莱登酒店
+M114704	main	中卫凯越商务酒店	hotels	中卫凯越商务酒店(鼓楼店)
+M114705	main	中卫北岛湾民宿	hotels	中卫北岛湾民宿(黄河宿集店)
+M114706	main	中卫北岸民宿	hotels	中卫北岸民宿(沙坡头景区店)
+M114707	main	中卫华之泰商务宾馆	hotels	中卫华之泰商务宾馆
+M114708	main	中卫华晨酒店	hotels	中卫华晨酒店
+M114709	main	中卫南岸2号民宿	hotels	中卫南岸2号民宿
+M114710	main	中卫南岸民宿	hotels	中卫南岸民宿
+M114711	main	中卫南站	unknown	中卫南站
+M114712	main	中卫占全宾馆	hotels	中卫占全宾馆
+M114713	main	中卫原宿黄河太空舱民宿	hotels	中卫原宿黄河太空舱民宿
+M114714	main	中卫可可花园·Vacilando设计师度假湖景民宿	hotels	中卫可可花园·Vacilando设计师度假湖景民宿(沙坡头区店)
+M114715	main	中卫吉虎农庄	hotels	中卫吉虎农庄(暂停营业)
+M114716	main	中卫哲维斯·假日酒店	hotels	中卫哲维斯·假日酒店(鼓楼店)
+M114717	main	中卫商厦宾馆	hotels	中卫商厦宾馆
+M114718	main	中卫嘉缘宾馆	hotels	中卫嘉缘宾馆
+M114719	main	中卫嘎查部落火锅店	food	中卫嘎查部落火锅店
+M114720	main	中卫嘻游觅竞公寓	hotels	中卫嘻游觅竞公寓
+M114721	main	中卫塞达商务宾馆	hotels	中卫塞达商务宾馆(中卫站沙坡头区店)
+M114722	main	中卫壹号院酒店	hotels	中卫壹号院酒店(沙坡头区店)
+M114723	main	中卫夜宿·观星沙漠酒店	hotels	中卫夜宿·观星沙漠酒店
+M114724	main	中卫大漠别院	hotels	中卫大漠别院
+M114725	main	中卫大酒店	hotels	中卫大酒店
+M114726	main	中卫天华宾馆	hotels	中卫天华宾馆
+M114727	main	中卫天悦宾馆		中卫天悦宾馆
+M114728	main	中卫天然居农家	hotels	中卫天然居农家(沙坡头景区店)
+M114729	main	中卫太空舱酒店	hotels	中卫太空舱酒店
+M114730	main	中卫奇石博物馆	attractions	中卫奇石博物馆
+M114731	main	中卫好客之家酒店	hotels	中卫好客之家酒店
+M114732	main	中卫如家大院	hotels	中卫如家大院(沙坡头店)
+M114733	main	中卫如此安好公寓	hotels	中卫如此安好公寓
+M114734	main	中卫如院小筑度假民宿	hotels	中卫如院小筑度假民宿(沙坡头店)
+M114735	main	中卫宇丰领航酒店	hotels	中卫宇丰领航酒店
+M114736	main	中卫宏佳商务宾馆	hotels	中卫宏佳商务宾馆
+M114737	main	中卫宏泰宾馆	hotels	中卫宏泰宾馆
+M114738	main	中卫宏鑫大酒店	hotels	中卫宏鑫大酒店(中卫站店)
+M114739	main	中卫寓约电竞酒店	hotels	中卫寓约电竞酒店(五里南街店)
+M114740	main	中卫寓约酒店		中卫寓约酒店(五里南街店)
+M114741	main	中卫寺口风景区	attractions	中卫寺口风景区
+M114742	main	中卫寺口风景区东景区	attractions	中卫寺口风景区东景区
+M114743	main	中卫寺口风景区东景区售票处	attractions	中卫寺口风景区东景区售票处
+M114744	main	中卫寺口风景区东景区游客中心	attractions	中卫寺口风景区东景区游客中心
+M114745	main	中卫寺口风景区西景区	attractions	中卫寺口风景区西景区
+M114746	main	中卫寺口风景区西景区售票处	attractions	中卫寺口风景区西景区售票处
+M114747	main	中卫寺口风景区西景区游客中心	attractions	中卫寺口风景区西景区游客中心
+M114748	main	中卫寻野轻住酒店	hotels	中卫寻野轻住酒店
+M114749	main	中卫小吃街	food	中卫小吃街
+M114750	main	中卫尚优客公寓酒店	unknown	中卫尚优客公寓酒店
+M114751	main	中卫巴达雅沙漠露营地	hotels	中卫巴达雅沙漠露营地
+M114752	main	中卫巷往民宿	hotels	中卫巷往民宿
+M114753	main	中卫市		中卫市
+M114754	main	中卫市云舟大酒店	hotels	中卫市云舟大酒店
+M114755	main	中卫市优派莱斯酒店有限公司	hotels	中卫市优派莱斯酒店有限公司(中卫店)
+M114756	main	中卫市倾城壹品礼宴中心	food	中卫市倾城壹品礼宴中心(中博·中浩建材家具批发城店)
+M114757	main	中卫市兴仁镇洪伟商务宾馆	hotels	中卫市兴仁镇洪伟商务宾馆
+M114758	main	中卫市北斗水浒烤肉	unknown	中卫市北斗水浒烤肉(正丰·香格里店)
+M114759	main	中卫市卫华酒店	hotels	中卫市卫华酒店
+M114760	main	中卫市城南音乐餐厅	food	中卫市城南音乐餐厅(黄河花园店)
+M114761	main	中卫市夜夜宴音乐餐吧	food	中卫市夜夜宴音乐餐吧(紫云新都创业城小吃街店)
+M114762	main	中卫市天主堂	attractions	中卫市天主堂
+M114763	main	中卫市宿止也沙漠酒店	hotels	中卫市宿止也沙漠酒店
+M114764	main	中卫市尤素吴忠羊杂碎餐厅	food	中卫市尤素吴忠羊杂碎餐厅
+M114765	main	中卫市星季民宿	hotels	中卫市星季民宿
+M114766	main	中卫市星河谣春酲栖苑民宿	hotels	中卫市星河谣春酲栖苑民宿
+M114767	main	中卫市朱记水盆羊肉馆	unknown	中卫市朱记水盆羊肉馆
+M114768	main	中卫市水漠印象火锅店	food	中卫市水漠印象火锅店
+M114769	main	中卫市沙中沙艺术酒店	hotels	中卫市沙中沙艺术酒店(沙坡头区向阳步行街店)
+M114770	main	中卫市沙坡头区永康镇基督教堂	attractions	中卫市沙坡头区永康镇基督教堂
+M114771	main	中卫市沙水谣民宿	hotels	中卫市沙水谣民宿
+M114772	main	中卫市沙韵旅游公寓	hotels	中卫市沙韵旅游公寓(中卫市政府沙坡头区店)
+M114773	main	中卫市润成江南小吃店	unknown	中卫市润成江南小吃店
+M114774	main	中卫市漫沙星空沙漠酒店	hotels	中卫市漫沙星空沙漠酒店
+M114775	main	中卫市牛不牛纯汤牛肉面江元隆府店	food	中卫市牛不牛纯汤牛肉面江元隆府店
+M114776	main	中卫市王珲游乐场	attractions	中卫市王珲游乐场
+M114777	main	中卫市砂锅大融合餐厅	food	中卫市砂锅大融合餐厅
+M114778	main	中卫市美味当家音乐餐吧	food	中卫市美味当家音乐餐吧
+M114779	main	中卫市老土豆大盘鸡	unknown	中卫市老土豆大盘鸡
+M114780	main	中卫市茗都音乐餐吧	food	中卫市茗都音乐餐吧
+M114781	main	中卫市莱诺大酒店	hotels	中卫市莱诺大酒店(丰安东路店)
+M114782	main	中卫市虎子大盘鸡店	food	中卫市虎子大盘鸡店(清真)
+M114783	main	中卫市蜀與你火锅店	unknown	中卫市蜀與你火锅店
+M114784	main	中卫市豁牙子音乐餐吧	food	中卫市豁牙子音乐餐吧
+M114785	main	中卫市铂一地锅村	food	中卫市铂一地锅村(总店)
+M114786	main	中卫市陌秀餐吧	food	中卫市陌秀餐吧
+M114787	main	中卫希玥知悠酒店	hotels	中卫希玥知悠酒店(鼓楼店)
+M114788	main	中卫康桥酒店	hotels	中卫康桥酒店
+M114789	main	中卫归园田居农家乐	hotels	中卫归园田居农家乐
+M114790	main	中卫征途露营地	hotels	中卫征途露营地
+M114791	main	中卫悠然假日酒店	hotels	中卫悠然假日酒店
+M114792	main	中卫悦享星辰沙景民宿	hotels	中卫悦享星辰沙景民宿
+M114793	main	中卫悦宾家园	hotels	中卫悦宾家园
+M114794	main	中卫悦巢主题酒店	hotels	中卫悦巢主题酒店
+M114795	main	中卫悦馨招待所	hotels	中卫悦馨招待所
+M114796	main	中卫懿鸿酒店	hotels	中卫懿鸿酒店
+M114797	main	中卫捌拾壹号客栈	hotels	中卫捌拾壹号客栈(沙坡头景区店)
+M114798	main	中卫新华国际饭店	hotels	中卫新华国际饭店
+M114799	main	中卫新花园宾馆	hotels	中卫新花园宾馆
+M114800	main	中卫旅途农家酒店	hotels	中卫旅途农家酒店
+M114801	main	中卫星岸酒店	hotels	中卫星岸酒店(沙坡头区鼓楼西街店)
+M114802	main	中卫星火集漫步营地	hotels	中卫星火集漫步营地
+M114803	main	中卫星途Loft公寓酒店	hotels	中卫星途Loft公寓酒店
+M114804	main	中卫春满园农家乐	hotels	中卫春满园农家乐
+M114805	main	中卫景轩大酒店	hotels	中卫景轩大酒店
+M114806	main	中卫暮栖湖畔全景民宿	hotels	中卫暮栖湖畔全景民宿(沙坡头区店)
+M114807	main	中卫月宫庄园四合院酒店	hotels	中卫月宫庄园四合院酒店
+M114808	main	中卫月牙泉沙漠帐篷露营基地	hotels	中卫月牙泉沙漠帐篷露营基地
+M114809	main	中卫朋林烧烤	food	中卫朋林烧烤
+M114810	main	中卫未见之美酒店	hotels	中卫未见之美酒店(鼓楼东街店)
+M114811	main	中卫杨家大院	hotels	中卫杨家大院
+M114812	main	中卫果林山庄	hotels	中卫果林山庄
+M114813	main	中卫栖北商务酒店	hotels	中卫栖北商务酒店(鼓楼东街店)
+M114814	main	中卫栖月轻奢酒店	hotels	中卫栖月轻奢酒店(鼓楼向阳步行街店)
+M114815	main	中卫栖瓜轻奢酒店	hotels	中卫栖瓜轻奢酒店
+M114816	main	中卫格特公寓酒店	hotels	中卫格特公寓酒店
+M114817	main	中卫梦驼铃酒店	hotels	中卫梦驼铃酒店
+M114818	main	中卫樱湾智能酒店	hotels	中卫樱湾智能酒店
+M114819	main	中卫水岸云天茂森酒楼	unknown	中卫水岸云天茂森酒楼
+M114820	main	中卫水岸云天观景酒店	hotels	中卫水岸云天观景酒店
+M114821	main	中卫水悦汇温泉酒店	unknown	中卫水悦汇温泉酒店
+M114822	main	中卫水月庄园	hotels	中卫水月庄园
+M114823	main	中卫汶昌宾馆	hotels	中卫汶昌宾馆
+M114824	main	中卫汽车客运总站	unknown	中卫汽车客运总站(公交站)
+M114825	main	中卫沙之语民宿	hotels	中卫沙之语民宿(沙坡头区店)
+M114826	main	中卫沙坡头区庆丰苑民宿	hotels	中卫沙坡头区庆丰苑民宿(黄河景观店)
+M114827	main	中卫沙坡头区沙屿石非遗民宿	hotels	中卫沙坡头区沙屿石非遗民宿(机场店)
+M114828	main	中卫沙坡头大湾村黄河宿集	hotels	中卫沙坡头大湾村黄河宿集
+M114829	main	中卫沙坡头希尔顿欢朋酒店	hotels	中卫沙坡头希尔顿欢朋酒店
+M114830	main	中卫沙坡头希尔顿花园酒店	hotels	中卫沙坡头希尔顿花园酒店
+M114831	main	中卫沙坡头希尔顿花园酒店·卉味餐厅	food	中卫沙坡头希尔顿花园酒店·卉味餐厅
+M114832	main	中卫沙坡头方家大院民宿	hotels	中卫沙坡头方家大院民宿
+M114833	main	中卫沙坡头旮旯客栈	hotels	中卫沙坡头旮旯客栈
+M114834	main	中卫沙坡头星沐露营基地	hotels	中卫沙坡头星沐露营基地
+M114835	main	中卫沙坡头星耀大地露营地	unknown	中卫沙坡头星耀大地露营地
+M114836	main	中卫沙坡头机场	unknown	中卫沙坡头机场
+M114837	main	中卫沙坡头水镇酒店	hotels	中卫沙坡头水镇酒店
+M114838	main	中卫沙坡头沙海追梦露营基地	unknown	中卫沙坡头沙海追梦露营基地
+M114839	main	中卫沙坡头沙漠宁卧庄	hotels	中卫沙坡头沙漠宁卧庄
+M114840	main	中卫沙坡头沙漠秘境观景民宿酒店	hotels	中卫沙坡头沙漠秘境观景民宿酒店
+M114841	main	中卫沙坡头熙岸野奢露营地	unknown	中卫沙坡头熙岸野奢露营地
+M114842	main	中卫沙坡头童家大院民宿	hotels	中卫沙坡头童家大院民宿(沙坡头旅游景区分店)
+M114843	main	中卫沙坡头老板娘的沙漠露营酒店	hotels	中卫沙坡头老板娘的沙漠露营酒店
+M114844	main	中卫沙坡客栈	hotels	中卫沙坡客栈
+M114845	main	中卫沙洲农庄	hotels	中卫沙洲农庄
+M114846	main	中卫沙漠农庄	hotels	中卫沙漠农庄
+M114847	main	中卫沙漠星星酒店	hotels	中卫沙漠星星酒店
+M114848	main	中卫沙漠星空帐篷房车营地	hotels	中卫沙漠星空帐篷房车营地
+M114849	main	中卫沙漠钻石酒店	hotels	中卫沙漠钻石酒店
+M114850	main	中卫沙漠集市露营地	hotels	中卫沙漠集市露营地(沙坡头店)
+M114851	main	中卫沙都酒店	hotels	中卫沙都酒店(沙坡头区店)
+M114852	main	中卫沙里瓦沙漠观星酒店	hotels	中卫沙里瓦沙漠观星酒店
+M114853	main	中卫泊奥大酒店	hotels	中卫泊奥大酒店
+M114854	main	中卫泽晰民宿	hotels	中卫泽晰民宿
+M114855	main	中卫泽源宾馆	hotels	中卫泽源宾馆
+M114856	main	中卫海洋宾馆	hotels	中卫海洋宾馆
+M114857	main	中卫清真不辣不散干炒麻辣烫	food	中卫清真不辣不散干炒麻辣烫(香格里南区店)
+M114858	main	中卫漠上云居露营酒店	hotels	中卫漠上云居露营酒店
+M114859	main	中卫漠北.璞玉酒店	hotels	中卫漠北.璞玉酒店(中卫向阳步行街沙坡头西大道店)
+M114860	main	中卫漠北沙海露营基地	hotels	中卫漠北沙海露营基地
+M114861	main	中卫漠旅驿家农家乐	hotels	中卫漠旅驿家农家乐
+M114862	main	中卫漠沙星野民宿	hotels	中卫漠沙星野民宿(黄河沙坡头店)
+M114863	main	中卫漫沙星空沙漠度假酒店		中卫漫沙星空沙漠度假酒店(沙坡头景区)
+M114864	main	中卫炊香农庄	hotels	中卫炊香农庄
+M114865	main	中卫炊香拾光民宿	hotels	中卫炊香拾光民宿(沙坡头店)
+M114866	main	中卫爱家客栈	hotels	中卫爱家客栈
+M114867	main	中卫璞悦酒店	hotels	中卫璞悦酒店(沙坡头景区店)
+M114868	main	中卫田园农庄	hotels	中卫田园农庄(沙坡头景区店)
+M114869	main	中卫田家大院	hotels	中卫田家大院
+M114870	main	中卫留香源农家	hotels	中卫留香源农家
+M114871	main	中卫百顺王朝农家乐	hotels	中卫百顺王朝农家乐
+M114872	main	中卫皇家八十一号酒店	hotels	中卫皇家八十一号酒店
+M114873	main	中卫皮卡兔沙漠星空亲子民宿	hotels	中卫皮卡兔沙漠星空亲子民宿
+M114874	main	中卫盛华宾馆	hotels	中卫盛华宾馆
+M114875	main	中卫盛家宾馆		中卫盛家宾馆(中卫火车站店)
+M114876	main	中卫福兴宾馆	hotels	中卫福兴宾馆
+M114877	main	中卫福华民宿	hotels	中卫福华民宿
+M114878	main	中卫站	unknown	中卫站
+M114879	main	中卫站停车场	unknown	中卫站停车场
+M114880	main	中卫站售票处	unknown	中卫站售票处
+M114881	main	中卫站站前广场	unknown	中卫站站前广场
+M114882	main	中卫竞客电竞酒店	hotels	中卫竞客电竞酒店(向阳步行街万达店)
+M114883	main	中卫竞迹电竞公寓	hotels	中卫竞迹电竞公寓
+M114884	main	中卫童家山庄特色民宿		中卫童家山庄特色民宿(中央大道分店)
+M114885	main	中卫童舍雅居	hotels	中卫童舍雅居
+M114886	main	中卫绿野华宿民宿	hotels	中卫绿野华宿民宿
+M114887	main	中卫美丽达·中心酒店	hotels	中卫美丽达·中心酒店(鼓楼东街店)
+M114888	main	中卫美亚宾馆	hotels	中卫美亚宾馆
+M114889	main	中卫美利嘉宾馆	hotels	中卫美利嘉宾馆
+M114890	main	中卫美呈大酒店	hotels	中卫美呈大酒店
+M114891	main	中卫美晨快捷宾馆	hotels	中卫美晨快捷宾馆
+M114892	main	中卫美食街	food	中卫美食街(紫云新都时尚商业广场店)
+M114893	main	中卫羚羊寺	attractions	中卫羚羊寺
+M114894	main	中卫翠园聚客栈	hotels	中卫翠园聚客栈
+M114895	main	中卫聚龙湾山庄	hotels	中卫聚龙湾山庄
+M114896	main	中卫腾格里大漠鸣沙酒店	hotels	中卫腾格里大漠鸣沙酒店
+M114897	main	中卫腾格里摩洛哥沙漠星海国际露营地	hotels	中卫腾格里摩洛哥沙漠星海国际露营地
+M114898	main	中卫腾格里星旅沙漠酒店	hotels	中卫腾格里星旅沙漠酒店
+M114899	main	中卫腾格里星野沙海露营帐篷酒店	hotels	中卫腾格里星野沙海露营帐篷酒店(沙坡头店)
+M114900	main	中卫腾格里沙漠.金沙海	unknown	中卫腾格里沙漠.金沙海
+M114901	main	中卫腾格里沙漠沙之旅露营基地	hotels	中卫腾格里沙漠沙之旅露营基地
+M114902	main	中卫腾格里沙漠沙泉露营民宿	hotels	中卫腾格里沙漠沙泉露营民宿
+M114903	main	中卫腾格里沙漠营地	attractions	中卫腾格里沙漠营地
+M114904	main	中卫腾格里沙漠露营民宿	hotels	中卫腾格里沙漠露营民宿
+M114905	main	中卫腾格里漠里国际露营地	hotels	中卫腾格里漠里国际露营地
+M114906	main	中卫腾格里观星谷沙漠露营地	hotels	中卫腾格里观星谷沙漠露营地
+M114907	main	中卫腾格里野奢云端全景民宿	hotels	中卫腾格里野奢云端全景民宿
+M114908	main	中卫艾尚丽庭酒店	hotels	中卫艾尚丽庭酒店(沙坡头区店)
+M114909	main	中卫花知·民宿	hotels	中卫花知·民宿(沙坡头景区店)
+M114910	main	中卫莺飞慢舍民宿		中卫莺飞慢舍民宿(沙坡头景区店)
+M114911	main	中卫菠萝旅拍咖啡	unknown	中卫菠萝旅拍咖啡
+M114912	main	中卫蓝天商务宾馆		中卫蓝天商务宾馆
+M114913	main	中卫西畔民宿	hotels	中卫西畔民宿
+M114914	main	中卫西部大酒店	hotels	中卫西部大酒店
+M114915	main	中卫谷雨茉莉酒店	hotels	中卫谷雨茉莉酒店(鼓楼向阳步行街店)
+M114916	main	中卫豪珈隐沫酒店		中卫豪珈隐沫酒店(鼓楼步行街高庙店)
+M114917	main	中卫辰光公寓	hotels	中卫辰光公寓(鼓楼东街店)
+M114918	main	中卫边城漠北沙漠露营地	hotels	中卫边城漠北沙漠露营地
+M114919	main	中卫逃跑计划露营基地	hotels	中卫逃跑计划露营基地
+M114920	main	中卫途悦大酒店	hotels	中卫途悦大酒店
+M114921	main	中卫遇见星空沙漠观景民宿	hotels	中卫遇见星空沙漠观景民宿
+M114922	main	中卫金土木国际酒店	hotels	中卫金土木国际酒店(中卫鼓楼店)
+M114923	main	中卫金沙海火车主题旅馆	hotels	中卫金沙海火车主题旅馆
+M114924	main	中卫金沙海遇见星空露营地	unknown	中卫金沙海遇见星空露营地
+M114925	main	中卫金沙生态农庄	hotels	中卫金沙生态农庄(沙坡头景区店)
+M114926	main	中卫金煜智能酒店	hotels	中卫金煜智能酒店(鼓楼向阳步行街店)
+M114927	main	中卫金色田园农家	hotels	中卫金色田园农家
+M114928	main	中卫金豆豆宾馆	hotels	中卫金豆豆宾馆
+M114929	main	中卫金香山宾馆	unknown	中卫金香山宾馆(南门)
+M114930	main	中卫鎏沙阁|Art Lounge设计师隐漠民宿	hotels	中卫鎏沙阁|Art Lounge设计师隐漠民宿(沙坡头区店)
+M114931	main	中卫鑫浩宾馆	hotels	中卫鑫浩宾馆
+M114932	main	中卫鑫盛达宾馆	hotels	中卫鑫盛达宾馆
+M114933	main	中卫锦泰酒店	hotels	中卫锦泰酒店
+M114934	main	中卫锦溪公寓酒店	hotels	中卫锦溪公寓酒店
+M114935	main	中卫长城大酒店	hotels	中卫长城大酒店
+M114936	main	中卫雁栖沙洲民宿	hotels	中卫雁栖沙洲民宿(鼓楼高庙保安寺店)
+M114937	main	中卫零点电竞民宿		中卫零点电竞民宿
+M114938	main	中卫零点电竞酒店	hotels	中卫零点电竞酒店
+M114939	main	中卫露途沙漠民宿	hotels	中卫露途沙漠民宿
+M114940	main	中卫鞠香园宾馆	hotels	中卫鞠香园宾馆
+M114941	main	中卫顺益商务酒店	hotels	中卫顺益商务酒店
+M114942	main	中卫风情园民宿	hotels	中卫风情园民宿
+M114943	main	中卫首家东北烧烤大肉串	food	中卫首家东北烧烤大肉串
+M114944	main	中卫香山秀水大酒店	hotels	中卫香山秀水大酒店
+M114945	main	中卫馨悦招待所	hotels	中卫馨悦招待所
+M114946	main	中卫鲲鹏智能酒店	hotels	中卫鲲鹏智能酒店
+M114947	main	中卫鸣沙客栈	hotels	中卫鸣沙客栈(沙坡头旅游景区店)
+M114948	main	中卫鸿源酒店	hotels	中卫鸿源酒店
+M114949	main	中卫鸿瑞宾馆	hotels	中卫鸿瑞宾馆
+M114950	main	中卫黄河希遇酒店	hotels	中卫黄河希遇酒店(城市景观店)
+M114951	main	中卫黄河鱼庄	hotels	中卫黄河鱼庄
+M114952	main	中卫鼓楼步行街亚朵酒店	hotels	中卫鼓楼步行街亚朵酒店
+M114953	main	中原公寓	hotels	中原公寓
+M114954	main	中原大刀	food	中原大刀(婺源东门店)
+M114955	main	中原家博园·桐花	attractions	中原家博园·桐花
+M114956	main	中原家居博物馆	attractions	中原家居博物馆
+M114957	main	中原宾馆	unknown	中原宾馆(郑州郑汴路店)
+M114958	main	中原小洱海	attractions	中原小洱海
+M114959	main	中原建材博物馆	attractions	中原建材博物馆
+M114960	main	中原影视城	attractions	中原影视城
+M114961	main	中原服务区		中原服务区
+M114962	main	中原海鲜餐厅	unknown	中原海鲜餐厅(大连人自家的小店)
+M114963	main	中原烧烤	unknown	中原烧烤(人民路店)
+M114964	main	中原白记食府	food	中原白记食府
+M114965	main	中原矩阵冒险家营地	attractions	中原矩阵冒险家营地
+M114966	main	中原福塔	attractions	中原福塔
+M114967	main	中原英烈纪念馆	unknown	中原英烈纪念馆
+M114968	main	中原豫西抗日纪念园	attractions	中原豫西抗日纪念园
+M114969	main	中原面馆	food	中原面馆(四方坪店)
+M114970	main	中厨荟·新上海菜	unknown	中厨荟·新上海菜(世茂广场店)
+M114971	main	中友冷面	food	中友冷面
+M114972	main	中发源清真餐厅海湖店	food	中发源清真餐厅海湖店(新华联购物中心店)
+M114973	main	中发源饭店	unknown	中发源饭店
+M114974	main	中古悦	food	中古悦(海宁店)
+M114975	main	中古悦餐厅	food	中古悦餐厅(万达店)
+M114976	main	中台山景区	attractions	中台山景区
+M114977	main	中合长城金联国际饭店	unknown	中合长城金联国际饭店
+M114978	main	中吉酒店	unknown	中吉酒店
+M114979	main	中吖民宿	hotels	中吖民宿
+M114980	main	中味面馆	food	中味面馆
+M114981	main	中味面馆山水大院店	food	中味面馆山水大院店
+M114982	main	中和书香酒店	unknown	中和书香酒店
+M114983	main	中和位育	attractions	中和位育
+M114984	main	中和公园	attractions	中和公园
+M114985	main	中和堡	unknown	中和堡
+M114986	main	中和大架子山杜鹃坡	attractions	中和大架子山杜鹃坡
+M114987	main	中和大酒店	hotels	中和大酒店
+M114988	main	中和天客栈	unknown	中和天客栈
+M114989	main	中和寺	attractions	中和寺
+M114990	main	中和巷5号·野生菌餐厅	unknown	中和巷5号·野生菌餐厅
+M114991	main	中和广场	unknown	中和广场
+M114992	main	中和广场10号楼一层商场	unknown	中和广场10号楼一层商场
+M114993	main	中和广场10号楼二层商场	unknown	中和广场10号楼二层商场(南门)
+M114994	main	中和广场7栋	unknown	中和广场7栋
+M114995	main	中和广场8号楼	unknown	中和广场8号楼
+M114996	main	中和广场停车场	unknown	中和广场停车场
+M114997	main	中和广场地下停车场	unknown	中和广场地下停车场
+M114998	main	中和湿地公园	attractions	中和湿地公园
+M114999	main	中和羊汤	food	中和羊汤(承富家)
+M115000	main	中和肉菜市场	unknown	中和肉菜市场
+M115001	main	中和豫宴·新豫菜	food	中和豫宴·新豫菜(北龙湖金融岛店)
+M115002	main	中和轩饭庄	food	中和轩饭庄(建设店)
+M115003	main	中和银杏林	attractions	中和银杏林
+M115004	main	中和镇瀑布崖	attractions	中和镇瀑布崖
+M115005	main	中和雪山观景大酒店	unknown	中和雪山观景大酒店
+M115006	main	中和面庄	food	中和面庄(仰天窝店)
+M115007	main	中和面庄融创店	food	中和面庄融创店
+M115008	main	中哚酒店	hotels	中哚酒店(内蒙古国际会展中心万达广场店)
+M115009	main	中善海鲜酒楼	unknown	中善海鲜酒楼(闽南师范大学瑞京学生公寓店)
+M115010	main	中喻面馆烧烤	unknown	中喻面馆烧烤
+M115011	main	中嘉美寓	unknown	中嘉美寓
+M115012	main	中国	attractions	中国(全南)攀岩小镇
+M115013	main	中国·兰州牛肉拉面	unknown	中国·兰州牛肉拉面(毓贤街店)
+M115014	main	中国·兰州老马牛肉拉面	food	中国·兰州老马牛肉拉面(五分店)
+M115015	main	中国·南澳北回归线广场	attractions	中国·南澳北回归线广场
+M115016	main	中国·安吉仙龙峡漂流	attractions	中国·安吉仙龙峡漂流
+M115017	main	中国·安顺兴伟石博园	attractions	中国·安顺兴伟石博园
+M115018	main	中国·家电博物馆	unknown	中国·家电博物馆
+M115019	main	中国·张家口明城墙遗址公园	attractions	中国·张家口明城墙遗址公园
+M115020	main	中国·敕勒川现代农业产业园	attractions	中国·敕勒川现代农业产业园
+M115021	main	中国·梅岭	unknown	中国·梅岭
+M115022	main	中国·欢喜	attractions	中国·欢喜(京津)飞行营地
+M115023	main	中国·歙县徽班纪念馆	attractions	中国·歙县徽班纪念馆
+M115024	main	中国·江豚湾	attractions	中国·江豚湾
+M115025	main	中国·秦岭·竹海	attractions	中国·秦岭·竹海
+M115026	main	中国·腾冲翡翠博物馆	unknown	中国·腾冲翡翠博物馆(北门)
+M115027	main	中国·蜀山马拉松文化博物馆	attractions	中国·蜀山马拉松文化博物馆
+M115028	main	中国·长春莲花山国际音乐文化小镇	attractions	中国·长春莲花山国际音乐文化小镇
+M115029	main	中国·长沙后湖国际艺术区	attractions	中国·长沙后湖国际艺术区
+M115030	main	中国·阿木尔极寒之地	attractions	中国·阿木尔极寒之地
+M115031	main	中国·雅安318公路文化体验馆	attractions	中国·雅安318公路文化体验馆
+M115032	main	中国•南康百家姓和谐城	attractions	中国•南康百家姓和谐城
+M115033	main	中国一拖东方红工业旅游基地	attractions	中国一拖东方红工业旅游基地
+M115034	main	中国万里骑士南极碑	attractions	中国万里骑士南极碑(不对外开放)
+M115035	main	中国三峡柑橘博物馆	attractions	中国三峡柑橘博物馆
+M115036	main	中国上座部帕龙美禅林	attractions	中国上座部帕龙美禅林
+M115037	main	中国上座部法住禅林	attractions	中国上座部法住禅林
+M115038	main	中国丝绸博物馆儿童馆	unknown	中国丝绸博物馆儿童馆
+M115039	main	中国丝绸博物馆内部停车场	unknown	中国丝绸博物馆内部停车场
+M115040	main	中国丝绸小镇	attractions	中国丝绸小镇
+M115041	main	中国丰满罹难劳工纪念碑	attractions	中国丰满罹难劳工纪念碑
+M115043	main	中国丹霞山世界地质公园-锦石岩寺		中国丹霞山世界地质公园-锦石岩寺
+M115044	main	中国丹霞山世界地质公园东北门停车场	unknown	中国丹霞山世界地质公园东北门停车场
+M115045	main	中国丹霞山世界地质公园云崖栈道	attractions	中国丹霞山世界地质公园云崖栈道
+M115046	main	中国丹霞山世界地质公园生态停车场	unknown	中国丹霞山世界地质公园生态停车场
+M115047	main	中国丹霞山世界地质公园索道停车场	unknown	中国丹霞山世界地质公园索道停车场
+M115048	main	中国丽水摄影博物馆	attractions	中国丽水摄影博物馆
+M115049	main	中国九鼎牛肉拉面	food	中国九鼎牛肉拉面(海南州分店)
+M115050	main	中国九鼎牛肉面	food	中国九鼎牛肉面
+M115051	main	中国乡镇企业博物馆	attractions	中国乡镇企业博物馆
+M115052	main	中国书法大厦	hotels	中国书法大厦
+M115053	main	中国书法大厦太平湖雙墨阁大酒店	hotels	中国书法大厦太平湖雙墨阁大酒店
+M115054	main	中国书法大厦日本料理	unknown	中国书法大厦日本料理
+M115055	main	中国书法大厦雙墨阁·石关大酒店	hotels	中国书法大厦雙墨阁·石关大酒店
+M115056	main	中国书法文化博物馆	unknown	中国书法文化博物馆
+M115057	main	中国二十一世纪曙光碑	attractions	中国二十一世纪曙光碑
+M115058	main	中国亚布力森林部落	attractions	中国亚布力森林部落
+M115059	main	中国京杭大运河博物院	unknown	中国京杭大运河博物院(暂名)二期工程项目部
+M115060	main	中国京杭大运河博物院二期	unknown	中国京杭大运河博物院二期(装修中)
+M115061	main	中国京杭大运河博物馆	unknown	中国京杭大运河博物馆
+M115062	main	中国京油加油站		中国京油加油站
+M115063	main	中国亭园	attractions	中国亭园
+M115064	main	中国人民志愿军纪念馆	unknown	中国人民志愿军纪念馆
+M115065	main	中国人民抗日战争纪念雕塑园P1停车场	unknown	中国人民抗日战争纪念雕塑园P1停车场
+M115066	main	中国人民抗日战争纪念馆-传达室		中国人民抗日战争纪念馆-传达室
+M115067	main	中国人民抗日战争纪念馆-团体观众		中国人民抗日战争纪念馆-团体观众(出入口)
+M115068	main	中国人民抗日战争纪念馆个人观众	unknown	中国人民抗日战争纪念馆个人观众(入口)
+M115069	main	中国人民抗日战争纪念馆取票处	unknown	中国人民抗日战争纪念馆取票处
+M115070	main	中国人民抗日战争纪念馆观众接待处	unknown	中国人民抗日战争纪念馆观众接待处
+M115071	main	中国人民抗日战争胜利受降纪念旧址-受降亭		中国人民抗日战争胜利受降纪念旧址-受降亭
+M115072	main	中国人民抗日红军大学旧址	attractions	中国人民抗日红军大学旧址
+M115073	main	中国人民解放军击中黄百韬遗址	attractions	中国人民解放军击中黄百韬遗址
+M115074	main	中国人民解放军海军博物馆旅游集散中心停车点	unknown	中国人民解放军海军博物馆旅游集散中心停车点
+M115075	main	中国人民解放军第47军军部旧址	attractions	中国人民解放军第47军军部旧址
+M115076	main	中国人民解放军第四野战军纪念馆	attractions	中国人民解放军第四野战军纪念馆
+M115077	main	中国人民解放军进军新疆纪念碑	attractions	中国人民解放军进军新疆纪念碑
+M115078	main	中国人民解放军进疆战士铜像	attractions	中国人民解放军进疆战士铜像
+M115079	main	中国人民解放战争革命烈士纪念碑	attractions	中国人民解放战争革命烈士纪念碑
+M115080	main	中国人民银行台州支行旧址陈列馆	attractions	中国人民银行台州支行旧址陈列馆
+M115081	main	中国人民银行大厦		中国人民银行大厦(东北门)
+M115082	main	中国人民银行文昌支行	attractions	中国人民银行文昌支行(白延营业厅旧址)
+M115083	main	中国人民革命军事博物馆	unknown	中国人民革命军事博物馆
+M115084	main	中国仙游沉香博物馆	attractions	中国仙游沉香博物馆
+M115085	main	中国伊斯兰教文泉堂	attractions	中国伊斯兰教文泉堂
+M115086	main	中国优秀旅游城市延吉	attractions	中国优秀旅游城市延吉
+M115087	main	中国伞博物馆	attractions	中国伞博物馆
+M115088	main	中国传统古村落	attractions	中国传统古村落
+M115089	main	中国传统古村落樟脚村古民居	attractions	中国传统古村落樟脚村古民居
+M115090	main	中国传统村落和平藏寨	attractions	中国传统村落和平藏寨
+M115091	main	中国传统村落大唐村	attractions	中国传统村落大唐村
+M115092	main	中国传统村落扭光村	attractions	中国传统村落扭光村
+M115093	main	中国传统村落杨家门	attractions	中国传统村落杨家门
+M115094	main	中国传统村落海上桥	attractions	中国传统村落海上桥
+M115095	main	中国传统村落舒家塘村	attractions	中国传统村落舒家塘村
+M115096	main	中国体育彩票	unknown	中国体育彩票
+M115097	main	中国体育彩票主题公园	attractions	中国体育彩票主题公园
+M115098	main	中国保山南红博物馆	attractions	中国保山南红博物馆
+M115099	main	中国保护大熊猫研究中心五一棚野外观察站	attractions	中国保护大熊猫研究中心五一棚野外观察站
+M115100	main	中国保险博物馆	unknown	中国保险博物馆
+M115101	main	中国信阳菜	unknown	中国信阳菜(汉风大厦店)
+M115102	main	中国傩戏第一村	attractions	中国傩戏第一村
+M115103	main	中国儿童艺术剧院	unknown	中国儿童艺术剧院(北门)
+M115104	main	中国光大银行	unknown	中国光大银行(宜昌分行)
+M115105	main	中国光谷·半岛乐园	attractions	中国光谷·半岛乐园
+M115106	main	中国克什克腾世界地质公园	attractions	中国克什克腾世界地质公园
+M115107	main	中国克什克腾世界地质公园热水塘温泉园区	attractions	中国克什克腾世界地质公园热水塘温泉园区
+M115108	main	中国兰州传统牛肉面	unknown	中国兰州传统牛肉面(惠新东街)
+M115109	main	中国兰州元青牛肉面	food	中国兰州元青牛肉面(总店)
+M115111	main	中国兰州拉面~吾悦店	unknown	中国兰州拉面~吾悦店
+M115113	main	中国兰州牛肉拉麺	food	中国兰州牛肉拉麺(丰源小区店)
+M115114	main	中国兰州牛肉面	unknown	中国兰州牛肉面
+M115115	main	中国兰州牛肉面清真	unknown	中国兰州牛肉面清真(建胜大厦下面6号店面)
+M115116	main	中国兰州老达家纯汤牛肉面	food	中国兰州老达家纯汤牛肉面
+M115117	main	中国兰州金城牛肉面	unknown	中国兰州金城牛肉面(清真)(河道街店)
+M115118	main	中国兰州顶牛拉面	food	中国兰州顶牛拉面(北环路店)
+M115119	main	中国兰科植物园	attractions	中国兰科植物园
+M115120	main	中国兰花村	attractions	中国兰花村
+M115121	main	中国共产党中央委员会庐山会议旧址	attractions	中国共产党中央委员会庐山会议旧址
+M115122	main	中国共产党人精神谱系主题园	attractions	中国共产党人精神谱系主题园
+M115123	main	中国共产党代表团梅园新村纪念馆	unknown	中国共产党代表团梅园新村纪念馆(东门)
+M115124	main	中国共产党代表团梅园新村纪念馆-史料陈列馆		中国共产党代表团梅园新村纪念馆-史料陈列馆
+M115125	main	中国共产党代表团梅园新村纪念馆-存包处		中国共产党代表团梅园新村纪念馆-存包处
+M115126	main	中国共产党代表团梅园新村纪念馆史料陈列馆	unknown	中国共产党代表团梅园新村纪念馆史料陈列馆(入口)
+M115127	main	中国共产党代表团驻沪办事处纪念馆	attractions	中国共产党代表团驻沪办事处纪念馆(周公馆)
+M115128	main	中国共产党发起组成立地	attractions	中国共产党发起组成立地(《新青年》编辑部)旧址
+M115129	main	中国共产党合肥历史馆	attractions	中国共产党合肥历史馆
+M115130	main	中国共产党在长春的第一个通讯站旧址	attractions	中国共产党在长春的第一个通讯站旧址
+M115131	main	中国共产党曲阜市农村第一个支部诞生地旧址	attractions	中国共产党曲阜市农村第一个支部诞生地旧址
+M115132	main	中国共产党第一次全国代表大会会址	attractions	中国共产党第一次全国代表大会会址
+M115133	main	中国共产党第二次全国代表大会会址	attractions	中国共产党第二次全国代表大会会址
+M115134	main	中国关帝庙文昌宫	attractions	中国关帝庙文昌宫
+M115135	main	中国兴文·世界大米博物馆	attractions	中国兴文·世界大米博物馆
+M115136	main	中国兵器亚洲第一炮	attractions	中国兵器亚洲第一炮
+M115137	main	中国农业公园	attractions	中国农业公园
+M115138	main	中国农业博物馆	attractions	中国农业博物馆
+M115139	main	中国农业大学昆虫博物馆	attractions	中国农业大学昆虫博物馆
+M115140	main	中国农业银行	unknown	中国农业银行(五台山营业厅)
+M115141	main	中国农业银行平凉火车站支行	unknown	中国农业银行平凉火车站支行(国债下乡服务示范点)
+M115142	main	中国农业银行股份有限公司唐山胜利路支行		中国农业银行股份有限公司唐山胜利路支行(西北门)
+M115143	main	中国农垦纪念林	attractions	中国农垦纪念林
+M115144	main	中国冷极不冻河	attractions	中国冷极不冻河
+M115145	main	中国冷极村	attractions	中国冷极村
+M115146	main	中国冷极碑	attractions	中国冷极碑
+M115147	main	中国凉都黄牛肉馆	food	中国凉都黄牛肉馆
+M115148	main	中国刀剪剑博物馆	attractions	中国刀剪剑博物馆
+M115149	main	中国刺梨小镇·刺梨产业文化园	attractions	中国刺梨小镇·刺梨产业文化园
+M115150	main	中国刺绣艺术馆景区	attractions	中国刺绣艺术馆景区
+M115151	main	中国动漫博物馆	attractions	中国动漫博物馆
+M115152	main	中国劳动组合书记部旧址陈列馆	attractions	中国劳动组合书记部旧址陈列馆
+M115153	main	中国北戴河基督教堂	attractions	中国北戴河基督教堂
+M115154	main	中国北极冰路	attractions	中国北极冰路
+M115155	main	中国北极清真寺	attractions	中国北极清真寺
+M115156	main	中国北极生态植物园	attractions	中国北极生态植物园(装修中)
+M115157	main	中国医科大学旧址	attractions	中国医科大学旧址
+M115158	main	中国华侨历史博物馆	attractions	中国华侨历史博物馆
+M115159	main	中国华商金融中心	unknown	中国华商金融中心
+M115160	main	中国华西加油站		中国华西加油站
+M115161	main	中国华西村	attractions	中国华西村
+M115162	main	中国南京云锦博物馆	attractions	中国南京云锦博物馆
+M115163	main	中国南方葡萄沟	attractions	中国南方葡萄沟
+M115164	main	中国南珠博物馆	attractions	中国南珠博物馆
+M115165	main	中国南通家纺城家纺文化广场	attractions	中国南通家纺城家纺文化广场
+M115166	main	中国南通气象博物馆	attractions	中国南通气象博物馆
+M115167	main	中国印刷博物馆	attractions	中国印刷博物馆
+M115168	main	中国印学博物馆	attractions	中国印学博物馆
+M115169	main	中国印广场	attractions	中国印广场
+M115170	main	中国历代船博馆	attractions	中国历代船博馆
+M115171	main	中国历史名校国立西南联合大学旧址	unknown	中国历史名校国立西南联合大学旧址(东门)
+M115172	main	中国历史文化名街珠海斗门旧街	attractions	中国历史文化名街珠海斗门旧街
+M115173	main	中国历史文化名镇孟河	attractions	中国历史文化名镇孟河
+M115174	main	中国原子城四厂区	attractions	中国原子城四厂区
+M115175	main	中国原子城纪念门	attractions	中国原子城纪念门
+M115176	main	中国厨房文化博物馆	attractions	中国厨房文化博物馆
+M115177	main	中国双井黄庭坚故里	attractions	中国双井黄庭坚故里
+M115178	main	中国双阳梅花鹿博物馆	attractions	中国双阳梅花鹿博物馆
+M115179	main	中国古代建筑展	unknown	中国古代建筑展
+M115180	main	中国古代雕塑馆	unknown	中国古代雕塑馆
+M115181	main	中国古典工艺博览城	attractions	中国古典工艺博览城
+M115182	main	中国古动物馆	attractions	中国古动物馆
+M115184	main	中国古羌城东停车场	unknown	中国古羌城东停车场
+M115185	main	中国古羌城景区二号出入口	unknown	中国古羌城景区二号出入口(次要)
+M115186	main	中国古羌城景区停车场	unknown	中国古羌城景区停车场
+M115187	main	中国古羌城游客中心地上停车场	unknown	中国古羌城游客中心地上停车场
+M115188	main	中国古羌城西停车场	unknown	中国古羌城西停车场
+M115189	main	中国可杨文化园	attractions	中国可杨文化园
+M115190	main	中国台湾村·玲珑湾	attractions	中国台湾村·玲珑湾
+M115191	main	中国台风博物馆	attractions	中国台风博物馆
+M115192	main	中国合肥马政寺	attractions	中国合肥马政寺
+M115193	main	中国名山小九华	attractions	中国名山小九华
+M115194	main	中国吕四港风情区	attractions	中国吕四港风情区
+M115195	main	中国唐三彩文化园	attractions	中国唐三彩文化园
+M115196	main	中国唐苑	attractions	中国唐苑
+M115197	main	中国唱片博物馆	attractions	中国唱片博物馆
+M115198	main	中国商会博物馆	attractions	中国商会博物馆
+M115199	main	中国商会博物馆第七室	attractions	中国商会博物馆第七室(平遥商会旧址)
+M115200	main	中国商会博物馆第五室	attractions	中国商会博物馆第五室
+M115201	main	中国商会博物馆轿车	attractions	中国商会博物馆轿车
+M115202	main	中国园	attractions	中国园
+M115203	main	中国园林博物馆	attractions	中国园林博物馆
+M115204	main	中国国家博物馆亦庄办公楼	unknown	中国国家博物馆亦庄办公楼
+M115205	main	中国国家博物馆亦庄办公楼F区02	unknown	中国国家博物馆亦庄办公楼F区02
+M115206	main	中国国家博物馆文物科技保护中心	unknown	中国国家博物馆文物科技保护中心
+M115207	main	中国国家地理探索中心·天津站	unknown	中国国家地理探索中心·天津站
+M115208	main	中国国家话剧院	unknown	中国国家话剧院
+M115209	main	中国国门	attractions	中国国门
+M115210	main	中国国际能源植物园加油站		中国国际能源植物园加油站
+M115211	main	中国国际能源聂冯加油站		中国国际能源聂冯加油站
+M115212	main	中国国际能源金凤加油站		中国国际能源金凤加油站
+M115213	main	中国国际能源韶口高速口加油站		中国国际能源韶口高速口加油站(田溪站)
+M115214	main	中国土楼酒村	attractions	中国土楼酒村
+M115215	main	中国地质博物馆东海馆	attractions	中国地质博物馆东海馆
+M115216	main	中国地质博物馆张家口分馆	attractions	中国地质博物馆张家口分馆
+M115217	main	中国地质大学	unknown	中国地质大学(北京)博物馆
+M115218	main	中国地质大学逸夫博物馆	attractions	中国地质大学逸夫博物馆
+M115219	main	中国城戴斯酒店	hotels	中国城戴斯酒店
+M115220	main	中国基督教慈利福音堂	attractions	中国基督教慈利福音堂
+M115221	main	中国墨江国际双胞文化园	attractions	中国墨江国际双胞文化园
+M115222	main	中国夏布小镇	attractions	中国夏布小镇
+M115223	main	中国大同刀削面	unknown	中国大同刀削面
+M115224	main	中国大戏院	attractions	中国大戏院(金街店)
+M115225	main	中国大梅海	attractions	中国大梅海
+M115226	main	中国大熊猫保护研究中心雅安生活基地	attractions	中国大熊猫保护研究中心雅安生活基地
+M115227	main	中国大熊猫保护研究中心雅安碧峰峡基地	attractions	中国大熊猫保护研究中心雅安碧峰峡基地
+M115228	main	中国大理农村电影历史博物馆	attractions	中国大理农村电影历史博物馆
+M115229	main	中国大竹海景区	attractions	中国大竹海景区
+M115230	main	中国大运河	attractions	中国大运河
+M115231	main	中国大运河·平津堰遗址	attractions	中国大运河·平津堰遗址
+M115232	main	中国大运河·高邮明清运河故道	attractions	中国大运河·高邮明清运河故道
+M115233	main	中国大运河博物馆-大运塔		中国大运河博物馆-大运塔
+M115234	main	中国大运河博物馆-河之恋展厅		中国大运河博物馆-河之恋展厅
+M115235	main	中国大运河博物馆3号馆	unknown	中国大运河博物馆3号馆
+M115236	main	中国大运河博物馆东	unknown	中国大运河博物馆东(公交站)
+M115237	main	中国大运河博物馆北门	unknown	中国大运河博物馆北门(公交站)
+M115238	main	中国大运河博物馆北门东地面停车场	unknown	中国大运河博物馆北门东地面停车场
+M115239	main	中国大运河原点公园	attractions	中国大运河原点公园
+M115240	main	中国大邑鹤鸣山道观	attractions	中国大邑鹤鸣山道观
+M115241	main	中国大酒店	hotels	中国大酒店
+M115242	main	中国大酒店岭居创享公寓	unknown	中国大酒店岭居创享公寓
+M115243	main	中国大陆南极村	attractions	中国大陆南极村
+M115244	main	中国大陆西海岸	attractions	中国大陆西海岸(江洪段打卡点)
+M115245	main	中国天府农业博览园	attractions	中国天府农业博览园
+M115246	main	中国天然橡胶博物馆	attractions	中国天然橡胶博物馆
+M115247	main	中国天路雪乡	attractions	中国天路雪乡
+M115248	main	中国太保公益林	attractions	中国太保公益林
+M115249	main	中国太原老车文化博物馆	attractions	中国太原老车文化博物馆
+M115250	main	中国好望角	attractions	中国好望角
+M115251	main	中国妇女儿童博物馆	attractions	中国妇女儿童博物馆
+M115252	main	中国婺州窑博物馆	attractions	中国婺州窑博物馆
+M115253	main	中国婺源·有来有趣民宿	hotels	中国婺源·有来有趣民宿(抱玉塔店)
+M115254	main	中国宁夏国际葡萄酒文化旅游博览会永久会址	attractions	中国宁夏国际葡萄酒文化旅游博览会永久会址
+M115255	main	中国宁红茶博物馆	unknown	中国宁红茶博物馆
+M115256	main	中国宋庆龄青少年科技文化交流中心	unknown	中国宋庆龄青少年科技文化交流中心
+M115257	main	中国官塘湖生态旅游风景区	attractions	中国官塘湖生态旅游风景区
+M115258	main	中国宜兴紫砂博物馆	attractions	中国宜兴紫砂博物馆
+M115259	main	中国宜兴陶瓷博物馆	unknown	中国宜兴陶瓷博物馆
+M115260	main	中国宜兴陶瓷博物馆东北门西停车场	unknown	中国宜兴陶瓷博物馆东北门西停车场
+M115261	main	中国宜兴陶瓷博物馆东北门西南停车场	unknown	中国宜兴陶瓷博物馆东北门西南停车场
+M115262	main	中国宜兴陶瓷博物馆售票处	unknown	中国宜兴陶瓷博物馆售票处
+M115263	main	中国宜兴陶瓷博物馆售票处停车场	unknown	中国宜兴陶瓷博物馆售票处停车场
+M115264	main	中国宜宾·长江地标广场	attractions	中国宜宾·长江地标广场
+M115265	main	中国审计博物馆	attractions	中国审计博物馆
+M115266	main	中国宣城石艺术博物馆	attractions	中国宣城石艺术博物馆
+M115267	main	中国宣砚文化园	attractions	中国宣砚文化园
+M115268	main	中国宣纸小镇	attractions	中国宣纸小镇
+M115269	main	中国宣纸文化园	unknown	中国宣纸文化园
+M115270	main	中国宣纸文化园停车场	unknown	中国宣纸文化园停车场
+M115271	main	中国宣纸文化园售票处	unknown	中国宣纸文化园售票处
+M115272	main	中国宣纸文化园游客中心	unknown	中国宣纸文化园游客中心
+M115273	main	中国室韦口岸	attractions	中国室韦口岸
+M115274	main	中国家宴陈家老院	food	中国家宴陈家老院(创业大街店)
+M115275	main	中国寓言文学馆	attractions	中国寓言文学馆
+M115276	main	中国小吃名店	unknown	中国小吃名店
+M115277	main	中国山楂博物馆	attractions	中国山楂博物馆
+M115278	main	中国山西省五台县向阳寺	attractions	中国山西省五台县向阳寺
+M115279	main	中国岩溶地质馆	attractions	中国岩溶地质馆
+M115280	main	中国嵩山卢崖瀑布风景区	attractions	中国嵩山卢崖瀑布风景区
+M115281	main	中国川菜文化体验园站	unknown	中国川菜文化体验园站(公交站)
+M115283	main	中国工业博物馆北侧地上停车场	unknown	中国工业博物馆北侧地上停车场
+M115284	main	中国工业博物馆铸造博物馆	attractions	中国工业博物馆铸造博物馆
+M115285	main	中国工农红军万岁碑	attractions	中国工农红军万岁碑
+M115286	main	中国工农红军三军同道北上纪念碑	attractions	中国工农红军三军同道北上纪念碑
+M115287	main	中国工农红军北上抗日先遣队公园	attractions	中国工农红军北上抗日先遣队公园
+M115288	main	中国工农红军南渡乌江纪念碑	unknown	中国工农红军南渡乌江纪念碑
+M115289	main	中国工农红军强渡大渡河纪念馆	attractions	中国工农红军强渡大渡河纪念馆
+M115290	main	中国工农红军强渡大渡河遗址公园	attractions	中国工农红军强渡大渡河遗址公园
+M115291	main	中国工农红军班佑烈士纪念碑	attractions	中国工农红军班佑烈士纪念碑
+M115292	main	中国工农红军第七军军部旧址	attractions	中国工农红军第七军军部旧址
+M115293	main	中国工农红军第三军九师驻址	attractions	中国工农红军第三军九师驻址
+M115294	main	中国工农红军第二方面军长征出发地旧址	attractions	中国工农红军第二方面军长征出发地旧址
+M115295	main	中国工农红军第二方面军长征出发地纪念碑	attractions	中国工农红军第二方面军长征出发地纪念碑
+M115296	main	中国工农红军第二方面军长征出发地纪念馆	attractions	中国工农红军第二方面军长征出发地纪念馆
+M115297	main	中国工农红军第二方面军长征渡江纪念·木取独渡	attractions	中国工农红军第二方面军长征渡江纪念·木取独渡
+M115298	main	中国工农红军第十三军军部旧址	attractions	中国工农红军第十三军军部旧址
+M115299	main	中国工农红军第十三军纪念馆	attractions	中国工农红军第十三军纪念馆
+M115300	main	中国工农红军第十四军建军纪念碑	attractions	中国工农红军第十四军建军纪念碑
+M115301	main	中国工农红军第四军司令部旧址	attractions	中国工农红军第四军司令部旧址
+M115302	main	中国工农红军红二十五军军部安伏镇旧址	attractions	中国工农红军红二十五军军部安伏镇旧址
+M115303	main	中国工农红军翻越夹金山纪念地长偏桥栈道遗址	attractions	中国工农红军翻越夹金山纪念地长偏桥栈道遗址
+M115304	main	中国工农红军翻越夹金山纪念碑	attractions	中国工农红军翻越夹金山纪念碑
+M115305	main	中国工农红军西路军中共甘州中心县委纪念园	attractions	中国工农红军西路军中共甘州中心县委纪念园
+M115306	main	中国工农红军西路军总支队纪念馆	attractions	中国工农红军西路军总支队纪念馆
+M115307	main	中国工农红军西路军纪念馆	unknown	中国工农红军西路军纪念馆(西门)
+M115308	main	中国工农红军西路军纪念馆游客中心	unknown	中国工农红军西路军纪念馆游客中心
+M115309	main	中国工农红军西路军纪念馆西门北停车场	unknown	中国工农红军西路军纪念馆西门北停车场
+M115310	main	中国工农红军西路军纪念馆西门南停车场	unknown	中国工农红军西路军纪念馆西门南停车场
+M115311	main	中国工农红军西路军龙渠会议遗址	attractions	中国工农红军西路军龙渠会议遗址
+M115312	main	中国工农红军长征毛泽东同志及总司令部旧址	attractions	中国工农红军长征毛泽东同志及总司令部旧址
+M115313	main	中国工农红军长征界石铺纪念园	attractions	中国工农红军长征界石铺纪念园
+M115314	main	中国工农红军黄平战斗遗址	attractions	中国工农红军黄平战斗遗址
+M115315	main	中国工商银行	unknown	中国工商银行(淄博张店支行)地面停车场
+M115316	main	中国工商银行24小时自助银行	unknown	中国工商银行24小时自助银行(五马街点)
+M115317	main	中国市长大厦	hotels	中国市长大厦
+M115318	main	中国平乐牡丹画创意园区	attractions	中国平乐牡丹画创意园区
+M115319	main	中国庆元廊桥博物馆	attractions	中国庆元廊桥博物馆
+M115320	main	中国庆元香菇博物馆	attractions	中国庆元香菇博物馆
+M115321	main	中国康养·仲夏花园	hotels	中国康养·仲夏花园
+M115322	main	中国康养恒颐汇燕山院	unknown	中国康养恒颐汇燕山院
+M115323	main	中国延吉烧烤常山旗舰店		中国延吉烧烤常山旗舰店
+M115324	main	中国建筑陶瓷博物馆	attractions	中国建筑陶瓷博物馆
+M115325	main	中国建设银行	unknown	中国建设银行(三峡分行营业部)
+M115326	main	中国弄拉	attractions	中国弄拉
+M115327	main	中国张家界世界地质公园	attractions	中国张家界世界地质公园
+M115328	main	中国彩灯博物馆	attractions	中国彩灯博物馆
+M115329	main	中国彩灯博物馆停车场	unknown	中国彩灯博物馆停车场(内部专用)
+M115330	main	中国彩灯博物馆展厅洗手间	unknown	中国彩灯博物馆展厅洗手间
+M115331	main	中国彩灯博物馆游客中心	unknown	中国彩灯博物馆游客中心
+M115332	main	中国德宏景颇族国际目瑙纵歌文化园	attractions	中国德宏景颇族国际目瑙纵歌文化园
+M115333	main	中国德昂族博物馆	attractions	中国德昂族博物馆
+M115334	main	中国徽墨文化园	attractions	中国徽墨文化园
+M115335	main	中国徽菜博物馆	food	中国徽菜博物馆
+M115336	main	中国徽菜文化交流中心	hotels	中国徽菜文化交流中心(原品悦大酒店)
+M115337	main	中国慈城马年灯会	attractions	中国慈城马年灯会
+M115338	main	中国战区反法西斯胜利暨审判日本战犯史实展	attractions	中国战区反法西斯胜利暨审判日本战犯史实展
+M115339	main	中国战区受降典礼会场	unknown	中国战区受降典礼会场
+M115340	main	中国房山世界地质公园博物馆	attractions	中国房山世界地质公园博物馆
+M115341	main	中国扇博物馆	attractions	中国扇博物馆
+M115342	main	中国扬子鳄村景区	attractions	中国扬子鳄村景区
+M115343	main	中国扬州书院博物馆	attractions	中国扬州书院博物馆
+M115344	main	中国扬州书院博物馆·梅花书院	attractions	中国扬州书院博物馆·梅花书院
+M115345	main	中国扬州佛教文化博物馆	attractions	中国扬州佛教文化博物馆
+M115346	main	中国扬州玉器博物馆	attractions	中国扬州玉器博物馆
+M115347	main	中国教师博物馆	attractions	中国教师博物馆
+M115348	main	中国文化名人大营救纪念馆	attractions	中国文化名人大营救纪念馆
+M115349	main	中国新徽菜	food	婺女洲(忆徽州)中国新徽菜
+M115350	main	中国新疆阿卜正宗烤羊肉	unknown	中国新疆阿卜正宗烤羊肉(恒基中心店)
+M115351	main	中国旅行社	unknown	中国旅行社(总部旗舰店)
+M115352	main	中国昆明斗南花卉市场	unknown	中国昆明斗南花卉市场(4号门)
+M115353	main	中国昆曲博物馆	attractions	中国昆曲博物馆
+M115354	main	中国明星恐龙区	attractions	中国明星恐龙区
+M115355	main	中国春秋淹城旅游区	attractions	中国春秋淹城旅游区
+M115356	main	中国景观村落东龙	attractions	中国景观村落东龙
+M115357	main	中国最北一家	food	中国最北一家
+M115358	main	中国最北国营美食街	food	中国最北国营美食街
+M115359	main	中国最北彝寨	attractions	中国最北彝寨
+M115360	main	中国最北滑雪场	attractions	中国最北滑雪场
+M115361	main	中国最北点	attractions	中国最北点
+M115362	main	中国最北邮政局	unknown	中国最北邮政局
+M115363	main	中国最北音乐公路	attractions	中国最北音乐公路
+M115364	main	中国最美草甸拉岗	attractions	中国最美草甸拉岗
+M115365	main	中国朝鲜族民俗园-公共厕所		中国朝鲜族民俗园-公共厕所
+M115366	main	中国木雕博物馆	attractions	中国木雕博物馆
+M115367	main	中国李宁	unknown	中国李宁(新地中心店)
+M115368	main	中国李庄文化抗战博物馆	attractions	中国李庄文化抗战博物馆
+M115369	main	中国杜鹃花博览园	attractions	中国杜鹃花博览园(暂停开放)
+M115370	main	中国杨梅生态博物馆品种园	attractions	中国杨梅生态博物馆品种园
+M115371	main	中国杭州黄龙饭店	hotels	中国杭州黄龙饭店
+M115372	main	中国杭帮菜十大名点	unknown	中国杭帮菜十大名点
+M115373	main	中国杭帮菜博物馆	food	中国杭帮菜博物馆(虎玉路店)
+M115374	main	中国板党博物馆	attractions	中国板党博物馆
+M115375	main	中国柑橘博物馆	attractions	中国柑橘博物馆
+M115376	main	中国柑橘博览园	attractions	中国柑橘博览园
+M115377	main	中国柿子博览园	attractions	中国柿子博览园
+M115378	main	中国树木博览小镇	attractions	中国树木博览小镇
+M115379	main	中国核聚变博物馆	attractions	中国核聚变博物馆(暂停营业)
+M115380	main	中国根·民族魂	attractions	中国根·民族魂(陕西)
+M115381	main	中国桌山	attractions	中国桌山
+M115382	main	中国桌山·花栖谷	attractions	中国桌山·花栖谷
+M115383	main	中国桌山黑石公园	attractions	中国桌山黑石公园
+M115384	main	中国桐城文化博物馆	attractions	中国桐城文化博物馆
+M115385	main	中国桥梁博物馆	attractions	中国桥梁博物馆
+M115386	main	中国梯田化模范县纪念馆	attractions	中国梯田化模范县纪念馆
+M115387	main	中国楠溪江航空飞行营地	attractions	中国楠溪江航空飞行营地
+M115388	main	中国榔坪木瓜花都广场	attractions	中国榔坪木瓜花都广场
+M115389	main	中国槟榔之乡	attractions	中国槟榔之乡
+M115390	main	中国橙谷·滑翔伞基地	attractions	中国橙谷·滑翔伞基地
+M115391	main	中国死海-室内恒温漂浮区		中国死海-室内恒温漂浮区
+M115392	main	中国死海旅游度假区	unknown	中国死海旅游度假区
+M115393	main	中国死海旅游度假区-攀岩塔		中国死海旅游度假区-攀岩塔
+M115394	main	中国死海旅游度假区停车场	unknown	中国死海旅游度假区停车场
+M115395	main	中国死海旅游度假区售票处	unknown	中国死海旅游度假区售票处
+M115396	main	中国死海旅游度假区地面停车场	unknown	中国死海旅游度假区地面停车场(出入口)
+M115397	main	中国死海旅游度假区游客中心	unknown	中国死海旅游度假区游客中心
+M115398	main	中国死海站	unknown	中国死海站(公交站)
+M115399	main	中国死海运城盐湖-七彩盐湖		中国死海运城盐湖-七彩盐湖(西南门)
+M115400	main	中国死海运城盐湖-七彩盐湖景区		中国死海运城盐湖-七彩盐湖景区
+M115401	main	中国死海运城盐湖-公共厕所		中国死海运城盐湖-公共厕所
+M115402	main	中国毛笔文化博物馆	attractions	中国毛笔文化博物馆
+M115403	main	中国民主建国会广东省委员会与鸦片战争博物馆共建教育基地	unknown	中国民主建国会广东省委员会与鸦片战争博物馆共建教育基地
+M115404	main	中国民族器乐博物馆	attractions	中国民族器乐博物馆
+M115405	main	中国民族风情广场	attractions	中国民族风情广场(建设中)
+M115406	main	中国民间游艺文化村	attractions	中国民间游艺文化村
+M115407	main	中国水利博物馆	attractions	中国水利博物馆
+M115408	main	中国水博览园	attractions	中国水博览园
+M115409	main	中国水晶之都国家AAAA级景区	attractions	中国水晶之都国家AAAA级景区
+M115410	main	中国水杉博物馆	attractions	中国水杉博物馆
+M115411	main	中国水杉植物园	attractions	中国水杉植物园
+M115412	main	中国永胜·云南边屯文化博物馆	attractions	中国永胜·云南边屯文化博物馆
+M115413	main	中国汀州城墙朝天门	attractions	中国汀州城墙朝天门
+M115414	main	中国汉堡塔斯汀翡翠城店	unknown	中国汉堡塔斯汀翡翠城店
+M115415	main	中国汉画碑刻博物馆	attractions	中国汉画碑刻博物馆
+M115416	main	中国汉白玉博物馆	attractions	中国汉白玉博物馆
+M115417	main	中国江南水乡文化博物馆	attractions	中国江南水乡文化博物馆
+M115418	main	中国沈酒庄	attractions	中国沈酒庄
+M115419	main	中国沈阳审判日本战犯法庭旧址陈列馆	attractions	中国沈阳审判日本战犯法庭旧址陈列馆
+M115420	main	中国沉缸红曲酒博物馆	attractions	中国沉缸红曲酒博物馆
+M115421	main	中国沉香文化博物馆	attractions	中国沉香文化博物馆
+M115422	main	中国河豚岛	attractions	中国河豚岛
+M115423	main	中国油脂博物馆	attractions	中国油脂博物馆(暂停开放)
+M115424	main	中国法院博物馆	attractions	中国法院博物馆(暂停开放)
+M115425	main	中国泥人博物馆	attractions	中国泥人博物馆
+M115426	main	中国海关博物馆	attractions	中国海关博物馆
+M115427	main	中国海军博物馆-礼仪广场		中国海军博物馆-礼仪广场
+M115428	main	中国海军博物馆-英雄广场		中国海军博物馆-英雄广场
+M115429	main	中国海军博物馆-观演广场		中国海军博物馆-观演广场
+M115430	main	中国海岬公园	attractions	中国海岬公园
+M115431	main	中国海影城·奔跑吧乐园	attractions	中国海影城·奔跑吧乐园
+M115432	main	中国海油从化服务区东加油站		中国海油从化服务区东加油站
+M115433	main	中国海油从化服务区西区加油站		中国海油从化服务区西区加油站
+M115434	main	中国海油加油站		中国海油加油站(虎丘路)
+M115435	main	中国海油协和石油加油站		中国海油协和石油加油站(江浦站)
+M115436	main	中国海油协和石油江东加油站		中国海油协和石油江东加油站
+M115437	main	中国海油帽子坡东加油站		中国海油帽子坡东加油站
+M115438	main	中国海油帽子坡西加油站		中国海油帽子坡西加油站
+M115439	main	中国海油延安西路加油站		中国海油延安西路加油站
+M115440	main	中国海油海华加油站		中国海油海华加油站
+M115441	main	中国海油漕宝路加油站		中国海油漕宝路加油站
+M115442	main	中国海油炼星加油站北站		中国海油炼星加油站北站
+M115443	main	中国海油炼星加油站南站		中国海油炼星加油站南站
+M115444	main	中国海油麻涌服务区加油站		中国海油麻涌服务区加油站
+M115445	main	中国海洋大学鱼山校区学术交流中心	unknown	中国海洋大学鱼山校区学术交流中心
+M115446	main	中国海洋大学鱼山校区海洋生物博物馆	attractions	中国海洋大学鱼山校区海洋生物博物馆
+M115447	main	中国海洋渔业博物馆	attractions	中国海洋渔业博物馆
+M115448	main	中国海洋渔文化馆	unknown	中国海洋渔文化馆
+M115449	main	中国海防博物馆	attractions	中国海防博物馆
+M115450	main	中国海阳国际沙雕艺术公园	attractions	中国海阳国际沙雕艺术公园
+M115451	main	中国淮扬菜博物馆	attractions	中国淮扬菜博物馆
+M115452	main	中国清徐关帝城	attractions	中国清徐关帝城
+M115453	main	中国清真兰州拉面馆	food	中国清真兰州拉面馆(芙蓉镇店)
+M115454	main	中国渔村·阳光海岸景区	attractions	中国渔村·阳光海岸景区
+M115455	main	中国温泉博物馆	attractions	中国温泉博物馆
+M115456	main	中国港口博物馆	attractions	中国港口博物馆
+M115457	main	中国湖北沉湖国际重要湿地	attractions	中国湖北沉湖国际重要湿地
+M115458	main	中国湖笔博物馆	attractions	中国湖笔博物馆(莲花庄路)
+M115459	main	中国湿地博物馆文创商店	unknown	中国湿地博物馆文创商店
+M115460	main	中国溧阳傩文化博物馆	attractions	中国溧阳傩文化博物馆
+M115461	main	中国漕运博物馆	unknown	中国漕运博物馆
+M115462	main	中国漠河	attractions	中国漠河
+M115463	main	中国漠河口岸	unknown	中国漠河口岸(旧址)
+M115464	main	中国烟草总公司河北省公司平山培训中心	attractions	中国烟草总公司河北省公司平山培训中心
+M115465	main	中国烤堡大橘包	food	中国烤堡大橘包
+M115466	main	中国烤肉	unknown	中国烤肉
+M115467	main	中国热带蜜蜂博物馆	attractions	中国热带蜜蜂博物馆
+M115468	main	中国燃料站前加油站		中国燃料站前加油站
+M115469	main	中国燃料西安北三环朱宏路立交西加油站		中国燃料西安北三环朱宏路立交西加油站
+M115470	main	中国爱情故事长廊	attractions	中国爱情故事长廊
+M115471	main	中国牛文化博物馆	attractions	中国牛文化博物馆
+M115472	main	中国牡丹博物馆	attractions	中国牡丹博物馆
+M115473	main	中国牦牛文化博物馆	attractions	中国牦牛文化博物馆
+M115474	main	中国特早茶博物馆	attractions	中国特早茶博物馆
+M115475	main	中国状元博物馆	attractions	中国状元博物馆
+M115476	main	中国玄河度假区	attractions	中国玄河度假区
+M115477	main	中国玄河龙玩景区	attractions	中国玄河龙玩景区
+M115478	main	中国环保影像博物馆	attractions	中国环保影像博物馆(泸州馆)
+M115479	main	中国珍奇报纸陈列馆第三展室	attractions	中国珍奇报纸陈列馆第三展室
+M115480	main	中国珍奇报纸陈列馆第二展室	attractions	中国珍奇报纸陈列馆第二展室
+M115481	main	中国珠海斗门体育公园	attractions	中国珠海斗门体育公园
+M115482	main	中国珠算博物馆	attractions	中国珠算博物馆
+M115483	main	中国瓷园	attractions	中国瓷园
+M115484	main	中国甘肃天水炳灵寺	attractions	中国甘肃天水炳灵寺
+M115485	main	中国生态第一漂	unknown	中国生态第一漂
+M115486	main	中国甲午战争博物馆	unknown	中国甲午战争博物馆
+M115487	main	中国甲午战争博物馆学术研究中心	attractions	中国甲午战争博物馆学术研究中心
+M115488	main	中国电信		中国电信(淘金营业厅)
+M115489	main	中国电信全网通手机卖场	unknown	中国电信全网通手机卖场
+M115490	main	中国电信南门手机广场	unknown	中国电信南门手机广场
+M115491	main	中国电信博物馆	attractions	中国电信博物馆
+M115492	main	中国电信腊口电信支局		中国电信腊口电信支局(西南门)
+M115493	main	中国电信集团赣州市分公司	unknown	中国电信集团赣州市分公司
+M115494	main	中国电影博物馆	unknown	中国电影博物馆
+M115495	main	中国电影博物馆停车场	unknown	中国电影博物馆停车场
+M115496	main	中国电影博物馆售票处	unknown	中国电影博物馆售票处
+M115497	main	中国电影博物馆地上停车场	unknown	中国电影博物馆地上停车场
+M115498	main	中国电影博物馆影院	unknown	中国电影博物馆影院
+M115499	main	中国电影博物馆检票处	unknown	中国电影博物馆检票处(入口)
+M115500	main	中国电影博物馆领票处	unknown	中国电影博物馆领票处
+M115501	main	中国电影资料馆	unknown	中国电影资料馆
+M115502	main	中国畲乡长寿广场	attractions	中国畲乡长寿广场
+M115503	main	中国畲族博物馆	attractions	中国畲族博物馆
+M115504	main	中国瘪王	food	中国瘪王(地西街店)
+M115505	main	中国瘪王分店·忠杰牛瘪城	food	中国瘪王分店·忠杰牛瘪城
+M115506	main	中国白博物馆	attractions	中国白博物馆
+M115507	main	中国皇家佛院五莲山文博苑	attractions	中国皇家佛院五莲山文博苑
+M115508	main	中国皇家酒文化博物馆	attractions	中国皇家酒文化博物馆
+M115509	main	中国皇家酒文化广场	attractions	中国皇家酒文化广场
+M115510	main	中国监察文化博物馆	attractions	中国监察文化博物馆(平遥)
+M115511	main	中国石化一九二东加油站		中国石化一九二东加油站
+M115512	main	中国石化一九二西加油站		中国石化一九二西加油站
+M115513	main	中国石化万州加油站		中国石化万州加油站
+M115514	main	中国石化万年西服务区东加油站		中国石化万年西服务区东加油站
+M115515	main	中国石化三亚迅发加油站		中国石化三亚迅发加油站
+M115516	main	中国石化三江北服务区加油站		中国石化三江北服务区加油站
+M115517	main	中国石化三电加油站		中国石化三电加油站
+M115518	main	中国石化三阳服务区北加油站		中国石化三阳服务区北加油站
+M115519	main	中国石化下七加油站		中国石化下七加油站
+M115520	main	中国石化东桥加油站		中国石化东桥加油站
+M115521	main	中国石化东海一加油站		中国石化东海一加油站
+M115522	main	中国石化东海二加油站		中国石化东海二加油站
+M115523	main	中国石化东红东加油站		中国石化东红东加油站
+M115524	main	中国石化东红西加油站		中国石化东红西加油站
+M115525	main	中国石化东线高速莲花东加油站		中国石化东线高速莲花东加油站
+M115526	main	中国石化东莞承岭加油站		中国石化东莞承岭加油站
+M115527	main	中国石化中田加油站		中国石化中田加油站
+M115528	main	中国石化临安第七加油站		中国石化临安第七加油站
+M115529	main	中国石化丹凤服务区北站		中国石化丹凤服务区北站
+M115530	main	中国石化丹凤服务区南站加油站		中国石化丹凤服务区南站加油站
+M115531	main	中国石化乐会加油站		中国石化乐会加油站
+M115532	main	中国石化二家河加油站		中国石化二家河加油站
+M115533	main	中国石化云南交投岗纪服务区下行加油站		中国石化云南交投岗纪服务区下行加油站
+M115534	main	中国石化云南交投岗纪服务区加油站		中国石化云南交投岗纪服务区加油站
+M115535	main	中国石化云南交投拉市海服务区加油站		中国石化云南交投拉市海服务区加油站
+M115536	main	中国石化云天路加油站		中国石化云天路加油站
+M115537	main	中国石化五里墩加油站		中国石化五里墩加油站
+M115538	main	中国石化五龙加油站		中国石化五龙加油站
+M115539	main	中国石化交通一加油站		中国石化交通一加油站
+M115540	main	中国石化交通第二加油站		中国石化交通第二加油站
+M115541	main	中国石化仙桃中南加油站		中国石化仙桃中南加油站
+M115542	main	中国石化仙桃高路加油站		中国石化仙桃高路加油站
+M115543	main	中国石化伊犁加油站		中国石化伊犁加油站
+M115544	main	中国石化伍家岭加油站		中国石化伍家岭加油站
+M115545	main	中国石化会议中心	hotels	中国石化会议中心
+M115546	main	中国石化伟盛加油站		中国石化伟盛加油站
+M115547	main	中国石化充电站	unknown	中国石化充电站(虎跳峡镇虎跳峡景区停车场站)
+M115548	main	中国石化兖山加油站		中国石化兖山加油站
+M115549	main	中国石化全椒服务区北加油站		中国石化全椒服务区北加油站
+M115550	main	中国石化农机加油站		中国石化农机加油站
+M115551	main	中国石化加油站		中国石化加油站
+M115552	main	中国石化劲松加油站		中国石化劲松加油站
+M115553	main	中国石化北翟加油站		中国石化北翟加油站
+M115554	main	中国石化北青加油站		中国石化北青加油站
+M115555	main	中国石化十升加油站		中国石化十升加油站
+M115556	main	中国石化升官渡加油站		中国石化升官渡加油站
+M115557	main	中国石化华兴加油站		中国石化华兴加油站
+M115558	main	中国石化华徐加油站		中国石化华徐加油站
+M115559	main	中国石化华鑫加油站		中国石化华鑫加油站
+M115560	main	中国石化华隆加油站		中国石化华隆加油站
+M115561	main	中国石化南丰加油站		中国石化南丰加油站
+M115562	main	中国石化南京城东加油站		中国石化南京城东加油站
+M115563	main	中国石化南海街加油站		中国石化南海街加油站
+M115564	main	中国石化古丈城东加油站		中国石化古丈城东加油站
+M115565	main	中国石化古城香格里拉加油站爱心驿站职工驿站	unknown	中国石化古城香格里拉加油站爱心驿站职工驿站
+M115566	main	中国石化古荡加油站		中国石化古荡加油站
+M115567	main	中国石化合峰加油站		中国石化合峰加油站
+M115568	main	中国石化吉安吉州南大道北加油站		中国石化吉安吉州南大道北加油站
+M115569	main	中国石化后苇沟加油站		中国石化后苇沟加油站
+M115570	main	中国石化嘉燃加油站		中国石化嘉燃加油站
+M115571	main	中国石化四环中加油站		中国石化四环中加油站
+M115572	main	中国石化土城加油站		中国石化土城加油站
+M115573	main	中国石化城北加油站		中国石化城北加油站
+M115574	main	中国石化夏家营加油站		中国石化夏家营加油站
+M115575	main	中国石化大地加油站		中国石化大地加油站
+M115576	main	中国石化大田路加油站		中国石化大田路加油站
+M115577	main	中国石化天华加油站		中国石化天华加油站
+M115578	main	中国石化天顺加油站		中国石化天顺加油站
+M115579	main	中国石化太师屯北加油站		中国石化太师屯北加油站
+M115580	main	中国石化太师屯南加油站		中国石化太师屯南加油站
+M115581	main	中国石化安徽石油黄山石油分公司徽杭高速叶村路南加油站		中国石化安徽石油黄山石油分公司徽杭高速叶村路南加油站
+M115582	main	中国石化安顺关岭顶云火车站一号加油站		中国石化安顺关岭顶云火车站一号加油站
+M115583	main	中国石化宏发加油站		中国石化宏发加油站
+M115584	main	中国石化官黎坪加油站		中国石化官黎坪加油站
+M115585	main	中国石化定安仙沟服务区加油站		中国石化定安仙沟服务区加油站
+M115586	main	中国石化定淮门加油站		中国石化定淮门加油站
+M115587	main	中国石化宛田服务区上线加油站		中国石化宛田服务区上线加油站
+M115588	main	中国石化宛田服务区下线加油站		中国石化宛田服务区下线加油站
+M115589	main	中国石化山东路加油站		中国石化山东路加油站(青岛市市内片区68站)
+M115590	main	中国石化山东路油油气管理有限公司胶州加油站		中国石化山东路油油气管理有限公司胶州加油站
+M115591	main	中国石化山根加油站		中国石化山根加油站
+M115592	main	中国石化岔路口加油站		中国石化岔路口加油站
+M115593	main	中国石化岗子加油站		中国石化岗子加油站
+M115594	main	中国石化巾石加油站		中国石化巾石加油站
+M115595	main	中国石化平安加油站		中国石化平安加油站
+M115596	main	中国石化平遥服务区加油站		中国石化平遥服务区加油站
+M115597	main	中国石化广州东郊加油站		中国石化广州东郊加油站
+M115598	main	中国石化广氮北加油站		中国石化广氮北加油站
+M115599	main	中国石化广氮南加油站		中国石化广氮南加油站
+M115600	main	中国石化广深福永停车区加油站		中国石化广深福永停车区加油站
+M115601	main	中国石化广西桂林临桂山枣村加油站		中国石化广西桂林临桂山枣村加油站
+M115602	main	中国石化广西桂林龙胜勒东加油站		中国石化广西桂林龙胜勒东加油站
+M115603	main	中国石化广西桂林龙胜湘桂加油站		中国石化广西桂林龙胜湘桂加油站
+M115604	main	中国石化广西桂林龙胜瓢里第二加油站		中国石化广西桂林龙胜瓢里第二加油站
+M115605	main	中国石化广西辉煌两江服务区上线加油站		中国石化广西辉煌两江服务区上线加油站
+M115606	main	中国石化广西辉煌两江服务区下行线加油站		中国石化广西辉煌两江服务区下行线加油站
+M115607	main	中国石化康健加油站		中国石化康健加油站
+M115608	main	中国石化延吉路加油站		中国石化延吉路加油站(青岛市内片区21站)
+M115609	main	中国石化延安中路加油站		中国石化延安中路加油站
+M115610	main	中国石化建始广福桥加油站		中国石化建始广福桥加油站
+M115611	main	中国石化建盈北站加油站		中国石化建盈北站加油站
+M115612	main	中国石化建盈南站加油站		中国石化建盈南站加油站
+M115613	main	中国石化徐庄子加油站		中国石化徐庄子加油站
+M115614	main	中国石化徐王加油站		中国石化徐王加油站
+M115615	main	中国石化德兴服务区北加油站		中国石化德兴服务区北加油站
+M115616	main	中国石化怀化城投板山加油站		中国石化怀化城投板山加油站
+M115617	main	中国石化怀化服务区东加油站		中国石化怀化服务区东加油站
+M115618	main	中国石化怀化服务区西加油站		中国石化怀化服务区西加油站
+M115619	main	中国石化恩施崔坝加油站		中国石化恩施崔坝加油站
+M115620	main	中国石化悦孚第七加油站		中国石化悦孚第七加油站
+M115621	main	中国石化悦孚第二加油站		中国石化悦孚第二加油站
+M115622	main	中国石化成都路加油站		中国石化成都路加油站
+M115623	main	中国石化打浦加油站		中国石化打浦加油站
+M115624	main	中国石化扬州仪征仪服北加油站		中国石化扬州仪征仪服北加油站
+M115625	main	中国石化扬州仪征仪服南加油站		中国石化扬州仪征仪服南加油站
+M115626	main	中国石化扬州仪征浦东加油站		中国石化扬州仪征浦东加油站
+M115627	main	中国石化扬州武塘加油站		中国石化扬州武塘加油站
+M115628	main	中国石化扬州江阳西路加油站		中国石化扬州江阳西路加油站
+M115629	main	中国石化承德停车区北加油站		中国石化承德停车区北加油站
+M115630	main	中国石化承德停车区南加油站		中国石化承德停车区南加油站
+M115631	main	中国石化承德南服务区北区加油站		中国石化承德南服务区北区加油站
+M115632	main	中国石化承德南服务区南区加油站		中国石化承德南服务区南区加油站
+M115633	main	中国石化抚顺路批发市场加油站		中国石化抚顺路批发市场加油站(青岛市市内片区第4站)
+M115634	main	中国石化振康加油站		中国石化振康加油站
+M115635	main	中国石化文明加油站		中国石化文明加油站
+M115636	main	中国石化新丰加油站		中国石化新丰加油站
+M115637	main	中国石化新复加油站		中国石化新复加油站
+M115638	main	中国石化新泾加油站		中国石化新泾加油站
+M115639	main	中国石化新津服务区加油站		中国石化新津服务区加油站
+M115640	main	中国石化新溪北加油站		中国石化新溪北加油站
+M115641	main	中国石化明珠加油站		中国石化明珠加油站
+M115642	main	中国石化星甸加油站		中国石化星甸加油站
+M115643	main	中国石化普善路加油站		中国石化普善路加油站
+M115644	main	中国石化景德镇服务区东加油站		中国石化景德镇服务区东加油站
+M115645	main	中国石化曹栅子加油站		中国石化曹栅子加油站
+M115646	main	中国石化月亮湖服务区西加油站		中国石化月亮湖服务区西加油站
+M115647	main	中国石化月湖桥加油站		中国石化月湖桥加油站
+M115648	main	中国石化朝阳日坛加油站		中国石化朝阳日坛加油站
+M115649	main	中国石化李子坪加油站		中国石化李子坪加油站
+M115650	main	中国石化松新加油站		中国石化松新加油站
+M115651	main	中国石化松树峪加油站		中国石化松树峪加油站
+M115652	main	中国石化桥南加油站		中国石化桥南加油站
+M115653	main	中国石化桥头加油站		中国石化桥头加油站
+M115654	main	中国石化梅林加油站		中国石化梅林加油站
+M115655	main	中国石化橄榄坝加油站	unknown	中国石化橄榄坝加油站
+M115656	main	中国石化武宁加油站		中国石化武宁加油站
+M115657	main	中国石化毕节七星关响水服务区加油一站		中国石化毕节七星关响水服务区加油一站
+M115658	main	中国石化毕节七星关响水服务区加油二站		中国石化毕节七星关响水服务区加油二站
+M115659	main	中国石化毕节纳雍九洞天服务区一站		中国石化毕节纳雍九洞天服务区一站
+M115660	main	中国石化毕节纳雍九洞天服务区二站		中国石化毕节纳雍九洞天服务区二站
+M115661	main	中国石化民和加油站		中国石化民和加油站
+M115662	main	中国石化水南加油站		中国石化水南加油站
+M115663	main	中国石化永嘉上村加油站		中国石化永嘉上村加油站
+M115664	main	中国石化永振兴加油站		中国石化永振兴加油站
+M115665	main	中国石化江苏高速石油锦丰服务区加油站		中国石化江苏高速石油锦丰服务区加油站
+M115666	main	中国石化江西上饶万年上万高速服务区西加油站		中国石化江西上饶万年上万高速服务区西加油站
+M115667	main	中国石化江西交投横市服务区西加油站		中国石化江西交投横市服务区西加油站
+M115668	main	中国石化江西抚州金溪服务区东加油站		中国石化江西抚州金溪服务区东加油站
+M115669	main	中国石化江西抚州金溪服务区西加油站		中国石化江西抚州金溪服务区西加油站
+M115670	main	中国石化江西抚州金溪第四加油站		中国石化江西抚州金溪第四加油站
+M115671	main	中国石化江西萍乡服务区北加油站		中国石化江西萍乡服务区北加油站
+M115672	main	中国石化江西赣州宁都东服务区东加油站		中国石化江西赣州宁都东服务区东加油站
+M115673	main	中国石化江西赣州宁都东服务区西加油站		中国石化江西赣州宁都东服务区西加油站
+M115674	main	中国石化江西进贤军山湖服务区北加油站		中国石化江西进贤军山湖服务区北加油站
+M115675	main	中国石化江西进贤军山湖服务区南加油站		中国石化江西进贤军山湖服务区南加油站
+M115676	main	中国石化江西高速万年北服务区北加油站		中国石化江西高速万年北服务区北加油站
+M115677	main	中国石化江西高速万年北服务区南加油站		中国石化江西高速万年北服务区南加油站
+M115678	main	中国石化江西高速上万年服务区东加油站		中国石化江西高速上万年服务区东加油站
+M115679	main	中国石化汽车充电站	unknown	中国石化汽车充电站(之江博物馆充电站)
+M115680	main	中国石化河北承德石油公司九华山加油站		中国石化河北承德石油公司九华山加油站
+M115681	main	中国石化河西宾西路加油站		中国石化河西宾西路加油站
+M115682	main	中国石化沿江加油站		中国石化沿江加油站
+M115683	main	中国石化泰井高速北加油站		中国石化泰井高速北加油站
+M115684	main	中国石化泰井高速南加油站		中国石化泰井高速南加油站
+M115685	main	中国石化洋湾加油站		中国石化洋湾加油站
+M115686	main	中国石化洞泾新桥加油站		中国石化洞泾新桥加油站
+M115687	main	中国石化津蓟高速蓟州服务区上行加油站		中国石化津蓟高速蓟州服务区上行加油站
+M115688	main	中国石化浙石加油站		中国石化浙石加油站
+M115689	main	中国石化浦江加油站		中国石化浦江加油站
+M115690	main	中国石化海口广场加油站	unknown	中国石化海口广场加油站
+M115691	main	中国石化清泰门加油站		中国石化清泰门加油站
+M115692	main	中国石化温州鹿城第一加油站		中国石化温州鹿城第一加油站(温金路490号)
+M115693	main	中国石化温泉加油站		中国石化温泉加油站
+M115694	main	中国石化滨江星民加油站		中国石化滨江星民加油站
+M115695	main	中国石化潍坊服务区加油站		中国石化潍坊服务区加油站
+M115696	main	中国石化潘火服务区北侧加油站		中国石化潘火服务区北侧加油站(下行)
+M115697	main	中国石化潘火服务区南侧加油站		中国石化潘火服务区南侧加油站(上行)
+M115698	main	中国石化潜江服务区加油南站		中国石化潜江服务区加油南站
+M115699	main	中国石化火村东加油站		中国石化火村东加油站
+M115700	main	中国石化牛山加油站		中国石化牛山加油站
+M115701	main	中国石化牛营子第一加油站		中国石化牛营子第一加油站
+M115702	main	中国石化牛营子第二加油站		中国石化牛营子第二加油站
+M115703	main	中国石化牯牛坪加油站		中国石化牯牛坪加油站
+M115704	main	中国石化玉带门加油站		中国石化玉带门加油站
+M115705	main	中国石化现代加油站		中国石化现代加油站
+M115706	main	中国石化琼海高速加油站		中国石化琼海高速加油站
+M115707	main	中国石化瓜州服务区加油站北站		中国石化瓜州服务区加油站北站
+M115708	main	中国石化申环加油站		中国石化申环加油站
+M115709	main	中国石化申联瑞南加油站		中国石化申联瑞南加油站
+M115710	main	中国石化留泗路加油站		中国石化留泗路加油站
+M115711	main	中国石化石井加油站		中国石化石井加油站
+M115712	main	中国石化石口加油站		中国石化石口加油站
+M115713	main	中国石化石普加油站		中国石化石普加油站
+M115714	main	中国石化石梅湾加油站		中国石化石梅湾加油站
+M115715	main	中国石化硚口路加油站		中国石化硚口路加油站
+M115716	main	中国石化神州火车站加油站		中国石化神州火车站加油站
+M115717	main	中国石化福田中心加油站		中国石化福田中心加油站
+M115718	main	中国石化禾市加油站		中国石化禾市加油站
+M115719	main	中国石化第三加油站		中国石化第三加油站
+M115720	main	中国石化第十加油站		中国石化第十加油站
+M115721	main	中国石化第十四加油站		中国石化第十四加油站
+M115722	main	中国石化米堆冰川加油站	unknown	中国石化米堆冰川加油站
+M115723	main	中国石化绍兴高速加油站		中国石化绍兴高速加油站
+M115724	main	中国石化罗浮加油站		中国石化罗浮加油站
+M115725	main	中国石化美亚加油站		中国石化美亚加油站
+M115726	main	中国石化美仁坡加油站		中国石化美仁坡加油站
+M115727	main	中国石化美孚加油站		中国石化美孚加油站
+M115728	main	中国石化联营神光加油站		中国石化联营神光加油站
+M115729	main	中国石化肃州服务区加油加气站南站		中国石化肃州服务区加油加气站南站(张掖兰州方向)
+M115730	main	中国石化肥东服务区北加油站		中国石化肥东服务区北加油站
+M115731	main	中国石化肥东服务区南加油站		中国石化肥东服务区南加油站
+M115732	main	中国石化船寮加油站		中国石化船寮加油站
+M115733	main	中国石化芙蓉镇东加油站		中国石化芙蓉镇东加油站(广通)
+M115734	main	中国石化芙蓉镇西加油站		中国石化芙蓉镇西加油站(广通)
+M115735	main	中国石化花桥加油站		中国石化花桥加油站
+M115736	main	中国石化苏州石湖加油站		中国石化苏州石湖加油站
+M115737	main	中国石化苏州红叶加油站		中国石化苏州红叶加油站
+M115738	main	中国石化茂鑫加油站		中国石化茂鑫加油站
+M115739	main	中国石化茨坪加油站		中国石化茨坪加油站
+M115740	main	中国石化茶亭加油站		中国石化茶亭加油站
+M115741	main	中国石化草坪加油站		中国石化草坪加油站
+M115742	main	中国石化草林加油站		中国石化草林加油站
+M115743	main	中国石化荣弘加油站		中国石化荣弘加油站
+M115744	main	中国石化莲花服务区加油站		中国石化莲花服务区加油站
+M115745	main	中国石化萍乡服务区南加油站		中国石化萍乡服务区南加油站
+M115746	main	中国石化萧山机场加油站		中国石化萧山机场加油站
+M115747	main	中国石化蒲江石象湖服务区加油站		中国石化蒲江石象湖服务区加油站
+M115748	main	中国石化虹井加油站		中国石化虹井加油站
+M115749	main	中国石化虹桥加油站		中国石化虹桥加油站
+M115750	main	中国石化蜀道能源新津梨花服务区加油站		中国石化蜀道能源新津梨花服务区加油站
+M115751	main	中国石化西港加油站		中国石化西港加油站
+M115752	main	中国石化西郊第二加油站		中国石化西郊第二加油站
+M115753	main	中国石化西韩加油站		中国石化西韩加油站
+M115754	main	中国石化贵阳乌当新兴加油站	unknown	中国石化贵阳乌当新兴加油站
+M115755	main	中国石化贵阳开阳龙岗服务区二加油站		中国石化贵阳开阳龙岗服务区二加油站
+M115756	main	中国石化贵阳开阳龙岗服务区加油一站		中国石化贵阳开阳龙岗服务区加油一站
+M115757	main	中国石化超力加油站		中国石化超力加油站
+M115758	main	中国石化车陂加油站		中国石化车陂加油站
+M115759	main	中国石化运发梅林加油站		中国石化运发梅林加油站
+M115760	main	中国石化连塘加油站		中国石化连塘加油站
+M115761	main	中国石化连平加油站		中国石化连平加油站
+M115762	main	中国石化遂川高速东加油站		中国石化遂川高速东加油站
+M115763	main	中国石化遂川高速西加油站		中国石化遂川高速西加油站
+M115764	main	中国石化采荷加油站		中国石化采荷加油站
+M115765	main	中国石化里达加油站		中国石化里达加油站
+M115766	main	中国石化金伊利加油站		中国石化金伊利加油站
+M115767	main	中国石化金城加油站		中国石化金城加油站
+M115768	main	中国石化金山加油站		中国石化金山加油站
+M115769	main	中国石化金来加油站		中国石化金来加油站
+M115770	main	中国石化金枫第二加油站		中国石化金枫第二加油站
+M115771	main	中国石化金泉加油站		中国石化金泉加油站(东升路)
+M115772	main	中国石化铁牛加油站		中国石化铁牛加油站
+M115773	main	中国石化铜仁石阡花桥服务区一加油站		中国石化铜仁石阡花桥服务区一加油站
+M115774	main	中国石化银厦加油站		中国石化银厦加油站
+M115775	main	中国石化锁石加油站		中国石化锁石加油站
+M115776	main	中国石化锣场东加油站		中国石化锣场东加油站
+M115777	main	中国石化锣场西加油站		中国石化锣场西加油站
+M115778	main	中国石化锦丰服务区加油站		中国石化锦丰服务区加油站
+M115779	main	中国石化长乐加油站		中国石化长乐加油站
+M115780	main	中国石化长张高速慈利服务区北站		中国石化长张高速慈利服务区北站
+M115781	main	中国石化长张高速慈利服务区南站	unknown	中国石化长张高速慈利服务区南站
+M115782	main	中国石化长张高速清水湖服务区北加油站		中国石化长张高速清水湖服务区北加油站
+M115783	main	中国石化长张高速清水湖服务区南加油站		中国石化长张高速清水湖服务区南加油站
+M115784	main	中国石化长星加油站		中国石化长星加油站
+M115785	main	中国石化长沙城发四方城加油站		中国石化长沙城发四方城加油站
+M115786	main	中国石化闵安加油站		中国石化闵安加油站
+M115787	main	中国石化闵松加油站		中国石化闵松加油站
+M115788	main	中国石化阳明湖服务区加油站		中国石化阳明湖服务区加油站
+M115789	main	中国石化雄古加油站		中国石化雄古加油站
+M115790	main	中国石化霞光加油站		中国石化霞光加油站
+M115791	main	中国石化青天坪加油站		中国石化青天坪加油站
+M115792	main	中国石化青岛市市内片区山东路图书馆78加油站		中国石化青岛市市内片区山东路图书馆78加油站
+M115793	main	中国石化顺风加油站		中国石化顺风加油站
+M115794	main	中国石化香格里拉加能站爱心驿站	unknown	中国石化香格里拉加能站爱心驿站(工会驿站)
+M115795	main	中国石化马峪加油站		中国石化马峪加油站
+M115796	main	中国石化骆驼加油站		中国石化骆驼加油站
+M115797	main	中国石化高力汽配加油站		中国石化高力汽配加油站
+M115798	main	中国石化高密服务区北加油站		中国石化高密服务区北加油站
+M115799	main	中国石化高密服务区南加油站		中国石化高密服务区南加油站
+M115800	main	中国石化高楼加油站		中国石化高楼加油站
+M115801	main	中国石化高田加油站		中国石化高田加油站
+M115802	main	中国石化高路油站野三关服务区加油北站		中国石化高路油站野三关服务区加油北站
+M115803	main	中国石化高路油站野三关服务区加油南站		中国石化高路油站野三关服务区加油南站
+M115804	main	中国石化高速三江上加油站		中国石化高速三江上加油站
+M115805	main	中国石化高速三江下加油站		中国石化高速三江下加油站
+M115806	main	中国石化高速嘉兴上加油站		中国石化高速嘉兴上加油站
+M115807	main	中国石化高速嘉兴下加油站		中国石化高速嘉兴下加油站
+M115808	main	中国石化高速姚江上加油站		中国石化高速姚江上加油站
+M115809	main	中国石化高速姚江下加油站		中国石化高速姚江下加油站
+M115810	main	中国石化高速安顺镇宁龙宫南服务区加油一站	unknown	中国石化高速安顺镇宁龙宫南服务区加油一站
+M115811	main	中国石化高速实业吉安服务区东加油站		中国石化高速实业吉安服务区东加油站
+M115812	main	中国石化高速实业吉安服务区西加油站		中国石化高速实业吉安服务区西加油站
+M115813	main	中国石化高速实业石钟山服务区北港湖东加油站		中国石化高速实业石钟山服务区北港湖东加油站
+M115814	main	中国石化高速实业石钟山服务区北港湖西加油站		中国石化高速实业石钟山服务区北港湖西加油站
+M115815	main	中国石化高速桥头下加油站		中国石化高速桥头下加油站
+M115816	main	中国石化高速能源京昆高速清徐服务区加油站		中国石化高速能源京昆高速清徐服务区加油站
+M115817	main	中国石化高速能源大营服务区加油站		中国石化高速能源大营服务区加油站
+M115818	main	中国石化高速能源清徐服务区加油站		中国石化高速能源清徐服务区加油站
+M115819	main	中国石化高速龙岗上加油站		中国石化高速龙岗上加油站
+M115820	main	中国石化高速龙岗下加油站		中国石化高速龙岗下加油站
+M115821	main	中国石化鹏竹源加油站		中国石化鹏竹源加油站
+M115822	main	中国石化黄山加油站		中国石化黄山加油站
+M115823	main	中国石化黄屿加油站		中国石化黄屿加油站
+M115824	main	中国石化黄田加油站		中国石化黄田加油站
+M115825	main	中国石化黄金塔加油站		中国石化黄金塔加油站
+M115826	main	中国石化黔东南凯里三棵树加油站		中国石化黔东南凯里三棵树加油站
+M115827	main	中国石化黔东南凯里凯三高速1站		中国石化黔东南凯里凯三高速1站
+M115828	main	中国石化黔东南凯里凯三高速2站		中国石化黔东南凯里凯三高速2站
+M115829	main	中国石化黔东南凯里市友谊加油站		中国石化黔东南凯里市友谊加油站
+M115830	main	中国石化黔东南凯里未来城加油站		中国石化黔东南凯里未来城加油站
+M115831	main	中国石化黔东南凯里舟溪加油站		中国石化黔东南凯里舟溪加油站
+M115832	main	中国石化黔东南凯里鸭塘加油站		中国石化黔东南凯里鸭塘加油站
+M115833	main	中国石化黔东南施秉一堵墙加油站		中国石化黔东南施秉一堵墙加油站
+M115834	main	中国石化黔东南施秉三施高速施秉服务区1站		中国石化黔东南施秉三施高速施秉服务区1站
+M115835	main	中国石化黔东南施秉三施高速施秉服务区2站		中国石化黔东南施秉三施高速施秉服务区2站
+M115836	main	中国石化黔东南镇远停车区A加油站		中国石化黔东南镇远停车区A加油站
+M115837	main	中国石化黔东南镇远停车区B加油站		中国石化黔东南镇远停车区B加油站
+M115838	main	中国石化龙华东路加油站		中国石化龙华东路加油站
+M115839	main	中国石化龙华加油站		中国石化龙华加油站
+M115840	main	中国石化龙胜服务区加油站		中国石化龙胜服务区加油站
+M115841	main	中国石化龙胜服务区第一加油站		中国石化龙胜服务区第一加油站

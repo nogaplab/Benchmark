@@ -10,7 +10,6 @@ from . import maps_geo
 from . import maps_weather
 from . import travel_search_flights
 from . import travel_search_trains
-from . import web_search
 from . import search_poi
 from . import get_poi_detail
 from . import plan_route
@@ -25,7 +24,6 @@ from .maps_geo import maps_geo
 from .maps_weather import maps_weather
 from .travel_search_flights import travel_search_flights
 from .travel_search_trains import travel_search_trains
-from .web_search import web_search
 from .search_poi import search_poi
 from .get_poi_detail import get_poi_detail
 from .plan_route import plan_route
@@ -50,7 +48,6 @@ def register_all_tools():
         maps_weather,
         travel_search_flights,
         travel_search_trains,
-        web_search,
         search_poi,
         get_poi_detail,
         plan_route,
@@ -78,7 +75,6 @@ __all__ = [
     'maps_weather',
     'travel_search_flights',
     'travel_search_trains',
-    'web_search',
     'search_poi',
     'get_poi_detail',
     'plan_route',

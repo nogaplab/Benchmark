@@ -69,6 +69,53 @@ def create_and_set_llm_simulator(tool_simulator_config,
     set_llm_simulator(simulator.simulate_tool_response)
     return simulator
 
+# Booking level switch. Off (None) by default: every tool then behaves exactly as published.
+# When on, flight, train and hotel searches are answered from the inventory database of the
+# booking layer instead of the recordings and the LLM tool simulator.
+_inventory_search = None
+
+def set_inventory_search(search_func):
+    """
+    Turn the booking level search on or off.
+
+    Args:
+        search_func: Function that takes (tool_name, params_dict) and returns the result
+            text, or None for a call it does not answer, or a dict of corrected parameters
+            to use for the normal lookup instead. Pass None to turn the switch off.
+    """
+    global _inventory_search
+    _inventory_search = search_func
+
+def enable_booking_level(booking_dir: Optional[str] = None,
+                         db_path: Optional[str] = None,
+                         lang: Optional[str] = None):
+    """
+    Turn the booking level on: load the booking layer and route searches to its database.
+
+    Args:
+        booking_dir: Folder holding the booking layer (the one containing booking/ and
+            inventory/). Defaults to the BOOKING_LAYER_DIR env var, then to the
+            TravelBookingBench folder next to this repository.
+        db_path: Inventory database file (default: <booking_dir>/inventory/inventory.db)
+        lang: Language of the result text, "zh" or "en" (default: BOOKING_LANG env var, then "zh")
+
+    Returns:
+        The InventorySearch instance now answering the searches
+    """
+    import sys
+    from .config import _PROJECT_ROOT
+    booking_dir = os.path.abspath(
+        booking_dir
+        or os.environ.get("BOOKING_LAYER_DIR")
+        or os.path.join(_PROJECT_ROOT, os.pardir, "TravelBookingBench")
+    )
+    if booking_dir not in sys.path:
+        sys.path.append(booking_dir)
+    from booking.search import InventorySearch
+    search = InventorySearch(db_path=db_path, lang=lang)
+    set_inventory_search(search.handle)
+    return search
+
 class Tool(ABC):
     """Base class for all tools."""
     
@@ -129,6 +176,15 @@ class SandboxBaseTool(Tool):
             Tuple of (cache_hit, result).
         """
         global _llm_simulator
+
+        # Booking level: the inventory database answers first. It is reported as a cache hit
+        # because, like a recording, the answer is not made up by the simulator.
+        if _inventory_search is not None:
+            inventory_result = _inventory_search(self.name, json.loads(params))
+            if isinstance(inventory_result, dict):
+                params = json.dumps(inventory_result, sort_keys=True, ensure_ascii=False)
+            elif inventory_result is not None:
+                return True, inventory_result
 
         cache_key = params
 

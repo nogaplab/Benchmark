@@ -711,6 +711,14 @@ Notes:
         help=f"Cache directory for sandbox (default: {DEFAULT_CACHE_DIR})",
     )
 
+    # Booking level
+    run_parser.add_argument(
+        "--booking-level", action="store_true",
+        help="Turn the booking level on: flight, train and hotel searches are "
+             "answered from the booking layer's inventory database instead of the "
+             "recordings and the tool simulator. Off by default (original behavior).",
+    )
+
     # Output
     run_parser.add_argument(
         "--output", default="multi_user_results.jsonl",
@@ -783,6 +791,11 @@ Notes:
                 agent_llm_args=agent_llm_args,
                 tool_llm_args=tool_llm_args,
             )
+
+        if args.booking_level:
+            from .core.tools import enable_booking_level
+            search = enable_booking_level()
+            print(f"✅ Booking level on (inventory: {search.db_path}, language: {search.lang})")
 
         if args.num_trials < 1:
             print(f"❌ --num-trials must be >= 1 (got {args.num_trials})")

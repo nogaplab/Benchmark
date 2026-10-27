@@ -290,7 +290,7 @@ sandbox_cache/
 
 ### Notes
 
-1. **Cache hit rate is the main lever**: `sandbox_cache/` already holds a full cache for all 10 tools. Hits call no LLM.
+1. **Cache hit rate is the main lever**: `sandbox_cache/` already holds a full cache for all 9 tools. Hits call no LLM.
 2. **Similarity retrieval needs** the matching `*_embeddings.npz` files and a runtime `EMBEDDING_SERVICE_URL`.
 3. **Automatic fallback**: missing embedding config or `*_embeddings.npz` files fall back to random retrieval; the run does not abort.
 4. **Keep Tool-LLM temperature low**: scripts set `TOOL_LLM_ARGS` to `temperature=0.0` so simulated outputs stay stable.

@@ -1,0 +1,1658 @@
+zh	en	groups	note
+高铁	high-speed rail	transport_mode,train_type	
+飞机	airplane	transport_mode	
+火车	train	transport_mode	
+自驾	self-drive	transport_mode,intracity_mode	
+经济型	economy	hotel_type,meta_custom,meta_mini,search_category,detail_category	
+舒适型	comfort	hotel_type,meta_custom,meta_mini,search_category,detail_category	
+商务酒店	business hotel	hotel_type,meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+高档型	upscale	hotel_type,meta_custom,meta_mini,search_category,detail_category	
+民宿	guesthouse	hotel_type,meta_custom,meta_mini,search_category,detail_category	
+豪华型	luxury	hotel_type,meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+快捷酒店	express hotel	hotel_type,meta_custom,meta_mini,meta_small,search_category,route_search_category,detail_category	
+旅馆	inn	hotel_type,meta_custom,meta_mini,search_category,detail_category	
+电竞酒店	esports hotel	hotel_type,meta_custom,meta_mini,search_category,detail_category	
+客栈	traditional inn	hotel_type,meta_custom,meta_mini,search_category,detail_category	"name glossary has ""Inn""; kept apart from 旅馆"
+公寓式酒店	apartment hotel	hotel_type,meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+度假酒店	resort hotel	hotel_type,meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+主题酒店	themed hotel	hotel_type,meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+公园	park	attraction_category,meta_custom,meta_mini,meta_small,meta_sub,search_category,route_search_category,detail_category,detail_ranking	
+文物古迹	cultural relics and historic sites	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+博物馆	museum	attraction_category,meta_custom,meta_mini,meta_sub,meta_mid,search_category,detail_category,detail_ranking	
+寺庙	temple	attraction_category,meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+4A景区	4A scenic area	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+广场	square	attraction_category,meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+自然风光	natural scenery	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+5A景区	5A scenic area	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+售票处	ticket office	attraction_category,meta_custom,meta_mini,meta_sub,meta_mid,search_category,detail_category	
+游乐园	amusement park	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+纪念馆	memorial hall	attraction_category,meta_custom,meta_mini,meta_sub,search_category,detail_category,detail_ranking	
+城市公园	city park	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+名山丘陵	famous mountains and hills	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+人文景观	cultural landscape	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+森林公园	forest park	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+湖泊河流	lakes and rivers	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+生态公园	ecological park	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+动物园	zoo	attraction_category,meta_custom,meta_mini,meta_sub,search_category,detail_category	
+特色商业街	specialty commercial street	attraction_category,meta_custom,meta_mini,meta_sub,meta_mid,search_category,detail_category,detail_ranking	
+湿地公园	wetland park	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+特色街区	specialty block	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+观景点	viewpoint	attraction_category,meta_custom,meta_mini,meta_sub,search_category,detail_category	
+植物园	botanical garden	attraction_category,meta_custom,meta_mini,meta_sub,search_category,detail_category	
+3A景区	3A scenic area	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+温泉	hot spring	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+儿童乐园	children's playground	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+清真寺	mosque	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+主题公园	theme park	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+特色景点	featured attraction	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+生活服务场所	daily life service places	attraction_category,meta_custom,meta_sub,meta_mid,search_category,detail_category	
+湿地	wetland	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+古镇古村	ancient towns and villages	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+海滨浴场	bathing beach	attraction_category,meta_custom,meta_mini,meta_sub,search_category,detail_category,detail_ranking	
+购物相关场所	shopping-related places	attraction_category,meta_custom,meta_sub,meta_mid,search_category,detail_category	
+教堂	church	attraction_category,meta_custom,meta_mini,meta_sub,search_category,detail_category,detail_ranking	
+古建筑	ancient architecture	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+海洋馆	oceanarium	attraction_category,meta_custom,meta_mini,search_category,detail_category	"name glossary has ""Aquarium""; kept apart from 水族馆"
+红色景点	red tourism attraction	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+名山大川	famous mountains and rivers	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+滨江公园	riverside park	attraction_category,meta_custom,meta_mini,search_category,detail_category	"name glossary has ""Binjiang Park"" (as part of a name)"
+道观	Taoist temple	attraction_category,meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+海滨沙滩	seaside sandy beach	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+社区公园	community park	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+古镇	ancient town	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+名人故居	former residence of a famous person	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+基督教堂	Christian church	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+海滩	beach	attraction_category,meta_custom,meta_mini,meta_sub,search_category,detail_category	
+森林草原	forests and grasslands	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+创意园区	creative park	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+冰川瀑布	glaciers and waterfalls	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+滨海公园	coastal park	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+烈士陵园	martyrs' cemetery	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+天主教堂	Catholic church	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+大峡谷	grand canyon	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+步道	trail	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+溶洞	karst cave	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+古村落	ancient village	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+野生动物园	wildlife park	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+水上乐园	water park	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+漂流	rafting	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+纪念公园	memorial park	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+郊野公园	country park	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+园林	classical garden	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+冰雪大世界	ice and snow world	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+地质公园	geopark	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+室内滑雪	indoor skiing	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+梯田	terraced fields	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+热带植物园	tropical botanical garden	attraction_category,meta_custom,meta_mini,search_category	
+户外拓展	outdoor team building	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+亲子玩乐	parent-child fun	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+石窟	grottoes	attraction_category,meta_custom,meta_mini,search_category,detail_category	
+中餐	Chinese food	food_category,meta_custom,meta_mini,meta_small,search_category,route_search_category,detail_category,detail_ranking	
+宾馆酒店	hotels and guesthouses	food_category,meta_custom,meta_sub,meta_mid,detail_category	
+小吃快餐	snacks and fast food	food_category,meta_custom,meta_mini,search_category,detail_category	
+火锅	hot pot	food_category,meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+烧烤	barbecue	food_category,meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+烤肉	grilled meat	food_category,meta_custom,meta_mini,search_category,detail_category	
+西式快餐	Western fast food	food_category,meta_custom,meta_mini,search_category,detail_category	
+川菜	Sichuan cuisine	food_category,meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+餐饮	dining	food_category,meta_custom,meta_small,search_category,route_search_category,detail_category	"name glossary has ""Catering"""
+面馆	noodle house	food_category,meta_custom,meta_mini,search_category,detail_category	
+湘菜	Hunan cuisine	food_category,meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+粤菜	Cantonese cuisine	food_category,meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+江浙菜	Jiangsu-Zhejiang cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+海鲜	seafood	food_category,meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+快餐厅	fast food restaurant	food_category,meta_custom,meta_sub,meta_mid,search_category,detail_category	
+火锅店	hot pot restaurant	food_category,meta_custom,meta_sub,search_category,detail_category	
+日本料理	Japanese cuisine	food_category,meta_custom,meta_mini,meta_sub,search_category,detail_category,detail_ranking	
+烤串	skewers	food_category,meta_custom,meta_mini,search_category,detail_category	
+牛肉火锅	beef hot pot	food_category,meta_custom,meta_mini,search_category,detail_category	
+自助餐	buffet	food_category,meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+特色/地方风味餐厅	specialty/local flavor restaurant	food_category,meta_custom,meta_sub,search_category,detail_category	
+东北菜	northeastern cuisine	food_category,meta_custom,meta_mini,meta_sub,search_category,detail_category,detail_ranking	
+韩国料理	Korean cuisine	food_category,meta_custom,meta_mini,meta_sub,search_category,detail_category,detail_ranking	
+重庆火锅	Chongqing hot pot	food_category,meta_custom,meta_mini,search_category,detail_category	
+江西菜	Jiangxi cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+综合酒楼	general banquet restaurant	food_category,meta_custom,meta_sub,search_category,detail_category	
+云南菜	Yunnan cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+农家菜	farmhouse cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+美食街	food street	food_category,meta_custom,meta_mini,search_category,detail_category	
+西餐	Western food	food_category,meta_custom,meta_mini,meta_small,search_category,route_search_category,detail_category,detail_ranking	
+徽菜	Anhui cuisine	food_category,meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+清真菜	halal cuisine	food_category,meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+大排档	food stall	food_category,meta_custom,meta_mini,search_category,detail_category	
+四川火锅	Sichuan hot pot	food_category,meta_custom,meta_mini,search_category,detail_category	
+串串香	chuanchuan skewers	food_category,meta_custom,meta_mini,search_category,detail_category	
+鲁菜	Shandong cuisine	food_category,meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+休闲场所	leisure venue	food_category,meta_custom,meta_sub,meta_mid,search_category,detail_category	
+闽菜	Fujian cuisine	food_category,meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+西北菜	northwestern cuisine	food_category,meta_custom,meta_mini,meta_sub,search_category,detail_category,detail_ranking	
+淮扬菜	Huaiyang cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+私房菜	private kitchen	food_category,meta_custom,meta_mini,search_category,detail_category	
+清真菜馆	halal restaurant	food_category,meta_custom,meta_sub,search_category,detail_category	
+东南亚菜	Southeast Asian cuisine	food_category,meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+海鲜酒楼	seafood banquet restaurant	food_category,meta_custom,meta_sub,search_category,detail_category	
+涮羊肉	instant-boiled mutton	food_category,meta_custom,meta_mini,search_category,detail_category	
+海鲜火锅	seafood hot pot	food_category,meta_custom,meta_mini,search_category,detail_category	
+农家乐	farmhouse restaurant	food_category,meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+湖北菜	Hubei cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+水产海鲜	aquatic products and seafood	food_category,meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+西藏菜	Tibetan cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+特色小吃	specialty snacks	food_category,meta_custom,meta_mini,search_category,detail_category	
+小龙虾	crayfish	food_category,meta_custom,meta_mini,search_category,detail_category	
+鱼火锅	fish hot pot	food_category,meta_custom,meta_mini,search_category,detail_category	
+西餐厅(综合风味)	Western restaurant (mixed styles)	food_category,meta_custom,meta_sub,search_category,detail_category	
+家常菜	home-style cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+山西菜	Shanxi cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+小火锅	mini hot pot	food_category,meta_custom,meta_mini,search_category,detail_category	
+河南菜	Henan cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+麻辣烫	malatang	food_category,meta_custom,meta_mini,search_category,detail_category	
+贵州菜	Guizhou cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+茶餐厅	tea restaurant	food_category,meta_custom,meta_mini,meta_sub,search_category,detail_category,detail_ranking	
+上海菜	Shanghai cuisine	food_category,meta_custom,meta_mini,meta_sub,search_category,detail_category	
+云南火锅	Yunnan hot pot	food_category,meta_custom,meta_mini,search_category,detail_category	
+牛肉面	beef noodles	food_category,meta_custom,meta_mini,search_category,detail_category	
+海鲜餐厅	seafood restaurant	food_category,meta_custom,meta_mini,search_category,detail_category	
+披萨	pizza	food_category,meta_custom,meta_mini,search_category,detail_category	
+北京菜	Beijing cuisine	food_category,meta_custom,meta_mini,meta_sub,search_category,detail_category,detail_ranking	
+寿司	sushi	food_category,meta_custom,meta_mini,search_category,detail_category	
+内蒙菜	Inner Mongolian cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+粤式茶点	Cantonese dim sum	food_category,meta_custom,meta_mini,search_category,detail_category	
+融合菜	fusion cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+新疆菜	Xinjiang cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+海南菜	Hainan cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+杭帮菜	Hangzhou cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+汤锅	soup pot	food_category,meta_custom,meta_mini,search_category,detail_category	
+傣族菜	Dai cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+肉类	meat	food_category,meta_custom,meta_mini,search_category,detail_category	
+广西菜	Guangxi cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+汤	soup	food_category,meta_custom,meta_mini,search_category,detail_category	
+中式快餐	Chinese fast food	food_category,meta_custom,meta_mini,search_category,detail_category	
+咖啡	coffee	food_category,meta_custom,meta_mini,search_category,detail_category	
+砂锅	clay pot	food_category,meta_custom,meta_mini,search_category,detail_category	
+创意菜	creative cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+奶茶/茶饮	milk tea/tea drinks	food_category,meta_custom,meta_mini,search_category,detail_category	
+豆花/豆腐脑	tofu pudding/tofu jelly	food_category,meta_custom,meta_mini,search_category,detail_category	
+素菜馆	vegetarian eatery	food_category,meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+潮汕火锅	Chaoshan hot pot	food_category,meta_custom,meta_mini,search_category,detail_category	
+老北京火锅	Old Beijing hot pot	food_category,meta_custom,meta_mini,search_category,detail_category	
+鱼	fish	food_category,meta_custom,meta_mini,search_category,detail_category	
+浙菜	Zhejiang cuisine	food_category,meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+米线	mixian rice noodles	food_category,meta_custom,meta_mini,search_category,detail_category	"name glossary has ""Rice Noodles""; kept apart from 米粉"
+铁板烧	teppanyaki	food_category,meta_custom,meta_mini,search_category,detail_category	
+苏菜	Jiangsu cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+拉面	lamian noodles	food_category,meta_custom,meta_mini,search_category,detail_category	
+特色菜系	specialty cuisines	food_category,meta_custom,meta_mini,search_category,detail_category	
+潮州菜	Chaozhou cuisine	food_category,meta_custom,meta_mini,meta_sub,search_category,detail_category,detail_ranking	
+客家菜	Hakka cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+菌菇火锅	mushroom hot pot	food_category,meta_custom,meta_mini,search_category,detail_category	
+烤鱼	grilled fish	food_category,meta_custom,meta_mini,search_category,detail_category	
+火锅鸡	hot pot chicken	food_category,meta_custom,meta_mini,search_category,detail_category	
+牛肉粉	beef rice noodles	food_category,meta_custom,meta_mini,search_category,detail_category	
+音乐餐厅	music restaurant	food_category,meta_custom,meta_mini,search_category,detail_category	
+泰国菜	Thai cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+南京菜	Nanjing cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+河北菜	Hebei cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+过桥米线	crossing-the-bridge rice noodles	food_category,meta_custom,meta_mini,search_category,detail_category	
+炖菜	stew	food_category,meta_custom,meta_mini,search_category,detail_category	
+福建小吃	Fujian snacks	food_category,meta_custom,meta_mini,search_category,detail_category	
+椰子鸡	coconut chicken	food_category,meta_custom,meta_mini,search_category,detail_category	
+陕西菜	Shaanxi cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+卤味	braised delicacies	food_category,meta_custom,meta_mini,search_category,detail_category	
+大盘鸡	big plate chicken	food_category,meta_custom,meta_mini,search_category,detail_category	
+炸鸡炸串	fried chicken and fried skewers	food_category,meta_custom,meta_mini,search_category,detail_category	
+牛肉汤	beef soup	food_category,meta_custom,meta_mini,search_category,detail_category	
+烧饼	baked flatbread	food_category,meta_custom,meta_mini,search_category,detail_category	
+刀削面	knife-cut noodles	food_category,meta_custom,meta_mini,search_category,detail_category	
+天津菜	Tianjin cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+自助火锅	buffet hot pot	food_category,meta_custom,meta_mini,search_category,detail_category	
+蛙火锅	frog hot pot	food_category,meta_custom,meta_mini,search_category,detail_category	
+桂林米粉	Guilin rice noodles	food_category,meta_custom,meta_mini,search_category,detail_category	
+绍兴菜	Shaoxing cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+羊肉汤	mutton soup	food_category,meta_custom,meta_mini,search_category,detail_category	
+沙茶面	shacha noodles	food_category,meta_custom,meta_mini,search_category,detail_category	
+粥底火锅	congee-base hot pot	food_category,meta_custom,meta_mini,search_category,detail_category	
+顺德菜	Shunde cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+肠粉	rice noodle rolls	food_category,meta_custom,meta_mini,search_category,detail_category	
+糟粕醋火锅	zaopo vinegar hot pot	food_category,meta_custom,meta_mini,search_category,detail_category	
+柴火鸡	firewood chicken	food_category,meta_custom,meta_mini,search_category,detail_category	
+宁波菜	Ningbo cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+油炸	deep-fried food	food_category,meta_custom,meta_mini,search_category,detail_category	
+温州菜	Wenzhou cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+烧鹅	roast goose	food_category,meta_custom,meta_mini,search_category,detail_category	
+干锅	dry pot	food_category,meta_custom,meta_mini,search_category	
+中式糕点	Chinese pastries	food_category,meta_custom,meta_mini,search_category,detail_category	
+重庆菜	Chongqing cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+螺蛳粉	luosifen noodles	food_category,meta_custom,meta_mini,search_category,detail_category	
+砂锅粥	clay pot congee	food_category,meta_custom,meta_mini,search_category,detail_category	
+意大利菜	Italian cuisine	food_category,meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+汤包	soup dumplings	food_category,meta_custom,meta_mini,search_category,detail_category	
+锅盖面	pot-lid noodles	food_category,meta_custom,meta_mini,search_category,detail_category	
+意式菜品餐厅	Italian-style restaurant	food_category,meta_custom,meta_sub,search_category,detail_category	
+无锡菜	Wuxi cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+山东小吃	Shandong snacks	food_category,meta_custom,meta_mini,search_category,detail_category	
+冒菜	maocai	food_category,meta_custom,meta_mini,search_category	
+小笼包	xiaolongbao	food_category,meta_custom,meta_mini,search_category	
+腊排骨火锅	cured pork rib hot pot	food_category,meta_custom,meta_mini,search_category,detail_category	
+羊肉粉	mutton rice noodles	food_category,meta_custom,meta_mini,search_category,detail_category	
+羊肉泡馍	mutton paomo	food_category,meta_custom,meta_mini,search_category,detail_category	
+煎饼	jianbing pancake	food_category,meta_custom,meta_mini,search_category,detail_category	
+烩面	braised noodles	food_category,meta_custom,meta_mini,search_category,detail_category	
+胡辣汤	hulatang soup	food_category,meta_custom,meta_mini,search_category,detail_category	
+盐帮菜	Yanbang cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+衢州菜	Quzhou cuisine	food_category,meta_custom,meta_mini,search_category,detail_category	
+冷面	cold noodles	food_category,meta_custom,meta_mini,search_category,detail_category	
+钵钵鸡	bobo chicken	food_category,meta_custom,meta_mini,search_category,detail_category	
+情侣	couple	group_name,group_tag	
+三代大家庭	three-generation extended family	group_name	
+三对情侣	three couples	group_name	
+大学宿舍	university dormitory	group_name	
+闺蜜	besties	group_name,group_tag	
+五人兄弟团	group of five bros	group_name	
+三口之家+祖父母	family of three + grandparents	group_name	
+五人闺蜜团	group of five besties	group_name	
+四人闺蜜团	group of four besties	group_name	
+夫妻	married couple	group_name,group_tag	
+三闺蜜	three besties	group_name	
+三兄弟	three bros	group_name	
+两对情侣	two couples	group_name	
+四口之家（两孩年龄差大）	family of four (two children far apart in age)	group_name	
+情侣+闺蜜	couple + bestie	group_name	
+兄弟	bros	group_name	
+夫妻+双亲	married couple + parents	group_name	
+四人兄弟团	group of four bros	group_name	
+三口之家（学龄儿童）	family of three (school-age child)	group_name	
+情侣+兄弟	couple + bro	group_name	
+情侣+两朋友	couple + two friends	group_name	
+三口之家（幼儿）	family of three (young child)	group_name	
+购物	shopping	group_tag,meta_custom,meta_mini,meta_small,search_category,route_search_category,detail_category	
+美食	fine food	group_tag,meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+亲子	parent-child	group_tag,detail_label	
+朋友	friends	group_tag	
+家庭	family	group_tag	
+宿舍	dormitory	group_tag,meta_custom,meta_mini,meta_sub,search_category	
+六人行	group of six	group_tag	
+三代	three generations	group_tag	
+纯女	all female	group_tag	
+纯男	all male	group_tag	
+大团	large group	group_tag	
+四年龄层	four age groups	group_tag	
+需求最极端	most extreme needs	group_tag	
+三CP	three CP pairs	group_tag	CP = romantic pair; kept apart from 三对情侣
+民主决策	democratic decision-making	group_tag	
+同学	classmates	group_tag	
+熟悉但分化	familiar but divided	group_tag	
+户外探险	outdoor adventure	group_tag	
+老人	elderly	group_tag	
+三人行	group of three	group_tag	
+单身	single	group_tag	
+探险	adventure	group_tag	
+自由行	independent travel	group_tag	
+三口	three-person family	group_tag	
+民主	democratic	group_tag	
+拍照	photo taking	group_tag	
+自由度高	high flexibility	group_tag	
+两孩	two children	group_tag	
+双CP	two CP pairs	group_tag	kept apart from 两对情侣
+四人行	group of four	group_tag	
+四口	four-person family	group_tag	
+年龄差异	age difference	group_tag	
+两代	two generations	group_tag	
+户外	outdoors	group_tag	
+消费观冲突	conflicting spending views	group_tag	
+学龄	school age	group_tag	
+二人世界	just the two of us	group_tag	
+浪漫	romantic	group_tag	
+混合	mixed	group_tag	
+幼儿	young child	group_tag	
+仪式感	sense of occasion	group_tag	
+母亲	mother	role	
+父亲	father	role	
+祖母	grandmother	role	
+祖父	grandfather	role	
+女友A	girlfriend A	role	
+女友B	girlfriend B	role	
+男友A	boyfriend A	role	
+男友B	boyfriend B	role	
+女性A	woman A	role	
+女性B	woman B	role	
+女性C	woman C	role	
+男性A	man A	role	
+男性B	man B	role	
+男性C	man C	role	
+大孩	older child	role	
+小孩	kid	role	
+女友C	girlfriend C	role	
+男友C	boyfriend C	role	
+女性D	woman D	role	
+男性D	man D	role	
+女友	girlfriend	role	
+男友	boyfriend	role	
+室友A	roommate A	role	
+室友B	roommate B	role	
+室友C	roommate C	role	
+室友D	roommate D	role	
+室友E	roommate E	role	
+室友F	roommate F	role	
+男性E	man E	role	
+孩子	child	role	
+女性E	woman E	role	
+丈夫	husband	role	
+妻子	wife	role	
+女性朋友A	female friend A	role	
+女性朋友B	female friend B	role	
+大孩（12岁+）	older child (12+)	role	
+女性单身朋友	single female friend	role	
+小孩（0-12岁）	kid (0-12)	role	
+一方母亲	one spouse's mother	role	
+一方父亲	one spouse's father	role	
+男性朋友A	male friend A	role	
+男性朋友B	male friend B	role	
+孩子（8-18岁）	child (8-18)	role	
+男性单身朋友	single male friend	role	
+女性	woman	role	
+女生朋友A	young woman friend A	role	女生 (young woman), kept apart from 女性朋友A
+女生朋友B	young woman friend B	role	
+男性	man	role	
+幼儿（0-8岁）	young child (0-8)	role	
+五天四夜	5 days 4 nights	trip_length	
+三天两夜	3 days 2 nights	trip_length	
+四天三夜	4 days 3 nights	trip_length	
+两天一夜	2 days 1 night	trip_length	
+七天六夜	7 days 6 nights	trip_length	
+六天五夜	6 days 5 nights	trip_length	
+风景名胜	scenic spots and historic sites	meta_custom,meta_sub,meta_mid,meta_big	
+中餐厅	Chinese restaurant	meta_custom,meta_sub,meta_mid,detail_category	
+星级酒店	star-rated hotel	meta_custom,meta_small,route_search_category,detail_ranking	
+住宿服务相关	accommodation service-related	meta_custom,meta_sub,meta_mid,detail_category	
+门	gate	meta_custom,meta_mini,search_category,detail_category	
+景点	scenic spot	meta_custom,meta_mini,meta_small,search_category,route_search_category,detail_category,detail_ranking	
+住宿	lodging	meta_custom,meta_mini,meta_small,route_search_category	
+旅游景点	tourist attraction	meta_custom,meta_sub,detail_category	
+景区	scenic area	meta_custom,meta_mini,meta_small,search_category,route_search_category,detail_category	
+旅馆招待所	inns and hostels	meta_custom,meta_sub,meta_mid,detail_ranking	
+公园广场	parks and squares	meta_custom,meta_sub,meta_mid,search_category	
+地面停车场	surface parking lot	meta_custom,meta_mini,search_category,detail_category	
+餐饮相关	dining-related	meta_custom,meta_sub,detail_category	
+寺庙道观	temples and Taoist temples	meta_custom,meta_sub,search_category,detail_category	
+快餐	fast food	meta_custom,meta_mini,meta_small,search_category,route_search_category,detail_ranking	
+停车场	parking lot	meta_custom,meta_mini,meta_small,meta_mid,search_category,route_search_category,detail_category	
+经济型连锁酒店	economy chain hotel	meta_custom,meta_sub	
+酒店	hotel	meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+公交站	bus stop	meta_custom,meta_mini,search_category,detail_category	
+城市广场	city square	meta_custom,meta_sub,search_category,detail_category	
+外国餐厅	foreign restaurant	meta_custom,meta_sub,meta_mid	
+医疗	medical	meta_custom,meta_small,search_category,route_search_category	
+四星级宾馆	four-star guest hotel	meta_custom,meta_sub,detail_category	宾馆; kept apart from 四星级酒店
+生活服务	daily life services	meta_custom,meta_mini,meta_big,search_category,detail_category	
+五星级宾馆	five-star guest hotel	meta_custom,meta_sub	宾馆; kept apart from 五星级酒店
+汽车租赁	car rental	meta_custom,meta_mini,meta_sub,meta_mid,search_category,detail_category,detail_ranking	
+停车场入口	parking lot entrance	meta_custom,meta_mini,meta_sub,search_category,detail_category	
+地下停车场	underground parking lot	meta_custom,meta_mini,search_category,detail_category	
+住宅区	residential area	meta_custom,meta_mini,meta_small,meta_sub,meta_mid,search_category,route_search_category,detail_category,geocode_level	
+体育休闲服务场所	sports and leisure service places	meta_custom,meta_sub,meta_mid,search_category,detail_category	
+四川菜(川菜)	Sichuan cuisine (Chuan cuisine)	meta_custom,meta_sub,search_category,detail_category	
+四星级酒店	four-star hotel	meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+肯德基	KFC	meta_custom,meta_sub	
+三星级宾馆	three-star guest hotel	meta_custom,meta_sub,detail_category	宾馆; kept apart from 三星级酒店
+米粉	mifen rice noodles	meta_custom,meta_mini,search_category,detail_category	"name glossary has ""Rice Noodles""; kept apart from 米线"
+游乐场	fairground	meta_custom,meta_sub,search_category,detail_category	"name glossary has ""Amusement Park""; kept apart from 游乐园"
+道路	road	meta_custom,meta_mini,search_category,detail_category,geocode_level	
+夜宵	late-night snacks	meta_custom,meta_mini,search_category,detail_category,detail_label	
+门牌地址	street number address	meta_custom,meta_mini,search_category,detail_category	
+公司	company	meta_custom,meta_mini,meta_sub,meta_mid,search_category,detail_category	
+麦当劳	McDonald's	meta_custom,meta_sub,search_category	
+长途汽车站	long-distance bus station	meta_custom,meta_mini,meta_sub,meta_mid,search_category,detail_category	
+地铁站	metro station	meta_custom,meta_mini,meta_sub,meta_mid,search_category,detail_category	
+展览馆	exhibition hall	meta_custom,meta_mini,meta_sub,meta_mid,search_category,detail_category	
+出入口	entrance and exit	meta_custom,meta_mini,meta_sub,search_category,detail_category	
+美食城	food court	meta_custom,meta_mini,search_category,detail_category	
+度假村	resort	meta_custom,meta_mini,meta_sub,search_category,detail_category,detail_ranking	
+湖南菜(湘菜)	Hunan cuisine (Xiang cuisine)	meta_custom,meta_sub,search_category,detail_category	
+科教文化场所	science, education and culture places	meta_custom,meta_sub,meta_mid,search_category,detail_category	
+商场	shopping mall	meta_custom,meta_mini,meta_small,meta_sub,meta_mid,search_category,route_search_category,detail_category	
+回教寺	Islamic temple	meta_custom,meta_mini,meta_sub,search_category	an older word for mosque; kept apart from 清真寺
+五星级酒店	five-star hotel	meta_custom,meta_mini,detail_category,detail_ranking	
+商圈	business district	meta_custom,meta_mini,search_category,detail_category	
+酒吧	bar	meta_custom,meta_mini,meta_small,meta_sub,search_category,detail_category,detail_ranking	
+青年旅舍	youth hostel	meta_custom,meta_mini,meta_sub,search_category,detail_category,detail_ranking	
+露营地	campsite	meta_custom,meta_mini,meta_sub,search_category,detail_category	
+村庄	village	meta_custom,meta_mini,search_category,detail_category,geocode_level	
+休闲娱乐	leisure and entertainment	meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+水上活动中心	water activity center	meta_custom,meta_mini,meta_sub,search_category,detail_category	
+充电站	charging station	meta_custom,meta_mini,meta_small,meta_sub,meta_mid,search_category,route_search_category,detail_category	
+商务住宅相关	business and residential-related	meta_custom,meta_sub,meta_mid,search_category,detail_category	
+山峰	mountain peak	meta_custom,meta_mini,search_category,detail_category	
+温泉洗浴	hot spring bathing	meta_custom,meta_mini,search_category,detail_category	
+高铁站	high-speed railway station	meta_custom,meta_mini,search_category,detail_category	
+公厕	public restroom	meta_custom,meta_mini,search_category,detail_category	kept apart from 公共厕所
+公司企业	companies and enterprises	meta_custom,meta_mini,meta_sub,meta_mid,meta_big,search_category	
+滑雪	skiing	meta_custom,meta_mini,search_category,detail_category	
+三星级酒店	three-star hotel	meta_custom,meta_mini,detail_category,detail_ranking	
+茶座	teahouse	meta_custom,meta_mini,meta_small,search_category,route_search_category,detail_category,detail_ranking	
+政府机关	government office	meta_custom,meta_mini,meta_mid,search_category,detail_category	
+咖啡厅	café	meta_custom,meta_small,meta_sub,meta_mid,search_category,route_search_category,detail_category,detail_ranking	
+广东菜(粤菜)	Guangdong cuisine (Yue cuisine)	meta_custom,meta_sub,search_category,detail_category	
+主题餐厅	themed restaurant	meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+糕饼店	pastry shop	meta_custom,meta_small,meta_sub,meta_mid,search_category,route_search_category	
+洗浴推拿场所	bathing and massage places	meta_custom,meta_sub,meta_mid,search_category	
+写字楼	office building	meta_custom,meta_mini,meta_small,search_category,route_search_category,detail_category	
+地质博物馆	geological museum	meta_custom,meta_mini,search_category,detail_category	
+住宅小区	residential community	meta_custom,meta_sub,search_category,detail_category	
+冷饮店	cold drink shop	meta_custom,meta_small,meta_sub,meta_mid,search_category,route_search_category,detail_ranking	
+娱乐场所	entertainment venue	meta_custom,meta_sub,meta_mid,search_category	
+农家院	farmhouse courtyard	meta_custom,meta_mini,search_category,detail_category	
+茶艺馆	tea art house	meta_custom,meta_sub,meta_mid,search_category,detail_category	
+临街院门	street-facing courtyard gate	meta_custom,meta_sub,meta_mid,search_category,detail_category	
+工业博物馆	industrial museum	meta_custom,meta_mini,search_category,detail_category	
+港口码头	ports and wharves	meta_custom,meta_mini,meta_sub,meta_mid,search_category,detail_category	
+游客中心	visitor center	meta_custom,meta_mini,search_category,detail_category	
+道路交叉口	road intersection	meta_custom,meta_mini,search_category,detail_category	
+炭火锅/铜锅	charcoal hot pot/copper pot	meta_custom,meta_mini,search_category,detail_category	
+云贵菜	Yunnan-Guizhou cuisine	meta_custom,meta_sub,search_category,detail_category,detail_ranking	
+工业园区	industrial park	meta_custom,meta_mini,search_category,detail_category	
+儿童主题乐园	children's theme park	meta_custom,meta_mini,search_category,detail_category	
+城市次干路	urban secondary arterial road	meta_custom,meta_mini,search_category,detail_category	
+剧院	theater	meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+产业园区	industry park	meta_custom,meta_sub,meta_mid,search_category	
+车站入口	station entrance	meta_custom,meta_mini,search_category,detail_category	
+桥	bridge	meta_custom,meta_mini,meta_sub,search_category,detail_category	
+地名地址信息	place name and address information	meta_custom,meta_sub,meta_mid,meta_big	
+甜品店	dessert shop	meta_custom,meta_small,meta_sub,meta_mid,search_category,route_search_category,detail_category,detail_ranking	
+药店	pharmacy	meta_custom,meta_mini,meta_small,search_category,route_search_category,detail_category	
+地名	place name	meta_custom,meta_mini,search_category,detail_category	
+烤全羊	roast whole lamb	meta_custom,meta_mini,search_category,detail_category	
+服装鞋帽皮具店	clothing, shoes, hats and leather goods store	meta_custom,meta_sub,meta_mid,detail_category	
+立体停车场	multi-storey parking lot	meta_custom,search_category,detail_category	
+温泉酒店	hot spring hotel	meta_custom,meta_mini,search_category,detail_category	
+早餐	breakfast	meta_custom,meta_mini,search_category,detail_category,detail_label	
+湖泊	lake	meta_custom,meta_mini,meta_sub,search_category,detail_category	
+水族馆	aquarium	meta_custom,meta_mini,meta_sub,search_category,detail_category	
+浙江菜	Zhejiang local cuisine	meta_custom,meta_sub,search_category,detail_category	浙江 written in full; kept apart from 浙菜
+地铁站出入口	metro station entrance and exit	meta_custom,meta_mini,search_category	
+步行街	pedestrian street	meta_custom,meta_mini,meta_sub,search_category,detail_category	
+家庭旅馆	family inn	meta_custom,meta_mini,search_category,detail_category	
+粥	congee	meta_custom,meta_mini,search_category	
+交通出行	transport and travel	meta_custom,meta_mini,search_category,detail_category	
+别墅酒店	villa hotel	meta_custom,meta_mini,search_category,detail_category	
+川味小吃	Sichuan-flavor snacks	meta_custom,meta_mini,search_category,detail_category	
+打边炉	Cantonese hot pot	meta_custom,meta_mini,search_category,detail_category	
+区县	district/county	meta_custom,meta_mini,search_category,detail_category,geocode_level	
+羊蝎子火锅	lamb spine hot pot	meta_custom,meta_mini,search_category,detail_category	
+乡镇	township	meta_custom,meta_mini,search_category,geocode_level	
+革命纪念馆	revolutionary memorial hall	meta_custom,meta_mini,search_category,detail_category	
+水产海鲜市场	aquatic products and seafood market	meta_custom,meta_mini,meta_sub,search_category,detail_category	
+石林	stone forest	meta_custom,meta_mini,search_category,detail_category	
+安徽菜(徽菜)	Anhui cuisine (Hui cuisine)	meta_custom,meta_sub,search_category	
+滑雪场	ski resort	meta_custom,meta_sub,detail_ranking	
+汽车服务	car services	meta_custom,meta_small,meta_big,search_category,route_search_category	
+岛屿	island	meta_custom,meta_mini,meta_sub,search_category	
+红色景区	red tourism scenic area	meta_custom,meta_sub,search_category,detail_category	
+影视基地	film and television base	meta_custom,meta_mini,search_category,detail_category	
+KTV	KTV	meta_custom,meta_mini,meta_small,meta_sub,search_category	
+烤涮一体自助	grill and hot pot combo buffet	meta_custom,meta_mini,search_category,detail_category	
+剧场	playhouse	meta_custom,meta_mini,meta_sub,search_category,detail_category	"name glossary has ""Theater""; kept apart from 剧院"
+江湖菜	jianghu cuisine	meta_custom,meta_mini,search_category,detail_category	
+饮品	beverages	meta_custom,meta_mini,search_category,detail_category	
+通行设施	passage facilities	meta_custom,meta_sub,meta_mid,meta_big,search_category	
+婚宴酒店	wedding banquet hotel	meta_custom,meta_mini,search_category,detail_category	
+农副产品	farm and sideline products	meta_custom,meta_mini,search_category,detail_category	
+烤鸭	roast duck	meta_custom,meta_mini,search_category,detail_category	
+熟食	cooked deli food	meta_custom,meta_mini,search_category	
+收费站	toll station	meta_custom,meta_mini,meta_sub,meta_mid,search_category	
+livehouse	livehouse	meta_custom,meta_mini,search_category,detail_category	
+停车场出口	parking lot exit	meta_custom,meta_mini,meta_sub,search_category	
+特产	local specialties	meta_custom,meta_mini,search_category,detail_category	
+特色住宿	specialty lodging	meta_custom,meta_mini,search_category	
+自助海鲜	seafood buffet	meta_custom,meta_mini,search_category,detail_category	
+车站出口	station exit point	meta_custom,meta_mini,search_category	kept apart from 出站口
+招待所	hostel	meta_custom,meta_mini,detail_category	"name glossary has ""Guesthouse""; kept apart from 民宿"
+轻食	light meals	meta_custom,meta_mini,search_category,detail_category	
+日式烧烤	Japanese barbecue	meta_custom,meta_mini,search_category,detail_category	
+游轮游船	cruise ships and sightseeing boats	meta_custom,meta_mini,search_category,detail_category	
+公园景点售票处	park and attraction ticket office	meta_custom,meta_sub,search_category	
+居酒屋	izakaya	meta_custom,meta_mini,search_category,detail_category	
+食堂	canteen	meta_custom,meta_mini,search_category	
+牛排	steak	meta_custom,meta_mini,search_category,detail_category	
+丧葬设施	funeral facilities	meta_custom,meta_sub,meta_mid	
+服务中心	service center	meta_custom,meta_sub,search_category	
+生态园	ecological garden	meta_custom,meta_mini,search_category,detail_category	"name glossary has ""Ecological Park""; kept apart from 生态公园"
+房产	real estate	meta_custom,search_category	
+牛杂	beef offal	meta_custom,meta_mini,search_category,detail_category	
+美术馆	art museum	meta_custom,meta_mini,meta_sub,meta_mid,search_category,detail_category	
+现代建筑	modern architecture	meta_custom,meta_mini,search_category,detail_category	
+网吧	internet café	meta_custom,meta_mini,meta_sub,search_category,detail_category	
+轮渡	ferry	meta_custom,search_category,detail_category	
+清吧	quiet bar	meta_custom,meta_mini,search_category,detail_category	
+综合市场	general market	meta_custom,meta_sub,meta_mid	
+机场	airport	meta_custom,meta_mini,search_category,detail_category	
+电影院	cinema	meta_custom,meta_mini,meta_sub,search_category,detail_category,detail_ranking	
+培训机构	training institution	meta_custom,meta_mini,meta_sub,meta_mid,search_category,detail_category	
+牛扒店(扒房)	steakhouse (grill room)	meta_custom,meta_sub,search_category,detail_category	
+自然地名	natural place name	meta_custom,meta_sub,meta_mid,search_category,detail_category	
+科研机构	scientific research institution	meta_custom,meta_sub,meta_mid,search_category,detail_category	
+饺子	dumplings	meta_custom,meta_mini,search_category	
+世界文化遗产	world cultural heritage	meta_custom,meta_mini,search_category,detail_category	
+本地鸡窝火锅	local chicken pot hot pot	meta_custom,meta_mini,search_category,detail_category	
+韩式烤肉	Korean grilled meat	meta_custom,meta_mini,search_category,detail_category	
+售楼处	property sales office	meta_custom,meta_mini,search_category,detail_category	
+韩式自助	Korean buffet	meta_custom,meta_mini,search_category,detail_category	
+书店	bookstore	meta_custom,meta_sub,search_category	
+服装店	clothing store	meta_custom,meta_mini,search_category,detail_category	
+山东菜(鲁菜)	Shandong cuisine (Lu cuisine)	meta_custom,meta_sub,search_category,detail_category	
+毛肚火锅	tripe hot pot	meta_custom,meta_mini,search_category,detail_category	
+旅行社	travel agency	meta_custom,meta_mini,meta_sub,meta_mid,search_category,detail_category	
+综合场馆	multi-purpose venue	meta_custom,meta_mini,search_category,detail_category	
+茶业	tea trade	meta_custom,meta_mini,search_category,detail_category	
+便利店	convenience store	meta_custom,meta_mini,search_category	
+日杂店	sundries store	meta_custom,meta_mini,search_category,detail_category	
+教育培训	education and training	meta_custom,meta_mini,search_category,detail_category	
+航站楼	terminal building	meta_custom,meta_mini,search_category,detail_category	
+蹄花	pig trotter soup	meta_custom,meta_mini,search_category,detail_category	
+便民商店/便利店	neighborhood store/convenience store	meta_custom,meta_sub,meta_mid	
+海鲜专卖店	seafood specialty store	meta_custom,meta_mini,search_category,detail_category	
+石锅鱼	stone pot fish	meta_custom,meta_mini,search_category,detail_category	
+社会团体	social organization	meta_custom,meta_mid,search_category	
+村庄级地名	village-level place name	meta_custom,meta_sub,search_category	
+素食自助	vegetarian buffet	meta_custom,meta_mini,search_category,detail_category	
+江苏菜	Jiangsu local cuisine	meta_custom,meta_sub,search_category,detail_category	江苏 written in full; kept apart from 苏菜
+礼品店	gift shop	meta_custom,meta_mini,search_category,detail_category	
+专营店	exclusive store	meta_custom,meta_sub,search_category	
+酸菜鱼	pickled cabbage fish	meta_custom,meta_mini,search_category	
+交通服务相关	transport service-related	meta_custom,meta_sub,meta_mid,search_category	
+政府机构	government agency	meta_custom,meta_mini,search_category,detail_category	
+科技馆	science and technology museum	meta_custom,meta_mini,meta_sub,meta_mid,search_category,detail_category	
+售票	ticketing	meta_custom,meta_mini,search_category,detail_category	
+洗浴	bathing	meta_custom,meta_mini,search_category,detail_category	
+牛蛙	bullfrog	meta_custom,meta_mini,search_category,detail_category	
+下午茶	afternoon tea	meta_custom,meta_mini,search_category,detail_label	
+农副产品市场	farm and sideline products market	meta_custom,meta_sub,search_category,detail_category	
+猪肚鸡	pork tripe chicken	meta_custom,meta_mini,search_category,detail_category	
+普通地名	ordinary place name	meta_custom,meta_sub,meta_mid	
+鱼头	fish head	meta_custom,meta_mini,search_category,detail_category	
+休闲餐饮场所	casual dining venue	meta_custom,meta_sub,meta_mid	
+牛肉	beef	meta_custom,meta_mini,search_category,detail_category	
+自助烤肉	buffet grilled meat	meta_custom,meta_mini,search_category,detail_category	
+超市	supermarket	meta_custom,meta_mini,meta_small,meta_sub,search_category,detail_category	
+蛋糕店	cake shop	meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+路边停车场	roadside parking lot	meta_custom,meta_mini,meta_sub,search_category,detail_category	
+火车站	railway station	meta_custom,meta_mini,meta_sub,meta_mid,search_category,detail_category	
+陵园	cemetery	meta_custom,meta_sub	
+新奇体验	novel experiences	meta_custom,meta_mini,search_category,detail_category	
+台湾菜	Taiwanese cuisine	meta_custom,meta_mini,meta_sub,search_category,detail_category	
+蒸汽海鲜餐厅	steamed seafood restaurant	meta_custom,meta_mini,search_category,detail_category	
+重庆小面	Chongqing noodles	meta_custom,meta_mini,search_category	
+商务写字楼	business office building	meta_custom,meta_sub,search_category	
+福建菜	Fujian local cuisine	meta_custom,meta_sub,search_category	福建 written in full; kept apart from 闽菜
+图书馆	library	meta_custom,meta_mini,meta_sub,meta_mid,search_category	
+自助快餐	buffet fast food	meta_custom,meta_mini,search_category,detail_category	
+麻辣香锅	spicy fragrant pot	meta_custom,meta_mini,search_category,detail_category	
+云贵小吃	Yunnan-Guizhou snacks	meta_custom,meta_mini,search_category,detail_category	
+公共停车场	public parking lot	meta_custom,meta_sub,search_category,detail_category	
+猪脚饭	pig trotter rice	meta_custom,meta_mini,search_category,detail_category	
+客运港	passenger port	meta_custom,meta_sub,search_category,detail_category	
+服务区	service area	meta_custom,meta_small,search_category,route_search_category,detail_category	
+烟酒	tobacco and alcohol	meta_custom,meta_mini,search_category,detail_category	
+其它农林牧渔基地	other agriculture, forestry, animal husbandry and fishery bases	meta_custom,meta_sub,search_category	
+文化传媒	culture and media	meta_custom,meta_mini,search_category,detail_category	
+鸭肉	duck	meta_custom,meta_mini,search_category,detail_category	
+虾蟹火锅	shrimp and crab hot pot	meta_custom,meta_mini,search_category	
+专用停车场	dedicated parking lot	meta_custom,meta_sub,search_category	
+景点附属设施	attraction auxiliary facilities	meta_custom,meta_mini,search_category,detail_category	
+中式素菜馆	Chinese vegetarian eatery	meta_custom,meta_sub,search_category,detail_category	
+农业博物馆	agricultural museum	meta_custom,meta_mini,search_category	
+日式自助	Japanese buffet	meta_custom,meta_mini,search_category,detail_category	
+越南菜	Vietnamese cuisine	meta_custom,meta_mini,search_category,detail_category	
+体育用品	sporting goods	meta_custom,search_category	
+山	mountain	meta_custom,meta_sub,search_category	
+站前广场	station square	meta_custom,search_category	
+美丽乡村	beautiful countryside	meta_custom,meta_mini,search_category	
+板面	banmian noodles	meta_custom,meta_mini,search_category,detail_category	
+地级市	prefecture-level city	meta_custom,search_category,detail_category	
+水上体验	water experiences	meta_custom,meta_mini,search_category,detail_category	
+港式火锅	Hong Kong-style hot pot	meta_custom,meta_mini,search_category,detail_category	
+花卉市场	flower market	meta_custom,meta_mini,meta_sub,search_category,detail_category	
+亲子酒店	parent-child hotel	meta_custom,meta_mini,search_category	
+团建拓展	team building activities	meta_custom,meta_mini,search_category,detail_category	
+学校	school	meta_custom,meta_sub,meta_mid,search_category,detail_category	
+战争纪念馆	war memorial hall	meta_custom,meta_mini,search_category,detail_category	
+焖锅	braised pot	meta_custom,meta_mini,search_category,detail_category	
+农贸市场	farmers' market	meta_custom,meta_mini,search_category,detail_category	
+广东小吃	Guangdong snacks	meta_custom,meta_mini,search_category,detail_category	
+炸酱面	zhajiang noodles	meta_custom,meta_mini,search_category	
+铁板烧自助	teppanyaki buffet	meta_custom,meta_mini,search_category,detail_category	
+服饰鞋包	apparel, shoes and bags	meta_custom,search_category,detail_category	
+美容美发店	beauty and hair salon	meta_custom,meta_sub,meta_mid	
+动物博物馆	zoological museum	meta_custom,meta_mini,search_category,detail_category	
+商住两用	mixed commercial and residential	meta_custom,meta_mini,search_category,detail_category	
+机场入口	airport entrance	meta_custom,search_category	
+母婴室	nursing room	meta_custom,search_category	
+湖北菜(鄂菜)	Hubei cuisine (E cuisine)	meta_custom,meta_sub,search_category,detail_category	
+垂钓园	fishing park	meta_custom,meta_mini,meta_sub,search_category	
+高速出口	expressway exit	meta_custom,search_category,detail_category	
+泰国/越南菜品餐厅	Thai/Vietnamese restaurant	meta_custom,meta_sub,search_category	
+拍照摄影	photo taking and photography	meta_custom,meta_mini,search_category,detail_category	
+江浙小吃	Jiangsu-Zhejiang snacks	meta_custom,meta_mini,search_category,detail_category	
+汽车销售	car sales	meta_custom,meta_sub,meta_mid,meta_big,search_category	
+狗肉	dog meat	meta_custom,meta_mini,search_category	
+儿童运动探险	children's sports and adventure	meta_custom,meta_mini,search_category,detail_category	
+文化宫	cultural palace	meta_custom,meta_mini,meta_sub,meta_mid,search_category	
+河流	river	meta_custom,meta_sub,search_category	
+馅饼	stuffed pie	meta_custom,meta_mini,search_category,detail_category	
+煲仔饭	claypot rice	meta_custom,meta_mini,search_category	
+体育场馆	sports stadium	meta_custom,meta_mini,search_category	
+手机销售	mobile phone sales	meta_custom,meta_mini,meta_sub,search_category,detail_category	
+古墓	ancient tomb	meta_custom,meta_mini,search_category	
+纸包鱼	paper-wrapped fish	meta_custom,meta_mini,search_category	
+牛排自助	steak buffet	meta_custom,meta_mini,search_category,detail_category	
+世界遗产	world heritage	meta_custom,meta_sub,search_category,detail_category	
+花卉	flowers	meta_custom,meta_mini,search_category,detail_category	
+旅拍	travel photography	meta_custom,meta_mini,search_category	
+烧麦	shaomai	meta_custom,meta_mini,search_category,detail_category	
+白酒	baijiu liquor	meta_custom,meta_mini,search_category	
+俄国菜	Russian cuisine	meta_custom,meta_mini,meta_sub,search_category,detail_category	
+军事博物馆	military museum	meta_custom,meta_mini,search_category	
+湛江菜	Zhanjiang cuisine	meta_custom,meta_mini,search_category	
+日式火锅	Japanese hot pot	meta_custom,meta_mini,search_category,detail_category	
+公安警察	public security police	meta_custom,meta_sub,search_category	
+快速出口	express road exit	meta_custom,search_category	
+运动场所	sports venue	meta_custom,meta_sub	
+学院	college	meta_custom,meta_mini,search_category,detail_category	
+机场出口	airport exit	meta_custom,search_category	
+棋牌室	chess and card room	meta_custom,meta_mini,meta_sub,search_category	
+诊所	clinic	meta_custom,meta_small,search_category	
+公共厕所	public toilet	meta_custom,meta_sub,meta_mid,search_category,detail_category	
+临街院正门	street-facing courtyard main gate	meta_custom,meta_sub,search_category	
+会展中心	convention and exhibition center	meta_custom,meta_mini,meta_sub,meta_mid,search_category,detail_category	
+冰淇淋	ice cream	meta_custom,search_category,detail_category	
+鸡公煲	chicken pot	meta_custom,meta_mini,search_category	
+水族店	aquarium shop	meta_custom,meta_mini,search_category	
+租赁服务	rental services	meta_custom,meta_mini,search_category,detail_category	
+加油站	gas station	meta_custom,meta_small,search_category,route_search_category,detail_category	
+政府及社会团体相关	government and social organization-related	meta_custom,meta_sub,meta_mid,search_category	
+烟酒专卖店	tobacco and alcohol store	meta_custom,meta_sub,search_category	
+包子	steamed buns	meta_custom,meta_mini,search_category,detail_category	
+原始森林公园	primeval forest park	meta_custom,meta_mini,search_category	
+DIY手工坊	DIY craft workshop	meta_custom,meta_mini,search_category,detail_category	
+茶点	tea snacks	meta_custom,search_category	
+啤酒屋	beer house	meta_custom,meta_mini,search_category	
+河南小吃	Henan snacks	meta_custom,meta_mini,search_category	
+花鸟鱼虫市场	flower, bird, fish and insect market	meta_custom,meta_sub,meta_mid,search_category	
+大闸蟹	hairy crab	meta_custom,meta_mini,search_category,detail_category	
+烧鸡	roast chicken	meta_custom,meta_mini,search_category,detail_category	
+糖水	sweet soup	meta_custom,meta_mini,search_category	
+肉夹馍	roujiamo	meta_custom,meta_mini,search_category	
+美式风味	American style	meta_custom,meta_sub,search_category	
+东北小吃	northeastern snacks	meta_custom,meta_mini,search_category	
+粉丝汤	vermicelli soup	meta_custom,meta_mini,search_category,detail_category	
+城市主干路	urban arterial road	meta_custom,search_category	
+洗浴中心	bathing center	meta_custom,meta_mini,search_category	
+生煎	pan-fried buns	meta_custom,meta_mini,search_category,detail_category	
+糕点/烘焙	pastries/bakery	meta_custom,meta_mini,search_category	
+2A景区	2A scenic area	meta_custom,meta_mini,search_category,detail_category	
+篮球场	basketball court	meta_custom,meta_mini,search_category	
+会议型酒店	conference hotel	meta_custom,meta_mini,search_category	
+连锁酒店	chain hotel	meta_custom,meta_mini,detail_category	
+采摘园	fruit-picking garden	meta_custom,meta_mini,meta_sub,search_category	
+担担面	dandan noodles	meta_custom,meta_mini,search_category,detail_category	
+闽南菜	Minnan cuisine	meta_custom,meta_mini,search_category,detail_category	
+佛具	Buddhist supplies	meta_custom,meta_mini,search_category,detail_category	
+室内设施	indoor facilities	meta_custom,meta_mini,search_category	
+营业厅	service hall	meta_custom,meta_mini,search_category,detail_category	
+SPA	SPA	meta_custom,meta_mini,search_category,detail_category	
+活动中心	activity center	meta_custom,meta_mini,search_category,detail_category	
+蒸汽火锅	steam hot pot	meta_custom,meta_mini,search_category,detail_category	
+按摩	massage	meta_custom,search_category	
+菜市场	vegetable market	meta_custom,meta_mini,search_category	
+美发	hairdressing	meta_custom,meta_mini,search_category,detail_category,detail_ranking	
+西式糕点	Western pastries	meta_custom,meta_mini,search_category,detail_category	
+陶瓷瓷砖	ceramics and tiles	meta_custom,meta_mini,search_category,detail_category	
+人民政府	people's government	meta_custom,meta_mini,search_category	
+台湾小吃	Taiwanese snacks	meta_custom,meta_mini,search_category	
+水产海鲜店	aquatic products and seafood store	meta_custom,search_category,detail_category	
+江西小吃	Jiangxi snacks	meta_custom,meta_mini,search_category,detail_category	
+金店	gold shop	meta_custom,search_category	
+其它亚洲菜	other Asian cuisine	meta_custom,meta_sub,search_category	
+夜市	night market	meta_custom,meta_mini,search_category,detail_category	
+家居建材市场	home furnishing and building materials market	meta_custom,meta_sub,meta_mid	
+普通商场	ordinary shopping mall	meta_custom,meta_sub	
+邮局	post office	meta_custom,meta_mini,meta_sub,meta_mid,search_category	
+奢华酒店	deluxe hotel	meta_custom,meta_sub,detail_ranking	
+房产中介	real estate agency	meta_custom,meta_mini,search_category,detail_category	
+足疗	foot massage	meta_custom,meta_mini,search_category,detail_category	
+酸奶	yogurt	meta_custom,search_category	
+香港菜	Hong Kong cuisine	meta_custom,meta_mini,search_category	
+工厂	factory	meta_custom,meta_sub,meta_mid,search_category,detail_category	
+政府机关相关	government office-related	meta_custom,meta_sub,search_category	
+索道站	cable car station	meta_custom,meta_mini,search_category,detail_category	
+鸭脖	duck neck	meta_custom,meta_mini,search_category	
+黄焖鸡米饭	braised chicken rice	meta_custom,meta_mini,search_category	
+交警队	traffic police unit	meta_custom,meta_mini,search_category	
+公墓	public cemetery	meta_custom,meta_sub,search_category	
+农林牧渔	agriculture, forestry, animal husbandry and fishery	meta_custom,meta_mini,search_category	
+汉堡包	hamburgers	meta_custom,meta_mini,search_category,detail_category	
+省	province	meta_custom,search_category,detail_category,geocode_level	
+仿古建筑	antique-style architecture	meta_custom,meta_mini,search_category,detail_category	
+酸辣粉	hot and sour noodles	meta_custom,meta_mini,search_category	
+面包	bread	meta_custom,meta_mini,search_category,detail_category	
+旅行社网点	travel agency outlet	meta_custom,meta_mini,search_category	
+水利工程	water conservancy project	meta_custom,meta_mini,search_category	
+生鲜超市	fresh food supermarket	meta_custom,meta_mini,search_category	
+婚纱摄影	wedding photography	meta_custom,search_category	
+公共设施	public facilities	meta_custom,meta_sub,meta_mid,meta_big	
+公园内部设施	facilities inside a park	meta_custom,meta_sub,search_category	
+摆渡车	shuttle bus	meta_custom,search_category	
+汽车维修	car repair	meta_custom,meta_sub,meta_mid,meta_big,search_category,detail_category	
+紫菜包饭	gimbap	meta_custom,meta_mini,search_category,detail_category	
+鱼丸	fish balls	meta_custom,meta_mini,search_category	
+健身中心	fitness center	meta_custom,meta_sub,search_category	
+刺身	sashimi	meta_custom,meta_mini,search_category	
+澳门豆捞	Macau doulao hot pot	meta_custom,meta_mini,search_category,detail_category	
+火烧	huoshao flatbread	meta_custom,meta_mini,search_category	
+社区中心	community center	meta_custom,meta_sub	
+社区服务	community services	meta_custom,meta_mini,search_category	
+食品公司	food company	meta_custom,search_category	
+日式快餐	Japanese fast food	meta_custom,meta_mini,search_category	
+果品市场	fruit products market	meta_custom,meta_sub	
+电动车销售	electric bike sales	meta_custom,meta_mini,search_category	
+鸡肉	chicken	meta_custom,meta_mini,search_category	
+充电宝	power bank rental	meta_custom,meta_mini,search_category	
+巴西烤肉	Brazilian barbecue	meta_custom,meta_mini,search_category	
+游戏厅	game arcade	meta_custom,meta_mini,meta_sub,search_category	
+熏烤	smoked and roasted food	meta_custom,meta_mini,search_category,detail_category	
+珠宝首饰工艺品	jewelry and handicrafts	meta_custom,meta_sub,search_category	
+道路名	road name	meta_custom,meta_sub	
+韩式小吃	Korean snacks	meta_custom,meta_mini,search_category,detail_category	
+参鸡汤	ginseng chicken soup	meta_custom,meta_mini,search_category	
+商住两用楼宇	mixed commercial and residential building	meta_custom,meta_sub	
+羊肉	mutton	meta_custom,meta_mini,search_category,detail_category	
+饼	flatbread	meta_custom,meta_mini,search_category,detail_category	
+古树	ancient tree	meta_custom,meta_mini,search_category	
+披萨自助	pizza buffet	meta_custom,meta_mini,search_category	
+旅游专线车站	tourist line bus station	meta_custom,meta_sub,search_category	
+甘肃菜	Gansu cuisine	meta_custom,meta_mini,search_category	
+运动健身	sports and fitness	meta_custom,meta_mini,search_category	
+VR体验	VR experience	meta_custom,meta_mini,search_category,detail_category	
+三明治	sandwiches	meta_custom,meta_mini,search_category	
+海鲜粥	seafood congee	meta_custom,meta_mini,search_category	
+美容	beauty care	meta_custom,meta_mini,search_category,detail_category	
+足球场	football field	meta_custom,meta_mini,meta_sub,search_category	
+幼儿园	kindergarten	meta_custom,meta_mini,meta_sub,search_category	
+水煮鱼	boiled fish in chili oil	meta_custom,meta_mini,search_category	
+水系	water system	meta_custom,meta_mini,search_category	
+海洋博物馆	maritime museum	meta_custom,meta_mini,search_category	
+综合超市	general supermarket	meta_custom,search_category	
+螺蛳粉火锅	luosifen hot pot	meta_custom,meta_mini,search_category	
+五金	hardware	meta_custom,search_category,detail_category	
+别墅	villa	meta_custom,meta_sub	
+医疗保健服务场所	medical and health care service places	meta_custom,meta_sub,meta_mid	
+卡丁车	go-karting	meta_custom,meta_mini,search_category	
+广式点心	Guangdong-style dim sum	meta_custom,meta_mini,search_category	
+广西小吃	Guangxi snacks	meta_custom,meta_mini,search_category	
+建材	building materials	meta_custom,search_category,detail_category	
+水果店	fruit shop	meta_custom,meta_mini,search_category,detail_category	
+饸饹面	hele noodles	meta_custom,meta_mini,search_category	
+二手车交易	used car trading	meta_custom,search_category	
+写真	portrait photography	meta_custom,search_category	
+快递代收	parcel collection point	meta_custom,meta_mini,search_category	
+新能源汽车	new energy vehicles	meta_custom,meta_mini,search_category,detail_category	
+森林度假村	forest resort	meta_custom,meta_mini,search_category	
+法国菜	French cuisine	meta_custom,meta_mini,search_category	
+派出所	police station	meta_custom,meta_mini,search_category	
+海滨度假村	seaside resort	meta_custom,meta_mini,search_category	
+消防机关	fire department	meta_custom,search_category	
+瓦罐汤	earthen jar soup	meta_custom,meta_mini,search_category	
+营地酒店	camp hotel	meta_custom,meta_mini,search_category	
+购物中心	shopping center	meta_custom,meta_sub	
+银饰	silver jewelry	meta_custom,meta_mini,search_category	
+公检法机构	police, procuratorate and court agencies	meta_custom,meta_mid,search_category,detail_category	
+台球厅	billiards hall	meta_custom,meta_sub,search_category	
+德国菜	German cuisine	meta_custom,meta_mini,meta_sub,search_category	
+检票口	ticket gate	meta_custom,search_category	
+汽车票代售	bus ticket agency	meta_custom,meta_mini,search_category	
+综合体育馆	multi-purpose gymnasium	meta_custom,meta_sub	
+小学	primary school	meta_custom,meta_mini,meta_sub,search_category	
+村委会	village committee	meta_custom,search_category,detail_category	
+清补凉	qingbuliang dessert soup	meta_custom,meta_mini,search_category	
+滑冰场	ice skating rink	meta_custom,meta_mini,search_category	
+热点地名	popular place name	meta_custom,meta_sub,meta_mid,search_category	
+粽子	zongzi	meta_custom,meta_mini,search_category	
+羽毛球馆	badminton hall	meta_custom,meta_mini,search_category	
+西餐自助	Western buffet	meta_custom,meta_mini,search_category	
+候车室	waiting room	meta_custom,search_category	
+公众活动	public events	meta_custom,meta_sub,meta_mid,search_category	
+初级中学	junior high school	meta_custom,meta_mini,search_category	
+游泳馆	swimming pool hall	meta_custom,meta_mini,meta_sub,search_category	
+音乐厅	concert hall	meta_custom,meta_sub,search_category	
+人才服务	talent services	meta_custom,meta_mini,search_category	
+墨西哥菜	Mexican cuisine	meta_custom,meta_mini,meta_sub,search_category	
+建筑物门	building gate	meta_custom,meta_sub,meta_mid	
+珠宝首饰	jewelry and accessories	meta_custom,meta_mini,search_category	
+综合医院	general hospital	meta_custom,meta_mid,search_category	
+卫生院	health center	meta_custom,meta_mini,meta_sub,search_category	
+湖南小吃	Hunan snacks	meta_custom,meta_mini,search_category,detail_category	
+传媒机构	media organization	meta_custom,meta_sub,meta_mid	
+古玩店	antique shop	meta_custom,search_category,detail_category	
+土豆粉	potato noodles	meta_custom,meta_mini,search_category	
+法式菜品餐厅	French-style restaurant	meta_custom,meta_sub,search_category	
+疗养院	sanatorium	meta_custom,meta_mini,meta_sub,search_category	
+肉蟹煲	meat and crab pot	meta_custom,meta_mini,search_category	
+共享民宿	shared guesthouse	meta_custom,meta_mini,search_category,detail_category	
+内蒙小吃	Inner Mongolian snacks	meta_custom,meta_mini,search_category	
+古玩市场	antique market	meta_custom,search_category	
+景区蹦极	scenic area bungee jumping	meta_custom,meta_mini,search_category	
+楼宇相关	building-related	meta_custom,meta_sub	
+泰式火锅	Thai hot pot	meta_custom,meta_mini,search_category,detail_category	
+电动车维修	electric bike repair	meta_custom,search_category,detail_category	
+鱼粉	fish rice noodles	meta_custom,meta_mini,search_category	
+品牌服装店	brand clothing store	meta_custom,meta_sub	
+啤酒	beer	meta_custom,meta_mini,search_category	
+天坑群	sinkhole cluster	meta_custom,meta_mini,search_category	
+小商品	small commodities	meta_custom,meta_mini,search_category	
+广府菜	Guangfu cuisine	meta_custom,search_category	
+服装市场	clothing market	meta_custom,meta_mini,search_category	
+母婴用品	mother and baby products	meta_custom,search_category	
+烧仙草	grass jelly dessert	meta_custom,meta_mini,search_category	
+石锅拌饭	stone pot bibimbap	meta_custom,meta_mini,search_category,detail_ranking	
+老字号	time-honored brand	meta_custom,meta_sub,search_category,detail_category,detail_ranking	
+南京小吃	Nanjing snacks	meta_custom,meta_mini,search_category	
+工会	trade union	meta_custom,search_category	
+楼栋号	building number	meta_custom,meta_sub	
+游览车乘车点	sightseeing bus boarding point	meta_custom,meta_mini,search_category,detail_category	
+自行车租赁	bicycle rental	meta_custom,search_category,detail_category	
+蹦床	trampoline	meta_custom,meta_mini,search_category	
+高级中学	senior high school	meta_custom,search_category	
+党委会	party committee	meta_custom,meta_mini,search_category	
+印度菜	Indian cuisine	meta_custom,meta_mini,search_category	
+政务服务	government affairs services	meta_custom,search_category	
+津味小吃	Tianjin-flavor snacks	meta_custom,meta_mini,search_category,detail_category	
+牛舌饼	ox-tongue pastry	meta_custom,meta_mini,search_category	
+自行车销售	bicycle sales	meta_custom,search_category	
+茶具	tea ware	meta_custom,meta_mini,search_category	
+观光巴士旅游	sightseeing bus tours	meta_custom,meta_mini,search_category,detail_category	
+音乐培训	music training	meta_custom,search_category	
+饵丝饵块	ersi and erkuai rice cakes	meta_custom,meta_mini,search_category	
+高速入口	expressway entrance	meta_custom,search_category	
+黑山羊火锅	black goat hot pot	meta_custom,meta_mini,search_category	
+广播电视	radio and television	meta_custom,search_category	
+烹饪培训	cooking training	meta_custom,search_category	
+玩具店	toy store	meta_custom,meta_mini,search_category	
+自拍馆	self-portrait studio	meta_custom,search_category	
+船票代售	boat ticket agency	meta_custom,search_category,detail_category	
+货运港	cargo port	meta_custom,search_category	
+乐山川菜	Leshan Sichuan cuisine	meta_custom,meta_mini,search_category	
+儿童用品店	children's products store	meta_custom,meta_sub	
+凉菜	cold dishes	meta_custom,meta_mini,search_category	
+大学	university	meta_custom,meta_mini,search_category,detail_category	
+户外健身场所	outdoor fitness area	meta_custom,meta_sub	
+澳门菜	Macanese cuisine	meta_custom,meta_mini,search_category	
+童装	children's clothing	meta_custom,search_category	
+马术	horse riding	meta_custom,meta_mini,search_category	
+事故违章处理	accident and violation handling	meta_custom,search_category	
+出租车	taxi	meta_custom,search_category	
+山西小吃	Shanxi snacks	meta_custom,meta_mini,search_category	
+情侣酒店	couples hotel	meta_custom,meta_mini	
+日式小吃	Japanese snacks	meta_custom,meta_mini,search_category,detail_category	
+汽车旅馆	motel	meta_custom,meta_mini	
+车辆管理	vehicle management	meta_custom,search_category	
+锅盔	guokui flatbread	meta_custom,meta_mini,search_category	
+馄饨	wontons	meta_custom,meta_mini,search_category	
+高尔夫球场	golf course	meta_custom,meta_mini,meta_sub,search_category	
+985大学	Project 985 university	meta_custom,search_category,detail_category	
+DIY陶艺	DIY pottery	meta_custom,meta_mini,search_category	
+亲子DIY	parent-child DIY	meta_custom,meta_mini,search_category	
+动漫周边	anime merchandise	meta_custom,meta_mini,search_category	
+大骨头自助	big bone buffet	meta_custom,meta_mini,search_category	
+热干面	hot dry noodles	meta_custom,meta_mini,search_category	
+电讯营业厅	telecom service hall	meta_custom,meta_mid,search_category,detail_category	
+道路附属设施	road auxiliary facilities	meta_custom,meta_sub,meta_mid,meta_big	
+交通执法站	traffic enforcement station	meta_custom,search_category	
+安检	security check	meta_custom,meta_mini,search_category	
+宠物店	pet shop	meta_custom,meta_mini,search_category	
+巴西菜	Brazilian cuisine	meta_custom,meta_sub,search_category	
+年糕火锅	rice cake hot pot	meta_custom,meta_mini,search_category	
+建材五金市场	building materials and hardware market	meta_custom,meta_sub	
+建筑公司	construction company	meta_custom,meta_sub,search_category	
+接送点	pick-up and drop-off point	meta_custom,search_category,detail_category	
+攀岩	rock climbing	meta_custom,search_category	
+文艺演出	performing arts show	meta_custom,meta_sub,search_category	
+桑拿汗蒸	sauna and steam room	meta_custom,meta_mini,search_category	
+爆肚	quick-boiled tripe	meta_custom,meta_mini,search_category	
+社会团体相关	social organization-related	meta_custom,meta_sub,search_category	
+兔头	rabbit head	meta_custom,meta_mini,search_category	
+化妆品	cosmetics	meta_custom,search_category	
+教学楼	teaching building	meta_custom,search_category	
+机械停车场	mechanical parking lot	meta_custom,search_category	
+湖北小吃	Hubei snacks	meta_custom,meta_mini,search_category	
+物业管理	property management	meta_custom,meta_mini,search_category	
+眼镜店	eyewear store	meta_custom,search_category,detail_category	
+零食	packaged snacks	meta_custom,meta_mini,search_category	
+口腔诊所	dental clinic	meta_custom,search_category	
+居委会	residents' committee	meta_custom,search_category	
+木桶饭	wooden bucket rice	meta_custom,meta_mini,search_category	
+物流	logistics	meta_custom,meta_mini,search_category	
+西班牙菜	Spanish cuisine	meta_custom,meta_mini,search_category	
+解压体验	stress-relief experience	meta_custom,meta_mini,search_category	
+高等教育	higher education	meta_custom,search_category,detail_category	
+传媒公司	media company	meta_custom,search_category	
+公安局	public security bureau	meta_custom,search_category	
+关东煮	oden	meta_custom,meta_mini,search_category	
+剧本杀	script murder game	meta_custom,meta_mini,search_category,detail_category	
+地板	flooring	meta_custom,search_category	
+摩托车销售	motorcycle sales	meta_custom,meta_sub,meta_mid,search_category	
+档案馆	archives	meta_custom,meta_sub,meta_mid,search_category,detail_category	
+淡水鱼	freshwater fish	meta_custom,search_category,detail_category	
+自行车维修	bicycle repair	meta_custom,search_category	
+量贩式KTV	mass-market KTV	meta_custom,meta_mini,search_category	
+儿童角色扮演	children's role play	meta_custom,search_category,detail_category	
+医疗保健	medical and health care	meta_custom,search_category	
+大米	rice grain	meta_custom,search_category,detail_category	
+婚庆服务	wedding services	meta_custom,meta_mini,search_category,detail_ranking	
+家电	home appliances	meta_custom,search_category	
+快速入口	express road entrance	meta_custom,search_category	
+撸宠店	pet petting shop	meta_custom,meta_mini,search_category	
+泰式小吃	Thai snacks	meta_custom,meta_mini,search_category,detail_category	
+科学启蒙	science enlightenment	meta_custom,meta_mini,search_category,detail_category	
+装修设计	renovation and design	meta_custom,meta_mini,search_category	
+货运火车站	freight railway station	meta_custom,search_category	
+过境口岸	border crossing	meta_custom,meta_mini,meta_sub,meta_mid,search_category	
+鞋店	shoe store	meta_custom,search_category,detail_category	
+三甲医院	grade A tertiary hospital	meta_custom,search_category	
+中学	middle school	meta_custom,meta_sub,search_category	
+书法培训	calligraphy training	meta_custom,search_category	
+杂酱面	zajiang noodles	meta_custom,meta_mini,search_category	a regional spelling of 炸酱面; kept apart from it
+洗车店	car wash shop	meta_custom,search_category	
+游艇帆船	yachts and sailboats	meta_custom,meta_mini,search_category	
+潜水	diving	meta_custom,search_category	
+潮汕粥	Chaoshan congee	meta_custom,meta_mini,search_category	
+物流速递	logistics and express delivery	meta_custom,meta_sub,meta_mid	
+羊肉铺	mutton shop	meta_custom,meta_mini,search_category	
+乐器行	musical instrument store	meta_custom,search_category	
+体育彩票	sports lottery	meta_custom,search_category,detail_category	
+保安室	security guard room	meta_custom,search_category,detail_category	
+健身房	gym	meta_custom,meta_mini,search_category	
+其它个人用品店	other personal goods store	meta_custom,meta_sub	
+古玩字画店	antiques, calligraphy and painting shop	meta_custom,meta_sub	
+投资理财	investment and wealth management	meta_custom,search_category	
+摄影冲印	photo printing	meta_custom,meta_sub	
+果汁	fruit juice	meta_custom,meta_mini,search_category	
+汉服	hanfu	meta_custom,search_category	
+电玩城	video game arcade	meta_custom,meta_mini,search_category	
+粮油店	grain and oil store	meta_custom,search_category	
+纹身	tattoo	meta_custom,search_category	
+肥肠粉	pork intestine noodles	meta_custom,meta_mini,search_category	
+航空航天博物馆	aerospace museum	meta_custom,meta_mini	
+运动户外	sports and outdoor gear	meta_custom,search_category	
+鸡架	chicken carcass snack	meta_custom,meta_mini,search_category	
+ATM	ATM	meta_custom,search_category,detail_category	
+人渡口	passenger ferry crossing	meta_custom,meta_sub,search_category	
+写真跟拍	portrait follow-along photography	meta_custom,search_category	
+出版社	publishing house	meta_custom,meta_sub,search_category	
+制衣厂	garment factory	meta_custom,search_category	
+咨询服务	consulting services	meta_custom,search_category,detail_category	
+天文馆	planetarium	meta_custom,meta_sub,meta_mid,search_category	
+家电数码	home appliances and digital products	meta_custom,search_category	
+汽车保养	car maintenance	meta_custom,search_category	
+物流快递	logistics and courier	meta_custom,search_category	
+电力营业厅	electricity service hall	meta_custom,search_category	
+社区医院	community hospital	meta_custom,search_category	
+福利彩票	welfare lottery	meta_custom,search_category	
+绘画培训	painting training	meta_custom,meta_mini,search_category	
+网球场	tennis court	meta_custom,meta_mini,meta_sub,search_category	
+花甲	clams	meta_custom,meta_mini,search_category	
+行业协会	industry association	meta_custom,meta_sub,search_category	
+西藏小吃	Tibetan snacks	meta_custom,meta_mini,search_category	
+集市	bazaar market	meta_custom,search_category	
+饺子自助	dumpling buffet	meta_custom,meta_mini,search_category	
+鬼屋	haunted house	meta_custom,meta_mini,search_category	
+世界自然遗产	world natural heritage	meta_custom,meta_mini,search_category,detail_category	
+兔丁	diced rabbit	meta_custom,meta_mini,search_category	
+医疗保健用品	medical and health care supplies	meta_custom,meta_sub	
+厨具餐具	kitchenware and tableware	meta_custom,search_category,detail_category	
+夜店	nightclub	meta_custom,meta_mini,search_category	
+大家乐	Café de Coral	meta_custom,meta_sub	
+安徽小吃	Anhui snacks	meta_custom,meta_mini,search_category	
+小商品市场	small commodities market	meta_custom,meta_sub,search_category	
+小家电	small home appliances	meta_custom,search_category	
+数码	digital products	meta_custom,search_category,detail_category	
+洋酒	imported spirits	meta_custom,meta_mini,search_category	
+涂料	paint and coatings	meta_custom,meta_mini,search_category,detail_category	
+滋补养生专卖	tonic and wellness specialty store	meta_custom,meta_mini,search_category	
+皮肤管理	skin care management	meta_custom,meta_mini,search_category	
+草原度假村	grassland resort	meta_custom,meta_mini,search_category	
+草莓采摘	strawberry picking	meta_custom,search_category	
+蹦极	bungee jumping	meta_custom,search_category	
+配饰	fashion accessories	meta_custom,meta_mini,search_category	
+银行	bank	meta_custom,meta_sub,meta_mid,search_category	
+雪糕	ice pops	meta_custom,meta_mini,search_category	
+卤煮	luzhu stew	meta_custom,meta_mini,search_category	
+太极拳	tai chi	meta_custom,search_category	
+婚庆礼仪公司	wedding and ceremony company	meta_custom,meta_mini,search_category	
+宠物市场	pet market	meta_custom,meta_sub	
+宠物服务	pet services	meta_custom,meta_mini	
+布艺家纺	fabrics and home textiles	meta_custom,search_category,detail_category	
+应急避难场所	emergency shelter	meta_custom,search_category	
+户外用品	outdoor equipment	meta_custom,meta_sub,search_category	
+河豚	pufferfish	meta_custom,meta_mini,search_category	
+珠宝	jewelry	meta_custom,meta_mini,search_category	
+盖饭	rice bowls	meta_custom,meta_mini,search_category	
+美容美发用品	beauty and hair supplies	meta_custom,search_category	
+美甲/美睫	manicure/eyelash extensions	meta_custom,search_category,detail_category	
+舞蹈培训	dance training	meta_custom,search_category	
+补胎	tire repair	meta_custom,search_category	
+起名	naming services	meta_custom,meta_mini,search_category	
+饭	rice meals	meta_custom,meta_mini,search_category	
+中医医院	traditional Chinese medicine hospital	meta_custom,search_category	
+印刷厂	printing factory	meta_custom,search_category,detail_category	
+宠物医院	pet hospital	meta_custom,search_category	
+家具	furniture	meta_custom,search_category	
+密室逃脱	escape room	meta_custom,search_category	
+快递	express delivery	meta_custom,meta_mini,search_category,detail_category	
+快递网点	express delivery outlet	meta_custom,search_category,detail_category	
+换乘停车场	park-and-ride parking lot	meta_custom,search_category	
+摄影基地	photography base	meta_custom,meta_mini	
+摄影摄像机	cameras and camcorders	meta_custom,search_category	
+文艺团体	arts troupe	meta_custom,meta_mini,meta_sub,meta_mid,search_category	
+港式小吃	Hong Kong-style snacks	meta_custom,meta_mini,search_category	
+猪肉铺	pork shop	meta_custom,meta_mini,search_category,detail_category	
+送水站	water delivery station	meta_custom,meta_mini,search_category	
+金融保险	finance and insurance	meta_custom,search_category	
+驴肉火烧	donkey meat flatbread	meta_custom,meta_mini	
+麻辣拌	spicy mix	meta_custom,meta_mini,search_category	
+乡镇级地名	township-level place name	meta_custom,meta_sub	
+塔	tower	meta_custom,meta_mini,search_category	
+婚车租赁	wedding car rental	meta_custom,search_category	
+文具店	stationery store	meta_custom,meta_mini,search_category	
+机场巴士	airport bus	meta_custom,search_category	
+民主党派	democratic parties	meta_custom,search_category	
+网约车	ride-hailing	meta_custom,search_category	
+美术培训	art training	meta_custom,search_category	
+美甲	manicure	meta_custom,meta_mini,search_category	
+肉铺	butcher shop	meta_custom,meta_mini,search_category	
+艺术写真	artistic portrait photography	meta_custom,search_category	
+韩式定妆	Korean semi-permanent makeup	meta_custom,search_category	
+食用油	cooking oil	meta_custom,search_category,detail_category	
+DIY蛋糕	DIY cake	meta_custom,meta_mini,search_category	
+中药店	Chinese medicine shop	meta_custom,search_category	
+人民代表大会	people's congress	meta_custom,meta_mini,search_category	
+内衣店	lingerie store	meta_custom,search_category	
+室内篮球场	indoor basketball court	meta_custom,meta_mini,search_category	
+家具城	furniture mall	meta_custom,meta_sub	
+家居	home furnishings	meta_custom,search_category	
+布艺市场	fabric market	meta_custom,meta_sub	
+彩妆	makeup	meta_custom,search_category	
+戏院	opera theater	meta_custom,search_category	
+水果捞	mixed fruit dessert	meta_custom,meta_mini,search_category,detail_category	
+法院	court	meta_custom,meta_sub,search_category	
+牛肉铺	beef shop	meta_custom,meta_mini,search_category	
+电视	televisions	meta_custom,search_category	
+眼科医院	eye hospital	meta_custom	
+维修站点	repair station	meta_custom,search_category	
+职业技术学院	vocational and technical college	meta_custom,search_category	
+药房	dispensary	meta_custom,meta_sub	kept apart from 药店
+豪华车租赁	luxury car rental	meta_custom,search_category	
+赛马场	racecourse	meta_custom,meta_mini,meta_sub,search_category	
+配送中心	distribution center	meta_custom,search_category	
+院系	academic department	meta_custom,search_category	
+驴肉	donkey meat	meta_custom,meta_mini,search_category	
+高尔夫培训	golf training	meta_custom,search_category	
+DIY饰品	DIY accessories	meta_custom,meta_mini	
+中医诊所	traditional Chinese medicine clinic	meta_custom,search_category,detail_category	
+休闲运动	leisure sports	meta_custom,meta_mini,search_category	
+助听器	hearing aids	meta_custom,search_category	
+射箭馆	archery hall	meta_custom,search_category	
+广告设计	advertising design	meta_custom,meta_mini,search_category,detail_category	
+托管班	after-school care class	meta_custom,search_category	
+抄手	chaoshou wontons	meta_custom,search_category	
+报社	newspaper office	meta_custom,search_category	
+数码配件	digital accessories	meta_custom,search_category	
+检察院	procuratorate	meta_custom,search_category	
+电脑销售	computer sales	meta_custom,search_category,detail_category	
+糖葫芦	candied hawthorn	meta_custom,meta_mini,search_category	
+老年活动中心	senior activity center	meta_custom,search_category	
+营销中心	marketing center	meta_custom,search_category	
+葡国菜	Portuguese cuisine	meta_custom,search_category	
+钟表行	watch and clock shop	meta_custom,search_category	
+4S店	4S dealership	meta_custom,search_category	
+乡镇以下级政府及事业单位	below-township-level government and public institutions	meta_custom,meta_sub	
+候船室	ferry waiting room	meta_custom,search_category	
+全屋定制	whole-house customization	meta_custom,search_category	
+厨卫洁具	kitchen and bathroom fixtures	meta_custom,meta_mini,search_category	
+和平纪念馆	peace memorial hall	meta_custom,meta_mini	
+围棋培训	go training	meta_custom,meta_mini,search_category	
+奥灶面	aozao noodles	meta_custom,search_category	
+定制家具	custom furniture	meta_custom,meta_mini,search_category	
+宠物寄养	pet boarding	meta_custom,meta_mini	
+家具市场	furniture market	meta_custom,search_category	
+干货	dried goods	meta_custom,search_category	
+彩妆造型	makeup and styling	meta_custom,search_category,detail_category	
+影剧院相关	cinema and theater-related	meta_custom,meta_sub,search_category	
+快递柜	parcel locker	meta_custom,meta_mini	
+感统训练	sensory integration training	meta_custom,search_category	
+旧货	second-hand goods	meta_custom,search_category	
+桌游	board games	meta_custom,search_category	
+歌舞厅	song and dance hall	meta_custom,meta_mini	
+汽车俱乐部	car club	meta_custom,search_category	
+消费者协会	consumers' association	meta_custom,search_category	
+潜水体验	diving experience	meta_custom,meta_mini	
+灯具瓷器市场	lighting and porcelain market	meta_custom,meta_sub	
+玉器	jade ware	meta_custom,search_category	
+理疗养生馆	physiotherapy and wellness center	meta_custom,meta_mini	
+电子教育设备	electronic education equipment	meta_custom,search_category	
+石材	stone materials	meta_custom,meta_mini	
+私人影院	private cinema	meta_custom,search_category	
+篮球场馆	basketball arena	meta_custom,meta_sub	
+自习室	study room	meta_custom,meta_mini,search_category	
+购宠	pet purchase	meta_custom,search_category	
+赛车场	motor racing track	meta_custom,meta_mini	
+运营活动	promotional events	meta_custom,meta_sub,search_category	
+钢琴	pianos	meta_custom,search_category	
+锅贴	potstickers	meta_custom,meta_mini,search_category	
+门窗	doors and windows	meta_custom,search_category	
+音乐火锅	music hot pot	meta_custom,meta_mini	
+食品厂	food factory	meta_custom,search_category	
+馒头	mantou steamed bread	meta_custom,meta_mini	
+香水	perfume	meta_custom,search_category	
+香纸花圈	incense, joss paper and wreaths	meta_custom,search_category	
+互动影院	interactive cinema	meta_custom,search_category	
+养老院	nursing home	meta_custom,search_category	
+农场	farm	meta_custom,meta_sub	
+冰球馆	ice hockey rink	meta_custom,search_category	
+医学美容	medical aesthetics	meta_custom,search_category	
+古筝培训	guzheng training	meta_custom,search_category	
+商业贸易	commerce and trade	meta_custom,meta_sub	
+婚纱礼服	wedding dresses and gowns	meta_custom,search_category	
+少儿绘画	children's painting	meta_custom,search_category	
+怀石料理	kaiseki cuisine	meta_custom,meta_mini	
+技师学院	technician college	meta_custom,search_category	
+月子会所	postpartum care center	meta_custom,search_category,detail_category	
+武术培训	martial arts training	meta_custom,search_category	
+汽贸城	auto trade mall	meta_custom,search_category	
+汽车美容	car detailing	meta_custom,search_category	
+河北小吃	Hebei snacks	meta_custom,meta_mini,detail_category	
+海关	customs	meta_custom,search_category	
+液化气	liquefied gas	meta_custom,search_category	
+玻璃	glass	meta_custom,search_category,detail_category	
+电子厂	electronics factory	meta_custom,search_category,detail_category	
+盲人按摩	blind massage	meta_custom,search_category	
+自行车专卖店	bicycle specialty store	meta_custom,meta_sub	
+船票代售点	boat ticket agency outlet	meta_custom,meta_sub,search_category	
+蔬菜批发市场	vegetable wholesale market	meta_custom,search_category	
+证件照	ID photos	meta_custom,search_category	
+金银回收	gold and silver buyback	meta_custom,search_category	
+门类	gate types	meta_custom,search_category,detail_category	meaning unclear from the data; literal translation
+门诊	outpatient clinic	meta_custom,search_category	
+麻将机	mahjong machines	meta_custom,search_category	
+DIY烘焙	DIY baking	meta_custom,meta_mini	
+DIY绘画室	DIY painting studio	meta_custom,meta_mini	
+一汽丰田4S店	FAW Toyota 4S dealership	meta_custom,search_category	
+专利/商标/版权代理	patent/trademark/copyright agency	meta_custom,meta_mini	
+专科医院	specialized hospital	meta_custom,search_category	
+丽人	women's beauty services	meta_custom,search_category	
+体育学校	sports school	meta_custom,search_category	
+体适能培训	physical fitness training	meta_custom,meta_mini	
+信访机关	petition office	meta_custom	
+儿童摄影	children's photography	meta_custom,search_category	
+冰雪运动培训	ice and snow sports training	meta_custom,meta_mini	
+凉皮	liangpi noodles	meta_custom,meta_mini	
+凉茶	herbal tea	meta_custom,search_category	
+划船	boating	meta_custom,meta_mini	
+北京小吃	Beijing snacks	meta_custom,search_category	
+印尼小吃	Indonesian snacks	meta_custom,meta_mini	
+口才培训	public speaking training	meta_custom,search_category	
+商业咨询	business consulting	meta_custom,meta_mini	
+国内托运	domestic freight shipping	meta_custom,meta_mini	
+墓地陵园	graveyards and cemeteries	meta_custom,meta_mini	
+女装	women's clothing	meta_custom,search_category	
+婴儿游泳	baby swimming	meta_custom,search_category	
+少儿才艺	children's talent classes	meta_custom,search_category	
+少儿舞蹈	children's dance	meta_custom,search_category	
+工商注册代理	business registration agency	meta_custom,search_category	
+床上用品	bedding	meta_custom,search_category	
+成人用品	adult products	meta_custom,search_category	
+房屋地产	housing and real estate	meta_custom,meta_mini	
+技工学校	skilled workers school	meta_custom,search_category	
+推拿	tuina massage	meta_custom,meta_mini	
+新房	new homes	meta_custom,search_category	
+月饼	mooncakes	meta_custom,meta_mini	
+服装租赁	clothing rental	meta_custom,meta_mini	
+枣糕	jujube cake	meta_custom,search_category	
+栗子	chestnuts	meta_custom,search_category	
+梅赛德斯-奔驰4S店	Mercedes-Benz 4S dealership	meta_custom,search_category	
+樱桃采摘	cherry picking	meta_custom,meta_mini	
+武术	martial arts	meta_custom,meta_mini	
+民俗用品	folk custom goods	meta_custom,search_category	
+水果批发市场	fruit wholesale market	meta_custom,search_category	
+泰式按摩	Thai massage	meta_custom,search_category	
+游泳用品	swimming gear	meta_custom,search_category	
+滑板轮滑培训	skateboarding and roller skating training	meta_custom,meta_mini	
+火车票代售点	train ticket agency outlet	meta_custom,meta_sub	
+灯具	lighting fixtures	meta_custom,search_category	
+猫咖	cat café	meta_custom,search_category	
+电动车租赁	electric bike rental	meta_custom,search_category	
+电子烟	E-cigarettes	meta_custom,search_category	
+留学机构	study-abroad agency	meta_custom,search_category	
+瘦身纤体	slimming and body shaping	meta_custom,meta_mini	
+礼品奢侈品回收	gift and luxury goods buyback	meta_custom,search_category	
+社会治安机构	public order agency	meta_custom,meta_sub	
+祛痘	acne treatment	meta_custom,search_category	
+私教工作室	personal training studio	meta_custom,search_category	
+继续教育	continuing education	meta_custom,search_category	
+网站建设/软件开发	website building/software development	meta_custom,meta_mini	
+网络科技	internet technology	meta_custom,meta_sub	
+美术用品	art supplies	meta_custom,meta_mini	
+羽毛球培训	badminton training	meta_custom,search_category	
+职业培训	vocational training	meta_custom,search_category	
+职业高等学校	higher vocational school	meta_custom,search_category	
+胶囊酒店	capsule hotel	meta_custom,meta_mini	
+自助洗衣	self-service laundry	meta_custom,search_category	
+臭豆腐	stinky tofu	meta_custom,search_category	
+航空滑翔	aviation and gliding	meta_custom,meta_mini	
+蛋挞	egg tarts	meta_custom,search_category	
+蜡像馆	wax museum	meta_custom,meta_mini	
+裁缝店	tailor shop	meta_custom,search_category	
+装裱服务	framing and mounting services	meta_custom,search_category	
+证券	securities	meta_custom,search_category	
+课后辅导	after-school tutoring	meta_custom,search_category	
+货架	shelving	meta_custom,search_category	
+贵宾室	VIP lounge	meta_custom,search_category	
+跆拳道	taekwondo	meta_custom,search_category	
+车企站专用站	automaker dedicated station	meta_custom,search_category	meaning unclear from the data; probably a car maker's own charging station
+车管所	vehicle administration office	meta_custom,search_category	
+车辆检测	vehicle inspection	meta_custom,search_category	
+轰趴馆	party house	meta_custom,search_category	
+运动装	sportswear	meta_custom,search_category	
+酱香饼	sauce-flavored pancake	meta_custom,meta_mini	
+采耳店	ear cleaning shop	meta_custom,search_category	
+锅巴菜	guobacai	meta_custom,search_category	
+雪糕冷饮批发	ice pop and cold drink wholesale	meta_custom,search_category	
+面部护肤	facial skin care	meta_custom,search_category	
+咖啡制作培训	coffee making training	meta_custom	
+家政	housekeeping services	meta_custom	
+射击馆	shooting range	meta_custom	
+小型汽车驾驶培训	small car driving training	meta_custom	
+干部学院	cadre college	meta_custom	
+废品回收	scrap recycling	meta_custom	
+托育服务	childcare services	meta_custom	
+拍卖行	auction house	meta_custom	
+招商中心	investment promotion center	meta_custom	
+木材板材	timber and boards	meta_custom	
+机械设备	machinery and equipment	meta_custom	
+民政服务	civil affairs services	meta_custom	
+直梯	vertical elevator	meta_custom	"kept apart from the tag 电梯 ""Elevator"""
+管道疏通	drain unclogging	meta_custom	
+菜店	vegetable shop	meta_custom	
+轮滑	roller skating	meta_custom	
+酒厂	winery and distillery	meta_custom	
+娱乐	entertainment	meta_small,route_search_category	
+建筑	buildings	meta_small,route_search_category	
+医院	hospital	meta_small	
+影剧院	cinemas and theaters	meta_small,meta_mid	
+便民商店	neighborhood store	meta_small,route_search_category	
+小吃店	snack shop	meta_small,route_search_category	
+洗车场	car wash yard	meta_small	
+家电电子	home appliances and electronics	meta_small	
+国家级景点	national-level attraction	meta_sub	
+省级景点	provincial-level attraction	meta_sub	
+必胜客	Pizza Hut	meta_sub	
+度假疗养场所	vacation and convalescence places	meta_sub,meta_mid	
+信息咨询中心	information and consulting center	meta_sub,meta_mid	
+交通地名	transport place name	meta_sub,meta_mid	
+公交车站相关	bus station-related	meta_sub	
+事件活动	events and activities	meta_sub,meta_mid,meta_big	
+教会	church organization	meta_sub	
+呷哺呷哺	Xiabu Xiabu	meta_sub	
+汽车服务相关	car service-related	meta_sub,meta_mid	
+区县级政府及事业单位	district/county-level government and public institutions	meta_sub	
+中介机构	intermediary agency	meta_sub,meta_mid	
+停车场出入口	parking lot entrance and exit	meta_sub	
+永和豆浆	Yonghe Soy Milk	meta_sub	
+飞机场	airfield	meta_sub	kept apart from 机场
+体育用品店	sporting goods store	meta_sub,meta_mid	
+印度风味	Indian style	meta_sub	
+摩托车服务相关	motorcycle service-related	meta_sub,meta_mid	
+文化用品店	cultural goods store	meta_sub,meta_mid	
+乡镇级政府及事业单位	township-level government and public institutions	meta_sub	
+家电电子卖场	home appliances and electronics store	meta_sub,meta_mid	
+厨卫市场	kitchen and bathroom market	meta_sub	
+吉野家	Yoshinoya	meta_sub	
+婴儿服务场所	baby service places	meta_sub,meta_mid	
+洗衣店	laundry shop	meta_sub,meta_mid,detail_category	
+礼品饰品店	gift and accessories store	meta_sub	
+紧急避难场所	emergency refuge	meta_sub,meta_mid	kept apart from 应急避难场所
+路牌信息	road sign information	meta_sub,meta_mid	
+进站	station entry	meta_sub	
+高等院校	higher education institution	meta_sub	
+土特产专卖店	local specialty store	meta_sub	
+宠物用品店	pet supplies store	meta_sub	
+建筑物正门	building main gate	meta_sub	
+慈善机构	charity organization	meta_sub	
+村组级地名	village-group-level place name	meta_sub	
+溜冰场	skating rink	meta_sub	
+电视台	television station	meta_sub	
+花卉苗圃基地	flower and nursery base	meta_sub	
+蔬菜市场	vegetable marketplace	meta_sub	kept apart from 菜市场
+进站口/检票口	station entrance gate/ticket gate	meta_sub	
+交通管理机构	traffic management agency	meta_sub	
+公用电话	public telephone	meta_sub,meta_mid	
+冶金化工	metallurgy and chemical industry	meta_sub	
+医药公司	pharmaceutical company	meta_sub	
+报刊亭	newsstand	meta_sub,meta_mid	
+海湾海峡	bays and straits	meta_sub	
+环岛名	roundabout name	meta_sub	
+路口名	intersection name	meta_sub	
+中国联通营业厅	China Unicom service hall	meta_sub	
+中国邮政储蓄银行	Postal Savings Bank of China	meta_sub	
+出站口	station exit	meta_sub	
+区县级地名	district/county-level place name	meta_sub	
+地中海风格菜品	Mediterranean-style cuisine	meta_sub	
+外国使领馆	foreign embassies and consulates	meta_sub	
+山地	mountainous terrain	meta_sub	
+山脉	mountain range	meta_sub	
+峡谷	canyon	meta_sub	
+广告装饰	advertising and decoration	meta_sub	
+招商银行	China Merchants Bank	meta_sub	
+星巴克咖啡	Starbucks Coffee	meta_sub	
+林场	forest farm	meta_sub	
+殡仪馆	funeral home	meta_sub	
+汽车养护	car care	meta_sub	
+渔场	fishery	meta_sub	
+直升机场	heliport	meta_sub	
+省直辖市级政府及事业单位	provincial/municipality-level government and public institutions	meta_sub	
+高尔夫练习场	golf driving range	meta_sub	
+风景名胜相关	scenic spot and historic site-related	meta_mid	
+餐饮相关场所	dining-related places	meta_mid	
+运动场馆	sports halls and stadiums	meta_mid	
+专卖店	specialty store	meta_mid	
+楼宇	building complex	meta_mid	
+农林牧渔基地	agriculture, forestry, animal husbandry and fishery bases	meta_mid	
+公交车站	bus station	meta_mid	
+门牌信息	street number information	meta_mid	
+超级市场	supermarkets and hypermarkets	meta_mid	kept apart from 超市
+医药保健销售店	medicine and health products store	meta_mid	
+个人用品/化妆品店	personal goods/cosmetics store	meta_mid	
+摄影冲印店	photo printing shop	meta_mid	
+机场相关	airport-related	meta_mid	
+高尔夫相关	golf-related	meta_mid	
+交通车辆管理	traffic and vehicle management	meta_mid	
+外国机构	foreign institution	meta_mid	
+汽车养护/装饰	car care/decoration	meta_mid	
+住宿服务	accommodation services	meta_big	
+餐饮服务	dining services	meta_big	
+体育休闲服务	sports and leisure services	meta_big	
+科教文化服务	science, education and culture services	meta_big	
+购物服务	shopping services	meta_big	
+商务住宅	business and residential	meta_big	
+交通设施服务	transport facility services	meta_big	
+政府机构及社会团体	government agencies and social organizations	meta_big	
+医疗保健服务	medical and health care services	meta_big	
+摩托车服务	motorcycle services	meta_big	
+金融保险服务	finance and insurance services	meta_big	
+饮水处	drinking water point	search_category,detail_category	
+会议室	meeting room	search_category	
+绘本馆	picture book library	search_category	
+典当行	pawnshop	search_category	
+商务服务	business services	search_category	
+图文快印	quick print shop	search_category,detail_category	
+乒乓球馆	table tennis hall	search_category	
+休息区	rest area	search_category	
+医务室	infirmary	search_category	
+水果市场	fruit market	search_category	
+直辖市	municipality	search_category	
+租用讲解处	audio guide rental point	search_category	
+首饰回收	jewelry buyback	search_category	
+殡葬服务	funeral services	detail_category	
+保安公司	security company	detail_category	
+修表	watch repair	detail_category	
+奶粉	milk powder	detail_category	
+手机维修	mobile phone repair	detail_category	
+汽车配件	auto parts	detail_category	
+泰拳	Muay Thai	detail_category	
+洗涤护理	laundry and garment care	detail_category	
+糖果	candy	detail_category	
+货车维修	truck repair	detail_category	
+高端酒店	high-end hotels	detail_ranking	
+经济酒店	economy hotels	detail_ranking	
+舒适酒店	comfort hotels	detail_ranking	
+小吃	snacks	detail_ranking	
+高品质酒店	high-quality hotels	detail_ranking	
+客栈民宿	traditional inns and guesthouses	detail_ranking	
+超强口碑餐厅	top word-of-mouth restaurants	detail_ranking	
+家庭聚餐	family dinners	detail_ranking	
+高校美味	campus favorites	detail_ranking	
+朋友聚餐	dinners with friends	detail_ranking	
+综合商场	general shopping mall	detail_ranking	
+各大菜系	major cuisines	detail_ranking	
+有酒有肉	wine and meat	detail_ranking	
+乐园	fun park	detail_ranking	"name glossary has ""Amusement Park""; kept apart from 游乐园"
+必游博物馆	must-visit museums	detail_ranking	
+最鲜三文鱼	freshest salmon	detail_ranking	
+特色面食	specialty noodles and wheat foods	detail_ranking	
+高人气寺庙	highly popular temples	detail_ranking	
+游客最爱去餐厅	tourists' favorite restaurants	detail_ranking	
+亲子乐园	parent-child fun park	detail_ranking	
+情侣景点	attractions for couples	detail_ranking	
+特色美食	specialty fine food	detail_ranking	
+高Bigger餐厅	classy restaurants	detail_ranking	"高Bigger is slang for ""high class"""
+回头客最多餐厅	restaurants with the most returning customers	detail_ranking	
+地道川菜	authentic Sichuan cuisine	detail_ranking	
+地道湘菜	authentic Hunan cuisine	detail_ranking	
+徒步好去处	great places for hiking	detail_ranking	
+最美雪景地	most beautiful snow scenery spots	detail_ranking	
+滋补浓汤	nourishing rich soup	detail_ranking	
+看植物的地方	places to see plants	detail_ranking	
+避暑胜地	summer retreat	detail_ranking	
+全城购物	citywide shopping	detail_ranking	
+吴山贡鹅	Wushan tribute goose	detail_ranking	
+度假好去处	great places for a vacation	detail_ranking	
+情调咖啡厅	atmospheric cafés	detail_ranking	
+撸串	skewer feast	detail_ranking	
+榴莲美味	durian delicacies	detail_ranking	
+深夜食堂	late-night canteen	detail_ranking	
+爽辣毛血旺	spicy maoxuewang	detail_ranking	
+素食餐厅	vegetarian restaurant	detail_ranking	
+维修保养	repair and maintenance	detail_ranking	
+美味寿司	delicious sushi	detail_ranking	
+美女喜欢	popular with women	detail_ranking	
+肉食者最爱	meat lovers' favorite	detail_ranking	
+茶楼茶馆茶舍	tea houses and tea rooms	detail_ranking	
+高雅艺术	fine arts	detail_ranking	
+高德指南_酒店	Amap guide_hotels	detail_label	
+热度	popularity	detail_label	
+高德指南_美食	Amap guide_fine food	detail_label	
+高德指南_景点	Amap guide_scenic spots	detail_label	
+评分高	highly rated	detail_label	
+连锁	chain	detail_label	
+低价	low price	detail_label	
+性价比	value for money	detail_label	
+趋势门店	trending store	detail_label	
+超棒	superb	rating_word	
+推荐	recommended	rating_word	
+动车	EMU train	train_type	
+普速	conventional train	train_type	
+城际	intercity train	train_type	
+无座	no seat	seat_class	
+二等座	second class seat	seat_class	
+一等座	first class seat	seat_class	
+优选一等座	premium first class seat	seat_class	
+硬座	hard seat	seat_class	
+硬卧	hard sleeper	seat_class	
+软卧	soft sleeper	seat_class	
+特等座	premier class seat	seat_class	
+商务座	business class seat	seat_class	
+厦门航空	Xiamen Airlines	airline	
+南方航空	China Southern Airlines	airline	
+东方航空	China Eastern Airlines	airline	
+四川航空	Sichuan Airlines	airline	
+华夏航空	China Express Airlines	airline	
+中国国际航空	Air China	airline	
+长龙航空	Loong Air	airline	
+深圳航空	Shenzhen Airlines	airline	
+山东航空	Shandong Airlines	airline	
+西藏航空	Tibet Airlines	airline	
+新海航｜海南航空	New HNA | Hainan Airlines	airline	
+吉祥航空	Juneyao Air	airline	
+成都航空	Chengdu Airlines	airline	
+昆明航空	Kunming Airlines	airline	
+春秋航空	Spring Airlines	airline	
+海航｜祥鹏航空	HNA | Lucky Air	airline	
+上海航空	Shanghai Airlines	airline	
+新海航｜首都航空	New HNA | Capital Airlines	airline	
+中国联合航空	China United Airlines	airline	
+海航｜西部航空	HNA | West Air	airline	
+海航｜天津航空	HNA | Tianjin Airlines	airline	
+九元航空	9 Air	airline	
+苏南瑞丽航空	Sunan Ruili Airlines	airline	
+江西航空	Jiangxi Air	airline	
+青岛航空	Qingdao Airlines	airline	
+河北航空	Hebei Airlines	airline	
+海航｜乌鲁木齐航空	HNA | Urumqi Air	airline	
+海航｜福州航空	HNA | Fuzhou Airlines	airline	
+海航｜北部湾航空	HNA | GX Airlines	airline	
+湖南航空	Hunan Airlines	airline	"the airline's own English name may be ""Air Travel""; not checked"
+奥凯航空	Okay Airways	airline	
+东海航空	Donghai Airlines	airline	
+海航｜金鹏航空	HNA | Suparna Airlines	airline	
+新海航｜长安航空	New HNA | Air Chang'an	airline	
+海航｜首都航空	HNA | Capital Airlines	airline	
+桂林航空	Air Guilin	airline	
+多彩航空	Colorful Guizhou Airlines	airline	
+龙江航空	LJ Air	airline	
+新海航｜大新华航空	New HNA | Grand China Air	airline	
+天骄航空	Genghis Khan Airlines	airline	
+空客320	Airbus 320	aircraft	
+波音737-800	Boeing 737-800	aircraft	
+波音737	Boeing 737	aircraft	
+空客321	Airbus 321	aircraft	
+空客A320	Airbus A320	aircraft	
+空客A319	Airbus A319	aircraft	
+空客A320-200	Airbus A320-200	aircraft	
+空客A321	Airbus A321	aircraft	
+商飞909	COMAC 909	aircraft	
+空客A321-200	Airbus A321-200	aircraft	
+空客319	Airbus 319	aircraft	
+波音737-MAX8	Boeing 737-MAX8	aircraft	
+波音737-8	Boeing 737-8	aircraft	
+CRJ900	CRJ900	aircraft	
+空客A320_186	Airbus A320_186	aircraft	
+空客A319N	Airbus A319N	aircraft	
+波音737MAX8	Boeing 737MAX8	aircraft	
+商飞919	COMAC 919	aircraft	
+32M	32M	aircraft	
+波音737-700	Boeing 737-700	aircraft	
+空客A330-300	Airbus A330-300	aircraft	
+空客330	Airbus 330	aircraft	
+波音787-9	Boeing 787-9	aircraft	
+空客350	Airbus 350	aircraft	
+73F	73F	aircraft	
+A321	A321	aircraft	
+空客330-300	Airbus 330-300	aircraft	
+737-700	737-700	aircraft	
+ERJ190	ERJ190	aircraft	
+73J	73J	aircraft	
+波音7M8	Boeing 7M8	aircraft	
+波音787	Boeing 787	aircraft	
+波音777	Boeing 777	aircraft	
+波音7LX	Boeing 7LX	aircraft	
+38M	38M	aircraft	
+32V	32V	aircraft	
+JET	JET	aircraft	
+空客330-200	Airbus 330-200	aircraft	
+波音737-900	Boeing 737-900	aircraft	
+波音787-8	Boeing 787-8	aircraft	
+空客A330-33L	Airbus A330-33L	aircraft	
+35A	35A	aircraft	
+波音777-300	Boeing 777-300	aircraft	
+ERJ-190B	ERJ-190B	aircraft	
+33Z	33Z	aircraft	
+空客A330	Airbus A330	aircraft	
+中	medium	aircraft_size	aircraft size; a single character, replace only in that position
+小	small	aircraft_size	aircraft size; a single character, replace only in that position
+大	large	aircraft_size	aircraft size; a single character, replace only in that position
+经济舱	economy class	fare_class	
+超值折扣	super value discount	fare_class	
+全价经济舱	full-fare economy class	fare_class	
+特惠经济舱	special-offer economy class	fare_class	
+公务舱	business class	fare_class	
+明珠经济舱全价	Pearl economy class full fare	fare_class	
+优惠公务舱	promotional business class	fare_class	
+超值公务舱	super value business class	fare_class	
+折扣明珠经济舱	discount Pearl economy class	fare_class	
+鲁雁经济舱	Luyan economy class	fare_class	
+超级经济舱	super economy class	fare_class	
+全价前排经济舱	full-fare front-row economy class	fare_class	
+舒适经济舱	comfort economy class	fare_class	
+超值商务舱	super value executive class	fare_class	
+折扣公务舱	discount business class	fare_class	
+标准经济舱	standard economy class	fare_class	
+特惠折扣	special-offer discount	fare_class	
+超级经济舱全价	super economy class full fare	fare_class	
+前排经济舱	front-row economy class	fare_class	
+商务舱	executive class	fare_class	also means business class; kept apart from 公务舱
+公务舱折扣舱	business class discount cabin	fare_class	
+高端经济舱	high-end economy class	fare_class	
+超值经济舱	super value economy class	fare_class	
+标准公务舱	standard business class	fare_class	
+舒心飞	Shuxin fly	fare_class	
+全价星享经济舱	full-fare star economy class	fare_class	
+优选公务舱	select business class	fare_class	
+锦程经济舱	Jincheng economy class	fare_class	
+乐享经济舱	joy economy class	fare_class	
+全享公务舱	all-inclusive business class	fare_class	
+舒享经济舱	comfort-plus economy class	fare_class	
+阴	overcast	weather	
+多云	cloudy	weather	
+晴	sunny	weather	
+小雨	light rain	weather	
+雾	fog	weather	
+中雨	moderate rain	weather	
+大雨	heavy rain	weather	
+浮尘	floating dust	weather	
+暴雨	rainstorm	weather	
+小雪	light snow	weather	
+雨夹雪	sleet	weather	
+扬沙	blowing sand	weather	
+阵雨	showers	weather	
+中雪	moderate snow	weather	
+大雪	heavy snow	weather	
+东北风	northeast wind	wind	
+东南风	southeast wind	wind	
+西南风	southwest wind	wind	
+西北风	northwest wind	wind	
+北风	north wind	wind	
+东风	east wind	wind	
+南风	south wind	wind	
+西风	west wind	wind	
+微风	light breeze	wind	
+未知	unknown	geocode_level,traffic	
+兴趣点	point of interest	geocode_level	
+市	city	geocode_level	
+公交地铁站点	bus and metro stop	geocode_level	
+门址	door address	geocode_level	
+门牌号	street number	geocode_level	
+小巷	alley	geocode_level	
+道路交叉路口	road crossing	geocode_level	kept apart from 道路交叉口
+驾车	driving	route_mode	
+公交	public transit	route_mode	
+步行	walking	route_mode,intracity_mode	
+骑行	cycling	route_mode	
+公交/地铁	bus/metro	route_mode	
+打车	taxi ride	route_mode,intracity_mode	kept apart from 出租车
+次要道路	minor road	road_type	
+主要道路	major road	road_type	
+普通道路	ordinary road	road_type	
+国道	national highway	road_type	
+高速	expressway	road_type	
+城市快速路	urban expressway	road_type	
+省道	provincial highway	road_type	
+非导航道路	non-navigable road	road_type	
+县道	county road	road_type	
+乡道	township road	road_type	
+内部路	internal road	road_type	
+一般	average	judge_rating	
+优秀	excellent	judge_rating	
+极差	very poor	judge_rating	
+较好	good	judge_rating	
+较差	poor	judge_rating	
+公共交通	public transport	intracity_mode	kept apart from 公交
+地铁	metro	intracity_mode	
+骑车	bike riding	intracity_mode	kept apart from 骑行

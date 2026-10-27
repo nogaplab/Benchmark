@@ -1,0 +1,164 @@
+I|L033457|AUX Plaza Branch|read the final 的 as 店 (typing slip)
+I|L033721|Weihai Huoju 8th Street Shandong University Branch|read 威吼炬八街 as 威海火炬八街 (a known place in Weihai)
+I|L034516|Ningbo Tianyi Plaza Railway Station Branch|read 天一场 as 天一广场 (one character missing)
+T|L045999|Warring States to Qin
+T|L046817|Signature Beef Featuring Freshness
+I|L049751|Riyue Xingcheng Mingpin Street Branch|dropped the stray characters 给有
+I|L070287|Oujiangkou Kaiyuan Hotel DT Branch|read 开元酒 as 开元酒店 (one character missing)
+I|L070614|Huafa Financial City Branch|dropped the stray first character 画
+I|L070699|Xinjiang University of Finance and Economics Branch|read 疆财经大学 as 新疆财经大学 (first character missing)
+T|L085286|Condoms Adult Toys Lingerie
+I|M100649|S-pizza Pizza Delivery (Dingqiao Branch)|closed the bracket that was left open
+I|M102193|Yimiao Guli Apartment (North Railway Station)|closed the bracket that was left open
+T|M112747|Dongji Ride-Hailing Car Trading-Shanghai Plate Leasing
+I|M118679|Lifeng Hotel (Guangzhou Zhujiang New Town Metro Station Branch)|closed the bracket that was left open
+I|M118963|Lijiang Renjia Banyu Hot Pot (Minzu East Road)|closed the bracket that was left open
+T|M129806|People's Square Metro Station Nanjing Road Pedestrian Street The Bund View Twin Room for 3 Guests
+I|M136797|Ji Hotel (Nantong Haohe TV Tower Branch)|closed the bracket that was left open
+I|M153208|Nanpu Mixed Rice (Nanpu Mixed Rice)|closed the bracket that was left open
+T|M156235|Xiamen Weiyena Zhixuan Guesthouse
+I|M158065|Ancient Battlefield Four Captures of Meng Huo|read 孟镬 as 孟获 (the historical figure Meng Huo)
+T|M169739|Prison Cart
+T|M170208|Pest Control
+I|M171116|Weiman Parking Lot Barbecue (Weiman Parking Lot Barbecue)|closed the bracket that was left open
+T|M171595|Graphic Quick Printing Engineering Drawings Opening Advertisements
+I|M173488|Chengji Hotel IntercityHotel (Wuhan Nanhu Huazhong Agricultural University Branch)|closed the bracket that was left open
+T|M177489|Coaches/Cars/Two-Wheelers Sea Crossing
+T|M196603|Daodan Education
+I|M200484|Shangjiaju Business Hotel|read 商务酒 as 商务酒店 (last character missing)
+T|M201618|Shandong Laojia·
+T|M211954|Shop
+T|M212077|Waste Recycling
+T|M228523|Jointly Building an Ecological Zone
+T|M228540|Set Up a Few Tables So the Whole Village Can Eat Hot Pot
+T|M228782|Second-Hand Electric Bike Sales and Repair
+T|M231529|Xinshijie Adult Products
+T|M297694|Garze Tibetan Autonomous Prefecture Bureau of Economy and Information Technology
+T|M298617|Fuel Injection Pumps Nozzles Turbochargers Natural Gas
+T|M316477|Meiweisi Sichuan Restaurant
+I|M337789|Shuyuban·Chongqing Cold Dishes|dropped the bracket left open at the end
+T|M341005|Xi'erdun Hotel
+I|M348534|Luke Boutique Cottage Guesthouse (Chaoyang New Town)|closed the bracket that was left open
+T|M351799|Telecom Equipment Room
+T|M352473|Victims 300000
+I|M362293|Yinfeng Old Goose Restaurant Kunshan Cuisine|dropped the bracket left open at the end
+I|M366613|Chimelong Paradise Main Gate Free Shuttle Bus|read 穿梭巴 as 穿梭巴士 (last character missing)
+T|L053002|Li Sanjie Restaurant
+T|M152446|Nankang Town Pitang Village Youth Small Park
+T|M174929|Execution Instruments
+T|M174968|The Resurrected Army
+T|M176784|Ode to Datong
+T|M187929|Wunüzhou Resort Water World-South Side Above-Ground Parking Lot
+T|M187951|Wuzhou Ancient City-Antiques Appreciation Building
+T|M187958|Wuzhou Ancient City Bing Street-Public Toilet
+T|M195811|Dwelling in the Fuchun Mountains Live-Scene Tour
+T|M196660|Legend of the Condor Heroes Tourism City
+T|M206619|Baxi Conference Site
+T|M211412|Qingge Dongbei Youbianwang
+T|M230468|Wenying Lake Forest Park-Lilac Island
+T|M230469|Wenying Lake Forest Park Lilac Island
+T|M230470|Wenying Lake Forest Park Labakou Square
+T|M230471|Wenying Lake Forest Park West Side No. 1 Parking Lot
+T|M230472|Wenying Lake Forest Park West Side No. 2 Parking Lot
+T|M230473|Wenying Lake Forest Park West Side No. 3 Parking Lot
+T|M230827|Sweetome·Jiating Serviced Apartment
+T|M230828|Sweetome Apartment
+T|M230829|Sweetome Surfing Hotel
+T|M230830|Sweetome Jiating Serviced Apartment Guangzhou Zengcheng Donghuicheng
+T|M230832|Sweetome Holiday Apartment·Qingwatai Hotel
+T|M230834|Sweetome Resort Hotel
+T|M230835|Sweetome Serviced Apartment
+T|M230836|Sweetome Esports Hotel
+T|M230838|Sweetome Boutique Holiday Apartment
+T|M230839|Sweetome Boutique Guesthouse
+T|M230840|Sweetome Boutique Hotel
+T|M230841|Sweetome Hotel
+T|M230842|Sweetome Serviced Apartment
+T|M230843|Sweetome Jinggang Holiday Hotel
+T|M230942|Xinfeng Quanji Hotel
+T|M231472|Xinrujia Business Hotel
+T|M231551|Xinyu New Aptism Serviced Apartment
+T|M231552|Xinyu NewAptism
+T|M231553|Xinyu S·Aptism
+T|M231554|Xinyu New Aptism
+T|M231555|Xinyu NewAptism
+T|M231556|Xinyu XAptism
+T|M231557|Xinyu·Xiyuan NewAptism
+T|M231558|Xinyu Hotel
+T|M231641|Xingan Juzi Youpin Hotel
+T|M231706|Xinhui Tiandi Zui Hot Spring Tourism Resort Building 5
+T|M231767|Xinlü Jianglan Pagoda Ssaw Design Hotel
+T|M231828|Xinchang Wyndham Grand Hotel
+T|M233499|Tourist Area-Cemetery of Confucius
+T|M233500|Tourist Area-Cemetery of Confucius Parking Spot
+T|M237943|Starway
+T|M255847|Senlin Dayaozi
+T|M302120|Directly Operated Shop
+T|M314497|Raosai Cankang Temple
+T|M315741|Norbulingka Takten Migyur Podrang
+T|M330623|Suhuifu Restaurant
+T|M331460|Maoping Grand Hotel
+T|M340573|Xi'anzhou Ancient City
+T|M340574|Xi'anzhou City Wall Ruins
+T|M341968|Xihai Yiju Hot Spring Guesthouse
+T|M343102|Viewing Tower
+T|M343218|Guanlan
+T|M343404|Guanyinge Village Committee
+T|M343408|Guanyin First Lantern Festival
+T|M358800|Jinmanlou
+T|M358859|Jinpai Tongjulou
+T|M360234|Xinleyuan
+T|M362956|Guowanji
+T|M366594|Chimelong Paradise-Body Dryer
+T|M370621|Chenlaowu Eyewear
+T|M382357|Galloping Horse Treading on a Flying Swallow
+T|M382358|Galloping Horse Treading on a Flying Swallow Sculpture
+T|M383367|Gaolaowu Beef Soup
+T|M383465|Gaoyou Huxuan Exquisite Catering
+T|M383558|Gaomai Juanbingwang
+T|M383947|Yutang Teahouse
+T|M383954|Yutaimang·Boiled Fish Grilled Fish Wenxi Shop
+T|M384433|Luqing Water Park
+F|M114042|Dongfeng
+F|M116179|Zhongguo
+F|M117032|Zhongling Xiaowu
+F|M127364|Yunlong
+F|M127372|Huying
+F|M127412|Wuyi
+F|M151829|Nanjing Jingji
+F|M152373|Nanyue Lijun
+F|M187800|Nana
+F|M195873|Fuchun
+F|M195929|Fuying
+F|M196317|Baoshan
+F|M279931|Yuqian
+F|M338799|Yuanwu
+P|M158135|
+P|M158136|
+P|M159114|
+P|M159117|
+P|M159118|
+P|M159540|
+P|M159541|
+P|M172354|
+P|M192840|
+P|M283689|
+P|M285336|
+P|M285711|
+P|M312472|
+P|M312564|
+P|M313180|
+P|M314411|
+P|M314479|
+P|M314480|
+P|M314481|
+P|M314482|
+P|M314483|
+P|M314506|
+P|M314508|
+P|M359093|
+P|M361759|
+P|M363014|
+P|M363015|
+P|M363016|
+P|M366553|
