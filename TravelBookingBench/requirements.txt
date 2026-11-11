@@ -1,0 +1,2 @@
+# Needed only to run language models (run_episode.py with real models); the data build and tests use the standard library.
+openai>=1.40

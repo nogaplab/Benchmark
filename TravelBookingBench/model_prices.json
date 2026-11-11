@@ -1,0 +1,3 @@
+{
+  "_how": "Price per million tokens in USD, by the exact model name passed to --agent-model / --user-model. Example: \"some-model\": {\"input\": 3.0, \"output\": 15.0, \"cached_input\": 0.3}. cached_input is optional. Used only when the API does not report the cost itself (OpenRouter does). Fill in from the provider's price page for the models you run."
+}

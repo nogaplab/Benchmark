@@ -1,0 +1,373 @@
+city,latitude,continent
+Abha,18.2404,AS
+Abu Dhabi,24.4438,AS
+Accra,5.6052,AF
+Addis Ababa,8.9779,AF
+Adelaide,-34.9475,OC
+Agadir,30.3225,AF
+Albuquerque,35.04,NA
+Algiers,36.6939,AF
+Alicante,38.2822,EU
+Almaty,43.3543,AS
+Amman,31.7226,AS
+Amsterdam,52.3086,EU
+Anchorage,61.179,NA
+Ankara,40.1281,AS
+Antalya,36.8987,AS
+Ashgabat,37.9868,AS
+Asunción,-25.2402,SA
+Athens,37.9364,EU
+Atlanta,33.6367,NA
+Auckland,-37.012,OC
+Austin,30.1975,NA
+Baghdad,33.2625,AS
+Baku,40.4675,AS
+Balikpapan,-1.2683,AS
+Baltimore,39.1754,NA
+Bamako,12.5335,AF
+Bandar Seri Begawan,4.9442,AS
+Bangalore,13.1979,AS
+Bangkok,13.722,AS
+Bari,41.1389,EU
+Basel,47.6007,EU
+Beijing,40.0057,AS
+Beirut,33.8209,AS
+Belfast,54.6575,EU
+Belgrade,44.8184,EU
+Belize,17.54,NA
+Belo Horizonte,-19.6357,SA
+Belém,-1.3793,SA
+Bergamo,45.6707,EU
+Bergen,60.2934,EU
+Billund,55.7403,EU
+Birmingham,52.4539,EU
+Bishkek,43.0613,AS
+Bodrum,37.2506,AS
+Bogota,4.7016,SA
+Bologna,44.5354,EU
+Bordeaux,44.8283,EU
+Boston,42.362,NA
+Brasília,-15.8692,SA
+Bratislava,48.1702,EU
+Brindisi,40.6576,EU
+Brisbane,-27.3842,OC
+Brussels,50.9014,EU
+Bucharest,44.5721,EU
+Budapest,47.4302,EU
+Buenos Aires,-34.6927,SA
+Buffalo,42.9405,NA
+Burgas,42.5699,EU
+Busan,35.1795,AS
+Cagliari,39.2515,EU
+Cairo,30.1115,AF
+Calgary,51.1188,NA
+Cancún,21.0394,NA
+Caracas,10.6012,SA
+Casablanca,33.3675,AF
+Catania,37.4668,EU
+Cayenne,4.82,SA
+Changchun,43.9962,AS
+Changsha,28.1892,AS
+Charlotte,35.214,NA
+Chengdu,30.4936,AS
+Chennai,12.99,AS
+Chiang Mai,18.7668,AS
+Chicago,41.9156,NA
+Chongqing,29.7123,AS
+Christchurch,-43.489,OC
+Cincinnati,39.0488,NA
+Ciudad de México,19.4351,NA
+Cleveland,41.4117,NA
+Colombo,7.1808,AS
+Columbus,39.998,NA
+Cozumel,20.5149,NA
+Cusco,-13.5357,SA
+Dalaman,36.7131,AS
+Dalian,38.9657,AS
+Dallas,32.8968,NA
+Dar es Salaam,-6.8781,AF
+Davao,7.1255,AS
+Denpasar,-8.7484,AS
+Denver,39.8617,NA
+Detroit,42.2138,NA
+Dhaka,23.8433,AS
+Djibouti,11.5473,AF
+Doha,25.2731,AS
+Dubai,25.249,AS
+Dublin,53.4287,EU
+Durango,24.1255,NA
+Düsseldorf,51.2895,EU
+Edinburgh,55.9501,EU
+Edmonton,53.3097,NA
+Eindhoven,51.4501,EU
+Faro,37.0144,EU
+Firenze,43.8086,EU
+Florianópolis,-27.6703,SA
+Fort Lauderdale,26.0726,NA
+Fort Myers,26.5362,NA
+Fort-de-France,14.591,NA
+Fortaleza,-3.7758,SA
+Frankfurt am Main,50.0302,EU
+Fukuoka,33.5859,AS
+Funchal,32.6979,EU
+Fuzhou,25.9347,AS
+Gaborone,-24.5552,AF
+Gdańsk,54.3776,EU
+Geneva,46.2381,EU
+Genova,44.412,EU
+George Town,19.2928,NA
+Gibraltar,36.1512,EU
+Guadalajara,20.5233,NA
+Guangzhou,23.3924,AS
+Guatemala,14.5833,NA
+Guayaquil,-2.1574,SA
+Guilin,25.2198,AS
+Guiyang,26.5415,AS
+Göteborg,57.6628,EU
+Hagåtña,13.485,OC
+Haikou,19.9349,AS
+Halifax,44.8808,NA
+Hamburg,53.6304,EU
+Hangzhou,30.2361,AS
+Hannover,52.4611,EU
+Hanoi,21.2212,AS
+Harare,-17.9318,AF
+Harbin,45.6234,AS
+Hartford,41.9385,NA
+Helsinki,60.3184,EU
+Ho Chi Minh,10.8188,AS
+Hohhot,40.8497,AS
+Hong Kong,22.3089,AS
+Honiara,-9.428,OC
+Honolulu,21.3206,NA
+Houston,29.9844,NA
+Hyderabad,17.2313,AS
+Ibiza,38.8729,EU
+Indianapolis,39.7173,NA
+Islamabad,33.549,AS
+Istanbul,41.1507,EU
+Jacksonville,30.4925,NA
+Jakarta,-6.1256,AS
+Jeju,33.5121,AS
+Jinan,36.8572,AS
+Juba,4.872,AF
+Kagoshima,31.8034,AS
+Kahului,20.8963,NA
+Kampala,0.0424,AF
+Kansas City,39.2976,NA
+Kaohsiung,22.5771,AS
+Karachi,24.9065,AS
+Kathmandu,27.6966,AS
+Kigali,-1.9686,AF
+Kingston,17.9357,NA
+Kinshasa,-4.3857,AF
+Kochi,10.151,AS
+Kolkata,22.6547,AS
+Kraków,50.0777,EU
+Kuala Lumpur,2.7456,AS
+Kunming,25.1103,AS
+Kuwait City,29.2266,AS
+Köln,50.8659,EU
+La Romana,18.4522,NA
+Lagos,6.5774,AF
+Lanzhou,36.5152,AS
+Lapu-Lapu,10.3093,AS
+Larnaca,34.8751,AS
+Las Palmas de Gran Canaria,27.9319,AF
+Las Vegas,36.0834,NA
+Leipzig,51.4207,EU
+Liberia,10.5933,NA
+Lima,-12.0219,SA
+Lisbon,38.7813,EU
+London,51.4685,EU
+Los Angeles,33.9425,NA
+Louisville,38.1744,NA
+Luanda,-8.8584,AF
+Lusaka,-15.3308,AF
+Luxembourg,49.6233,EU
+Lyon,45.726,EU
+Macau,22.1496,AS
+Madrid,40.4719,EU
+Mahe Island,-4.6743,AF
+Makassar,-5.0616,AS
+Manaus,-3.0386,SA
+Manchester,53.3494,EU
+Mandalay,21.7022,AS
+Manila,14.5086,AS
+Maputo,-25.9208,AF
+Marrakech,31.6069,AF
+Marseille,43.4381,EU
+Mazatlàn,23.1615,NA
+Medina,24.5534,AS
+Melbourne,-37.6615,OC
+Memphis,35.0424,NA
+Miami,25.7932,NA
+Milan,45.6306,EU
+Milwaukee,42.9472,NA
+Minneapolis,44.8801,NA
+Mombasa,-4.0348,AF
+Monterrey,25.7785,NA
+Montevideo,-34.8356,SA
+Montréal,45.4678,NA
+Mumbai,19.0887,AS
+Munich,48.3538,EU
+Muscat,23.5933,AS
+Málaga,36.6749,EU
+Mérida,20.9305,NA
+N'Djamena,12.1337,AF
+Nagoya,34.8657,AS
+Naha,26.1958,AS
+Nairobi,-1.3192,AF
+Nanchang,28.8648,AS
+Nanjing,31.735,AS
+Nanning,22.6085,AS
+Napoli,40.886,EU
+Nashville,36.1245,NA
+New Delhi,28.5556,AS
+New Orleans,29.9934,NA
+New York,40.7069,NA
+Newark,40.6925,NA
+Niamey,13.4815,AF
+Nice,43.6584,EU
+Ningbo,29.8267,AS
+Norfolk,36.8953,NA
+Nouakchott,18.31,AF
+Nuremberg,49.4987,EU
+Oakland,37.7201,NA
+Oklahoma,35.3934,NA
+Omaha,41.3032,NA
+Ontario,34.056,NA
+Oranjestad,12.5014,NA
+Orlando,28.4327,NA
+Osaka,34.5041,AS
+Oslo,60.1939,EU
+Ottawa,45.3225,NA
+Palermo,38.176,EU
+Palma de Mallorca,39.5517,EU
+Panama City,9.0714,NA
+Papeete,-17.5537,OC
+Paris,48.9184,EU
+Perth,-31.9403,OC
+Philadelphia,39.8719,NA
+Phnom Penh,11.5466,AS
+Phoenix,33.4353,NA
+Phuket,8.1132,AS
+Pisa,43.6839,EU
+Pittsburgh,40.4915,NA
+Podgorica,42.3594,EU
+Pointe-à-Pitre,16.2653,NA
+Ponta Delgada,37.7412,EU
+Port Louis,-20.4302,AF
+Portland,45.4384,NA
+Porto,41.2481,EU
+Porto Seguro,-16.4384,SA
+Prague,50.1009,EU
+Praia,14.9411,AF
+Providenciales,21.7737,NA
+Puerto Vallarta,20.6799,NA
+Qingdao,36.362,AS
+Quebec,46.7911,NA
+Quito,-0.1254,SA
+Rabat,34.0515,AF
+Raleigh,35.8776,NA
+Reno,39.4991,NA
+Reykjavík,63.985,EU
+Richmond,37.5052,NA
+Riga,56.9236,EU
+Rio De Janeiro,-22.81,SA
+Riyadh,24.9576,AS
+Rome,41.8045,EU
+Sacramento,38.6954,NA
+Saint-Denis,-20.8901,AF
+Salt Lake,40.7889,NA
+Salvador,-12.9086,SA
+San Antonio,29.5337,NA
+San Bartolomé,28.9455,AF
+San Diego,32.7336,NA
+San Francisco,37.6198,NA
+San Jose,37.3625,NA
+San José,9.9939,NA
+San Juan,18.4394,NA
+San Salvador,13.4409,NA
+Santa Ana,33.6757,NA
+Santa Cruz,-17.6448,SA
+Santiago,-33.393,SA
+Santiago de Compostela,42.8963,EU
+Santo Domingo,18.4297,NA
+Sanya,18.3029,AS
+Sapporo,42.7771,AS
+Sarajevo,43.8246,EU
+Sarasota,27.3946,NA
+Savannah,32.1276,NA
+Saïss,33.9273,AF
+Seattle,47.4479,NA
+Sendai,38.1397,AS
+Seoul,37.4914,AS
+Shanghai,31.1632,AS
+Shannon,52.702,EU
+Sharjah,25.3286,AS
+Shenyang,41.6398,AS
+Shenzhen,22.6393,AS
+Singapore,1.3502,AS
+Skopje,41.9581,EU
+Sofia,42.6964,EU
+St Louis,38.7487,NA
+St. John's,47.6186,NA
+Stavanger,58.8767,EU
+Stockholm,59.6485,EU
+Stuttgart,48.6899,EU
+Suhaj,26.3425,AF
+Surabaya,-7.3798,AS
+Sydney,-33.9461,OC
+Syracuse,43.1112,NA
+São Paulo,-23.4319,SA
+São Tomé,0.3782,AF
+Taiyuan,37.7469,AS
+Tallinn,59.4132,EU
+Tampa,27.9755,NA
+Tangier,35.7317,AF
+Taoyuan,25.0777,AS
+Tashkent,41.2579,AS
+Tbilisi,41.6692,AS
+Tel Aviv,32.0114,AS
+Tenerife,28.0445,AF
+Thessaloniki,40.5193,EU
+Thiruvananthapuram,8.4821,AS
+Tianjin,39.1244,AS
+Tokyo,35.6525,AS
+Toronto,43.6772,NA
+Toulouse,43.6291,EU
+Tromsø,69.6833,EU
+Trondheim,63.4578,EU
+Tulsa,36.1984,NA
+Tunis,36.851,AF
+Turin,45.2008,EU
+Valletta,35.8575,EU
+Vancouver,49.1939,NA
+Varna,43.2321,EU
+Venezia,45.5053,EU
+Verona,45.395,EU
+Vienna,48.1103,EU
+Vieux Fort,13.7332,NA
+Vilnius,54.6341,EU
+Vitória,-20.258,SA
+Warsaw,52.1657,EU
+Warwick,41.725,NA
+Washington,38.8521,NA
+Wellington,-41.3272,OC
+Wenzhou,27.9106,AS
+West Palm Beach,26.6832,NA
+Willemstad,12.1889,NA
+Winnipeg,49.91,NA
+Wuhan,30.7748,AS
+Xi'an,34.4471,AS
+Xiamen,24.544,AS
+Yangon,16.9073,AS
+Yantai,37.6597,AS
+Yerevan,40.1473,AS
+Zagreb,45.7429,EU
+Zanzibar,-6.222,AF
+Zhengzhou,34.5265,AS
+Zurich,47.4581,EU
+Ürümqi,43.9071,AS
+İzmir,38.2924,AS
