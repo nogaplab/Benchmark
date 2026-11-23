@@ -404,7 +404,7 @@ Asked by the user on 2026-11-19. `TravelBookingBench/plan_solver.py` (`solve(kb,
 
 ## Old and new runs in separate folders (2026-11-23)
 
-Asked by the user on 2026-11-23. Everything that was in `TravelBookingBench/runs/` moved to `TravelBookingBench/runs_old/`: the seven batch folders of 2026-11-12 and the three saved task sets (`tasks_used_20261112`, `tasks_before_20261119`, `tasks_before_solver_20261119`). `TravelBookingBench/runs/` now holds only new runs, from 2026-11-23 on, on the tasks in `TravelBookingBench/tasks/` (generated with the solver on 2026-11-20). Every path to an old folder in the documents now points to `runs_old/`. To grade an old run, pass the task set it used with `--task`, for example `python grade.py runs_old/batch_... --task runs_old/tasks_used_20261112/task_001.json`.
+Asked by the user on 2026-11-23. Everything that was in `TravelBookingBench/runs/` moved to `TravelBookingBench/runs_old/`: the seven batch folders of 2026-11-12 and the three saved task sets (`tasks_used_20261112`, `tasks_before_20261119`, `tasks_before_solver_20261119`). `TravelBookingBench/runs/` now holds only new runs, from 2026-11-23 on, on the tasks in `TravelBookingBench/tasks/` (generated with the solver on 2026-11-20). Every path to an old folder in the documents now points to `runs_old/`. To grade an old run, pass the task set it used with `--task`, for example `python grade.py runs_old/<batch>/<run folder> --task runs_old/tasks_used_20261112/task_001.json`.
 
 ## Still open
 
