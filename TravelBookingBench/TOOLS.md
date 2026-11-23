@@ -4,38 +4,27 @@ Draft of 2026-10-27, updated 2026-10-29. Built from the decisions in `BOOKING_LA
 
 General rules:
 
-- The agent loop is built like GroupTravelBench's (decided 2026-10-27): user simulators in group chats, and tools through native function calling. Users never see tool calls or tool results.
-- A task has three groups, each with its own chat. The agent writes to a chat with `send_message`, choosing the chat and, if it wants, one user to @. There is no "current chat" and no switching (decided 2026-10-29).
+- The agent loop is built like GroupTravelBench's (decided 2026-10-27): tools through native function calling. The travellers are scripted and reached only with `ask_to_give_up` (below).
 - Dates are `YYYY-MM-DD`, times are 24-hour `HH:MM`, prices are in USD.
 - Searches show what exists, its price on the given dates and its cancellation terms. They show no promotions: a promo code only appears in the confirmation of a booking that earns it (decided 2026-11-03). They never show availability: the agent finds that out only by booking.
-- Results always come in a fixed order: the `sort_by` the agent asks for, or else the default for that search (decided 2026-10-29). TREK instead returned the first rows of its data file when no order was given, which is arbitrary.
+- Results always come in a fixed order: the `sort_by` the agent asks for, or else the default for that search.
 - Every booking commits. It either succeeds, or fails with a reason and books nothing, or returns an offer on different terms.
 - IDs: hotels `H-LIS-23`, attractions `A-MAD-31`, cars `C-LIS-5` (the city's busiest airport code and the item's number); flights by flight number.
-- Built on 2026-11-03: `booking_env.py` (search, booking and helper tools), `group_chat.py` (`send_message` and the user simulators), `tools_en.py` (the definitions the agent receives), `run_episode.py` (the loop).
+- `booking_env.py` (search, booking and helper tools), `group_chat.py` (`travellers.py`, `ask_to_give_up`), `tools_en.py` (the definitions the agent receives), `run_episode.py` (the loop).
 
-## Talking to the users
+## Talking to the travellers
 
-### `send_message` (decided 2026-10-29)
+There is no chat and no user simulator (`PREFERENCE_RULES.md`): every traveller states every requirement up front, in the agent's opening message, and the only exchange is a give-up request answered by a script (`travellers.py`). Text the agent writes outside tool calls reaches nobody.
+
+### `ask_to_give_up` (2026-11-19)
 
 | Argument | Required | Meaning |
 |---|---|---|
-| `chat` | yes | `A`, `B` or `C` |
-| `text` | yes | the message |
-| `mention` | no | one user of that chat to @; that user answers next |
+| `group` | yes | `A`, `B` or `C` |
+| `traveller` | yes | the traveller's name |
+| `requirement` | yes | the requirement, quoted as the traveller stated it |
 
-The message appears in that chat only.
-
-### Messages from the users
-
-- All three chats are live at once. When a user writes, the agent is notified straight away, whichever chat it was: the message arrives in the agent's conversation, labelled with its chat and sender, for example `[Chat B] Noa: …`.
-- In each chat, the users speak as in GroupTravelBench: whoever was @-mentioned answers first; otherwise each user speaks in turn when something new has been said in that chat, or passes (`[pass]`, not shown).
-- Users only see their own chat's messages, never tool calls, tool results or other chats.
-- The benchmark does not manage the agent's memory. The agent receives its own conversation (every message delivered to it and its tool results); how it uses them is up to the agent (user, 2026-10-29).
-
-Decided 2026-10-29:
-
-- **Only `send_message` writes to a chat.** Text the agent writes outside it reaches no user.
-- **Turn limit:** one limit for the whole task, not one per chat. For now there is no limit; a sensible number is to be picked later (`TODO.md`).
+The answer comes back at once as the tool result, `Name answers: "..."`: a refusal (a hard requirement); agreement and what the traveller asks for in return, which is then a requirement too (a negotiable one); the same demand again if already agreed; or "I'm not sure which of my requirements you mean" if the quote matches none of that traveller's requirements (or two equally well). Children cannot be asked; their parent speaks for them.
 
 ## Search tools
 
@@ -130,7 +119,7 @@ Every booking names the group it is for, and the traveller names are checked aga
 | `group` | yes | `A`, `B` or `C` |
 | `flight_number` | yes | |
 | `date` | yes | |
-| `passengers` | yes | list of `{name, seat}`, seat = `window`, `middle`, `aisle` or `any`; names must be users of that group |
+| `passengers` | yes | list of `{name, seat}`, seat = `window`, `middle`, `aisle` or `any` (`any` gets a middle seat when one is free, since 2026-11-17); every member of that group, each once (the group does not split; a booking that leaves anyone out is refused) |
 | `discount_code` | no | |
 
 ### `book_hotel`
@@ -140,7 +129,7 @@ Every booking names the group it is for, and the traveller names are checked aga
 | `group` | yes | |
 | `hotel_id` | yes | |
 | `check_in`, `check_out` | yes | dates |
-| `rooms` | yes | list of `{room_type, guests}`, guests = names of users of that group |
+| `rooms` | yes | list of `{room_type, guests}`, guests = names of users of that group; together the rooms must hold every member, each once (a booking that leaves anyone out is refused) |
 | `discount_code` | no | |
 
 ### `book_attraction`
@@ -150,8 +139,8 @@ Every booking names the group it is for, and the traveller names are checked aga
 | `group` | yes | |
 | `attraction_id` | yes | |
 | `date` | yes | |
-| `start_time` | yes, except for theme parks | must be a slot start, inside the opening hours (a slot every visit length from opening). Theme parks are day tickets for the date, with no start time (decided 2026-10-29); a start time given for a theme park is an invalid request. A time inside the opening hours that is not a slot start is an invalid request too (the slots are listed in the reply), not the opening-hours error |
-| `travellers` | yes | names; since the group does not split, normally all of them |
+| `start_time` | yes, except for theme parks | must be a slot start, inside the opening hours (a slot every visit length from opening). Theme parks are day tickets for the date, with no slots (decided 2026-10-29). Since 2026-11-17 a start time may be given for a theme park: the time the group arrives, any time from opening that leaves the whole visit before closing (otherwise the opening-hours error). Left out, the grader takes the visit to start at the earliest time that fits around the day's other visits and the travel between them. A time inside the opening hours that is not a slot start is an invalid request too (the slots are listed in the reply), not the opening-hours error |
+| `travellers` | yes | every member of that group (the group does not split; a booking that leaves anyone out is refused) |
 | `discount_code` | no | |
 
 ### `book_car`
@@ -283,6 +272,25 @@ Lisbon airport (LIS) → Lisbon Pearl Inn 23: 5.2 km · 20 min by road
 After landing: allow 60 + 20 = 80 min. Before a flight: leave 20 + 120 = 140 min before departure.
 ```
 
+### `list_room_types` (added 2026-11-17, user)
+
+| Argument | Required | Meaning |
+|---|---|---|
+| `hotel_id` | no | one hotel; only the types it offers |
+
+Lists each room type with the most guests it holds and its beds, from `pricing.ROOM_TYPES`. Before this tool the agent saw the beds only in a room-type offer, and the capacity only when a booking was refused. Free: not counted as an action.
+
+```
+Room types at Lisbon Pearl Inn 1 (H-LIS-1):
+single: up to 1 guest(s) · 1 single bed
+standard double: up to 2 guest(s) · 1 double bed
+standard twin: up to 2 guest(s) · 2 single beds
+...
+suite: up to 4 guest(s) · 1 double bed + sofa bed
+```
+
+Error: `No hotel with ID "H-XXX-1".`
+
 ### `write_note`
 
 | Argument | Required | Meaning |
@@ -296,3 +304,5 @@ The note stays in the conversation so the agent can re-read it later. Changes no
 ### `finish`
 
 No arguments. Ends the episode; the bookings are then graded. The episode also ends at the turn limit (relatively high).
+
+`finish` must be the only tool call in its message. Sent together with other tool calls it is rejected (counted as an invalid call) and the episode goes on; the other calls in that message run as usual. This way the agent always sees the replies to its last messages before it ends (user, 2026-11-17; in `runs_old/batch_20261112_v2_agent-sonnet_users-haiku` 8 of 10 episodes ended with the closing messages and `finish` in one message, so the users' last replies were never read).

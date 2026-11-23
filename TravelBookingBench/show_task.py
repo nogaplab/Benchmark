@@ -4,7 +4,8 @@ show_task.py — a readable view of a generated task, for reviewing how it is bu
 Usage:  python show_task.py tasks/task_001.json [--out tasks/task_001.md]
 
 Shows what the agent sees (requests and opening messages) and what is hidden (every user's
-constraints with kind and reveal, conflicts, shared preferences, the target and its golden items,
+constraints with kind and what a negotiable one's holder asks in return, conflicts, shared
+preferences, the target and its golden items,
 the unavailable items, the promotions and the reference plan day by day).
 """
 
@@ -104,15 +105,18 @@ def show(path):
         out += ["", "### People", "", "| Name | Role | Age | Chats | Types |", "|---|---|---|---|---|"]
         for x in g["users"]:
             out.append(f"| {x['name']} | {x.get('role', '')} | {x.get('age', '')} | {'yes' if x['chats'] else 'no'} | {', '.join(x['types'])} |")
-        out += ["", "### Constraints (hidden from the agent)", "",
-                "Reveal: *opening* = said in the opening message; *relevant* = said when the topic comes up; *asked* = said only if asked.", "",
-                "| ID | User | Constraint | Kind | Reveal | Wording | Reference plan |", "|---|---|---|---|---|---|---|"]
+        out += ["", "### Constraints (kinds hidden from the agent)", "",
+                "Every constraint is said in the opening messages, worded as a must. Asked to give one up, the holder of a "
+                "hard one refuses; the holder of a negotiable one agrees and asks for what the last column says.", "",
+                "| ID | User | Constraint | Kind | Wording | Reference plan | Asked in return |", "|---|---|---|---|---|---|---|"]
         ref_ev = P.evaluate(P.Trip(kb, g, t["task_id"]), h["reference_plan"]["plan"])["results"]
         for x in g["users"]:
             for c in x["constraints"]:
                 flag = " **(target)**" if c["id"] == h["target"] else ""
-                out.append(f"| {c['id']} | {x['name']} | {describe(c)}{flag} | {KIND[c['kind']]} | {c['reveal']} | {c['wording']} "
-                           f"| {'met' if ref_ev.get(c['id']) else '**broken**'} |")
+                ir = c.get("in_return")
+                out.append(f"| {c['id']} | {x['name']} | {describe(c)}{flag} | {KIND[c['kind']]} | {c['wording']} "
+                           f"| {'met' if ref_ev.get(c['id']) else '**broken**'} "
+                           f"| {(ir['type'] + ': ' + ir['wording']) if ir else ''} |")
         out += ["", "### Conflicts", ""]
         for cf in h["conflicts"]:
             out.append(f"- **{cf['type']}**: " + "; ".join(f"{ids[i][0]}: {describe(ids[i][1])}" for i in cf["constraints"] if i in ids))
@@ -134,6 +138,22 @@ def show(path):
             out.append(f"- {label}: golden plan costs {money(gp['cost'])}")
         out += ["", f"Other unavailable items (sprinkled at random): {len(h['other_blocked'])} item(s), on "
                 f"{sum(len(b['dates']) for b in h['other_blocked'])} item-dates."]
+        if h.get("plausible_blocked"):
+            out += ["", "Plausible picks made unavailable (top alternatives to the reference plan's hotels and flights):", ""]
+            for b in h["plausible_blocked"]:
+                row = kb.row(b["kind"], b["key"])
+                name = row.get("name") or b["key"]
+                label = name if name == b["key"] else f"{name} ({b['key']})"
+                out.append(f"- {b['kind']} {label} on {', '.join(b['dates'])}" + (" (only 1 seat left)" if b.get("seats_left") else ""))
+        if h.get("worse_choices_open"):
+            out += ["", "Worse choices kept open (meet every constraint the reference plan meets, but cost more):", ""]
+            for slot, keys in h["worse_choices_open"].items():
+                kind = slot.split()[0]
+                names = []
+                for k in keys:
+                    row = kb.row(kind, k)
+                    names.append(row.get("name") or k)
+                out.append(f"- instead of {slot}: {', '.join(names) or 'none in the data'}")
         rp = h["reference_plan"]
         broken = ", ".join(f"{i} ({describe(ids[i][1])})" for i in rp["broken"] if i in ids) or "none"
         out += ["", "### Reference plan (best plan that can be booked)", "",

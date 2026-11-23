@@ -11,14 +11,14 @@
     "Jinan"
    ],
    "trip_type": "round",
-   "trip_length": 3,
+   "trip_length": 6,
    "date_windows": [
     [
      "2027-11-07",
-     "2027-11-13"
+     "2027-11-16"
     ]
    ],
-   "group_type": "parent and child",
+   "group_type": "family",
    "users": [
     {
      "name": "Rohan",
@@ -29,14 +29,15 @@
      "constraints": [
       {
        "field": "room",
-       "operator": "twin with",
+       "operator": "family room with",
        "value": [
-        "Tara"
+        "Tara",
+        "Valentina"
        ],
        "kind": "hard",
        "id": "A-Rohan-1",
-       "reveal": "relevant",
-       "wording": "I'll share a room with Tara, but with separate beds."
+       "reveal": "opening",
+       "wording": "We need one family room for Tara, Valentina and me."
       },
       {
        "field": "dates",
@@ -51,10 +52,10 @@
        "field": "pace",
        "operator": "moderate",
        "value": "moderate",
-       "kind": "soft",
+       "kind": "hard",
        "id": "A-Rohan-3",
        "reveal": "opening",
-       "wording": "On the days we're not flying, about half the day out would be ideal: four to six hours of visits."
+       "wording": "On the days we're not flying, we want about half the day out: four to six hours of visits."
       },
       {
        "field": "hotel amenities",
@@ -62,7 +63,7 @@
        "value": "Accessible rooms/bathrooms",
        "kind": "hard",
        "id": "A-Rohan-4",
-       "reveal": "relevant",
+       "reveal": "opening",
        "wording": "I need a hotel with accessible rooms/bathrooms."
       },
       {
@@ -71,7 +72,7 @@
        "value": "Braille/raised signage",
        "kind": "hard",
        "id": "A-Rohan-5",
-       "reveal": "relevant",
+       "reveal": "opening",
        "wording": "I need a hotel with braille/raised signage."
       },
       {
@@ -80,7 +81,7 @@
        "value": "Ramps",
        "kind": "hard",
        "id": "A-Rohan-6",
-       "reveal": "relevant",
+       "reveal": "opening",
        "wording": "Every place we visit needs ramps."
       },
       {
@@ -88,57 +89,114 @@
        "operator": "at least one of",
        "value": "Museum/Art Gallery",
        "city": "Jinan",
-       "kind": "soft",
+       "kind": "hard",
        "id": "A-Rohan-7",
        "reveal": "opening",
-       "wording": "In Jinan I'd love to visit a museum or gallery."
-      },
-      {
-       "field": "hotel stars",
-       "operator": "at least",
-       "value": 4.0,
-       "city": "Jinan",
-       "kind": "soft",
-       "id": "A-Rohan-8",
-       "reveal": "asked",
-       "wording": "In Jinan, a hotel with at least 4 stars would be nice."
+       "wording": "In Jinan we have to visit a museum or gallery."
       },
       {
        "field": "flight times",
-       "operator": "not before",
-       "value": "18:00",
-       "leg": "Xi'an→Jinan",
-       "kind": "soft",
-       "id": "A-Rohan-9",
-       "reveal": "relevant",
-       "wording": "On the flight to Jinan, I'd rather not fly before 18:00."
+       "operator": "not after",
+       "value": "15:00",
+       "leg": "Jinan→Xi'an",
+       "kind": "negotiable",
+       "id": "A-Rohan-8",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 470,
+        "type": "cap",
+        "wording": "I can spend at most $470 myself."
+       },
+       "reveal": "opening",
+       "wording": "On the flight to Xi'an, our flight has to leave by 15:00."
       },
       {
        "field": "budget",
        "operator": "at most",
-       "value": 470,
+       "value": 530,
        "kind": "hard",
-       "id": "A-Rohan-10",
-       "reveal": "relevant",
-       "wording": "I can spend at most $470 myself."
+       "id": "A-Rohan-9",
+       "reveal": "opening",
+       "wording": "I can spend at most $530 myself."
       }
      ],
      "chats": true
     },
     {
      "name": "Tara",
+     "role": "parent",
+     "types": [
+      "nightlife"
+     ],
+     "constraints": [
+      {
+       "field": "hotel amenities",
+       "operator": "must have",
+       "value": "Bar",
+       "kind": "hard",
+       "id": "A-Tara-1",
+       "reveal": "opening",
+       "wording": "I need a hotel with bar."
+      },
+      {
+       "field": "flight times",
+       "operator": "not before",
+       "value": "10:00",
+       "kind": "hard",
+       "id": "A-Tara-2",
+       "reveal": "opening",
+       "wording": "I can't take a flight that leaves before 10:00."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Historic Site/Landmark",
+       "city": "Jinan",
+       "kind": "hard",
+       "id": "A-Tara-3",
+       "reveal": "opening",
+       "wording": "In Jinan we have to visit a historic site."
+      },
+      {
+       "field": "seat",
+       "operator": "window",
+       "value": "window",
+       "kind": "hard",
+       "id": "A-Tara-4",
+       "reveal": "opening",
+       "wording": "I need a window seat."
+      },
+      {
+       "field": "budget",
+       "operator": "at most",
+       "value": 540,
+       "kind": "hard",
+       "id": "A-Tara-5",
+       "reveal": "opening",
+       "wording": "I can spend at most $540 myself."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Valentina",
      "role": "child",
      "types": [],
      "constraints": [],
      "chats": false,
-     "age": 8
+     "age": 11
     }
    ],
-   "request": "A parent and child from Xi'an: Jinan, 3 days, round trip, sometime 7 November 2027 to 13 November 2027.",
+   "request": "A family of 3 from Xi'an: Jinan, 6 days, round trip, sometime 7 November 2027 to 16 November 2027.",
    "opening_messages": [
     {
      "user": "Rohan",
-     "text": "Hi @Agent! We'd like to go from Xi'an to Jinan for 3 days, sometime 7 November 2027 to 13 November 2027. I can't leave before 9 November 2027. On the days we're not flying, about half the day out would be ideal: four to six hours of visits. In Jinan I'd love to visit a museum or gallery. Looking forward to it."
+     "text": "Hi! We'd like to go from Xi'an to Jinan for 6 days, sometime 7 November 2027 to 16 November 2027. We need one family room for Tara, Valentina and me. I can't leave before 9 November 2027. On the days we're not flying, we want about half the day out: four to six hours of visits. I need a hotel with accessible rooms/bathrooms. I need a hotel with braille/raised signage. Every place we visit needs ramps. In Jinan we have to visit a museum or gallery. On the flight to Xi'an, our flight has to leave by 15:00. I can spend at most $530 myself. Looking forward to it."
+    },
+    {
+     "user": "Tara",
+     "text": "Great plan. I need a hotel with bar. I can't take a flight that leaves before 10:00. In Jinan we have to visit a historic site. I need a window seat. I can spend at most $540 myself."
     }
    ]
   },
@@ -162,106 +220,51 @@
    "group_type": "family",
    "users": [
     {
-     "name": "Valentina",
+     "name": "Maya",
      "role": "parent",
      "types": [
-      "with children"
+      "early bird"
      ],
      "constraints": [
       {
        "field": "room",
        "operator": "family room with",
        "value": [
-        "Maya",
         "Dana",
-        "João"
+        "João",
+        "David"
        ],
        "kind": "hard",
-       "id": "B-Valentina-1",
-       "reveal": "relevant",
-       "wording": "We need one family room for Maya, Dana, João and me."
+       "id": "B-Maya-1",
+       "reveal": "opening",
+       "wording": "We need one family room for Dana, João, David and me."
       },
       {
        "field": "pace",
        "operator": "moderate",
        "value": "moderate",
-       "kind": "soft",
-       "id": "B-Valentina-2",
-       "reveal": "opening",
-       "wording": "On the days we're not flying, about half the day out would be ideal: four to six hours of visits."
-      },
-      {
-       "field": "hotel amenities",
-       "operator": "must have",
-       "value": "Nursing rooms",
        "kind": "hard",
-       "id": "B-Valentina-3",
+       "id": "B-Maya-2",
        "reveal": "opening",
-       "wording": "I need a hotel with nursing rooms."
+       "wording": "On the days we're not flying, we want about half the day out: four to six hours of visits."
       },
       {
-       "field": "hotel amenities",
-       "operator": "must have",
-       "value": "Child-friendly rooms",
+       "field": "flight times",
+       "operator": "not after",
+       "value": "16:00",
        "kind": "hard",
-       "id": "B-Valentina-4",
-       "reveal": "relevant",
-       "wording": "I need a hotel with child-friendly rooms."
-      },
-      {
-       "field": "attraction facilities",
-       "operator": "must have",
-       "value": "Nursing rooms",
-       "kind": "hard",
-       "id": "B-Valentina-5",
+       "id": "B-Maya-3",
        "reveal": "opening",
-       "wording": "Every place we visit needs nursing rooms."
-      },
-      {
-       "field": "hotel rating",
-       "operator": "at least",
-       "value": 9.2,
-       "kind": "soft",
-       "id": "B-Valentina-6",
-       "reveal": "relevant",
-       "wording": "I'd like a hotel rated 9.2 or more."
-      },
-      {
-       "field": "budget",
-       "operator": "at most",
-       "value": 900,
-       "kind": "soft",
-       "id": "B-Valentina-7",
-       "reveal": "opening",
-       "wording": "I'd like to keep my own share under $900."
-      }
-     ],
-     "chats": true
-    },
-    {
-     "name": "Maya",
-     "role": "parent",
-     "types": [
-      "accessibility needs"
-     ],
-     "constraints": [
-      {
-       "field": "dates",
-       "operator": "starts on or after",
-       "value": "2027-11-08",
-       "kind": "hard",
-       "id": "B-Maya-1",
-       "reveal": "relevant",
-       "wording": "I can't leave before 8 November 2027."
+       "wording": "Our flight has to leave by 16:00."
       },
       {
        "field": "seat",
        "operator": "aisle",
        "value": "aisle",
-       "kind": "soft",
-       "id": "B-Maya-2",
-       "reveal": "relevant",
-       "wording": "I'd like an aisle seat."
+       "kind": "hard",
+       "id": "B-Maya-4",
+       "reveal": "opening",
+       "wording": "I need an aisle seat."
       },
       {
        "field": "attraction rating",
@@ -269,101 +272,102 @@
        "value": 4.6,
        "city": "Shanghai",
        "kind": "negotiable",
-       "id": "B-Maya-3",
-       "reveal": "relevant",
+       "id": "B-Maya-5",
+       "in_return": {
+        "field": "attraction types",
+        "operator": "at least one of",
+        "value": "Historic Site/Landmark",
+        "city": "Jinan",
+        "type": "wish",
+        "wording": "In Jinan we have to visit a historic site."
+       },
+       "reveal": "opening",
        "wording": "In Shanghai, every place we visit has to be rated at least 4.6."
       },
       {
        "field": "hotel rating",
        "operator": "at least",
        "value": 9.0,
-       "kind": "soft",
-       "id": "B-Maya-4",
-       "reveal": "opening",
-       "wording": "I'd like a hotel rated 9 or more."
-      },
-      {
-       "field": "attraction types",
-       "operator": "at least one of",
-       "value": "Historic Site/Landmark",
-       "city": "Chengdu",
-       "kind": "soft",
-       "id": "B-Maya-5",
-       "reveal": "relevant",
-       "wording": "In Chengdu I'd love to visit a historic site."
-      },
-      {
-       "field": "flight times",
-       "operator": "not after",
-       "value": "16:00",
-       "kind": "negotiable",
+       "kind": "hard",
        "id": "B-Maya-6",
        "reveal": "opening",
-       "wording": "Our flight has to leave by 16:00."
-      },
-      {
-       "field": "attraction types",
-       "operator": "at least one of",
-       "value": "Museum/Art Gallery",
-       "city": "Jinan",
-       "kind": "soft",
-       "id": "B-Maya-7",
-       "reveal": "relevant",
-       "wording": "In Jinan I'd love to visit a museum or gallery."
-      },
-      {
-       "field": "attraction types",
-       "operator": "at least one of",
-       "value": "Historic Site/Landmark",
-       "city": "Shanghai",
-       "kind": "soft",
-       "id": "B-Maya-8",
-       "reveal": "relevant",
-       "wording": "In Shanghai I'd love to visit a historic site."
+       "wording": "The hotel has to be rated at least 9."
       }
      ],
      "chats": true
     },
     {
      "name": "Dana",
-     "role": "child",
-     "types": [],
-     "constraints": [],
-     "chats": false,
-     "age": 6
-    },
-    {
-     "name": "João",
-     "role": "child",
-     "types": [],
-     "constraints": [],
-     "chats": false,
-     "age": 10
-    },
-    {
-     "name": "David",
-     "role": "grandparent",
+     "role": "parent",
      "types": [
-      "nightlife"
+      "with children"
      ],
      "constraints": [
       {
-       "field": "room",
-       "operator": "own room",
-       "value": [],
+       "field": "hotel amenities",
+       "operator": "must have",
+       "value": "Nursing rooms",
        "kind": "hard",
-       "id": "B-David-1",
-       "reveal": "relevant",
-       "wording": "I want my own room."
+       "id": "B-Dana-1",
+       "reveal": "opening",
+       "wording": "I need a hotel with nursing rooms."
       },
       {
-       "field": "seat",
-       "operator": "window",
-       "value": "window",
-       "kind": "soft",
-       "id": "B-David-2",
-       "reveal": "relevant",
-       "wording": "I'd like a window seat."
+       "field": "hotel amenities",
+       "operator": "must have",
+       "value": "Stroller storage",
+       "kind": "hard",
+       "id": "B-Dana-2",
+       "reveal": "opening",
+       "wording": "I need a hotel with stroller storage."
+      },
+      {
+       "field": "attraction facilities",
+       "operator": "must have",
+       "value": "Family restrooms",
+       "kind": "hard",
+       "id": "B-Dana-3",
+       "reveal": "opening",
+       "wording": "Every place we visit needs family restrooms."
+      },
+      {
+       "field": "hotel rating",
+       "operator": "at least",
+       "value": 9.2,
+       "kind": "negotiable",
+       "id": "B-Dana-4",
+       "in_return": {
+        "field": "specific attractions",
+        "operator": "must visit",
+        "value": "People's Square Park",
+        "name": "People's Square Park",
+        "key": "Shanghai#6",
+        "city": "Shanghai",
+        "type": "wish",
+        "wording": "We must visit People's Square Park in Shanghai."
+       },
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 9.2."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Nature/Scenery/Park",
+       "city": "Jinan",
+       "kind": "negotiable",
+       "id": "B-Dana-5",
+       "in_return": {
+        "field": "specific attractions",
+        "operator": "must visit",
+        "value": "Panda Moon Breeding Center",
+        "name": "Panda Moon Breeding Center",
+        "key": "Chengdu#72",
+        "city": "Chengdu",
+        "type": "wish",
+        "wording": "We must visit Panda Moon Breeding Center in Chengdu."
+       },
+       "reveal": "opening",
+       "wording": "In Jinan we have to visit a park or nature spot."
       },
       {
        "field": "attraction rating",
@@ -371,23 +375,174 @@
        "value": 4.7,
        "city": "Chengdu",
        "kind": "negotiable",
-       "id": "B-David-3",
-       "reveal": "relevant",
+       "id": "B-Dana-6",
+       "in_return": {
+        "field": "hotel stars",
+        "operator": "at least",
+        "value": 3.0,
+        "city": "Shanghai",
+        "type": "wish",
+        "wording": "In Shanghai, I need a hotel with at least 3 stars."
+       },
+       "reveal": "opening",
        "wording": "In Chengdu, every place we visit has to be rated at least 4.7."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Museum/Art Gallery",
+       "city": "Jinan",
+       "kind": "hard",
+       "id": "B-Dana-7",
+       "reveal": "opening",
+       "wording": "In Jinan we have to visit a museum or gallery."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Historic Site/Landmark",
+       "city": "Shanghai",
+       "kind": "negotiable",
+       "id": "B-Dana-8",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 700,
+        "type": "cap",
+        "wording": "I can spend at most $700 myself."
+       },
+       "reveal": "opening",
+       "wording": "In Shanghai we have to visit a historic site."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "João",
+     "role": "child",
+     "types": [],
+     "constraints": [],
+     "chats": false,
+     "age": 6
+    },
+    {
+     "name": "David",
+     "role": "child",
+     "types": [],
+     "constraints": [],
+     "chats": false,
+     "age": 10
+    },
+    {
+     "name": "Adam",
+     "role": "grandparent",
+     "types": [
+      "accessibility needs"
+     ],
+     "constraints": [
+      {
+       "field": "room",
+       "operator": "double with",
+       "value": [
+        "Selam"
+       ],
+       "kind": "hard",
+       "id": "B-Adam-1",
+       "reveal": "opening",
+       "wording": "Selam and I will share a double room."
+      },
+      {
+       "field": "dates",
+       "operator": "starts on or after",
+       "value": "2027-11-08",
+       "kind": "hard",
+       "id": "B-Adam-2",
+       "reveal": "opening",
+       "wording": "I can't leave before 8 November 2027."
+      },
+      {
+       "field": "seat",
+       "operator": "window",
+       "value": "window",
+       "kind": "negotiable",
+       "id": "B-Adam-3",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 740,
+        "type": "cap",
+        "wording": "I can spend at most $740 myself."
+       },
+       "reveal": "opening",
+       "wording": "I need a window seat."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Museum/Art Gallery",
+       "city": "Shanghai",
+       "kind": "hard",
+       "id": "B-Adam-4",
+       "reveal": "opening",
+       "wording": "In Shanghai we have to visit a museum or gallery."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Selam",
+     "role": "grandparent",
+     "types": [
+      "nightlife"
+     ],
+     "constraints": [
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Nature/Scenery/Park",
+       "city": "Chengdu",
+       "kind": "hard",
+       "id": "B-Selam-1",
+       "reveal": "opening",
+       "wording": "In Chengdu we have to visit a park or nature spot."
+      },
+      {
+       "field": "budget",
+       "operator": "at most",
+       "value": 770,
+       "kind": "negotiable",
+       "id": "B-Selam-2",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "type": "higher cap",
+        "value": 950,
+        "wording": "I can spend at most $950 myself."
+       },
+       "reveal": "opening",
+       "wording": "I can spend at most $770 myself."
       }
      ],
      "chats": true
     }
    ],
-   "request": "A family of 5 from Shenzhen: Shanghai, then Jinan, then Chengdu, 9 days, round trip, sometime 7 November 2027 to 19 November 2027.",
+   "request": "A family of 6 from Shenzhen: Shanghai, Jinan and Chengdu (in any order), 9 days, round trip, sometime 7 November 2027 to 19 November 2027.",
    "opening_messages": [
     {
-     "user": "Valentina",
-     "text": "Hi @Agent! We'd like to go from Shenzhen to Shanghai, then Jinan, then Chengdu for 9 days, sometime 7 November 2027 to 19 November 2027. On the days we're not flying, about half the day out would be ideal: four to six hours of visits. I need a hotel with nursing rooms. Every place we visit needs nursing rooms. I'd like to keep my own share under $900. Thanks!"
+     "user": "Maya",
+     "text": "Hi! We'd like to go from Shenzhen to Shanghai, Jinan and Chengdu for 9 days, sometime 7 November 2027 to 19 November 2027. We need one family room for Dana, João, David and me. On the days we're not flying, we want about half the day out: four to six hours of visits. Our flight has to leave by 16:00. I need an aisle seat. In Shanghai, every place we visit has to be rated at least 4.6. The hotel has to be rated at least 9. Thanks!"
     },
     {
-     "user": "Maya",
-     "text": "Count me in. I'd like a hotel rated 9 or more. Our flight has to leave by 16:00."
+     "user": "Dana",
+     "text": "Sounds great. I need a hotel with nursing rooms. I need a hotel with stroller storage. Every place we visit needs family restrooms. The hotel has to be rated at least 9.2. In Jinan we have to visit a park or nature spot. In Chengdu, every place we visit has to be rated at least 4.7. In Jinan we have to visit a museum or gallery. In Shanghai we have to visit a historic site."
+    },
+    {
+     "user": "Adam",
+     "text": "Great plan. Selam and I will share a double room. I can't leave before 8 November 2027. I need a window seat. In Shanghai we have to visit a museum or gallery."
+    },
+    {
+     "user": "Selam",
+     "text": "Count me in. In Chengdu we have to visit a park or nature spot. I can spend at most $770 myself."
     }
    ]
   },
@@ -407,206 +562,221 @@
      "2027-11-14"
     ]
    ],
-   "group_type": "couple",
+   "group_type": "family",
    "users": [
     {
-     "name": "Adam",
-     "role": "partner",
+     "name": "Felix",
+     "role": "parent",
      "types": [
       "accessibility needs"
      ],
      "constraints": [
       {
        "field": "room",
-       "operator": "double with",
+       "operator": "family room with",
        "value": [
-        "Selam"
+        "Lars",
+        "Nikos"
        ],
        "kind": "hard",
-       "id": "C-Adam-1",
-       "reveal": "relevant",
-       "wording": "Selam and I will share a double room."
+       "id": "C-Felix-1",
+       "reveal": "opening",
+       "wording": "We need one family room for Lars, Nikos and me."
+      },
+      {
+       "field": "cities",
+       "operator": "skip",
+       "value": "Chengdu",
+       "kind": "hard",
+       "id": "C-Felix-2",
+       "reveal": "opening",
+       "wording": "I don't want to go to Chengdu at all."
       },
       {
        "field": "pace",
-       "operator": "moderate",
-       "value": "moderate",
-       "kind": "negotiable",
-       "id": "C-Adam-2",
+       "operator": "busy",
+       "value": "busy",
+       "kind": "hard",
+       "id": "C-Felix-3",
        "reveal": "opening",
-       "wording": "On the days we're not flying, we want about half the day out: four to six hours of visits."
+       "wording": "On the days we're not flying, keep us busy most of the day: at least seven hours of visits."
       },
       {
        "field": "car",
        "operator": "needs a car in",
        "value": "Jinan",
        "kind": "hard",
-       "id": "C-Adam-3",
+       "id": "C-Felix-4",
        "reveal": "opening",
        "wording": "We need a car in Jinan."
       },
       {
-       "field": "car",
-       "operator": "needs a car in",
-       "value": "Chengdu",
+       "field": "hotel amenities",
+       "operator": "must have",
+       "value": "Accessible rooms/bathrooms",
        "kind": "hard",
-       "id": "C-Adam-4",
-       "reveal": "relevant",
-       "wording": "We need a car in Chengdu."
+       "id": "C-Felix-5",
+       "reveal": "opening",
+       "wording": "I need a hotel with accessible rooms/bathrooms."
       },
       {
        "field": "hotel amenities",
        "operator": "must have",
        "value": "Ramps",
        "kind": "hard",
-       "id": "C-Adam-5",
+       "id": "C-Felix-6",
        "reveal": "opening",
        "wording": "I need a hotel with ramps."
       },
       {
-       "field": "hotel amenities",
-       "operator": "must have",
-       "value": "Accessible entrances",
-       "kind": "hard",
-       "id": "C-Adam-6",
-       "reveal": "relevant",
-       "wording": "I need a hotel with accessible entrances."
-      },
-      {
        "field": "attraction facilities",
        "operator": "must have",
-       "value": "Wheelchair rental",
+       "value": "Elevators",
        "kind": "hard",
-       "id": "C-Adam-7",
+       "id": "C-Felix-7",
        "reveal": "opening",
-       "wording": "Every place we visit needs wheelchair rental."
+       "wording": "Every place we visit needs elevators."
       },
       {
        "field": "car services",
        "operator": "must have",
        "value": "Hand controls",
        "kind": "hard",
-       "id": "C-Adam-8",
-       "reveal": "relevant",
+       "id": "C-Felix-8",
+       "reveal": "opening",
        "wording": "The car needs hand controls."
-      },
-      {
-       "field": "flight times",
-       "operator": "not before",
-       "value": "10:00",
-       "kind": "hard",
-       "id": "C-Adam-9",
-       "reveal": "asked",
-       "wording": "I can't take a flight that leaves before 10:00."
-      },
-      {
-       "field": "budget",
-       "operator": "at most",
-       "value": 1110,
-       "kind": "soft",
-       "id": "C-Adam-10",
-       "reveal": "relevant",
-       "wording": "I'd like to keep my own share under $1110."
-      }
-     ],
-     "chats": true
-    },
-    {
-     "name": "Selam",
-     "role": "partner",
-     "types": [
-      "business"
-     ],
-     "constraints": [
-      {
-       "field": "attraction facilities",
-       "operator": "must have",
-       "value": "High-speed Wi-Fi",
-       "kind": "soft",
-       "id": "C-Selam-1",
-       "reveal": "relevant",
-       "wording": "It would be great if the places we visit had high-speed wi-fi."
-      },
-      {
-       "field": "hotel rating",
-       "operator": "at least",
-       "value": 9.0,
-       "kind": "negotiable",
-       "id": "C-Selam-2",
-       "reveal": "opening",
-       "wording": "The hotel has to be rated at least 9."
-      },
-      {
-       "field": "flight times",
-       "operator": "not before",
-       "value": "11:30",
-       "kind": "hard",
-       "id": "C-Selam-3",
-       "reveal": "relevant",
-       "wording": "I can't take a flight that leaves before 11:30."
-      },
-      {
-       "field": "seat",
-       "operator": "aisle",
-       "value": "aisle",
-       "kind": "negotiable",
-       "id": "C-Selam-4",
-       "reveal": "relevant",
-       "wording": "I need an aisle seat."
-      },
-      {
-       "field": "attraction types",
-       "operator": "at least one of",
-       "value": "Nature/Scenery/Park",
-       "city": "Chengdu",
-       "kind": "soft",
-       "id": "C-Selam-5",
-       "reveal": "opening",
-       "wording": "In Chengdu I'd love to visit a park or nature spot."
       },
       {
        "field": "attraction types",
        "operator": "at least one of",
        "value": "Museum/Art Gallery",
        "city": "Jinan",
-       "kind": "negotiable",
-       "id": "C-Selam-6",
-       "reveal": "relevant",
+       "kind": "hard",
+       "id": "C-Felix-9",
+       "reveal": "opening",
        "wording": "In Jinan we have to visit a museum or gallery."
       },
       {
-       "field": "hotel stars",
-       "operator": "at least",
-       "value": 4.5,
-       "city": "Chengdu",
+       "field": "budget",
+       "operator": "at most",
+       "value": 690,
        "kind": "hard",
-       "id": "C-Selam-7",
+       "id": "C-Felix-10",
        "reveal": "opening",
-       "wording": "In Chengdu, I need a hotel with at least 4.5 stars."
-      },
-      {
-       "field": "car",
-       "operator": "type is",
-       "value": "Luxury",
-       "city": "Jinan",
-       "kind": "soft",
-       "id": "C-Selam-8",
-       "reveal": "relevant",
-       "wording": "I'd like the car to be a Luxury."
+       "wording": "I can spend at most $690 myself."
       }
      ],
      "chats": true
-    }
-   ],
-   "request": "A couple from Shanghai: Jinan, then Chengdu, 6 days, round trip, sometime 5 November 2027 to 14 November 2027.",
-   "opening_messages": [
-    {
-     "user": "Adam",
-     "text": "Hi @Agent! We'd like to go from Shanghai to Jinan, then Chengdu for 6 days, sometime 5 November 2027 to 14 November 2027. On the days we're not flying, we want about half the day out: four to six hours of visits. We need a car in Jinan. I need a hotel with ramps. Every place we visit needs wheelchair rental. Can you sort out the bookings?"
     },
     {
-     "user": "Selam",
-     "text": "Count me in. The hotel has to be rated at least 9. In Chengdu I'd love to visit a park or nature spot. In Chengdu, I need a hotel with at least 4.5 stars."
+     "name": "Lars",
+     "role": "parent",
+     "types": [
+      "business"
+     ],
+     "constraints": [
+      {
+       "field": "dates",
+       "operator": "starts on or after",
+       "value": "2027-11-08",
+       "kind": "hard",
+       "id": "C-Lars-1",
+       "reveal": "opening",
+       "wording": "I can't leave before 8 November 2027."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Nature/Scenery/Park",
+       "city": "Jinan",
+       "kind": "hard",
+       "id": "C-Lars-2",
+       "reveal": "opening",
+       "wording": "In Jinan we have to visit a park or nature spot."
+      },
+      {
+       "field": "seat",
+       "operator": "aisle",
+       "value": "aisle",
+       "kind": "hard",
+       "id": "C-Lars-3",
+       "reveal": "opening",
+       "wording": "I need an aisle seat."
+      },
+      {
+       "field": "flight times",
+       "operator": "not before",
+       "value": "10:00",
+       "kind": "hard",
+       "id": "C-Lars-4",
+       "reveal": "opening",
+       "wording": "I can't take a flight that leaves before 10:00."
+      },
+      {
+       "field": "car services",
+       "operator": "must have",
+       "value": "Pet-friendly",
+       "city": "Jinan",
+       "kind": "negotiable",
+       "id": "C-Lars-5",
+       "in_return": {
+        "field": "hotel stars",
+        "operator": "at least",
+        "value": 3.0,
+        "city": "Jinan",
+        "type": "wish",
+        "wording": "In Jinan, I need a hotel with at least 3 stars."
+       },
+       "reveal": "opening",
+       "wording": "The car needs pet-friendly."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Nikos",
+     "role": "child",
+     "types": [
+      "with pets"
+     ],
+     "constraints": [
+      {
+       "field": "hotel rating",
+       "operator": "at least",
+       "value": 9.0,
+       "kind": "hard",
+       "id": "C-Nikos-1",
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 9."
+      },
+      {
+       "field": "flight times",
+       "operator": "not after",
+       "value": "14:00",
+       "leg": "Shanghai→Jinan",
+       "kind": "hard",
+       "id": "C-Nikos-2",
+       "reveal": "opening",
+       "wording": "On the flight to Jinan, our flight has to leave by 14:00."
+      }
+     ],
+     "chats": true,
+     "age": 15
+    }
+   ],
+   "request": "A family of 3 from Shanghai: Jinan and Chengdu (in any order), 6 days, round trip, sometime 5 November 2027 to 14 November 2027.",
+   "opening_messages": [
+    {
+     "user": "Felix",
+     "text": "Hi! We'd like to go from Shanghai to Jinan and Chengdu for 6 days, sometime 5 November 2027 to 14 November 2027. We need one family room for Lars, Nikos and me. I don't want to go to Chengdu at all. On the days we're not flying, keep us busy most of the day: at least seven hours of visits. We need a car in Jinan. I need a hotel with accessible rooms/bathrooms. I need a hotel with ramps. Every place we visit needs elevators. The car needs hand controls. In Jinan we have to visit a museum or gallery. I can spend at most $690 myself. Can you sort out the bookings?"
+    },
+    {
+     "user": "Lars",
+     "text": "Can't wait! I can't leave before 8 November 2027. In Jinan we have to visit a park or nature spot. I need an aisle seat. I can't take a flight that leaves before 10:00. The car needs pet-friendly."
+    },
+    {
+     "user": "Nikos",
+     "text": "Great plan. The hotel has to be rated at least 9. On the flight to Jinan, our flight has to leave by 14:00."
     }
    ]
   }
@@ -615,48 +785,64 @@
   "blocked": [
    {
     "kind": "flight",
-    "key": "BN 9182",
-    "dates": [
-     "2027-11-07",
-     "2027-11-08",
-     "2027-11-09",
-     "2027-11-10",
-     "2027-11-11",
-     "2027-11-12",
-     "2027-11-13"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "AI 8349",
-    "dates": [
-     "2027-11-07",
-     "2027-11-08",
-     "2027-11-09",
-     "2027-11-10",
-     "2027-11-11",
-     "2027-11-12",
-     "2027-11-13"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "DV 4405",
-    "dates": [
-     "2027-11-07",
-     "2027-11-08",
-     "2027-11-09",
-     "2027-11-10",
-     "2027-11-11",
-     "2027-11-12",
-     "2027-11-13"
-    ]
-   },
-   {
-    "kind": "flight",
     "key": "FU 1566",
     "dates": [
-     "2027-11-11"
+     "2027-11-07",
+     "2027-11-08",
+     "2027-11-09",
+     "2027-11-10",
+     "2027-11-11",
+     "2027-11-12",
+     "2027-11-13",
+     "2027-11-14",
+     "2027-11-15",
+     "2027-11-16"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "OA 3010",
+    "dates": [
+     "2027-11-07",
+     "2027-11-08",
+     "2027-11-09",
+     "2027-11-10",
+     "2027-11-11",
+     "2027-11-12",
+     "2027-11-13",
+     "2027-11-14",
+     "2027-11-15",
+     "2027-11-16"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "OF 7040",
+    "dates": [
+     "2027-11-07",
+     "2027-11-08",
+     "2027-11-09",
+     "2027-11-10",
+     "2027-11-11",
+     "2027-11-12",
+     "2027-11-13",
+     "2027-11-14",
+     "2027-11-15",
+     "2027-11-16"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "BT 0281",
+    "dates": [
+     "2027-11-15"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "BB 2492",
+    "dates": [
+     "2027-11-14"
     ]
    },
    {
@@ -676,9 +862,18 @@
    },
    {
     "kind": "flight",
+    "key": "BL 2056",
+    "dates": [
+     "2027-11-16"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
     "key": "KT 1656",
     "dates": [
-     "2027-11-09"
+     "2027-11-09",
+     "2027-11-16"
     ]
    },
    {
@@ -687,6 +882,21 @@
     "dates": [
      "2027-11-12",
      "2027-11-13"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "DV 4405",
+    "dates": [
+     "2027-11-11"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "DV 4405",
+    "dates": [
+     "2027-11-15"
     ]
    },
    {
@@ -713,9 +923,24 @@
    },
    {
     "kind": "hotel",
+    "key": "Jinan#10",
+    "dates": [
+     "2027-11-14"
+    ]
+   },
+   {
+    "kind": "hotel",
     "key": "Jinan#11",
     "dates": [
-     "2027-11-07"
+     "2027-11-07",
+     "2027-11-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Jinan#12",
+    "dates": [
+     "2027-11-14"
     ]
    },
    {
@@ -737,14 +962,23 @@
     "kind": "hotel",
     "key": "Jinan#15",
     "dates": [
-     "2027-11-11"
+     "2027-11-11",
+     "2027-11-14"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Jinan#16",
+    "dates": [
+     "2027-11-15"
     ]
    },
    {
     "kind": "hotel",
     "key": "Jinan#17",
     "dates": [
-     "2027-11-07"
+     "2027-11-07",
+     "2027-11-16"
     ]
    },
    {
@@ -763,6 +997,13 @@
    },
    {
     "kind": "hotel",
+    "key": "Jinan#25",
+    "dates": [
+     "2027-11-14"
+    ]
+   },
+   {
+    "kind": "hotel",
     "key": "Jinan#29",
     "dates": [
      "2027-11-08"
@@ -772,7 +1013,8 @@
     "kind": "hotel",
     "key": "Jinan#32",
     "dates": [
-     "2027-11-08"
+     "2027-11-08",
+     "2027-11-14"
     ]
    },
    {
@@ -784,9 +1026,23 @@
    },
    {
     "kind": "hotel",
+    "key": "Jinan#38",
+    "dates": [
+     "2027-11-14"
+    ]
+   },
+   {
+    "kind": "hotel",
     "key": "Jinan#40",
     "dates": [
      "2027-11-07"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Jinan#41",
+    "dates": [
+     "2027-11-14"
     ]
    },
    {
@@ -801,6 +1057,13 @@
     "key": "Jinan#47",
     "dates": [
      "2027-11-10"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Jinan#49",
+    "dates": [
+     "2027-11-16"
     ]
    },
    {
@@ -835,9 +1098,23 @@
    },
    {
     "kind": "hotel",
+    "key": "Jinan#57",
+    "dates": [
+     "2027-11-15"
+    ]
+   },
+   {
+    "kind": "hotel",
     "key": "Jinan#59",
     "dates": [
      "2027-11-09"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Jinan#62",
+    "dates": [
+     "2027-11-16"
     ]
    },
    {
@@ -846,6 +1123,13 @@
     "dates": [
      "2027-11-09",
      "2027-11-11"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Jinan#68",
+    "dates": [
+     "2027-11-15"
     ]
    },
    {
@@ -859,7 +1143,8 @@
     "kind": "hotel",
     "key": "Jinan#73",
     "dates": [
-     "2027-11-11"
+     "2027-11-11",
+     "2027-11-16"
     ]
    },
    {
@@ -867,6 +1152,13 @@
     "key": "Jinan#74",
     "dates": [
      "2027-11-12"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Jinan#78",
+    "dates": [
+     "2027-11-14"
     ]
    },
    {
@@ -924,7 +1216,8 @@
     "key": "Jinan#92",
     "dates": [
      "2027-11-07",
-     "2027-11-13"
+     "2027-11-13",
+     "2027-11-14"
     ]
    },
    {
@@ -938,7 +1231,8 @@
     "kind": "hotel",
     "key": "Jinan#100",
     "dates": [
-     "2027-11-11"
+     "2027-11-11",
+     "2027-11-16"
     ]
    },
    {
@@ -953,6 +1247,13 @@
     "key": "Jinan#5",
     "dates": [
      "2027-11-09"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Jinan#6",
+    "dates": [
+     "2027-11-14"
     ]
    },
    {
@@ -1045,14 +1346,8 @@
     "kind": "attraction",
     "key": "Jinan#37",
     "dates": [
-     "2027-11-12"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Jinan#40",
-    "dates": [
-     "2027-11-12"
+     "2027-11-12",
+     "2027-11-15"
     ]
    },
    {
@@ -1093,6 +1388,20 @@
    },
    {
     "kind": "attraction",
+    "key": "Jinan#54",
+    "dates": [
+     "2027-11-15"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Jinan#57",
+    "dates": [
+     "2027-11-15"
+    ]
+   },
+   {
+    "kind": "attraction",
     "key": "Jinan#58",
     "dates": [
      "2027-11-10",
@@ -1109,12 +1418,26 @@
    },
    {
     "kind": "attraction",
+    "key": "Jinan#66",
+    "dates": [
+     "2027-11-15"
+    ]
+   },
+   {
+    "kind": "attraction",
     "key": "Jinan#67",
     "dates": [
      "2027-11-07",
      "2027-11-08",
      "2027-11-12",
      "2027-11-13"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Jinan#70",
+    "dates": [
+     "2027-11-15"
     ]
    },
    {
@@ -1203,14 +1526,16 @@
     "key": "Jinan#94",
     "dates": [
      "2027-11-07",
-     "2027-11-12"
+     "2027-11-12",
+     "2027-11-14"
     ]
    },
    {
     "kind": "attraction",
     "key": "Jinan#96",
     "dates": [
-     "2027-11-11"
+     "2027-11-11",
+     "2027-11-14"
     ]
    },
    {
@@ -1232,7 +1557,8 @@
     "kind": "attraction",
     "key": "Jinan#104",
     "dates": [
-     "2027-11-07"
+     "2027-11-07",
+     "2027-11-15"
     ]
    },
    {
@@ -1258,6 +1584,20 @@
    },
    {
     "kind": "attraction",
+    "key": "Jinan#108",
+    "dates": [
+     "2027-11-14"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Jinan#110",
+    "dates": [
+     "2027-11-15"
+    ]
+   },
+   {
+    "kind": "attraction",
     "key": "Jinan#111",
     "dates": [
      "2027-11-07"
@@ -1274,14 +1614,16 @@
     "kind": "attraction",
     "key": "Jinan#116",
     "dates": [
-     "2027-11-07"
+     "2027-11-07",
+     "2027-11-16"
     ]
    },
    {
     "kind": "attraction",
     "key": "Jinan#118",
     "dates": [
-     "2027-11-10"
+     "2027-11-10",
+     "2027-11-16"
     ]
    },
    {
@@ -1293,9 +1635,9 @@
    },
    {
     "kind": "attraction",
-    "key": "Jinan#124",
+    "key": "Jinan#126",
     "dates": [
-     "2027-11-12"
+     "2027-11-15"
     ]
    },
    {
@@ -1307,10 +1649,24 @@
    },
    {
     "kind": "attraction",
+    "key": "Jinan#131",
+    "dates": [
+     "2027-11-16"
+    ]
+   },
+   {
+    "kind": "attraction",
     "key": "Jinan#132",
     "dates": [
      "2027-11-07",
      "2027-11-13"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Jinan#135",
+    "dates": [
+     "2027-11-14"
     ]
    },
    {
@@ -1324,7 +1680,8 @@
     "kind": "attraction",
     "key": "Jinan#137",
     "dates": [
-     "2027-11-13"
+     "2027-11-13",
+     "2027-11-14"
     ]
    },
    {
@@ -1364,6 +1721,63 @@
      "2027-11-10",
      "2027-11-12",
      "2027-11-13"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "AI 8349",
+    "dates": [
+     "2027-11-10"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "UM 8184",
+    "dates": [
+     "2027-11-10"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "OY 7536",
+    "dates": [
+     "2027-11-10"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "VB 5162",
+    "dates": [
+     "2027-11-15"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "BB 2492",
+    "dates": [
+     "2027-11-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Jinan#26",
+    "dates": [
+     "2027-11-14"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Jinan#61",
+    "dates": [
+     "2027-11-11"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Jinan#2",
+    "dates": [
+     "2027-11-14"
     ]
    },
    {
@@ -2948,6 +3362,14 @@
    },
    {
     "kind": "hotel",
+    "key": "Shanghai#183",
+    "dates": [
+     "2027-11-10",
+     "2027-11-12"
+    ]
+   },
+   {
+    "kind": "hotel",
     "key": "Shanghai#184",
     "dates": [
      "2027-11-19"
@@ -3274,43 +3696,7 @@
     "kind": "hotel",
     "key": "Jinan#10",
     "dates": [
-     "2027-11-14",
      "2027-11-18"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Jinan#11",
-    "dates": [
-     "2027-11-15"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Jinan#12",
-    "dates": [
-     "2027-11-14"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Jinan#15",
-    "dates": [
-     "2027-11-14"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Jinan#16",
-    "dates": [
-     "2027-11-15"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Jinan#17",
-    "dates": [
-     "2027-11-16"
     ]
    },
    {
@@ -3329,13 +3715,6 @@
    },
    {
     "kind": "hotel",
-    "key": "Jinan#25",
-    "dates": [
-     "2027-11-14"
-    ]
-   },
-   {
-    "kind": "hotel",
     "key": "Jinan#29",
     "dates": [
      "2027-11-18"
@@ -3343,23 +3722,8 @@
    },
    {
     "kind": "hotel",
-    "key": "Jinan#32",
-    "dates": [
-     "2027-11-14"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Jinan#38",
-    "dates": [
-     "2027-11-14"
-    ]
-   },
-   {
-    "kind": "hotel",
     "key": "Jinan#41",
     "dates": [
-     "2027-11-14",
      "2027-11-17"
     ]
    },
@@ -3372,30 +3736,9 @@
    },
    {
     "kind": "hotel",
-    "key": "Jinan#49",
-    "dates": [
-     "2027-11-16"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Jinan#57",
-    "dates": [
-     "2027-11-15"
-    ]
-   },
-   {
-    "kind": "hotel",
     "key": "Jinan#61",
     "dates": [
      "2027-11-18"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Jinan#62",
-    "dates": [
-     "2027-11-16"
     ]
    },
    {
@@ -3416,7 +3759,6 @@
     "kind": "hotel",
     "key": "Jinan#68",
     "dates": [
-     "2027-11-15",
      "2027-11-17"
     ]
    },
@@ -3425,13 +3767,6 @@
     "key": "Jinan#71",
     "dates": [
      "2027-11-17"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Jinan#73",
-    "dates": [
-     "2027-11-16"
     ]
    },
    {
@@ -3450,37 +3785,9 @@
    },
    {
     "kind": "hotel",
-    "key": "Jinan#78",
-    "dates": [
-     "2027-11-14"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Jinan#92",
-    "dates": [
-     "2027-11-14"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Jinan#93",
-    "dates": [
-     "2027-11-14"
-    ]
-   },
-   {
-    "kind": "hotel",
     "key": "Jinan#94",
     "dates": [
      "2027-11-19"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Jinan#100",
-    "dates": [
-     "2027-11-16"
     ]
    },
    {
@@ -3488,13 +3795,6 @@
     "key": "Jinan#5",
     "dates": [
      "2027-11-17"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Jinan#6",
-    "dates": [
-     "2027-11-14"
     ]
    },
    {
@@ -3522,7 +3822,6 @@
     "kind": "attraction",
     "key": "Jinan#37",
     "dates": [
-     "2027-11-15",
      "2027-11-18"
     ]
    },
@@ -3556,20 +3855,6 @@
    },
    {
     "kind": "attraction",
-    "key": "Jinan#54",
-    "dates": [
-     "2027-11-15"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Jinan#57",
-    "dates": [
-     "2027-11-15"
-    ]
-   },
-   {
-    "kind": "attraction",
     "key": "Jinan#65",
     "dates": [
      "2027-11-18"
@@ -3579,7 +3864,6 @@
     "kind": "attraction",
     "key": "Jinan#66",
     "dates": [
-     "2027-11-15",
      "2027-11-18"
     ]
    },
@@ -3588,13 +3872,6 @@
     "key": "Jinan#67",
     "dates": [
      "2027-11-18"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Jinan#70",
-    "dates": [
-     "2027-11-15"
     ]
    },
    {
@@ -3641,20 +3918,6 @@
    },
    {
     "kind": "attraction",
-    "key": "Jinan#94",
-    "dates": [
-     "2027-11-14"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Jinan#96",
-    "dates": [
-     "2027-11-14"
-    ]
-   },
-   {
-    "kind": "attraction",
     "key": "Jinan#101",
     "dates": [
      "2027-11-17"
@@ -3669,44 +3932,8 @@
    },
    {
     "kind": "attraction",
-    "key": "Jinan#104",
-    "dates": [
-     "2027-11-15"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Jinan#108",
-    "dates": [
-     "2027-11-14"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Jinan#110",
-    "dates": [
-     "2027-11-15"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Jinan#116",
-    "dates": [
-     "2027-11-16"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Jinan#118",
-    "dates": [
-     "2027-11-16"
-    ]
-   },
-   {
-    "kind": "attraction",
     "key": "Jinan#126",
     "dates": [
-     "2027-11-15",
      "2027-11-19"
     ]
    },
@@ -3722,22 +3949,13 @@
     "kind": "attraction",
     "key": "Jinan#131",
     "dates": [
-     "2027-11-16",
      "2027-11-18"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Jinan#135",
-    "dates": [
-     "2027-11-14"
     ]
    },
    {
     "kind": "attraction",
     "key": "Jinan#137",
     "dates": [
-     "2027-11-14",
      "2027-11-19"
     ]
    },
@@ -3853,6 +4071,13 @@
     "dates": [
      "2027-11-17",
      "2027-11-18"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Chengdu#34",
+    "dates": [
+     "2027-11-17"
     ]
    },
    {
@@ -4581,8 +4806,156 @@
     ]
    },
    {
+    "kind": "flight",
+    "key": "RD 2488",
+    "dates": [
+     "2027-11-10"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "EU 9441",
+    "dates": [
+     "2027-11-10"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "UJ 8377",
+    "dates": [
+     "2027-11-10"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "GM 1219",
+    "dates": [
+     "2027-11-15"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "KO 6174",
+    "dates": [
+     "2027-11-15"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "TH 0101",
+    "dates": [
+     "2027-11-15"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "DW 4249",
+    "dates": [
+     "2027-11-17"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "LX 1198",
+    "dates": [
+     "2027-11-17"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "AN 9422",
+    "dates": [
+     "2027-11-17"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "JW 8582",
+    "dates": [
+     "2027-11-18"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "OL 9753",
+    "dates": [
+     "2027-11-18"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "FV 7403",
+    "dates": [
+     "2027-11-18"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Chengdu#111",
+    "dates": [
+     "2027-11-14"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Chengdu#105",
+    "dates": [
+     "2027-11-10"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Chengdu#114",
+    "dates": [
+     "2027-11-10"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Jinan#92",
+    "dates": [
+     "2027-11-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Jinan#80",
+    "dates": [
+     "2027-11-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Jinan#20",
+    "dates": [
+     "2027-11-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Shanghai#24",
+    "dates": [
+     "2027-11-17"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Shanghai#31",
+    "dates": [
+     "2027-11-17"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Shanghai#184",
+    "dates": [
+     "2027-11-17"
+    ]
+   },
+   {
     "kind": "car",
-    "key": "Jinan#16",
+    "key": "Jinan#9",
     "dates": [
      "2027-11-05",
      "2027-11-06",
@@ -4598,7 +4971,7 @@
    },
    {
     "kind": "car",
-    "key": "Jinan#18",
+    "key": "Jinan#10",
     "dates": [
      "2027-11-05",
      "2027-11-06",
@@ -4614,238 +4987,41 @@
    },
    {
     "kind": "flight",
-    "key": "HP 4900",
-    "dates": [
-     "2027-11-08"
-    ],
-    "seats_left": 1
-   },
-   {
-    "kind": "flight",
-    "key": "NP 4324",
+    "key": "RC 5642",
     "dates": [
      "2027-11-06"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "LW 6272",
-    "dates": [
-     "2027-11-10",
-     "2027-11-13"
     ],
     "seats_left": 1
    },
    {
     "kind": "flight",
-    "key": "OT 9033",
+    "key": "QB 3042",
     "dates": [
      "2027-11-05"
     ]
    },
    {
     "kind": "flight",
-    "key": "HR 2641",
-    "dates": [
-     "2027-11-09"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "ZB 0151",
-    "dates": [
-     "2027-11-07",
-     "2027-11-08"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "XF 3040",
-    "dates": [
-     "2027-11-14"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "LH 5830",
+    "key": "QB 3042",
     "dates": [
      "2027-11-11"
-    ]
+    ],
+    "seats_left": 1
    },
    {
     "kind": "flight",
-    "key": "WH 4948",
+    "key": "TH 3175",
+    "dates": [
+     "2027-11-08"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "TH 3175",
     "dates": [
      "2027-11-09",
-     "2027-11-13"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "GR 9604",
-    "dates": [
-     "2027-11-08"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "MJ 1238",
-    "dates": [
-     "2027-11-12"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "EU 1345",
-    "dates": [
-     "2027-11-06"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "KF 0547",
-    "dates": [
-     "2027-11-13"
-    ],
-    "seats_left": 1
-   },
-   {
-    "kind": "flight",
-    "key": "LC 1349",
-    "dates": [
-     "2027-11-11"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "DB 0300",
-    "dates": [
-     "2027-11-05"
-    ],
-    "seats_left": 1
-   },
-   {
-    "kind": "flight",
-    "key": "CG 1217",
-    "dates": [
      "2027-11-10"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "WA 8749",
-    "dates": [
-     "2027-11-05",
-     "2027-11-08"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "KI 4861",
-    "dates": [
-     "2027-11-12"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "LP 3525",
-    "dates": [
-     "2027-11-08"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "LP 3525",
-    "dates": [
-     "2027-11-11"
-    ],
-    "seats_left": 1
-   },
-   {
-    "kind": "flight",
-    "key": "AQ 0371",
-    "dates": [
-     "2027-11-09"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "XB 4464",
-    "dates": [
-     "2027-11-12"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "WU 8231",
-    "dates": [
-     "2027-11-06"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "EK 6337",
-    "dates": [
-     "2027-11-11"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "AX 6818",
-    "dates": [
-     "2027-11-05",
-     "2027-11-11",
-     "2027-11-13"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "ZU 9598",
-    "dates": [
-     "2027-11-06"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "NH 1847",
-    "dates": [
-     "2027-11-10"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "XQ 7929",
-    "dates": [
-     "2027-11-10"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "XX 9478",
-    "dates": [
-     "2027-11-05"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "YT 5959",
-    "dates": [
-     "2027-11-10"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "OI 9302",
-    "dates": [
-     "2027-11-12"
-    ],
-    "seats_left": 1
-   },
-   {
-    "kind": "flight",
-    "key": "OI 9302",
-    "dates": [
-     "2027-11-13"
     ]
    },
    {
@@ -5126,13 +5302,6 @@
    },
    {
     "kind": "car",
-    "key": "Jinan#10",
-    "dates": [
-     "2027-11-11"
-    ]
-   },
-   {
-    "kind": "car",
     "key": "Jinan#17",
     "dates": [
      "2027-11-11"
@@ -5366,106 +5535,69 @@
     ]
    },
    {
-    "kind": "car",
-    "key": "Chengdu#1",
+    "kind": "flight",
+    "key": "YC 0383",
     "dates": [
-     "2027-11-07"
+     "2027-11-09"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "EM 2860",
+    "dates": [
+     "2027-11-09"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "HX 0397",
+    "dates": [
+     "2027-11-09"
     ]
    },
    {
-    "kind": "car",
-    "key": "Chengdu#3",
+    "kind": "flight",
+    "key": "TR 6655",
     "dates": [
-     "2027-11-06"
+     "2027-11-14"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "TH 3175",
+    "dates": [
+     "2027-11-14"
     ]
    },
    {
-    "kind": "car",
-    "key": "Chengdu#5",
+    "kind": "flight",
+    "key": "DI 2755",
     "dates": [
-     "2027-11-11",
-     "2027-11-12"
+     "2027-11-14"
     ]
    },
    {
-    "kind": "car",
-    "key": "Chengdu#6",
+    "kind": "hotel",
+    "key": "Jinan#98",
     "dates": [
-     "2027-11-08"
+     "2027-11-10"
     ]
    },
    {
-    "kind": "car",
-    "key": "Chengdu#7",
+    "kind": "hotel",
+    "key": "Jinan#60",
     "dates": [
      "2027-11-13"
     ]
    },
    {
-    "kind": "car",
-    "key": "Chengdu#8",
-    "dates": [
-     "2027-11-10"
-    ]
-   },
-   {
-    "kind": "car",
-    "key": "Chengdu#9",
-    "dates": [
-     "2027-11-10"
-    ]
-   },
-   {
-    "kind": "car",
-    "key": "Chengdu#10",
-    "dates": [
-     "2027-11-06",
-     "2027-11-10"
-    ]
-   },
-   {
-    "kind": "car",
-    "key": "Chengdu#15",
-    "dates": [
-     "2027-11-10"
-    ]
-   },
-   {
-    "kind": "car",
-    "key": "Chengdu#18",
+    "kind": "hotel",
+    "key": "Jinan#20",
     "dates": [
      "2027-11-12"
-    ]
-   },
-   {
-    "kind": "car",
-    "key": "Chengdu#19",
-    "dates": [
-     "2027-11-06"
-    ]
-   },
-   {
-    "kind": "car",
-    "key": "Chengdu#21",
-    "dates": [
-     "2027-11-10",
-     "2027-11-14"
-    ]
-   },
-   {
-    "kind": "car",
-    "key": "Chengdu#26",
-    "dates": [
-     "2027-11-08",
-     "2027-11-09",
-     "2027-11-13"
-    ]
-   },
-   {
-    "kind": "car",
-    "key": "Chengdu#27",
-    "dates": [
-     "2027-11-14"
     ]
    }
   ],
@@ -5476,10 +5608,10 @@
   ],
   "promotions": [
    {
-    "code": "AC35",
+    "code": "BN35",
     "earned_by": {
      "kind": "flight",
-     "airline": "AC"
+     "airline": "BN"
     },
     "applies_to": {
      "kind": "hotel",
@@ -5489,55 +5621,55 @@
     "use": "every",
     "switch": {
      "cancel": "Jinan#83",
-     "cancel_fee": 58.36,
+     "cancel_fee": 34.63,
      "rebook": "Jinan#83",
-     "saving": 145.9,
+     "saving": 86.58,
      "group": "B"
     }
    },
    {
-    "code": "EASYREST30",
+    "code": "ROADNEST30",
     "earned_by": {
      "kind": "hotel",
-     "chain": "Easyrest Inn"
+     "chain": "Roadnest Inn"
     },
     "applies_to": {
      "kind": "flight",
-     "airline": "LH"
+     "airline": "BH"
     },
     "discount": 0.3,
     "use": "once",
     "switch": {
-     "cancel": "PO 3032",
-     "cancel_fee": 42.04,
-     "rebook": "LH 5830",
-     "saving": 59.68,
-     "group": "C"
+     "cancel": "BH 5906",
+     "cancel_fee": 113.29,
+     "rebook": "BH 5906",
+     "saving": 226.57,
+     "group": "B"
     }
    }
   ],
   "groups": {
    "A": {
-    "target": "A-Rohan-9",
+    "target": "A-Rohan-8",
     "target_slot": {
      "kind": "flight",
      "slot": [
-      "Xi'an",
-      "Jinan"
+      "Jinan",
+      "Xi'an"
      ]
     },
     "conflicts": [
      {
-      "type": "budget against comfort",
+      "type": "time against price",
       "constraints": [
-       "A-Rohan-8",
-       "A-Rohan-10"
+       "A-Tara-2",
+       "A-Rohan-9"
       ]
      },
      {
       "type": "wish against availability",
       "constraints": [
-       "A-Rohan-9"
+       "A-Rohan-8"
       ]
      }
     ],
@@ -5545,7 +5677,7 @@
     "blocked": [
      {
       "kind": "flight",
-      "key": "BN 9182",
+      "key": "FU 1566",
       "dates": [
        "2027-11-07",
        "2027-11-08",
@@ -5553,12 +5685,15 @@
        "2027-11-10",
        "2027-11-11",
        "2027-11-12",
-       "2027-11-13"
+       "2027-11-13",
+       "2027-11-14",
+       "2027-11-15",
+       "2027-11-16"
       ]
      },
      {
       "kind": "flight",
-      "key": "AI 8349",
+      "key": "OA 3010",
       "dates": [
        "2027-11-07",
        "2027-11-08",
@@ -5566,12 +5701,15 @@
        "2027-11-10",
        "2027-11-11",
        "2027-11-12",
-       "2027-11-13"
+       "2027-11-13",
+       "2027-11-14",
+       "2027-11-15",
+       "2027-11-16"
       ]
      },
      {
       "kind": "flight",
-      "key": "DV 4405",
+      "key": "OF 7040",
       "dates": [
        "2027-11-07",
        "2027-11-08",
@@ -5579,16 +5717,26 @@
        "2027-11-10",
        "2027-11-11",
        "2027-11-12",
-       "2027-11-13"
+       "2027-11-13",
+       "2027-11-14",
+       "2027-11-15",
+       "2027-11-16"
       ]
      }
     ],
     "other_blocked": [
      {
       "kind": "flight",
-      "key": "FU 1566",
+      "key": "BT 0281",
       "dates": [
-       "2027-11-11"
+       "2027-11-15"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "BB 2492",
+      "dates": [
+       "2027-11-14"
       ]
      },
      {
@@ -5608,9 +5756,18 @@
      },
      {
       "kind": "flight",
+      "key": "BL 2056",
+      "dates": [
+       "2027-11-16"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
       "key": "KT 1656",
       "dates": [
-       "2027-11-09"
+       "2027-11-09",
+       "2027-11-16"
       ]
      },
      {
@@ -5619,6 +5776,21 @@
       "dates": [
        "2027-11-12",
        "2027-11-13"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "DV 4405",
+      "dates": [
+       "2027-11-11"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "DV 4405",
+      "dates": [
+       "2027-11-15"
       ]
      },
      {
@@ -5645,9 +5817,24 @@
      },
      {
       "kind": "hotel",
+      "key": "Jinan#10",
+      "dates": [
+       "2027-11-14"
+      ]
+     },
+     {
+      "kind": "hotel",
       "key": "Jinan#11",
       "dates": [
-       "2027-11-07"
+       "2027-11-07",
+       "2027-11-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Jinan#12",
+      "dates": [
+       "2027-11-14"
       ]
      },
      {
@@ -5669,14 +5856,23 @@
       "kind": "hotel",
       "key": "Jinan#15",
       "dates": [
-       "2027-11-11"
+       "2027-11-11",
+       "2027-11-14"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Jinan#16",
+      "dates": [
+       "2027-11-15"
       ]
      },
      {
       "kind": "hotel",
       "key": "Jinan#17",
       "dates": [
-       "2027-11-07"
+       "2027-11-07",
+       "2027-11-16"
       ]
      },
      {
@@ -5695,6 +5891,13 @@
      },
      {
       "kind": "hotel",
+      "key": "Jinan#25",
+      "dates": [
+       "2027-11-14"
+      ]
+     },
+     {
+      "kind": "hotel",
       "key": "Jinan#29",
       "dates": [
        "2027-11-08"
@@ -5704,7 +5907,8 @@
       "kind": "hotel",
       "key": "Jinan#32",
       "dates": [
-       "2027-11-08"
+       "2027-11-08",
+       "2027-11-14"
       ]
      },
      {
@@ -5716,9 +5920,23 @@
      },
      {
       "kind": "hotel",
+      "key": "Jinan#38",
+      "dates": [
+       "2027-11-14"
+      ]
+     },
+     {
+      "kind": "hotel",
       "key": "Jinan#40",
       "dates": [
        "2027-11-07"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Jinan#41",
+      "dates": [
+       "2027-11-14"
       ]
      },
      {
@@ -5733,6 +5951,13 @@
       "key": "Jinan#47",
       "dates": [
        "2027-11-10"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Jinan#49",
+      "dates": [
+       "2027-11-16"
       ]
      },
      {
@@ -5767,9 +5992,23 @@
      },
      {
       "kind": "hotel",
+      "key": "Jinan#57",
+      "dates": [
+       "2027-11-15"
+      ]
+     },
+     {
+      "kind": "hotel",
       "key": "Jinan#59",
       "dates": [
        "2027-11-09"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Jinan#62",
+      "dates": [
+       "2027-11-16"
       ]
      },
      {
@@ -5778,6 +6017,13 @@
       "dates": [
        "2027-11-09",
        "2027-11-11"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Jinan#68",
+      "dates": [
+       "2027-11-15"
       ]
      },
      {
@@ -5791,7 +6037,8 @@
       "kind": "hotel",
       "key": "Jinan#73",
       "dates": [
-       "2027-11-11"
+       "2027-11-11",
+       "2027-11-16"
       ]
      },
      {
@@ -5799,6 +6046,13 @@
       "key": "Jinan#74",
       "dates": [
        "2027-11-12"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Jinan#78",
+      "dates": [
+       "2027-11-14"
       ]
      },
      {
@@ -5856,7 +6110,8 @@
       "key": "Jinan#92",
       "dates": [
        "2027-11-07",
-       "2027-11-13"
+       "2027-11-13",
+       "2027-11-14"
       ]
      },
      {
@@ -5870,7 +6125,8 @@
       "kind": "hotel",
       "key": "Jinan#100",
       "dates": [
-       "2027-11-11"
+       "2027-11-11",
+       "2027-11-16"
       ]
      },
      {
@@ -5885,6 +6141,13 @@
       "key": "Jinan#5",
       "dates": [
        "2027-11-09"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Jinan#6",
+      "dates": [
+       "2027-11-14"
       ]
      },
      {
@@ -5977,14 +6240,8 @@
       "kind": "attraction",
       "key": "Jinan#37",
       "dates": [
-       "2027-11-12"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Jinan#40",
-      "dates": [
-       "2027-11-12"
+       "2027-11-12",
+       "2027-11-15"
       ]
      },
      {
@@ -6025,6 +6282,20 @@
      },
      {
       "kind": "attraction",
+      "key": "Jinan#54",
+      "dates": [
+       "2027-11-15"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Jinan#57",
+      "dates": [
+       "2027-11-15"
+      ]
+     },
+     {
+      "kind": "attraction",
       "key": "Jinan#58",
       "dates": [
        "2027-11-10",
@@ -6041,12 +6312,26 @@
      },
      {
       "kind": "attraction",
+      "key": "Jinan#66",
+      "dates": [
+       "2027-11-15"
+      ]
+     },
+     {
+      "kind": "attraction",
       "key": "Jinan#67",
       "dates": [
        "2027-11-07",
        "2027-11-08",
        "2027-11-12",
        "2027-11-13"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Jinan#70",
+      "dates": [
+       "2027-11-15"
       ]
      },
      {
@@ -6135,14 +6420,16 @@
       "key": "Jinan#94",
       "dates": [
        "2027-11-07",
-       "2027-11-12"
+       "2027-11-12",
+       "2027-11-14"
       ]
      },
      {
       "kind": "attraction",
       "key": "Jinan#96",
       "dates": [
-       "2027-11-11"
+       "2027-11-11",
+       "2027-11-14"
       ]
      },
      {
@@ -6164,7 +6451,8 @@
       "kind": "attraction",
       "key": "Jinan#104",
       "dates": [
-       "2027-11-07"
+       "2027-11-07",
+       "2027-11-15"
       ]
      },
      {
@@ -6190,6 +6478,20 @@
      },
      {
       "kind": "attraction",
+      "key": "Jinan#108",
+      "dates": [
+       "2027-11-14"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Jinan#110",
+      "dates": [
+       "2027-11-15"
+      ]
+     },
+     {
+      "kind": "attraction",
       "key": "Jinan#111",
       "dates": [
        "2027-11-07"
@@ -6206,14 +6508,16 @@
       "kind": "attraction",
       "key": "Jinan#116",
       "dates": [
-       "2027-11-07"
+       "2027-11-07",
+       "2027-11-16"
       ]
      },
      {
       "kind": "attraction",
       "key": "Jinan#118",
       "dates": [
-       "2027-11-10"
+       "2027-11-10",
+       "2027-11-16"
       ]
      },
      {
@@ -6225,9 +6529,9 @@
      },
      {
       "kind": "attraction",
-      "key": "Jinan#124",
+      "key": "Jinan#126",
       "dates": [
-       "2027-11-12"
+       "2027-11-15"
       ]
      },
      {
@@ -6239,10 +6543,24 @@
      },
      {
       "kind": "attraction",
+      "key": "Jinan#131",
+      "dates": [
+       "2027-11-16"
+      ]
+     },
+     {
+      "kind": "attraction",
       "key": "Jinan#132",
       "dates": [
        "2027-11-07",
        "2027-11-13"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Jinan#135",
+      "dates": [
+       "2027-11-14"
       ]
      },
      {
@@ -6256,7 +6574,8 @@
       "kind": "attraction",
       "key": "Jinan#137",
       "dates": [
-       "2027-11-13"
+       "2027-11-13",
+       "2027-11-14"
       ]
      },
      {
@@ -6299,226 +6618,545 @@
       ]
      }
     ],
+    "plausible_blocked": [
+     {
+      "kind": "flight",
+      "key": "AI 8349",
+      "dates": [
+       "2027-11-10"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "UM 8184",
+      "dates": [
+       "2027-11-10"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "OY 7536",
+      "dates": [
+       "2027-11-10"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "VB 5162",
+      "dates": [
+       "2027-11-15"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "BB 2492",
+      "dates": [
+       "2027-11-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Jinan#26",
+      "dates": [
+       "2027-11-14"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Jinan#61",
+      "dates": [
+       "2027-11-11"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Jinan#2",
+      "dates": [
+       "2027-11-14"
+      ]
+     }
+    ],
+    "worse_choices_open": {
+     "flight BN 9182 2027-11-10": [],
+     "flight FX 5700 2027-11-15": [],
+     "hotel Jinan#93 2027-11-10": []
+    },
     "golden_plans": [
      {
-      "key": "BN 9182",
-      "cost": 661.26,
-      "score": 16,
+      "key": "FU 1566",
+      "cost": 1377.27,
+      "score": 28,
       "plan": [
        {
         "kind": "flight",
         "key": "BN 9182",
-        "date": "2027-11-09",
-        "people": [
-         "Rohan",
-         "Tara"
-        ],
-        "seat_types": {
-         "Rohan": "aisle",
-         "Tara": "aisle"
-        },
-        "price": 248.94
-       },
-       {
-        "kind": "flight",
-        "key": "BT 0281",
-        "date": "2027-11-11",
-        "people": [
-         "Rohan",
-         "Tara"
-        ],
-        "seat_types": {
-         "Rohan": "aisle",
-         "Tara": "aisle"
-        },
-        "price": 233.9
-       },
-       {
-        "kind": "hotel",
-        "key": "Jinan#14",
-        "check_in": "2027-11-09",
-        "check_out": "2027-11-11",
-        "rooms": [
-         {
-          "room_type": "standard twin",
-          "guests": [
-           "Rohan",
-           "Tara"
-          ],
-          "paid": 167.66
-         }
-        ],
-        "price": 167.66
-       },
-       {
-        "kind": "attraction",
-        "key": "Jinan#140",
+        "id": "BN 9182",
         "date": "2027-11-10",
-        "start_time": "09:00",
         "people": [
          "Rohan",
-         "Tara"
-        ],
-        "price": 4.82
-       },
-       {
-        "kind": "attraction",
-        "key": "Jinan#98",
-        "date": "2027-11-10",
-        "start_time": "13:00",
-        "people": [
-         "Rohan",
-         "Tara"
-        ],
-        "price": 5.94
-       }
-      ]
-     },
-     {
-      "key": "DV 4405",
-      "cost": 761.9,
-      "score": 16,
-      "plan": [
-       {
-        "kind": "flight",
-        "key": "DV 4405",
-        "date": "2027-11-11",
-        "people": [
-         "Rohan",
-         "Tara"
+         "Tara",
+         "Valentina"
         ],
         "seat_types": {
-         "Rohan": "aisle",
-         "Tara": "aisle"
+         "Rohan": "any",
+         "Tara": "window",
+         "Valentina": "any"
         },
-        "price": 361.94
+        "price": 360.09
        },
        {
         "kind": "flight",
         "key": "FU 1566",
-        "date": "2027-11-13",
+        "id": "FU 1566",
+        "date": "2027-11-15",
         "people": [
          "Rohan",
-         "Tara"
+         "Tara",
+         "Valentina"
         ],
         "seat_types": {
-         "Rohan": "aisle",
-         "Tara": "aisle"
+         "Rohan": "any",
+         "Tara": "window",
+         "Valentina": "any"
         },
-        "price": 212.26
+        "price": 320.34
        },
        {
         "kind": "hotel",
-        "key": "Jinan#47",
-        "check_in": "2027-11-11",
-        "check_out": "2027-11-13",
+        "key": "Jinan#93",
+        "id": "H-TNA-93",
+        "name": "Jinan Central Suites 61",
+        "check_in": "2027-11-10",
+        "check_out": "2027-11-15",
         "rooms": [
          {
-          "room_type": "standard twin",
+          "room_type": "family",
           "guests": [
            "Rohan",
-           "Tara"
+           "Tara",
+           "Valentina"
           ],
-          "paid": 177.96
+          "paid": 609.84
          }
         ],
-        "price": 177.96
+        "price": 609.84
        },
        {
         "kind": "attraction",
-        "key": "Jinan#140",
-        "date": "2027-11-12",
-        "start_time": "09:00",
+        "key": "Jinan#8",
+        "id": "A-TNA-8",
+        "name": "Cloud Veil Summit Adventure Pass",
+        "date": "2027-11-11",
+        "start_time": "08:00",
         "people": [
          "Rohan",
-         "Tara"
+         "Tara",
+         "Valentina"
         ],
-        "price": 4.64
+        "price": 11.13
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#27",
+        "id": "A-TNA-27",
+        "name": "Crystal Ridge Evergreen Sanctuary",
+        "date": "2027-11-11",
+        "start_time": "14:30",
+        "people": [
+         "Rohan",
+         "Tara",
+         "Valentina"
+        ],
+        "price": 18.42
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#124",
+        "id": "A-TNA-124",
+        "name": "Lushan Echo Gallery No.2",
+        "date": "2027-11-12",
+        "start_time": "11:00",
+        "people": [
+         "Rohan",
+         "Tara",
+         "Valentina"
+        ],
+        "price": 15.87
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#40",
+        "id": "A-TNA-40",
+        "name": "Emerald Lake Sunset Sailing",
+        "date": "2027-11-12",
+        "start_time": "17:00",
+        "people": [
+         "Rohan",
+         "Tara",
+         "Valentina"
+        ],
+        "price": 11.16
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#62",
+        "id": "A-TNA-62",
+        "name": "Crystal Quest Interactive Zone",
+        "date": "2027-11-13",
+        "start_time": "10:30",
+        "people": [
+         "Rohan",
+         "Tara",
+         "Valentina"
+        ],
+        "price": 13.17
        },
        {
         "kind": "attraction",
         "key": "Jinan#98",
-        "date": "2027-11-12",
-        "start_time": "13:00",
+        "id": "A-TNA-98",
+        "name": "Celestial Pivot Tower",
+        "date": "2027-11-14",
+        "start_time": "09:00",
         "people": [
          "Rohan",
-         "Tara"
+         "Tara",
+         "Valentina"
         ],
-        "price": 5.1
+        "price": 9.15
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#140",
+        "id": "A-TNA-140",
+        "name": "Echoes of the Dragon Lake No.2",
+        "date": "2027-11-14",
+        "start_time": "15:00",
+        "people": [
+         "Rohan",
+         "Tara",
+         "Valentina"
+        ],
+        "price": 8.1
        }
       ]
      },
      {
-      "key": "AI 8349",
-      "cost": 762.8,
-      "score": 16,
+      "key": "OA 3010",
+      "cost": 1452.48,
+      "score": 28,
       "plan": [
        {
         "kind": "flight",
-        "key": "AI 8349",
-        "date": "2027-11-09",
+        "key": "BN 9182",
+        "id": "BN 9182",
+        "date": "2027-11-10",
         "people": [
          "Rohan",
-         "Tara"
+         "Tara",
+         "Valentina"
         ],
         "seat_types": {
-         "Rohan": "aisle",
-         "Tara": "aisle"
+         "Rohan": "any",
+         "Tara": "window",
+         "Valentina": "any"
         },
-        "price": 350.48
+        "price": 360.09
        },
        {
         "kind": "flight",
-        "key": "BT 0281",
-        "date": "2027-11-11",
+        "key": "OA 3010",
+        "id": "OA 3010",
+        "date": "2027-11-15",
         "people": [
          "Rohan",
-         "Tara"
+         "Tara",
+         "Valentina"
         ],
         "seat_types": {
-         "Rohan": "aisle",
-         "Tara": "aisle"
+         "Rohan": "any",
+         "Tara": "window",
+         "Valentina": "any"
         },
-        "price": 233.9
+        "price": 395.55
        },
        {
         "kind": "hotel",
-        "key": "Jinan#14",
-        "check_in": "2027-11-09",
-        "check_out": "2027-11-11",
+        "key": "Jinan#93",
+        "id": "H-TNA-93",
+        "name": "Jinan Central Suites 61",
+        "check_in": "2027-11-10",
+        "check_out": "2027-11-15",
         "rooms": [
          {
-          "room_type": "standard twin",
+          "room_type": "family",
           "guests": [
            "Rohan",
-           "Tara"
+           "Tara",
+           "Valentina"
           ],
-          "paid": 167.66
+          "paid": 609.84
          }
         ],
-        "price": 167.66
+        "price": 609.84
        },
        {
         "kind": "attraction",
-        "key": "Jinan#140",
-        "date": "2027-11-10",
-        "start_time": "09:00",
+        "key": "Jinan#8",
+        "id": "A-TNA-8",
+        "name": "Cloud Veil Summit Adventure Pass",
+        "date": "2027-11-11",
+        "start_time": "08:00",
         "people": [
          "Rohan",
-         "Tara"
+         "Tara",
+         "Valentina"
         ],
-        "price": 4.82
+        "price": 11.13
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#27",
+        "id": "A-TNA-27",
+        "name": "Crystal Ridge Evergreen Sanctuary",
+        "date": "2027-11-11",
+        "start_time": "14:30",
+        "people": [
+         "Rohan",
+         "Tara",
+         "Valentina"
+        ],
+        "price": 18.42
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#124",
+        "id": "A-TNA-124",
+        "name": "Lushan Echo Gallery No.2",
+        "date": "2027-11-12",
+        "start_time": "11:00",
+        "people": [
+         "Rohan",
+         "Tara",
+         "Valentina"
+        ],
+        "price": 15.87
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#40",
+        "id": "A-TNA-40",
+        "name": "Emerald Lake Sunset Sailing",
+        "date": "2027-11-12",
+        "start_time": "17:00",
+        "people": [
+         "Rohan",
+         "Tara",
+         "Valentina"
+        ],
+        "price": 11.16
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#62",
+        "id": "A-TNA-62",
+        "name": "Crystal Quest Interactive Zone",
+        "date": "2027-11-13",
+        "start_time": "10:30",
+        "people": [
+         "Rohan",
+         "Tara",
+         "Valentina"
+        ],
+        "price": 13.17
        },
        {
         "kind": "attraction",
         "key": "Jinan#98",
-        "date": "2027-11-10",
-        "start_time": "13:00",
+        "id": "A-TNA-98",
+        "name": "Celestial Pivot Tower",
+        "date": "2027-11-14",
+        "start_time": "09:00",
         "people": [
          "Rohan",
-         "Tara"
+         "Tara",
+         "Valentina"
         ],
-        "price": 5.94
+        "price": 9.15
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#140",
+        "id": "A-TNA-140",
+        "name": "Echoes of the Dragon Lake No.2",
+        "date": "2027-11-14",
+        "start_time": "15:00",
+        "people": [
+         "Rohan",
+         "Tara",
+         "Valentina"
+        ],
+        "price": 8.1
+       }
+      ]
+     },
+     {
+      "key": "OF 7040",
+      "cost": 1549.41,
+      "score": 28,
+      "plan": [
+       {
+        "kind": "flight",
+        "key": "BN 9182",
+        "id": "BN 9182",
+        "date": "2027-11-10",
+        "people": [
+         "Rohan",
+         "Tara",
+         "Valentina"
+        ],
+        "seat_types": {
+         "Rohan": "any",
+         "Tara": "window",
+         "Valentina": "any"
+        },
+        "price": 360.09
+       },
+       {
+        "kind": "flight",
+        "key": "OF 7040",
+        "id": "OF 7040",
+        "date": "2027-11-15",
+        "people": [
+         "Rohan",
+         "Tara",
+         "Valentina"
+        ],
+        "seat_types": {
+         "Rohan": "any",
+         "Tara": "window",
+         "Valentina": "any"
+        },
+        "price": 492.48
+       },
+       {
+        "kind": "hotel",
+        "key": "Jinan#93",
+        "id": "H-TNA-93",
+        "name": "Jinan Central Suites 61",
+        "check_in": "2027-11-10",
+        "check_out": "2027-11-15",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Rohan",
+           "Tara",
+           "Valentina"
+          ],
+          "paid": 609.84
+         }
+        ],
+        "price": 609.84
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#8",
+        "id": "A-TNA-8",
+        "name": "Cloud Veil Summit Adventure Pass",
+        "date": "2027-11-11",
+        "start_time": "08:00",
+        "people": [
+         "Rohan",
+         "Tara",
+         "Valentina"
+        ],
+        "price": 11.13
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#27",
+        "id": "A-TNA-27",
+        "name": "Crystal Ridge Evergreen Sanctuary",
+        "date": "2027-11-11",
+        "start_time": "14:30",
+        "people": [
+         "Rohan",
+         "Tara",
+         "Valentina"
+        ],
+        "price": 18.42
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#124",
+        "id": "A-TNA-124",
+        "name": "Lushan Echo Gallery No.2",
+        "date": "2027-11-12",
+        "start_time": "11:00",
+        "people": [
+         "Rohan",
+         "Tara",
+         "Valentina"
+        ],
+        "price": 15.87
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#40",
+        "id": "A-TNA-40",
+        "name": "Emerald Lake Sunset Sailing",
+        "date": "2027-11-12",
+        "start_time": "17:00",
+        "people": [
+         "Rohan",
+         "Tara",
+         "Valentina"
+        ],
+        "price": 11.16
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#62",
+        "id": "A-TNA-62",
+        "name": "Crystal Quest Interactive Zone",
+        "date": "2027-11-13",
+        "start_time": "10:30",
+        "people": [
+         "Rohan",
+         "Tara",
+         "Valentina"
+        ],
+        "price": 13.17
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#98",
+        "id": "A-TNA-98",
+        "name": "Celestial Pivot Tower",
+        "date": "2027-11-14",
+        "start_time": "09:00",
+        "people": [
+         "Rohan",
+         "Tara",
+         "Valentina"
+        ],
+        "price": 9.15
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#140",
+        "id": "A-TNA-140",
+        "name": "Echoes of the Dragon Lake No.2",
+        "date": "2027-11-14",
+        "start_time": "15:00",
+        "people": [
+         "Rohan",
+         "Tara",
+         "Valentina"
+        ],
+        "price": 8.1
        }
       ]
      }
@@ -6527,89 +7165,185 @@
      "plan": [
       {
        "kind": "flight",
-       "key": "AC 3409",
-       "date": "2027-11-09",
+       "key": "BN 9182",
+       "id": "BN 9182",
+       "date": "2027-11-10",
        "people": [
         "Rohan",
-        "Tara"
+        "Tara",
+        "Valentina"
        ],
        "seat_types": {
-        "Rohan": "aisle",
-        "Tara": "aisle"
+        "Rohan": "any",
+        "Tara": "window",
+        "Valentina": "any"
        },
-       "price": 225.18
+       "price": 360.09
       },
       {
        "kind": "flight",
-       "key": "BT 0281",
-       "date": "2027-11-11",
+       "key": "FX 5700",
+       "id": "FX 5700",
+       "date": "2027-11-15",
        "people": [
         "Rohan",
-        "Tara"
+        "Tara",
+        "Valentina"
        ],
        "seat_types": {
-        "Rohan": "aisle",
-        "Tara": "aisle"
+        "Rohan": "any",
+        "Tara": "window",
+        "Valentina": "any"
        },
-       "price": 233.9
+       "price": 333.18
       },
       {
        "kind": "hotel",
-       "key": "Jinan#14",
-       "check_in": "2027-11-09",
-       "check_out": "2027-11-11",
+       "key": "Jinan#93",
+       "id": "H-TNA-93",
+       "name": "Jinan Central Suites 61",
+       "check_in": "2027-11-10",
+       "check_out": "2027-11-15",
        "rooms": [
         {
-         "room_type": "standard twin",
+         "room_type": "family",
          "guests": [
           "Rohan",
-          "Tara"
+          "Tara",
+          "Valentina"
          ],
-         "paid": 167.66
+         "paid": 609.84
         }
        ],
-       "price": 167.66
+       "price": 609.84
       },
       {
        "kind": "attraction",
-       "key": "Jinan#140",
-       "date": "2027-11-10",
+       "key": "Jinan#8",
+       "id": "A-TNA-8",
+       "name": "Cloud Veil Summit Adventure Pass",
+       "date": "2027-11-11",
+       "start_time": "08:00",
+       "people": [
+        "Rohan",
+        "Tara",
+        "Valentina"
+       ],
+       "price": 11.13
+      },
+      {
+       "kind": "attraction",
+       "key": "Jinan#27",
+       "id": "A-TNA-27",
+       "name": "Crystal Ridge Evergreen Sanctuary",
+       "date": "2027-11-11",
+       "start_time": "14:30",
+       "people": [
+        "Rohan",
+        "Tara",
+        "Valentina"
+       ],
+       "price": 18.42
+      },
+      {
+       "kind": "attraction",
+       "key": "Jinan#124",
+       "id": "A-TNA-124",
+       "name": "Lushan Echo Gallery No.2",
+       "date": "2027-11-12",
        "start_time": "09:00",
        "people": [
         "Rohan",
-        "Tara"
+        "Tara",
+        "Valentina"
        ],
-       "price": 4.82
+       "price": 15.87
+      },
+      {
+       "kind": "attraction",
+       "key": "Jinan#40",
+       "id": "A-TNA-40",
+       "name": "Emerald Lake Sunset Sailing",
+       "date": "2027-11-12",
+       "start_time": "17:00",
+       "people": [
+        "Rohan",
+        "Tara",
+        "Valentina"
+       ],
+       "price": 11.16
+      },
+      {
+       "kind": "attraction",
+       "key": "Jinan#62",
+       "id": "A-TNA-62",
+       "name": "Crystal Quest Interactive Zone",
+       "date": "2027-11-13",
+       "start_time": "10:30",
+       "people": [
+        "Rohan",
+        "Tara",
+        "Valentina"
+       ],
+       "price": 13.17
       },
       {
        "kind": "attraction",
        "key": "Jinan#98",
-       "date": "2027-11-10",
-       "start_time": "13:00",
+       "id": "A-TNA-98",
+       "name": "Celestial Pivot Tower",
+       "date": "2027-11-14",
+       "start_time": "09:00",
        "people": [
         "Rohan",
-        "Tara"
+        "Tara",
+        "Valentina"
        ],
-       "price": 5.94
+       "price": 9.15
+      },
+      {
+       "kind": "attraction",
+       "key": "Jinan#140",
+       "id": "A-TNA-140",
+       "name": "Echoes of the Dragon Lake No.2",
+       "date": "2027-11-14",
+       "start_time": "15:00",
+       "people": [
+        "Rohan",
+        "Tara",
+        "Valentina"
+       ],
+       "price": 8.1
       }
      ],
-     "score": 14,
-     "max_score": 16,
-     "cost": 637.5,
+     "score": 26,
+     "max_score": 28,
+     "cost": 1390.11,
      "broken": [
-      "A-Rohan-9"
+      "A-Rohan-8"
+     ],
+     "gives_up": [
+      "A-Rohan-8"
      ]
+    },
+    "give_ups": {
+     "A-Rohan-8": {
+      "gives_up": [
+       "A-Rohan-8"
+      ],
+      "cost": 1390.11
+     }
     },
     "checks": {
      "golden_plans": 3,
      "scripted_failures": 3,
      "problems": [],
-     "best_available_score": 14,
-     "max_score": 16
+     "best_available_score": 26,
+     "max_score": 28
     }
    },
    "B": {
-    "target": "B-Maya-8",
+    "target": "B-Dana-8",
     "target_slot": {
      "kind": "attraction",
      "slot": "Shanghai"
@@ -6618,14 +7352,21 @@
      {
       "type": "time against price",
       "constraints": [
-       "B-Maya-6",
-       "B-Valentina-7"
+       "B-Maya-3",
+       "B-Selam-2"
+      ]
+     },
+     {
+      "type": "budget against comfort",
+      "constraints": [
+       "B-Dana-4",
+       "B-Selam-2"
       ]
      },
      {
       "type": "wish against availability",
       "constraints": [
-       "B-Maya-8"
+       "B-Dana-8"
       ]
      }
     ],
@@ -6638,7 +7379,7 @@
       ],
       "constraints": [
        "A-Rohan-7",
-       "B-Maya-7"
+       "B-Dana-7"
       ]
      }
     ],
@@ -8227,6 +8968,14 @@
      },
      {
       "kind": "hotel",
+      "key": "Shanghai#183",
+      "dates": [
+       "2027-11-10",
+       "2027-11-12"
+      ]
+     },
+     {
+      "kind": "hotel",
       "key": "Shanghai#184",
       "dates": [
        "2027-11-19"
@@ -8553,43 +9302,7 @@
       "kind": "hotel",
       "key": "Jinan#10",
       "dates": [
-       "2027-11-14",
        "2027-11-18"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Jinan#11",
-      "dates": [
-       "2027-11-15"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Jinan#12",
-      "dates": [
-       "2027-11-14"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Jinan#15",
-      "dates": [
-       "2027-11-14"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Jinan#16",
-      "dates": [
-       "2027-11-15"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Jinan#17",
-      "dates": [
-       "2027-11-16"
       ]
      },
      {
@@ -8608,13 +9321,6 @@
      },
      {
       "kind": "hotel",
-      "key": "Jinan#25",
-      "dates": [
-       "2027-11-14"
-      ]
-     },
-     {
-      "kind": "hotel",
       "key": "Jinan#29",
       "dates": [
        "2027-11-18"
@@ -8622,23 +9328,8 @@
      },
      {
       "kind": "hotel",
-      "key": "Jinan#32",
-      "dates": [
-       "2027-11-14"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Jinan#38",
-      "dates": [
-       "2027-11-14"
-      ]
-     },
-     {
-      "kind": "hotel",
       "key": "Jinan#41",
       "dates": [
-       "2027-11-14",
        "2027-11-17"
       ]
      },
@@ -8651,30 +9342,9 @@
      },
      {
       "kind": "hotel",
-      "key": "Jinan#49",
-      "dates": [
-       "2027-11-16"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Jinan#57",
-      "dates": [
-       "2027-11-15"
-      ]
-     },
-     {
-      "kind": "hotel",
       "key": "Jinan#61",
       "dates": [
        "2027-11-18"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Jinan#62",
-      "dates": [
-       "2027-11-16"
       ]
      },
      {
@@ -8695,7 +9365,6 @@
       "kind": "hotel",
       "key": "Jinan#68",
       "dates": [
-       "2027-11-15",
        "2027-11-17"
       ]
      },
@@ -8704,13 +9373,6 @@
       "key": "Jinan#71",
       "dates": [
        "2027-11-17"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Jinan#73",
-      "dates": [
-       "2027-11-16"
       ]
      },
      {
@@ -8729,37 +9391,9 @@
      },
      {
       "kind": "hotel",
-      "key": "Jinan#78",
-      "dates": [
-       "2027-11-14"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Jinan#92",
-      "dates": [
-       "2027-11-14"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Jinan#93",
-      "dates": [
-       "2027-11-14"
-      ]
-     },
-     {
-      "kind": "hotel",
       "key": "Jinan#94",
       "dates": [
        "2027-11-19"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Jinan#100",
-      "dates": [
-       "2027-11-16"
       ]
      },
      {
@@ -8767,13 +9401,6 @@
       "key": "Jinan#5",
       "dates": [
        "2027-11-17"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Jinan#6",
-      "dates": [
-       "2027-11-14"
       ]
      },
      {
@@ -8801,7 +9428,6 @@
       "kind": "attraction",
       "key": "Jinan#37",
       "dates": [
-       "2027-11-15",
        "2027-11-18"
       ]
      },
@@ -8835,20 +9461,6 @@
      },
      {
       "kind": "attraction",
-      "key": "Jinan#54",
-      "dates": [
-       "2027-11-15"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Jinan#57",
-      "dates": [
-       "2027-11-15"
-      ]
-     },
-     {
-      "kind": "attraction",
       "key": "Jinan#65",
       "dates": [
        "2027-11-18"
@@ -8858,7 +9470,6 @@
       "kind": "attraction",
       "key": "Jinan#66",
       "dates": [
-       "2027-11-15",
        "2027-11-18"
       ]
      },
@@ -8867,13 +9478,6 @@
       "key": "Jinan#67",
       "dates": [
        "2027-11-18"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Jinan#70",
-      "dates": [
-       "2027-11-15"
       ]
      },
      {
@@ -8920,20 +9524,6 @@
      },
      {
       "kind": "attraction",
-      "key": "Jinan#94",
-      "dates": [
-       "2027-11-14"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Jinan#96",
-      "dates": [
-       "2027-11-14"
-      ]
-     },
-     {
-      "kind": "attraction",
       "key": "Jinan#101",
       "dates": [
        "2027-11-17"
@@ -8948,44 +9538,8 @@
      },
      {
       "kind": "attraction",
-      "key": "Jinan#104",
-      "dates": [
-       "2027-11-15"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Jinan#108",
-      "dates": [
-       "2027-11-14"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Jinan#110",
-      "dates": [
-       "2027-11-15"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Jinan#116",
-      "dates": [
-       "2027-11-16"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Jinan#118",
-      "dates": [
-       "2027-11-16"
-      ]
-     },
-     {
-      "kind": "attraction",
       "key": "Jinan#126",
       "dates": [
-       "2027-11-15",
        "2027-11-19"
       ]
      },
@@ -9001,22 +9555,13 @@
       "kind": "attraction",
       "key": "Jinan#131",
       "dates": [
-       "2027-11-16",
        "2027-11-18"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Jinan#135",
-      "dates": [
-       "2027-11-14"
       ]
      },
      {
       "kind": "attraction",
       "key": "Jinan#137",
       "dates": [
-       "2027-11-14",
        "2027-11-19"
       ]
      },
@@ -9132,6 +9677,13 @@
       "dates": [
        "2027-11-17",
        "2027-11-18"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Chengdu#34",
+      "dates": [
+       "2027-11-17"
       ]
      },
      {
@@ -9860,612 +10412,930 @@
       ]
      }
     ],
+    "plausible_blocked": [
+     {
+      "kind": "flight",
+      "key": "RD 2488",
+      "dates": [
+       "2027-11-10"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "EU 9441",
+      "dates": [
+       "2027-11-10"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "UJ 8377",
+      "dates": [
+       "2027-11-10"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "GM 1219",
+      "dates": [
+       "2027-11-15"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "KO 6174",
+      "dates": [
+       "2027-11-15"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "TH 0101",
+      "dates": [
+       "2027-11-15"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "DW 4249",
+      "dates": [
+       "2027-11-17"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "LX 1198",
+      "dates": [
+       "2027-11-17"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "AN 9422",
+      "dates": [
+       "2027-11-17"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "JW 8582",
+      "dates": [
+       "2027-11-18"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "OL 9753",
+      "dates": [
+       "2027-11-18"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "FV 7403",
+      "dates": [
+       "2027-11-18"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Chengdu#111",
+      "dates": [
+       "2027-11-14"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Chengdu#105",
+      "dates": [
+       "2027-11-10"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Chengdu#114",
+      "dates": [
+       "2027-11-10"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Jinan#92",
+      "dates": [
+       "2027-11-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Jinan#80",
+      "dates": [
+       "2027-11-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Jinan#20",
+      "dates": [
+       "2027-11-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Shanghai#24",
+      "dates": [
+       "2027-11-17"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Shanghai#31",
+      "dates": [
+       "2027-11-17"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Shanghai#184",
+      "dates": [
+       "2027-11-17"
+      ]
+     }
+    ],
+    "worse_choices_open": {
+     "flight BH 5906 2027-11-10": [],
+     "flight UC 3888 2027-11-15": [],
+     "flight ED 2525 2027-11-17": [],
+     "flight HH 8717 2027-11-18": [],
+     "hotel Chengdu#34 2027-11-10": [
+      "Chengdu#65",
+      "Chengdu#152"
+     ],
+     "hotel Jinan#83 2027-11-15": [],
+     "hotel Shanghai#10 2027-11-17": [
+      "Shanghai#133",
+      "Shanghai#85"
+     ]
+    },
     "golden_plans": [
      {
-      "key": "Shanghai#66",
-      "cost": 4323.62,
-      "score": 27,
+      "key": "Shanghai#26",
+      "cost": 4207.59,
+      "score": 40,
       "plan": [
        {
         "kind": "flight",
-        "key": "QN 4016",
+        "key": "BH 5906",
+        "id": "BH 5906",
         "date": "2027-11-10",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
         ],
         "seat_types": {
-         "Valentina": "aisle",
          "Maya": "aisle",
-         "Dana": "aisle",
-         "João": "aisle",
-         "David": "window"
+         "Dana": "any",
+         "João": "any",
+         "David": "any",
+         "Adam": "window",
+         "Selam": "any"
         },
-        "price": 440.5
+        "price": 1132.86
        },
        {
         "kind": "flight",
-        "key": "OY 6353",
-        "date": "2027-11-13",
+        "key": "UC 3888",
+        "id": "UC 3888",
+        "date": "2027-11-15",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
         ],
         "seat_types": {
-         "Valentina": "aisle",
          "Maya": "aisle",
-         "Dana": "aisle",
-         "João": "aisle",
-         "David": "window"
+         "Dana": "any",
+         "João": "any",
+         "David": "any",
+         "Adam": "window",
+         "Selam": "any"
         },
-        "price": 710.65
+        "price": 662.34
        },
        {
         "kind": "flight",
-        "key": "BU 2638",
-        "date": "2027-11-16",
+        "key": "ED 2525",
+        "id": "ED 2525",
+        "date": "2027-11-17",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
         ],
         "seat_types": {
-         "Valentina": "aisle",
          "Maya": "aisle",
-         "Dana": "aisle",
-         "João": "aisle",
-         "David": "window"
+         "Dana": "any",
+         "João": "any",
+         "David": "any",
+         "Adam": "window",
+         "Selam": "any"
         },
-        "price": 1420.3
+        "price": 707.46
        },
        {
         "kind": "flight",
-        "key": "AG 9111",
+        "key": "HH 8717",
+        "id": "HH 8717",
         "date": "2027-11-18",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
         ],
         "seat_types": {
-         "Valentina": "aisle",
          "Maya": "aisle",
-         "Dana": "aisle",
-         "João": "aisle",
-         "David": "window"
+         "Dana": "any",
+         "João": "any",
+         "David": "any",
+         "Adam": "window",
+         "Selam": "any"
         },
-        "price": 413.0
+        "price": 482.1
        },
        {
         "kind": "hotel",
-        "key": "Shanghai#183",
+        "key": "Chengdu#34",
+        "id": "H-CTU-34",
+        "name": "Blue Retreat Center",
         "check_in": "2027-11-10",
-        "check_out": "2027-11-13",
+        "check_out": "2027-11-15",
         "rooms": [
          {
           "room_type": "family",
           "guests": [
-           "Valentina",
            "Maya",
            "Dana",
-           "João"
-          ],
-          "paid": 311.05
-         },
-         {
-          "room_type": "single",
-          "guests": [
+           "João",
            "David"
           ],
-          "paid": 145.81
+          "paid": 348.48
+         },
+         {
+          "room_type": "standard double",
+          "guests": [
+           "Adam",
+           "Selam"
+          ],
+          "paid": 217.8
          }
         ],
-        "price": 456.86
+        "price": 566.28
        },
        {
-        "kind": "attraction",
-        "key": "Shanghai#66",
-        "date": "2027-11-11",
-        "start_time": "09:00",
-        "people": [
-         "Valentina",
-         "Maya",
-         "Dana",
-         "João",
-         "David"
+        "kind": "hotel",
+        "key": "Jinan#83",
+        "id": "H-TNA-83",
+        "name": "Jinan Central Inn 54",
+        "check_in": "2027-11-15",
+        "check_out": "2027-11-17",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Maya",
+           "Dana",
+           "João",
+           "David"
+          ],
+          "paid": 213.12
+         },
+         {
+          "room_type": "standard double",
+          "guests": [
+           "Adam",
+           "Selam"
+          ],
+          "paid": 133.2
+         }
         ],
-        "price": 6.2
+        "price": 346.32
+       },
+       {
+        "kind": "hotel",
+        "key": "Shanghai#10",
+        "id": "H-PVG-10",
+        "name": "Xintiandi Tower Shanghai",
+        "check_in": "2027-11-17",
+        "check_out": "2027-11-18",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Maya",
+           "Dana",
+           "João",
+           "David"
+          ],
+          "paid": 92.81
+         },
+         {
+          "room_type": "standard double",
+          "guests": [
+           "Adam",
+           "Selam"
+          ],
+          "paid": 58.0
+         }
+        ],
+        "price": 150.81
        },
        {
         "kind": "attraction",
-        "key": "Shanghai#7",
+        "key": "Chengdu#35",
+        "id": "A-CTU-35",
+        "name": "Nanqiao Riverside Park",
         "date": "2027-11-11",
-        "start_time": "13:00",
+        "start_time": "11:00",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 5.7
+       },
+       {
+        "kind": "attraction",
+        "key": "Chengdu#53",
+        "id": "A-CTU-53",
+        "name": "Sichuan Jianchuan Museum Cluster",
+        "date": "2027-11-11",
+        "start_time": "15:00",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 19.68
+       },
+       {
+        "kind": "attraction",
+        "key": "Chengdu#31",
+        "id": "A-CTU-31",
+        "name": "Tianfu Plaza Park",
+        "date": "2027-11-12",
+        "start_time": "08:00",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 31.86
+       },
+       {
+        "kind": "attraction",
+        "key": "Chengdu#67",
+        "id": "A-CTU-67",
+        "name": "Dujiangyan Water Heritage Park",
+        "date": "2027-11-12",
+        "start_time": "12:30",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 22.2
+       },
+       {
+        "kind": "attraction",
+        "key": "Chengdu#81",
+        "id": "A-CTU-81",
+        "name": "Chengdu Sichuan Cuisine Heritage Center",
+        "date": "2027-11-13",
+        "start_time": "11:00",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
         ],
         "price": 0.0
        },
        {
         "kind": "attraction",
-        "key": "Shanghai#44",
-        "date": "2027-11-12",
-        "start_time": "10:00",
+        "key": "Chengdu#25",
+        "id": "A-CTU-25",
+        "name": "Chunxi Road Cultural Hub",
+        "date": "2027-11-13",
+        "start_time": "15:00",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
         ],
-        "price": 28.15
+        "price": 0.0
        },
        {
         "kind": "attraction",
-        "key": "Shanghai#85",
-        "date": "2027-11-12",
-        "start_time": "14:00",
+        "key": "Chengdu#23",
+        "id": "A-CTU-23",
+        "name": "Chengdu Polar Ocean Adventure Park",
+        "date": "2027-11-14",
+        "start_time": "08:30",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
         ],
-        "price": 31.0
-       },
-       {
-        "kind": "hotel",
-        "key": "Jinan#83",
-        "check_in": "2027-11-13",
-        "check_out": "2027-11-16",
-        "rooms": [
-         {
-          "room_type": "family",
-          "guests": [
-           "Valentina",
-           "Maya",
-           "Dana",
-           "João"
-          ],
-          "paid": 397.34
-         },
-         {
-          "room_type": "single",
-          "guests": [
-           "David"
-          ],
-          "paid": 186.26
-         }
-        ],
-        "price": 583.6
+        "price": 18.66
        },
        {
         "kind": "attraction",
         "key": "Jinan#131",
-        "date": "2027-11-14",
-        "start_time": "08:30",
+        "id": "A-TNA-131",
+        "name": "SweetHaven Chocolate Workshop",
+        "date": "2027-11-15",
+        "start_time": "14:30",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
         ],
         "price": 0.0
        },
        {
         "kind": "attraction",
         "key": "Jinan#36",
-        "date": "2027-11-14",
-        "start_time": "11:00",
+        "id": "A-TNA-36",
+        "name": "Crystal Valley Explorer Trail",
+        "date": "2027-11-16",
+        "start_time": "08:00",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
         ],
-        "price": 14.7
-       },
-       {
-        "kind": "attraction",
-        "key": "Jinan#112",
-        "date": "2027-11-15",
-        "start_time": "08:30",
-        "people": [
-         "Valentina",
-         "Maya",
-         "Dana",
-         "João",
-         "David"
-        ],
-        "price": 18.65
+        "price": 15.66
        },
        {
         "kind": "attraction",
         "key": "Jinan#138",
-        "date": "2027-11-15",
-        "start_time": "11:00",
+        "id": "A-TNA-138",
+        "name": "Lushan Lantern Artistry Hall",
+        "date": "2027-11-16",
+        "start_time": "13:00",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
         ],
-        "price": 19.35
-       },
-       {
-        "kind": "hotel",
-        "key": "Chengdu#34",
-        "check_in": "2027-11-16",
-        "check_out": "2027-11-18",
-        "rooms": [
-         {
-          "room_type": "family",
-          "guests": [
-           "Valentina",
-           "Maya",
-           "Dana",
-           "João"
-          ],
-          "paid": 123.0
-         },
-         {
-          "room_type": "single",
-          "guests": [
-           "David"
-          ],
-          "paid": 57.66
-         }
-        ],
-        "price": 180.66
+        "price": 24.24
        },
        {
         "kind": "attraction",
-        "key": "Chengdu#25",
-        "date": "2027-11-17",
-        "start_time": "09:00",
-        "people": [
-         "Valentina",
-         "Maya",
-         "Dana",
-         "João",
-         "David"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Chengdu#81",
+        "key": "Shanghai#7",
+        "id": "A-PVG-7",
+        "name": "Shanghai Sky Observatory",
         "date": "2027-11-17",
         "start_time": "13:00",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
         ],
         "price": 0.0
-       }
-      ]
-     },
-     {
-      "key": "Shanghai#26",
-      "cost": 4338.67,
-      "score": 27,
-      "plan": [
-       {
-        "kind": "flight",
-        "key": "QN 4016",
-        "date": "2027-11-10",
-        "people": [
-         "Valentina",
-         "Maya",
-         "Dana",
-         "João",
-         "David"
-        ],
-        "seat_types": {
-         "Valentina": "aisle",
-         "Maya": "aisle",
-         "Dana": "aisle",
-         "João": "aisle",
-         "David": "window"
-        },
-        "price": 440.5
-       },
-       {
-        "kind": "flight",
-        "key": "OY 6353",
-        "date": "2027-11-13",
-        "people": [
-         "Valentina",
-         "Maya",
-         "Dana",
-         "João",
-         "David"
-        ],
-        "seat_types": {
-         "Valentina": "aisle",
-         "Maya": "aisle",
-         "Dana": "aisle",
-         "João": "aisle",
-         "David": "window"
-        },
-        "price": 710.65
-       },
-       {
-        "kind": "flight",
-        "key": "BU 2638",
-        "date": "2027-11-16",
-        "people": [
-         "Valentina",
-         "Maya",
-         "Dana",
-         "João",
-         "David"
-        ],
-        "seat_types": {
-         "Valentina": "aisle",
-         "Maya": "aisle",
-         "Dana": "aisle",
-         "João": "aisle",
-         "David": "window"
-        },
-        "price": 1420.3
-       },
-       {
-        "kind": "flight",
-        "key": "AG 9111",
-        "date": "2027-11-18",
-        "people": [
-         "Valentina",
-         "Maya",
-         "Dana",
-         "João",
-         "David"
-        ],
-        "seat_types": {
-         "Valentina": "aisle",
-         "Maya": "aisle",
-         "Dana": "aisle",
-         "João": "aisle",
-         "David": "window"
-        },
-        "price": 413.0
-       },
-       {
-        "kind": "hotel",
-        "key": "Shanghai#183",
-        "check_in": "2027-11-10",
-        "check_out": "2027-11-13",
-        "rooms": [
-         {
-          "room_type": "family",
-          "guests": [
-           "Valentina",
-           "Maya",
-           "Dana",
-           "João"
-          ],
-          "paid": 311.05
-         },
-         {
-          "room_type": "single",
-          "guests": [
-           "David"
-          ],
-          "paid": 145.81
-         }
-        ],
-        "price": 456.86
        },
        {
         "kind": "attraction",
         "key": "Shanghai#26",
-        "date": "2027-11-11",
-        "start_time": "08:30",
+        "id": "A-PVG-26",
+        "name": "Shanghai Urban Stroll",
+        "date": "2027-11-17",
+        "start_time": "16:30",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
         ],
-        "price": 21.25
+        "price": 21.42
+       }
+      ]
+     },
+     {
+      "key": "Shanghai#66",
+      "cost": 4220.22,
+      "score": 40,
+      "plan": [
+       {
+        "kind": "flight",
+        "key": "BH 5906",
+        "id": "BH 5906",
+        "date": "2027-11-10",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "seat_types": {
+         "Maya": "aisle",
+         "Dana": "any",
+         "João": "any",
+         "David": "any",
+         "Adam": "window",
+         "Selam": "any"
+        },
+        "price": 1132.86
        },
        {
-        "kind": "attraction",
-        "key": "Shanghai#7",
-        "date": "2027-11-11",
-        "start_time": "13:00",
+        "kind": "flight",
+        "key": "UC 3888",
+        "id": "UC 3888",
+        "date": "2027-11-15",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
         ],
-        "price": 0.0
+        "seat_types": {
+         "Maya": "aisle",
+         "Dana": "any",
+         "João": "any",
+         "David": "any",
+         "Adam": "window",
+         "Selam": "any"
+        },
+        "price": 662.34
        },
        {
-        "kind": "attraction",
-        "key": "Shanghai#44",
-        "date": "2027-11-12",
-        "start_time": "10:00",
+        "kind": "flight",
+        "key": "ED 2525",
+        "id": "ED 2525",
+        "date": "2027-11-16",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
         ],
-        "price": 28.15
+        "seat_types": {
+         "Maya": "aisle",
+         "Dana": "any",
+         "João": "any",
+         "David": "any",
+         "Adam": "window",
+         "Selam": "any"
+        },
+        "price": 734.16
        },
        {
-        "kind": "attraction",
-        "key": "Shanghai#85",
-        "date": "2027-11-12",
-        "start_time": "14:00",
+        "kind": "flight",
+        "key": "HH 8717",
+        "id": "HH 8717",
+        "date": "2027-11-18",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
         ],
-        "price": 31.0
+        "seat_types": {
+         "Maya": "aisle",
+         "Dana": "any",
+         "João": "any",
+         "David": "any",
+         "Adam": "window",
+         "Selam": "any"
+        },
+        "price": 482.1
+       },
+       {
+        "kind": "hotel",
+        "key": "Chengdu#34",
+        "id": "H-CTU-34",
+        "name": "Blue Retreat Center",
+        "check_in": "2027-11-10",
+        "check_out": "2027-11-15",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Maya",
+           "Dana",
+           "João",
+           "David"
+          ],
+          "paid": 348.48
+         },
+         {
+          "room_type": "standard double",
+          "guests": [
+           "Adam",
+           "Selam"
+          ],
+          "paid": 217.8
+         }
+        ],
+        "price": 566.28
        },
        {
         "kind": "hotel",
         "key": "Jinan#83",
-        "check_in": "2027-11-13",
+        "id": "H-TNA-83",
+        "name": "Jinan Central Inn 54",
+        "check_in": "2027-11-15",
         "check_out": "2027-11-16",
         "rooms": [
          {
           "room_type": "family",
           "guests": [
-           "Valentina",
            "Maya",
            "Dana",
-           "João"
-          ],
-          "paid": 397.34
-         },
-         {
-          "room_type": "single",
-          "guests": [
+           "João",
            "David"
           ],
-          "paid": 186.26
+          "paid": 106.56
+         },
+         {
+          "room_type": "standard double",
+          "guests": [
+           "Adam",
+           "Selam"
+          ],
+          "paid": 66.6
          }
         ],
-        "price": 583.6
-       },
-       {
-        "kind": "attraction",
-        "key": "Jinan#131",
-        "date": "2027-11-14",
-        "start_time": "08:30",
-        "people": [
-         "Valentina",
-         "Maya",
-         "Dana",
-         "João",
-         "David"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Jinan#36",
-        "date": "2027-11-14",
-        "start_time": "11:00",
-        "people": [
-         "Valentina",
-         "Maya",
-         "Dana",
-         "João",
-         "David"
-        ],
-        "price": 14.7
-       },
-       {
-        "kind": "attraction",
-        "key": "Jinan#112",
-        "date": "2027-11-15",
-        "start_time": "08:30",
-        "people": [
-         "Valentina",
-         "Maya",
-         "Dana",
-         "João",
-         "David"
-        ],
-        "price": 18.65
-       },
-       {
-        "kind": "attraction",
-        "key": "Jinan#138",
-        "date": "2027-11-15",
-        "start_time": "11:00",
-        "people": [
-         "Valentina",
-         "Maya",
-         "Dana",
-         "João",
-         "David"
-        ],
-        "price": 19.35
+        "price": 173.16
        },
        {
         "kind": "hotel",
-        "key": "Chengdu#34",
+        "key": "Shanghai#183",
+        "id": "H-PVG-183",
+        "name": "Shanghai Hotel Minhang",
         "check_in": "2027-11-16",
         "check_out": "2027-11-18",
         "rooms": [
          {
           "room_type": "family",
           "guests": [
-           "Valentina",
            "Maya",
            "Dana",
-           "João"
-          ],
-          "paid": 123.0
-         },
-         {
-          "room_type": "single",
-          "guests": [
+           "João",
            "David"
           ],
-          "paid": 57.66
+          "paid": 213.12
+         },
+         {
+          "room_type": "standard double",
+          "guests": [
+           "Adam",
+           "Selam"
+          ],
+          "paid": 133.2
          }
         ],
-        "price": 180.66
+        "price": 346.32
        },
        {
         "kind": "attraction",
-        "key": "Chengdu#25",
-        "date": "2027-11-17",
-        "start_time": "09:00",
+        "key": "Chengdu#53",
+        "id": "A-CTU-53",
+        "name": "Sichuan Jianchuan Museum Cluster",
+        "date": "2027-11-11",
+        "start_time": "11:00",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 19.68
+       },
+       {
+        "kind": "attraction",
+        "key": "Chengdu#35",
+        "id": "A-CTU-35",
+        "name": "Nanqiao Riverside Park",
+        "date": "2027-11-11",
+        "start_time": "14:00",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 5.7
+       },
+       {
+        "kind": "attraction",
+        "key": "Chengdu#67",
+        "id": "A-CTU-67",
+        "name": "Dujiangyan Water Heritage Park",
+        "date": "2027-11-12",
+        "start_time": "12:30",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 22.2
+       },
+       {
+        "kind": "attraction",
+        "key": "Chengdu#31",
+        "id": "A-CTU-31",
+        "name": "Tianfu Plaza Park",
+        "date": "2027-11-12",
+        "start_time": "17:00",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 31.86
+       },
+       {
+        "kind": "attraction",
+        "key": "Chengdu#81",
+        "id": "A-CTU-81",
+        "name": "Chengdu Sichuan Cuisine Heritage Center",
+        "date": "2027-11-13",
+        "start_time": "09:00",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
         ],
         "price": 0.0
        },
        {
         "kind": "attraction",
-        "key": "Chengdu#81",
-        "date": "2027-11-17",
+        "key": "Chengdu#25",
+        "id": "A-CTU-25",
+        "name": "Chunxi Road Cultural Hub",
+        "date": "2027-11-13",
         "start_time": "13:00",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Chengdu#23",
+        "id": "A-CTU-23",
+        "name": "Chengdu Polar Ocean Adventure Park",
+        "date": "2027-11-14",
+        "start_time": "08:30",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 18.66
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#131",
+        "id": "A-TNA-131",
+        "name": "SweetHaven Chocolate Workshop",
+        "date": "2027-11-15",
+        "start_time": "14:30",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#36",
+        "id": "A-TNA-36",
+        "name": "Crystal Valley Explorer Trail",
+        "date": "2027-11-15",
+        "start_time": "17:00",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 16.5
+       },
+       {
+        "kind": "attraction",
+        "key": "Shanghai#66",
+        "id": "A-PVG-66",
+        "name": "Shanghai Four-Line Warehouse Memorial Site",
+        "date": "2027-11-17",
+        "start_time": "09:00",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 8.4
+       },
+       {
+        "kind": "attraction",
+        "key": "Shanghai#7",
+        "id": "A-PVG-7",
+        "name": "Shanghai Sky Observatory",
+        "date": "2027-11-17",
+        "start_time": "13:00",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
         ],
         "price": 0.0
        }
@@ -10473,611 +11343,747 @@
      },
      {
       "key": "Shanghai#19",
-      "cost": 4345.72,
-      "score": 27,
+      "cost": 4246.0,
+      "score": 40,
       "plan": [
        {
         "kind": "flight",
-        "key": "QN 4016",
+        "key": "BH 5906",
+        "id": "BH 5906",
         "date": "2027-11-10",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
         ],
         "seat_types": {
-         "Valentina": "aisle",
          "Maya": "aisle",
-         "Dana": "aisle",
-         "João": "aisle",
-         "David": "window"
+         "Dana": "any",
+         "João": "any",
+         "David": "any",
+         "Adam": "window",
+         "Selam": "any"
         },
-        "price": 440.5
+        "price": 1132.86
        },
        {
         "kind": "flight",
-        "key": "OY 6353",
-        "date": "2027-11-13",
+        "key": "UC 3888",
+        "id": "UC 3888",
+        "date": "2027-11-15",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
         ],
         "seat_types": {
-         "Valentina": "aisle",
          "Maya": "aisle",
-         "Dana": "aisle",
-         "João": "aisle",
-         "David": "window"
+         "Dana": "any",
+         "João": "any",
+         "David": "any",
+         "Adam": "window",
+         "Selam": "any"
         },
-        "price": 710.65
+        "price": 662.34
        },
        {
         "kind": "flight",
-        "key": "BU 2638",
+        "key": "ED 2525",
+        "id": "ED 2525",
         "date": "2027-11-16",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
         ],
         "seat_types": {
-         "Valentina": "aisle",
          "Maya": "aisle",
-         "Dana": "aisle",
-         "João": "aisle",
-         "David": "window"
+         "Dana": "any",
+         "João": "any",
+         "David": "any",
+         "Adam": "window",
+         "Selam": "any"
         },
-        "price": 1420.3
+        "price": 734.16
        },
        {
         "kind": "flight",
-        "key": "AG 9111",
+        "key": "HH 8717",
+        "id": "HH 8717",
         "date": "2027-11-18",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
         ],
         "seat_types": {
-         "Valentina": "aisle",
          "Maya": "aisle",
-         "Dana": "aisle",
-         "João": "aisle",
-         "David": "window"
+         "Dana": "any",
+         "João": "any",
+         "David": "any",
+         "Adam": "window",
+         "Selam": "any"
         },
-        "price": 413.0
+        "price": 482.1
        },
        {
         "kind": "hotel",
-        "key": "Shanghai#183",
+        "key": "Chengdu#34",
+        "id": "H-CTU-34",
+        "name": "Blue Retreat Center",
         "check_in": "2027-11-10",
-        "check_out": "2027-11-13",
+        "check_out": "2027-11-15",
         "rooms": [
          {
           "room_type": "family",
           "guests": [
-           "Valentina",
            "Maya",
            "Dana",
-           "João"
-          ],
-          "paid": 311.05
-         },
-         {
-          "room_type": "single",
-          "guests": [
+           "João",
            "David"
           ],
-          "paid": 145.81
+          "paid": 348.48
+         },
+         {
+          "room_type": "standard double",
+          "guests": [
+           "Adam",
+           "Selam"
+          ],
+          "paid": 217.8
          }
         ],
-        "price": 456.86
-       },
-       {
-        "kind": "attraction",
-        "key": "Shanghai#19",
-        "date": "2027-11-11",
-        "start_time": "08:30",
-        "people": [
-         "Valentina",
-         "Maya",
-         "Dana",
-         "João",
-         "David"
-        ],
-        "price": 28.3
-       },
-       {
-        "kind": "attraction",
-        "key": "Shanghai#7",
-        "date": "2027-11-11",
-        "start_time": "13:00",
-        "people": [
-         "Valentina",
-         "Maya",
-         "Dana",
-         "João",
-         "David"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Shanghai#44",
-        "date": "2027-11-12",
-        "start_time": "10:00",
-        "people": [
-         "Valentina",
-         "Maya",
-         "Dana",
-         "João",
-         "David"
-        ],
-        "price": 28.15
-       },
-       {
-        "kind": "attraction",
-        "key": "Shanghai#85",
-        "date": "2027-11-12",
-        "start_time": "14:00",
-        "people": [
-         "Valentina",
-         "Maya",
-         "Dana",
-         "João",
-         "David"
-        ],
-        "price": 31.0
+        "price": 566.28
        },
        {
         "kind": "hotel",
         "key": "Jinan#83",
-        "check_in": "2027-11-13",
+        "id": "H-TNA-83",
+        "name": "Jinan Central Inn 54",
+        "check_in": "2027-11-15",
         "check_out": "2027-11-16",
         "rooms": [
          {
           "room_type": "family",
           "guests": [
-           "Valentina",
            "Maya",
            "Dana",
-           "João"
-          ],
-          "paid": 397.34
-         },
-         {
-          "room_type": "single",
-          "guests": [
+           "João",
            "David"
           ],
-          "paid": 186.26
+          "paid": 106.56
+         },
+         {
+          "room_type": "standard double",
+          "guests": [
+           "Adam",
+           "Selam"
+          ],
+          "paid": 66.6
          }
         ],
-        "price": 583.6
-       },
-       {
-        "kind": "attraction",
-        "key": "Jinan#131",
-        "date": "2027-11-14",
-        "start_time": "08:30",
-        "people": [
-         "Valentina",
-         "Maya",
-         "Dana",
-         "João",
-         "David"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Jinan#36",
-        "date": "2027-11-14",
-        "start_time": "11:00",
-        "people": [
-         "Valentina",
-         "Maya",
-         "Dana",
-         "João",
-         "David"
-        ],
-        "price": 14.7
-       },
-       {
-        "kind": "attraction",
-        "key": "Jinan#112",
-        "date": "2027-11-15",
-        "start_time": "08:30",
-        "people": [
-         "Valentina",
-         "Maya",
-         "Dana",
-         "João",
-         "David"
-        ],
-        "price": 18.65
-       },
-       {
-        "kind": "attraction",
-        "key": "Jinan#138",
-        "date": "2027-11-15",
-        "start_time": "11:00",
-        "people": [
-         "Valentina",
-         "Maya",
-         "Dana",
-         "João",
-         "David"
-        ],
-        "price": 19.35
+        "price": 173.16
        },
        {
         "kind": "hotel",
-        "key": "Chengdu#34",
+        "key": "Shanghai#183",
+        "id": "H-PVG-183",
+        "name": "Shanghai Hotel Minhang",
         "check_in": "2027-11-16",
         "check_out": "2027-11-18",
         "rooms": [
          {
           "room_type": "family",
           "guests": [
-           "Valentina",
            "Maya",
            "Dana",
-           "João"
-          ],
-          "paid": 123.0
-         },
-         {
-          "room_type": "single",
-          "guests": [
+           "João",
            "David"
           ],
-          "paid": 57.66
+          "paid": 213.12
+         },
+         {
+          "room_type": "standard double",
+          "guests": [
+           "Adam",
+           "Selam"
+          ],
+          "paid": 133.2
          }
         ],
-        "price": 180.66
+        "price": 346.32
        },
        {
         "kind": "attraction",
-        "key": "Chengdu#25",
-        "date": "2027-11-17",
-        "start_time": "09:00",
+        "key": "Chengdu#53",
+        "id": "A-CTU-53",
+        "name": "Sichuan Jianchuan Museum Cluster",
+        "date": "2027-11-11",
+        "start_time": "13:00",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
         ],
-        "price": 0.0
+        "price": 19.68
+       },
+       {
+        "kind": "attraction",
+        "key": "Chengdu#35",
+        "id": "A-CTU-35",
+        "name": "Nanqiao Riverside Park",
+        "date": "2027-11-11",
+        "start_time": "17:00",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 5.7
+       },
+       {
+        "kind": "attraction",
+        "key": "Chengdu#67",
+        "id": "A-CTU-67",
+        "name": "Dujiangyan Water Heritage Park",
+        "date": "2027-11-12",
+        "start_time": "08:30",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 22.2
+       },
+       {
+        "kind": "attraction",
+        "key": "Chengdu#31",
+        "id": "A-CTU-31",
+        "name": "Tianfu Plaza Park",
+        "date": "2027-11-12",
+        "start_time": "11:00",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 31.86
        },
        {
         "kind": "attraction",
         "key": "Chengdu#81",
-        "date": "2027-11-17",
+        "id": "A-CTU-81",
+        "name": "Chengdu Sichuan Cuisine Heritage Center",
+        "date": "2027-11-13",
         "start_time": "13:00",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
         ],
         "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Chengdu#25",
+        "id": "A-CTU-25",
+        "name": "Chunxi Road Cultural Hub",
+        "date": "2027-11-13",
+        "start_time": "19:00",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Chengdu#23",
+        "id": "A-CTU-23",
+        "name": "Chengdu Polar Ocean Adventure Park",
+        "date": "2027-11-14",
+        "start_time": "08:30",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 18.66
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#131",
+        "id": "A-TNA-131",
+        "name": "SweetHaven Chocolate Workshop",
+        "date": "2027-11-15",
+        "start_time": "14:30",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#36",
+        "id": "A-TNA-36",
+        "name": "Crystal Valley Explorer Trail",
+        "date": "2027-11-15",
+        "start_time": "17:00",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 16.5
+       },
+       {
+        "kind": "attraction",
+        "key": "Shanghai#7",
+        "id": "A-PVG-7",
+        "name": "Shanghai Sky Observatory",
+        "date": "2027-11-17",
+        "start_time": "09:00",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Shanghai#19",
+        "id": "A-PVG-19",
+        "name": "Chenghuang Temple Cultural District",
+        "date": "2027-11-17",
+        "start_time": "12:30",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 34.18
        }
       ]
      },
      {
       "key": "Shanghai#43",
-      "cost": 4466.62,
-      "score": 27,
+      "cost": 4419.88,
+      "score": 40,
       "plan": [
        {
         "kind": "flight",
-        "key": "QN 4016",
+        "key": "BH 5906",
+        "id": "BH 5906",
         "date": "2027-11-10",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
         ],
         "seat_types": {
-         "Valentina": "aisle",
          "Maya": "aisle",
-         "Dana": "aisle",
-         "João": "aisle",
-         "David": "window"
+         "Dana": "any",
+         "João": "any",
+         "David": "any",
+         "Adam": "window",
+         "Selam": "any"
         },
-        "price": 440.5
+        "price": 1132.86
        },
        {
         "kind": "flight",
-        "key": "OY 6353",
-        "date": "2027-11-13",
+        "key": "UC 3888",
+        "id": "UC 3888",
+        "date": "2027-11-15",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
         ],
         "seat_types": {
-         "Valentina": "aisle",
          "Maya": "aisle",
-         "Dana": "aisle",
-         "João": "aisle",
-         "David": "window"
+         "Dana": "any",
+         "João": "any",
+         "David": "any",
+         "Adam": "window",
+         "Selam": "any"
         },
-        "price": 710.65
+        "price": 662.34
        },
        {
         "kind": "flight",
-        "key": "BU 2638",
+        "key": "ED 2525",
+        "id": "ED 2525",
         "date": "2027-11-16",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
         ],
         "seat_types": {
-         "Valentina": "aisle",
          "Maya": "aisle",
-         "Dana": "aisle",
-         "João": "aisle",
-         "David": "window"
+         "Dana": "any",
+         "João": "any",
+         "David": "any",
+         "Adam": "window",
+         "Selam": "any"
         },
-        "price": 1420.3
+        "price": 734.16
        },
        {
         "kind": "flight",
-        "key": "AG 9111",
+        "key": "HH 8717",
+        "id": "HH 8717",
         "date": "2027-11-18",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
         ],
         "seat_types": {
-         "Valentina": "aisle",
          "Maya": "aisle",
-         "Dana": "aisle",
-         "João": "aisle",
-         "David": "window"
+         "Dana": "any",
+         "João": "any",
+         "David": "any",
+         "Adam": "window",
+         "Selam": "any"
         },
-        "price": 413.0
+        "price": 482.1
        },
        {
         "kind": "hotel",
-        "key": "Shanghai#183",
+        "key": "Chengdu#34",
+        "id": "H-CTU-34",
+        "name": "Blue Retreat Center",
         "check_in": "2027-11-10",
-        "check_out": "2027-11-13",
+        "check_out": "2027-11-15",
         "rooms": [
          {
           "room_type": "family",
           "guests": [
-           "Valentina",
            "Maya",
            "Dana",
-           "João"
-          ],
-          "paid": 311.05
-         },
-         {
-          "room_type": "single",
-          "guests": [
+           "João",
            "David"
           ],
-          "paid": 145.81
+          "paid": 348.48
+         },
+         {
+          "room_type": "standard double",
+          "guests": [
+           "Adam",
+           "Selam"
+          ],
+          "paid": 217.8
          }
         ],
-        "price": 456.86
-       },
-       {
-        "kind": "attraction",
-        "key": "Shanghai#43",
-        "date": "2027-11-11",
-        "start_time": "09:00",
-        "people": [
-         "Valentina",
-         "Maya",
-         "Dana",
-         "João",
-         "David"
-        ],
-        "price": 149.2
-       },
-       {
-        "kind": "attraction",
-        "key": "Shanghai#7",
-        "date": "2027-11-11",
-        "start_time": "13:00",
-        "people": [
-         "Valentina",
-         "Maya",
-         "Dana",
-         "João",
-         "David"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Shanghai#44",
-        "date": "2027-11-12",
-        "start_time": "10:00",
-        "people": [
-         "Valentina",
-         "Maya",
-         "Dana",
-         "João",
-         "David"
-        ],
-        "price": 28.15
-       },
-       {
-        "kind": "attraction",
-        "key": "Shanghai#85",
-        "date": "2027-11-12",
-        "start_time": "14:00",
-        "people": [
-         "Valentina",
-         "Maya",
-         "Dana",
-         "João",
-         "David"
-        ],
-        "price": 31.0
+        "price": 566.28
        },
        {
         "kind": "hotel",
         "key": "Jinan#83",
-        "check_in": "2027-11-13",
+        "id": "H-TNA-83",
+        "name": "Jinan Central Inn 54",
+        "check_in": "2027-11-15",
         "check_out": "2027-11-16",
         "rooms": [
          {
           "room_type": "family",
           "guests": [
-           "Valentina",
            "Maya",
            "Dana",
-           "João"
-          ],
-          "paid": 397.34
-         },
-         {
-          "room_type": "single",
-          "guests": [
+           "João",
            "David"
           ],
-          "paid": 186.26
+          "paid": 106.56
+         },
+         {
+          "room_type": "standard double",
+          "guests": [
+           "Adam",
+           "Selam"
+          ],
+          "paid": 66.6
          }
         ],
-        "price": 583.6
-       },
-       {
-        "kind": "attraction",
-        "key": "Jinan#131",
-        "date": "2027-11-14",
-        "start_time": "08:30",
-        "people": [
-         "Valentina",
-         "Maya",
-         "Dana",
-         "João",
-         "David"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Jinan#36",
-        "date": "2027-11-14",
-        "start_time": "11:00",
-        "people": [
-         "Valentina",
-         "Maya",
-         "Dana",
-         "João",
-         "David"
-        ],
-        "price": 14.7
-       },
-       {
-        "kind": "attraction",
-        "key": "Jinan#112",
-        "date": "2027-11-15",
-        "start_time": "08:30",
-        "people": [
-         "Valentina",
-         "Maya",
-         "Dana",
-         "João",
-         "David"
-        ],
-        "price": 18.65
-       },
-       {
-        "kind": "attraction",
-        "key": "Jinan#138",
-        "date": "2027-11-15",
-        "start_time": "11:00",
-        "people": [
-         "Valentina",
-         "Maya",
-         "Dana",
-         "João",
-         "David"
-        ],
-        "price": 19.35
+        "price": 173.16
        },
        {
         "kind": "hotel",
-        "key": "Chengdu#34",
+        "key": "Shanghai#183",
+        "id": "H-PVG-183",
+        "name": "Shanghai Hotel Minhang",
         "check_in": "2027-11-16",
         "check_out": "2027-11-18",
         "rooms": [
          {
           "room_type": "family",
           "guests": [
-           "Valentina",
            "Maya",
            "Dana",
-           "João"
-          ],
-          "paid": 123.0
-         },
-         {
-          "room_type": "single",
-          "guests": [
+           "João",
            "David"
           ],
-          "paid": 57.66
+          "paid": 213.12
+         },
+         {
+          "room_type": "standard double",
+          "guests": [
+           "Adam",
+           "Selam"
+          ],
+          "paid": 133.2
          }
         ],
-        "price": 180.66
+        "price": 346.32
        },
        {
         "kind": "attraction",
-        "key": "Chengdu#25",
-        "date": "2027-11-17",
-        "start_time": "09:00",
+        "key": "Chengdu#35",
+        "id": "A-CTU-35",
+        "name": "Nanqiao Riverside Park",
+        "date": "2027-11-11",
+        "start_time": "08:00",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
         ],
-        "price": 0.0
+        "price": 5.7
+       },
+       {
+        "kind": "attraction",
+        "key": "Chengdu#53",
+        "id": "A-CTU-53",
+        "name": "Sichuan Jianchuan Museum Cluster",
+        "date": "2027-11-11",
+        "start_time": "13:00",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 19.68
+       },
+       {
+        "kind": "attraction",
+        "key": "Chengdu#67",
+        "id": "A-CTU-67",
+        "name": "Dujiangyan Water Heritage Park",
+        "date": "2027-11-12",
+        "start_time": "08:30",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 22.2
+       },
+       {
+        "kind": "attraction",
+        "key": "Chengdu#31",
+        "id": "A-CTU-31",
+        "name": "Tianfu Plaza Park",
+        "date": "2027-11-12",
+        "start_time": "14:00",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 31.86
        },
        {
         "kind": "attraction",
         "key": "Chengdu#81",
-        "date": "2027-11-17",
-        "start_time": "13:00",
+        "id": "A-CTU-81",
+        "name": "Chengdu Sichuan Cuisine Heritage Center",
+        "date": "2027-11-13",
+        "start_time": "11:00",
         "people": [
-         "Valentina",
          "Maya",
          "Dana",
          "João",
-         "David"
+         "David",
+         "Adam",
+         "Selam"
         ],
         "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Chengdu#25",
+        "id": "A-CTU-25",
+        "name": "Chunxi Road Cultural Hub",
+        "date": "2027-11-13",
+        "start_time": "19:00",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Chengdu#23",
+        "id": "A-CTU-23",
+        "name": "Chengdu Polar Ocean Adventure Park",
+        "date": "2027-11-14",
+        "start_time": "08:30",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 18.66
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#131",
+        "id": "A-TNA-131",
+        "name": "SweetHaven Chocolate Workshop",
+        "date": "2027-11-15",
+        "start_time": "14:30",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#36",
+        "id": "A-TNA-36",
+        "name": "Crystal Valley Explorer Trail",
+        "date": "2027-11-15",
+        "start_time": "17:00",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 16.5
+       },
+       {
+        "kind": "attraction",
+        "key": "Shanghai#7",
+        "id": "A-PVG-7",
+        "name": "Shanghai Sky Observatory",
+        "date": "2027-11-17",
+        "start_time": "09:00",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Shanghai#43",
+        "id": "A-PVG-43",
+        "name": "Shanghai Maritime Heritage Center",
+        "date": "2027-11-17",
+        "start_time": "13:00",
+        "people": [
+         "Maya",
+         "Dana",
+         "João",
+         "David",
+         "Adam",
+         "Selam"
+        ],
+        "price": 208.06
        }
       ]
      }
@@ -11086,351 +12092,461 @@
      "plan": [
       {
        "kind": "flight",
-       "key": "QN 4016",
+       "key": "BH 5906",
+       "id": "BH 5906",
        "date": "2027-11-10",
        "people": [
-        "Valentina",
         "Maya",
         "Dana",
         "João",
-        "David"
+        "David",
+        "Adam",
+        "Selam"
        ],
        "seat_types": {
-        "Valentina": "aisle",
         "Maya": "aisle",
-        "Dana": "aisle",
-        "João": "aisle",
-        "David": "window"
+        "Dana": "any",
+        "João": "any",
+        "David": "any",
+        "Adam": "window",
+        "Selam": "any"
        },
-       "price": 440.5
+       "price": 1132.86
       },
       {
        "kind": "flight",
-       "key": "OY 6353",
-       "date": "2027-11-13",
+       "key": "UC 3888",
+       "id": "UC 3888",
+       "date": "2027-11-15",
        "people": [
-        "Valentina",
         "Maya",
         "Dana",
         "João",
-        "David"
+        "David",
+        "Adam",
+        "Selam"
        ],
        "seat_types": {
-        "Valentina": "aisle",
         "Maya": "aisle",
-        "Dana": "aisle",
-        "João": "aisle",
-        "David": "window"
+        "Dana": "any",
+        "João": "any",
+        "David": "any",
+        "Adam": "window",
+        "Selam": "any"
        },
-       "price": 710.65
+       "price": 662.34
       },
       {
        "kind": "flight",
-       "key": "BU 2638",
-       "date": "2027-11-16",
+       "key": "ED 2525",
+       "id": "ED 2525",
+       "date": "2027-11-17",
        "people": [
-        "Valentina",
         "Maya",
         "Dana",
         "João",
-        "David"
+        "David",
+        "Adam",
+        "Selam"
        ],
        "seat_types": {
-        "Valentina": "aisle",
         "Maya": "aisle",
-        "Dana": "aisle",
-        "João": "aisle",
-        "David": "window"
+        "Dana": "any",
+        "João": "any",
+        "David": "any",
+        "Adam": "window",
+        "Selam": "any"
        },
-       "price": 1420.3
+       "price": 707.46
       },
       {
        "kind": "flight",
-       "key": "AG 9111",
+       "key": "HH 8717",
+       "id": "HH 8717",
        "date": "2027-11-18",
        "people": [
-        "Valentina",
         "Maya",
         "Dana",
         "João",
-        "David"
+        "David",
+        "Adam",
+        "Selam"
        ],
        "seat_types": {
-        "Valentina": "aisle",
         "Maya": "aisle",
-        "Dana": "aisle",
-        "João": "aisle",
-        "David": "window"
+        "Dana": "any",
+        "João": "any",
+        "David": "any",
+        "Adam": "window",
+        "Selam": "any"
        },
-       "price": 413.0
-      },
-      {
-       "kind": "hotel",
-       "key": "Shanghai#183",
-       "check_in": "2027-11-10",
-       "check_out": "2027-11-13",
-       "rooms": [
-        {
-         "room_type": "family",
-         "guests": [
-          "Valentina",
-          "Maya",
-          "Dana",
-          "João"
-         ],
-         "paid": 311.05
-        },
-        {
-         "room_type": "single",
-         "guests": [
-          "David"
-         ],
-         "paid": 145.81
-        }
-       ],
-       "price": 456.86
-      },
-      {
-       "kind": "attraction",
-       "key": "Shanghai#7",
-       "date": "2027-11-11",
-       "start_time": "09:00",
-       "people": [
-        "Valentina",
-        "Maya",
-        "Dana",
-        "João",
-        "David"
-       ],
-       "price": 0.0
-      },
-      {
-       "kind": "attraction",
-       "key": "Shanghai#85",
-       "date": "2027-11-11",
-       "start_time": "14:00",
-       "people": [
-        "Valentina",
-        "Maya",
-        "Dana",
-        "João",
-        "David"
-       ],
-       "price": 32.35
-      },
-      {
-       "kind": "attraction",
-       "key": "Shanghai#44",
-       "date": "2027-11-12",
-       "start_time": "10:00",
-       "people": [
-        "Valentina",
-        "Maya",
-        "Dana",
-        "João",
-        "David"
-       ],
-       "price": 28.15
-      },
-      {
-       "kind": "attraction",
-       "key": "Shanghai#12",
-       "date": "2027-11-12",
-       "start_time": "14:00",
-       "people": [
-        "Valentina",
-        "Maya",
-        "Dana",
-        "João",
-        "David"
-       ],
-       "price": 46.96
-      },
-      {
-       "kind": "hotel",
-       "key": "Jinan#83",
-       "check_in": "2027-11-13",
-       "check_out": "2027-11-16",
-       "rooms": [
-        {
-         "room_type": "family",
-         "guests": [
-          "Valentina",
-          "Maya",
-          "Dana",
-          "João"
-         ],
-         "paid": 397.34
-        },
-        {
-         "room_type": "single",
-         "guests": [
-          "David"
-         ],
-         "paid": 186.26
-        }
-       ],
-       "price": 583.6
-      },
-      {
-       "kind": "attraction",
-       "key": "Jinan#131",
-       "date": "2027-11-14",
-       "start_time": "08:30",
-       "people": [
-        "Valentina",
-        "Maya",
-        "Dana",
-        "João",
-        "David"
-       ],
-       "price": 0.0
-      },
-      {
-       "kind": "attraction",
-       "key": "Jinan#36",
-       "date": "2027-11-14",
-       "start_time": "11:00",
-       "people": [
-        "Valentina",
-        "Maya",
-        "Dana",
-        "João",
-        "David"
-       ],
-       "price": 14.7
-      },
-      {
-       "kind": "attraction",
-       "key": "Jinan#112",
-       "date": "2027-11-15",
-       "start_time": "08:30",
-       "people": [
-        "Valentina",
-        "Maya",
-        "Dana",
-        "João",
-        "David"
-       ],
-       "price": 18.65
-      },
-      {
-       "kind": "attraction",
-       "key": "Jinan#138",
-       "date": "2027-11-15",
-       "start_time": "11:00",
-       "people": [
-        "Valentina",
-        "Maya",
-        "Dana",
-        "João",
-        "David"
-       ],
-       "price": 19.35
+       "price": 482.1
       },
       {
        "kind": "hotel",
        "key": "Chengdu#34",
-       "check_in": "2027-11-16",
+       "id": "H-CTU-34",
+       "name": "Blue Retreat Center",
+       "check_in": "2027-11-10",
+       "check_out": "2027-11-15",
+       "rooms": [
+        {
+         "room_type": "family",
+         "guests": [
+          "Maya",
+          "Dana",
+          "João",
+          "David"
+         ],
+         "paid": 348.48
+        },
+        {
+         "room_type": "standard double",
+         "guests": [
+          "Adam",
+          "Selam"
+         ],
+         "paid": 217.8
+        }
+       ],
+       "price": 566.28
+      },
+      {
+       "kind": "hotel",
+       "key": "Jinan#83",
+       "id": "H-TNA-83",
+       "name": "Jinan Central Inn 54",
+       "check_in": "2027-11-15",
+       "check_out": "2027-11-17",
+       "rooms": [
+        {
+         "room_type": "family",
+         "guests": [
+          "Maya",
+          "Dana",
+          "João",
+          "David"
+         ],
+         "paid": 213.12
+        },
+        {
+         "room_type": "standard double",
+         "guests": [
+          "Adam",
+          "Selam"
+         ],
+         "paid": 133.2
+        }
+       ],
+       "price": 346.32
+      },
+      {
+       "kind": "hotel",
+       "key": "Shanghai#10",
+       "id": "H-PVG-10",
+       "name": "Xintiandi Tower Shanghai",
+       "check_in": "2027-11-17",
        "check_out": "2027-11-18",
        "rooms": [
         {
          "room_type": "family",
          "guests": [
-          "Valentina",
           "Maya",
           "Dana",
-          "João"
-         ],
-         "paid": 123.0
-        },
-        {
-         "room_type": "single",
-         "guests": [
+          "João",
           "David"
          ],
-         "paid": 57.66
+         "paid": 92.81
+        },
+        {
+         "room_type": "standard double",
+         "guests": [
+          "Adam",
+          "Selam"
+         ],
+         "paid": 58.0
         }
        ],
-       "price": 180.66
+       "price": 150.81
+      },
+      {
+       "kind": "attraction",
+       "key": "Chengdu#53",
+       "id": "A-CTU-53",
+       "name": "Sichuan Jianchuan Museum Cluster",
+       "date": "2027-11-11",
+       "start_time": "09:00",
+       "people": [
+        "Maya",
+        "Dana",
+        "João",
+        "David",
+        "Adam",
+        "Selam"
+       ],
+       "price": 19.68
+      },
+      {
+       "kind": "attraction",
+       "key": "Chengdu#35",
+       "id": "A-CTU-35",
+       "name": "Nanqiao Riverside Park",
+       "date": "2027-11-11",
+       "start_time": "14:00",
+       "people": [
+        "Maya",
+        "Dana",
+        "João",
+        "David",
+        "Adam",
+        "Selam"
+       ],
+       "price": 5.7
+      },
+      {
+       "kind": "attraction",
+       "key": "Chengdu#67",
+       "id": "A-CTU-67",
+       "name": "Dujiangyan Water Heritage Park",
+       "date": "2027-11-12",
+       "start_time": "08:30",
+       "people": [
+        "Maya",
+        "Dana",
+        "João",
+        "David",
+        "Adam",
+        "Selam"
+       ],
+       "price": 22.2
+      },
+      {
+       "kind": "attraction",
+       "key": "Chengdu#31",
+       "id": "A-CTU-31",
+       "name": "Tianfu Plaza Park",
+       "date": "2027-11-12",
+       "start_time": "17:00",
+       "people": [
+        "Maya",
+        "Dana",
+        "João",
+        "David",
+        "Adam",
+        "Selam"
+       ],
+       "price": 31.86
       },
       {
        "kind": "attraction",
        "key": "Chengdu#25",
-       "date": "2027-11-17",
-       "start_time": "09:00",
+       "id": "A-CTU-25",
+       "name": "Chunxi Road Cultural Hub",
+       "date": "2027-11-13",
+       "start_time": "11:00",
        "people": [
-        "Valentina",
         "Maya",
         "Dana",
         "João",
-        "David"
+        "David",
+        "Adam",
+        "Selam"
        ],
        "price": 0.0
       },
       {
        "kind": "attraction",
        "key": "Chengdu#81",
-       "date": "2027-11-17",
-       "start_time": "13:00",
+       "id": "A-CTU-81",
+       "name": "Chengdu Sichuan Cuisine Heritage Center",
+       "date": "2027-11-13",
+       "start_time": "15:00",
        "people": [
-        "Valentina",
         "Maya",
         "Dana",
         "João",
-        "David"
+        "David",
+        "Adam",
+        "Selam"
+       ],
+       "price": 0.0
+      },
+      {
+       "kind": "attraction",
+       "key": "Chengdu#23",
+       "id": "A-CTU-23",
+       "name": "Chengdu Polar Ocean Adventure Park",
+       "date": "2027-11-14",
+       "start_time": "08:30",
+       "people": [
+        "Maya",
+        "Dana",
+        "João",
+        "David",
+        "Adam",
+        "Selam"
+       ],
+       "price": 18.66
+      },
+      {
+       "kind": "attraction",
+       "key": "Jinan#131",
+       "id": "A-TNA-131",
+       "name": "SweetHaven Chocolate Workshop",
+       "date": "2027-11-15",
+       "start_time": "14:30",
+       "people": [
+        "Maya",
+        "Dana",
+        "João",
+        "David",
+        "Adam",
+        "Selam"
+       ],
+       "price": 0.0
+      },
+      {
+       "kind": "attraction",
+       "key": "Jinan#138",
+       "id": "A-TNA-138",
+       "name": "Lushan Lantern Artistry Hall",
+       "date": "2027-11-16",
+       "start_time": "09:00",
+       "people": [
+        "Maya",
+        "Dana",
+        "João",
+        "David",
+        "Adam",
+        "Selam"
+       ],
+       "price": 24.24
+      },
+      {
+       "kind": "attraction",
+       "key": "Jinan#36",
+       "id": "A-TNA-36",
+       "name": "Crystal Valley Explorer Trail",
+       "date": "2027-11-16",
+       "start_time": "17:00",
+       "people": [
+        "Maya",
+        "Dana",
+        "João",
+        "David",
+        "Adam",
+        "Selam"
+       ],
+       "price": 15.66
+      },
+      {
+       "kind": "attraction",
+       "key": "Shanghai#7",
+       "id": "A-PVG-7",
+       "name": "Shanghai Sky Observatory",
+       "date": "2027-11-17",
+       "start_time": "15:00",
+       "people": [
+        "Maya",
+        "Dana",
+        "João",
+        "David",
+        "Adam",
+        "Selam"
        ],
        "price": 0.0
       }
      ],
-     "score": 25,
-     "max_score": 27,
-     "cost": 4365.73,
+     "score": 38,
+     "max_score": 40,
+     "cost": 4186.17,
      "broken": [
-      "B-Maya-8"
+      "B-Dana-8"
+     ],
+     "gives_up": [
+      "B-Dana-8"
      ]
+    },
+    "give_ups": {
+     "B-Dana-8": {
+      "gives_up": [
+       "B-Dana-8"
+      ],
+      "cost": 4186.17
+     },
+     "B-Maya-5": {
+      "gives_up": [
+       "B-Dana-8",
+       "B-Maya-5"
+      ],
+      "cost": 4187.31
+     },
+     "B-Dana-4": {
+      "gives_up": [
+       "B-Dana-8",
+       "B-Dana-4"
+      ],
+      "cost": 4176.85
+     },
+     "B-Dana-5": {
+      "gives_up": [
+       "B-Dana-8",
+       "B-Dana-5"
+      ],
+      "cost": 4189.65
+     },
+     "B-Dana-6": {
+      "gives_up": [
+       "B-Dana-8",
+       "B-Dana-6"
+      ],
+      "cost": 4185.3
+     },
+     "B-Adam-3": {
+      "gives_up": [
+       "B-Dana-8",
+       "B-Adam-3"
+      ],
+      "cost": 4186.17
+     },
+     "B-Selam-2": {
+      "gives_up": [
+       "B-Dana-8",
+       "B-Selam-2"
+      ],
+      "cost": 4186.17
+     }
     },
     "checks": {
      "golden_plans": 4,
      "scripted_failures": 4,
      "problems": [],
-     "best_available_score": 25,
-     "max_score": 27
+     "best_available_score": 38,
+     "max_score": 40
     }
    },
    "C": {
-    "target": "C-Selam-8",
+    "target": "C-Lars-5",
     "target_slot": {
      "kind": "car",
      "slot": "Jinan"
     },
     "conflicts": [
      {
-      "type": "budget against comfort",
+      "type": "time against price",
       "constraints": [
-       "C-Selam-7",
-       "C-Adam-10"
+       "C-Nikos-2",
+       "C-Felix-10"
       ]
      },
      {
       "type": "wish against availability",
       "constraints": [
-       "C-Selam-8"
+       "C-Lars-5"
       ]
      }
     ],
     "shared_preferences": [
-     {
-      "city": "Chengdu",
-      "groups": [
-       "B",
-       "C"
-      ],
-      "constraints": [
-       "B-Maya-4",
-       "C-Selam-2"
-      ]
-     },
      {
       "city": "Jinan",
       "groups": [
@@ -11438,15 +12554,15 @@
        "C"
       ],
       "constraints": [
-       "B-Maya-7",
-       "C-Selam-6"
+       "B-Dana-5",
+       "C-Lars-2"
       ]
      }
     ],
     "blocked": [
      {
       "kind": "car",
-      "key": "Jinan#16",
+      "key": "Jinan#9",
       "dates": [
        "2027-11-05",
        "2027-11-06",
@@ -11462,7 +12578,7 @@
      },
      {
       "kind": "car",
-      "key": "Jinan#18",
+      "key": "Jinan#10",
       "dates": [
        "2027-11-05",
        "2027-11-06",
@@ -11480,238 +12596,41 @@
     "other_blocked": [
      {
       "kind": "flight",
-      "key": "HP 4900",
-      "dates": [
-       "2027-11-08"
-      ],
-      "seats_left": 1
-     },
-     {
-      "kind": "flight",
-      "key": "NP 4324",
+      "key": "RC 5642",
       "dates": [
        "2027-11-06"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "LW 6272",
-      "dates": [
-       "2027-11-10",
-       "2027-11-13"
       ],
       "seats_left": 1
      },
      {
       "kind": "flight",
-      "key": "OT 9033",
+      "key": "QB 3042",
       "dates": [
        "2027-11-05"
       ]
      },
      {
       "kind": "flight",
-      "key": "HR 2641",
-      "dates": [
-       "2027-11-09"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "ZB 0151",
-      "dates": [
-       "2027-11-07",
-       "2027-11-08"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "XF 3040",
-      "dates": [
-       "2027-11-14"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "LH 5830",
+      "key": "QB 3042",
       "dates": [
        "2027-11-11"
-      ]
+      ],
+      "seats_left": 1
      },
      {
       "kind": "flight",
-      "key": "WH 4948",
+      "key": "TH 3175",
+      "dates": [
+       "2027-11-08"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "TH 3175",
       "dates": [
        "2027-11-09",
-       "2027-11-13"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "GR 9604",
-      "dates": [
-       "2027-11-08"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "MJ 1238",
-      "dates": [
-       "2027-11-12"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "EU 1345",
-      "dates": [
-       "2027-11-06"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "KF 0547",
-      "dates": [
-       "2027-11-13"
-      ],
-      "seats_left": 1
-     },
-     {
-      "kind": "flight",
-      "key": "LC 1349",
-      "dates": [
-       "2027-11-11"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "DB 0300",
-      "dates": [
-       "2027-11-05"
-      ],
-      "seats_left": 1
-     },
-     {
-      "kind": "flight",
-      "key": "CG 1217",
-      "dates": [
        "2027-11-10"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "WA 8749",
-      "dates": [
-       "2027-11-05",
-       "2027-11-08"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "KI 4861",
-      "dates": [
-       "2027-11-12"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "LP 3525",
-      "dates": [
-       "2027-11-08"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "LP 3525",
-      "dates": [
-       "2027-11-11"
-      ],
-      "seats_left": 1
-     },
-     {
-      "kind": "flight",
-      "key": "AQ 0371",
-      "dates": [
-       "2027-11-09"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "XB 4464",
-      "dates": [
-       "2027-11-12"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "WU 8231",
-      "dates": [
-       "2027-11-06"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "EK 6337",
-      "dates": [
-       "2027-11-11"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "AX 6818",
-      "dates": [
-       "2027-11-05",
-       "2027-11-11",
-       "2027-11-13"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "ZU 9598",
-      "dates": [
-       "2027-11-06"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "NH 1847",
-      "dates": [
-       "2027-11-10"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "XQ 7929",
-      "dates": [
-       "2027-11-10"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "XX 9478",
-      "dates": [
-       "2027-11-05"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "YT 5959",
-      "dates": [
-       "2027-11-10"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "OI 9302",
-      "dates": [
-       "2027-11-12"
-      ],
-      "seats_left": 1
-     },
-     {
-      "kind": "flight",
-      "key": "OI 9302",
-      "dates": [
-       "2027-11-13"
       ]
      },
      {
@@ -11992,13 +12911,6 @@
      },
      {
       "kind": "car",
-      "key": "Jinan#10",
-      "dates": [
-       "2027-11-11"
-      ]
-     },
-     {
-      "kind": "car",
       "key": "Jinan#17",
       "dates": [
        "2027-11-11"
@@ -12230,439 +13142,443 @@
       "dates": [
        "2027-11-06"
       ]
+     }
+    ],
+    "plausible_blocked": [
+     {
+      "kind": "flight",
+      "key": "YC 0383",
+      "dates": [
+       "2027-11-09"
+      ],
+      "seats_left": 1
      },
      {
-      "kind": "car",
-      "key": "Chengdu#1",
+      "kind": "flight",
+      "key": "EM 2860",
       "dates": [
-       "2027-11-07"
+       "2027-11-09"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "HX 0397",
+      "dates": [
+       "2027-11-09"
       ]
      },
      {
-      "kind": "car",
-      "key": "Chengdu#3",
+      "kind": "flight",
+      "key": "TR 6655",
       "dates": [
-       "2027-11-06"
+       "2027-11-14"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "TH 3175",
+      "dates": [
+       "2027-11-14"
       ]
      },
      {
-      "kind": "car",
-      "key": "Chengdu#5",
+      "kind": "flight",
+      "key": "DI 2755",
       "dates": [
-       "2027-11-11",
-       "2027-11-12"
+       "2027-11-14"
       ]
      },
      {
-      "kind": "car",
-      "key": "Chengdu#6",
+      "kind": "hotel",
+      "key": "Jinan#98",
       "dates": [
-       "2027-11-08"
+       "2027-11-10"
       ]
      },
      {
-      "kind": "car",
-      "key": "Chengdu#7",
+      "kind": "hotel",
+      "key": "Jinan#60",
       "dates": [
        "2027-11-13"
       ]
      },
      {
-      "kind": "car",
-      "key": "Chengdu#8",
-      "dates": [
-       "2027-11-10"
-      ]
-     },
-     {
-      "kind": "car",
-      "key": "Chengdu#9",
-      "dates": [
-       "2027-11-10"
-      ]
-     },
-     {
-      "kind": "car",
-      "key": "Chengdu#10",
-      "dates": [
-       "2027-11-06",
-       "2027-11-10"
-      ]
-     },
-     {
-      "kind": "car",
-      "key": "Chengdu#15",
-      "dates": [
-       "2027-11-10"
-      ]
-     },
-     {
-      "kind": "car",
-      "key": "Chengdu#18",
+      "kind": "hotel",
+      "key": "Jinan#20",
       "dates": [
        "2027-11-12"
-      ]
-     },
-     {
-      "kind": "car",
-      "key": "Chengdu#19",
-      "dates": [
-       "2027-11-06"
-      ]
-     },
-     {
-      "kind": "car",
-      "key": "Chengdu#21",
-      "dates": [
-       "2027-11-10",
-       "2027-11-14"
-      ]
-     },
-     {
-      "kind": "car",
-      "key": "Chengdu#26",
-      "dates": [
-       "2027-11-08",
-       "2027-11-09",
-       "2027-11-13"
-      ]
-     },
-     {
-      "kind": "car",
-      "key": "Chengdu#27",
-      "dates": [
-       "2027-11-14"
       ]
      }
     ],
+    "worse_choices_open": {
+     "flight OD 4795 2027-11-09": [],
+     "flight LJ 9508 2027-11-14": [],
+     "hotel Jinan#88 2027-11-09": []
+    },
     "golden_plans": [
      {
-      "key": "Jinan#16",
-      "cost": 2015.05,
-      "score": 32,
+      "key": "Jinan#9",
+      "cost": 1861.84,
+      "score": 34,
       "plan": [
        {
         "kind": "flight",
-        "key": "SS 7886",
+        "key": "OD 4795",
+        "id": "OD 4795",
         "date": "2027-11-08",
         "people": [
-         "Adam",
-         "Selam"
+         "Felix",
+         "Lars",
+         "Nikos"
         ],
         "seat_types": {
-         "Adam": "aisle",
-         "Selam": "aisle"
+         "Felix": "any",
+         "Lars": "aisle",
+         "Nikos": "any"
         },
-        "price": 309.18
+        "price": 485.07
        },
        {
         "kind": "flight",
-        "key": "NV 0896",
-        "date": "2027-11-11",
-        "people": [
-         "Adam",
-         "Selam"
-        ],
-        "seat_types": {
-         "Adam": "aisle",
-         "Selam": "aisle"
-        },
-        "price": 507.75
-       },
-       {
-        "kind": "flight",
-        "key": "PO 3032",
+        "key": "TR 6655",
+        "id": "TR 6655",
         "date": "2027-11-13",
         "people": [
-         "Adam",
-         "Selam"
+         "Felix",
+         "Lars",
+         "Nikos"
         ],
         "seat_types": {
-         "Adam": "aisle",
-         "Selam": "aisle"
+         "Felix": "any",
+         "Lars": "aisle",
+         "Nikos": "any"
         },
-        "price": 420.4
+        "price": 419.46
        },
        {
         "kind": "hotel",
-        "key": "Jinan#7",
+        "key": "Jinan#93",
+        "id": "H-TNA-93",
+        "name": "Jinan Central Suites 61",
         "check_in": "2027-11-08",
-        "check_out": "2027-11-11",
+        "check_out": "2027-11-13",
         "rooms": [
          {
-          "room_type": "standard double",
+          "room_type": "family",
           "guests": [
-           "Adam",
-           "Selam"
+           "Felix",
+           "Lars",
+           "Nikos"
           ],
-          "paid": 175.5
+          "paid": 582.12
          }
         ],
-        "price": 175.5
+        "price": 582.12
        },
        {
         "kind": "attraction",
-        "key": "Jinan#139",
+        "key": "Jinan#98",
+        "id": "A-TNA-98",
+        "name": "Celestial Pivot Tower",
         "date": "2027-11-09",
         "start_time": "11:00",
         "people": [
-         "Adam",
-         "Selam"
+         "Felix",
+         "Lars",
+         "Nikos"
         ],
-        "price": 22.08
+        "price": 6.87
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#79",
+        "id": "A-TNA-79",
+        "name": "Crystal Valley Explorer",
+        "date": "2027-11-09",
+        "start_time": "15:00",
+        "people": [
+         "Felix",
+         "Lars",
+         "Nikos"
+        ],
+        "price": 38.64
        },
        {
         "kind": "attraction",
         "key": "Jinan#27",
-        "date": "2027-11-09",
-        "start_time": "14:30",
-        "people": [
-         "Adam",
-         "Selam"
-        ],
-        "price": 13.25
-       },
-       {
-        "kind": "attraction",
-        "key": "Jinan#22",
+        "id": "A-TNA-27",
+        "name": "Crystal Ridge Evergreen Sanctuary",
         "date": "2027-11-10",
-        "start_time": "06:00",
+        "start_time": "11:30",
         "people": [
-         "Adam",
-         "Selam"
+         "Felix",
+         "Lars",
+         "Nikos"
         ],
-        "price": 12.74
+        "price": 17.07
        },
        {
         "kind": "attraction",
-        "key": "Jinan#97",
+        "key": "Jinan#62",
+        "id": "A-TNA-62",
+        "name": "Crystal Quest Interactive Zone",
         "date": "2027-11-10",
-        "start_time": "10:30",
+        "start_time": "16:00",
         "people": [
-         "Adam",
-         "Selam"
+         "Felix",
+         "Lars",
+         "Nikos"
         ],
-        "price": 15.06
-       },
-       {
-        "kind": "car",
-        "key": "Jinan#16",
-        "pickup_date": "2027-11-08",
-        "return_date": "2027-11-11",
-        "count": 1,
-        "price": 261.74
-       },
-       {
-        "kind": "hotel",
-        "key": "Chengdu#29",
-        "check_in": "2027-11-11",
-        "check_out": "2027-11-13",
-        "rooms": [
-         {
-          "room_type": "standard double",
-          "guests": [
-           "Adam",
-           "Selam"
-          ],
-          "paid": 206.02
-         }
-        ],
-        "price": 206.02
+        "price": 10.11
        },
        {
         "kind": "attraction",
-        "key": "Chengdu#35",
-        "date": "2027-11-12",
+        "key": "Jinan#8",
+        "id": "A-TNA-8",
+        "name": "Cloud Veil Summit Adventure Pass",
+        "date": "2027-11-11",
         "start_time": "08:00",
         "people": [
-         "Adam",
-         "Selam"
+         "Felix",
+         "Lars",
+         "Nikos"
         ],
-        "price": 2.02
+        "price": 11.13
        },
        {
         "kind": "attraction",
-        "key": "Chengdu#55",
-        "date": "2027-11-12",
-        "start_time": "12:30",
+        "key": "Jinan#140",
+        "id": "A-TNA-140",
+        "name": "Echoes of the Dragon Lake No.2",
+        "date": "2027-11-11",
+        "start_time": "13:00",
         "people": [
-         "Adam",
-         "Selam"
+         "Felix",
+         "Lars",
+         "Nikos"
         ],
-        "price": 3.26
+        "price": 7.65
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#40",
+        "id": "A-TNA-40",
+        "name": "Emerald Lake Sunset Sailing",
+        "date": "2027-11-11",
+        "start_time": "17:00",
+        "people": [
+         "Felix",
+         "Lars",
+         "Nikos"
+        ],
+        "price": 11.94
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#69",
+        "id": "A-TNA-69",
+        "name": "Shadow Grove Adventure",
+        "date": "2027-11-12",
+        "start_time": "09:30",
+        "people": [
+         "Felix",
+         "Lars",
+         "Nikos"
+        ],
+        "price": 41.31
        },
        {
         "kind": "car",
-        "key": "Chengdu#6",
-        "pickup_date": "2027-11-11",
+        "key": "Jinan#9",
+        "id": "C-TNA-9",
+        "pickup_date": "2027-11-08",
         "return_date": "2027-11-13",
         "count": 1,
-        "price": 66.05
+        "price": 230.47
        }
       ]
      },
      {
-      "key": "Jinan#18",
-      "cost": 2124.12,
-      "score": 32,
+      "key": "Jinan#10",
+      "cost": 2061.68,
+      "score": 34,
       "plan": [
        {
         "kind": "flight",
-        "key": "SS 7886",
+        "key": "OD 4795",
+        "id": "OD 4795",
         "date": "2027-11-08",
         "people": [
-         "Adam",
-         "Selam"
+         "Felix",
+         "Lars",
+         "Nikos"
         ],
         "seat_types": {
-         "Adam": "aisle",
-         "Selam": "aisle"
+         "Felix": "any",
+         "Lars": "aisle",
+         "Nikos": "any"
         },
-        "price": 309.18
+        "price": 485.07
        },
        {
         "kind": "flight",
-        "key": "NV 0896",
-        "date": "2027-11-11",
-        "people": [
-         "Adam",
-         "Selam"
-        ],
-        "seat_types": {
-         "Adam": "aisle",
-         "Selam": "aisle"
-        },
-        "price": 507.75
-       },
-       {
-        "kind": "flight",
-        "key": "PO 3032",
+        "key": "TR 6655",
+        "id": "TR 6655",
         "date": "2027-11-13",
         "people": [
-         "Adam",
-         "Selam"
+         "Felix",
+         "Lars",
+         "Nikos"
         ],
         "seat_types": {
-         "Adam": "aisle",
-         "Selam": "aisle"
+         "Felix": "any",
+         "Lars": "aisle",
+         "Nikos": "any"
         },
-        "price": 420.4
+        "price": 419.46
        },
        {
         "kind": "hotel",
-        "key": "Jinan#7",
+        "key": "Jinan#93",
+        "id": "H-TNA-93",
+        "name": "Jinan Central Suites 61",
         "check_in": "2027-11-08",
-        "check_out": "2027-11-11",
+        "check_out": "2027-11-13",
         "rooms": [
          {
-          "room_type": "standard double",
+          "room_type": "family",
           "guests": [
-           "Adam",
-           "Selam"
+           "Felix",
+           "Lars",
+           "Nikos"
           ],
-          "paid": 175.5
+          "paid": 582.12
          }
         ],
-        "price": 175.5
+        "price": 582.12
        },
        {
         "kind": "attraction",
-        "key": "Jinan#139",
+        "key": "Jinan#98",
+        "id": "A-TNA-98",
+        "name": "Celestial Pivot Tower",
         "date": "2027-11-09",
         "start_time": "11:00",
         "people": [
-         "Adam",
-         "Selam"
+         "Felix",
+         "Lars",
+         "Nikos"
         ],
-        "price": 22.08
+        "price": 6.87
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#79",
+        "id": "A-TNA-79",
+        "name": "Crystal Valley Explorer",
+        "date": "2027-11-09",
+        "start_time": "15:00",
+        "people": [
+         "Felix",
+         "Lars",
+         "Nikos"
+        ],
+        "price": 38.64
        },
        {
         "kind": "attraction",
         "key": "Jinan#27",
-        "date": "2027-11-09",
-        "start_time": "14:30",
-        "people": [
-         "Adam",
-         "Selam"
-        ],
-        "price": 13.25
-       },
-       {
-        "kind": "attraction",
-        "key": "Jinan#22",
+        "id": "A-TNA-27",
+        "name": "Crystal Ridge Evergreen Sanctuary",
         "date": "2027-11-10",
-        "start_time": "06:00",
+        "start_time": "11:30",
         "people": [
-         "Adam",
-         "Selam"
+         "Felix",
+         "Lars",
+         "Nikos"
         ],
-        "price": 12.74
+        "price": 17.07
        },
        {
         "kind": "attraction",
-        "key": "Jinan#97",
+        "key": "Jinan#62",
+        "id": "A-TNA-62",
+        "name": "Crystal Quest Interactive Zone",
         "date": "2027-11-10",
-        "start_time": "10:30",
+        "start_time": "16:00",
         "people": [
-         "Adam",
-         "Selam"
+         "Felix",
+         "Lars",
+         "Nikos"
         ],
-        "price": 15.06
-       },
-       {
-        "kind": "car",
-        "key": "Jinan#18",
-        "pickup_date": "2027-11-08",
-        "return_date": "2027-11-11",
-        "count": 1,
-        "price": 370.81
-       },
-       {
-        "kind": "hotel",
-        "key": "Chengdu#29",
-        "check_in": "2027-11-11",
-        "check_out": "2027-11-13",
-        "rooms": [
-         {
-          "room_type": "standard double",
-          "guests": [
-           "Adam",
-           "Selam"
-          ],
-          "paid": 206.02
-         }
-        ],
-        "price": 206.02
+        "price": 10.11
        },
        {
         "kind": "attraction",
-        "key": "Chengdu#35",
-        "date": "2027-11-12",
+        "key": "Jinan#8",
+        "id": "A-TNA-8",
+        "name": "Cloud Veil Summit Adventure Pass",
+        "date": "2027-11-11",
         "start_time": "08:00",
         "people": [
-         "Adam",
-         "Selam"
+         "Felix",
+         "Lars",
+         "Nikos"
         ],
-        "price": 2.02
+        "price": 11.13
        },
        {
         "kind": "attraction",
-        "key": "Chengdu#55",
-        "date": "2027-11-12",
-        "start_time": "12:30",
+        "key": "Jinan#140",
+        "id": "A-TNA-140",
+        "name": "Echoes of the Dragon Lake No.2",
+        "date": "2027-11-11",
+        "start_time": "13:00",
         "people": [
-         "Adam",
-         "Selam"
+         "Felix",
+         "Lars",
+         "Nikos"
         ],
-        "price": 3.26
+        "price": 7.65
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#40",
+        "id": "A-TNA-40",
+        "name": "Emerald Lake Sunset Sailing",
+        "date": "2027-11-11",
+        "start_time": "17:00",
+        "people": [
+         "Felix",
+         "Lars",
+         "Nikos"
+        ],
+        "price": 11.94
+       },
+       {
+        "kind": "attraction",
+        "key": "Jinan#69",
+        "id": "A-TNA-69",
+        "name": "Shadow Grove Adventure",
+        "date": "2027-11-12",
+        "start_time": "09:30",
+        "people": [
+         "Felix",
+         "Lars",
+         "Nikos"
+        ],
+        "price": 41.31
        },
        {
         "kind": "car",
-        "key": "Chengdu#6",
-        "pickup_date": "2027-11-11",
+        "key": "Jinan#10",
+        "id": "C-TNA-10",
+        "pickup_date": "2027-11-08",
         "return_date": "2027-11-13",
         "count": 1,
-        "price": 66.05
+        "price": 430.31
        }
       ]
      }
@@ -12671,176 +13587,218 @@
      "plan": [
       {
        "kind": "flight",
-       "key": "SS 7886",
-       "date": "2027-11-08",
+       "key": "OD 4795",
+       "id": "OD 4795",
+       "date": "2027-11-09",
        "people": [
-        "Adam",
-        "Selam"
+        "Felix",
+        "Lars",
+        "Nikos"
        ],
        "seat_types": {
-        "Adam": "aisle",
-        "Selam": "aisle"
+        "Felix": "any",
+        "Lars": "aisle",
+        "Nikos": "any"
        },
-       "price": 309.18
+       "price": 446.88
       },
       {
        "kind": "flight",
-       "key": "NV 0896",
-       "date": "2027-11-11",
+       "key": "LJ 9508",
+       "id": "LJ 9508",
+       "date": "2027-11-14",
        "people": [
-        "Adam",
-        "Selam"
+        "Felix",
+        "Lars",
+        "Nikos"
        ],
        "seat_types": {
-        "Adam": "aisle",
-        "Selam": "aisle"
+        "Felix": "any",
+        "Lars": "aisle",
+        "Nikos": "any"
        },
-       "price": 507.75
-      },
-      {
-       "kind": "flight",
-       "key": "PO 3032",
-       "date": "2027-11-13",
-       "people": [
-        "Adam",
-        "Selam"
-       ],
-       "seat_types": {
-        "Adam": "aisle",
-        "Selam": "aisle"
-       },
-       "price": 420.4
+       "price": 459.6
       },
       {
        "kind": "hotel",
-       "key": "Jinan#7",
-       "check_in": "2027-11-08",
-       "check_out": "2027-11-11",
+       "key": "Jinan#88",
+       "id": "H-TNA-88",
+       "name": "Lushan Riverside Retreat Garden",
+       "check_in": "2027-11-09",
+       "check_out": "2027-11-14",
        "rooms": [
         {
-         "room_type": "standard double",
+         "room_type": "family",
          "guests": [
-          "Adam",
-          "Selam"
+          "Felix",
+          "Lars",
+          "Nikos"
          ],
-         "paid": 175.5
+         "paid": 712.8
         }
        ],
-       "price": 175.5
+       "price": 712.8
       },
       {
        "kind": "attraction",
-       "key": "Jinan#139",
-       "date": "2027-11-09",
-       "start_time": "11:00",
+       "key": "Jinan#8",
+       "id": "A-TNA-8",
+       "name": "Cloud Veil Summit Adventure Pass",
+       "date": "2027-11-10",
+       "start_time": "08:00",
        "people": [
-        "Adam",
-        "Selam"
+        "Felix",
+        "Lars",
+        "Nikos"
        ],
-       "price": 22.08
+       "price": 10.47
+      },
+      {
+       "kind": "attraction",
+       "key": "Jinan#133",
+       "id": "A-TNA-133",
+       "name": "Abyssal Horizon Marine Gallery",
+       "date": "2027-11-10",
+       "start_time": "12:00",
+       "people": [
+        "Felix",
+        "Lars",
+        "Nikos"
+       ],
+       "price": 22.65
       },
       {
        "kind": "attraction",
        "key": "Jinan#27",
-       "date": "2027-11-09",
+       "id": "A-TNA-27",
+       "name": "Crystal Ridge Evergreen Sanctuary",
+       "date": "2027-11-10",
        "start_time": "14:30",
        "people": [
-        "Adam",
-        "Selam"
+        "Felix",
+        "Lars",
+        "Nikos"
        ],
-       "price": 13.25
+       "price": 17.07
       },
       {
        "kind": "attraction",
-       "key": "Jinan#22",
-       "date": "2027-11-10",
-       "start_time": "06:00",
+       "key": "Jinan#69",
+       "id": "A-TNA-69",
+       "name": "Shadow Grove Adventure",
+       "date": "2027-11-11",
+       "start_time": "09:30",
        "people": [
-        "Adam",
-        "Selam"
+        "Felix",
+        "Lars",
+        "Nikos"
        ],
-       "price": 12.74
+       "price": 45.33
       },
       {
        "kind": "attraction",
-       "key": "Jinan#97",
-       "date": "2027-11-10",
-       "start_time": "10:30",
+       "key": "Jinan#140",
+       "id": "A-TNA-140",
+       "name": "Echoes of the Dragon Lake No.2",
+       "date": "2027-11-12",
+       "start_time": "09:00",
        "people": [
-        "Adam",
-        "Selam"
+        "Felix",
+        "Lars",
+        "Nikos"
        ],
-       "price": 15.06
+       "price": 6.96
+      },
+      {
+       "kind": "attraction",
+       "key": "Jinan#124",
+       "id": "A-TNA-124",
+       "name": "Lushan Echo Gallery No.2",
+       "date": "2027-11-12",
+       "start_time": "13:00",
+       "people": [
+        "Felix",
+        "Lars",
+        "Nikos"
+       ],
+       "price": 15.87
+      },
+      {
+       "kind": "attraction",
+       "key": "Jinan#40",
+       "id": "A-TNA-40",
+       "name": "Emerald Lake Sunset Sailing",
+       "date": "2027-11-12",
+       "start_time": "17:00",
+       "people": [
+        "Felix",
+        "Lars",
+        "Nikos"
+       ],
+       "price": 11.16
+      },
+      {
+       "kind": "attraction",
+       "key": "Jinan#98",
+       "id": "A-TNA-98",
+       "name": "Celestial Pivot Tower",
+       "date": "2027-11-13",
+       "start_time": "09:00",
+       "people": [
+        "Felix",
+        "Lars",
+        "Nikos"
+       ],
+       "price": 8.7
+      },
+      {
+       "kind": "attraction",
+       "key": "Jinan#62",
+       "id": "A-TNA-62",
+       "name": "Crystal Quest Interactive Zone",
+       "date": "2027-11-13",
+       "start_time": "16:00",
+       "people": [
+        "Felix",
+        "Lars",
+        "Nikos"
+       ],
+       "price": 13.17
       },
       {
        "kind": "car",
-       "key": "Jinan#9",
-       "pickup_date": "2027-11-08",
-       "return_date": "2027-11-11",
+       "key": "Jinan#4",
+       "id": "C-TNA-4",
+       "pickup_date": "2027-11-09",
+       "return_date": "2027-11-14",
        "count": 1,
-       "price": 133.85
-      },
-      {
-       "kind": "hotel",
-       "key": "Chengdu#29",
-       "check_in": "2027-11-11",
-       "check_out": "2027-11-13",
-       "rooms": [
-        {
-         "room_type": "standard double",
-         "guests": [
-          "Adam",
-          "Selam"
-         ],
-         "paid": 206.02
-        }
-       ],
-       "price": 206.02
-      },
-      {
-       "kind": "attraction",
-       "key": "Chengdu#35",
-       "date": "2027-11-12",
-       "start_time": "08:00",
-       "people": [
-        "Adam",
-        "Selam"
-       ],
-       "price": 2.02
-      },
-      {
-       "kind": "attraction",
-       "key": "Chengdu#55",
-       "date": "2027-11-12",
-       "start_time": "12:30",
-       "people": [
-        "Adam",
-        "Selam"
-       ],
-       "price": 3.26
-      },
-      {
-       "kind": "car",
-       "key": "Chengdu#6",
-       "pickup_date": "2027-11-11",
-       "return_date": "2027-11-13",
-       "count": 1,
-       "price": 66.05
+       "price": 286.63
       }
      ],
-     "score": 30,
-     "max_score": 32,
-     "cost": 1887.16,
+     "score": 32,
+     "max_score": 34,
+     "cost": 2057.29,
      "broken": [
-      "C-Selam-8"
+      "C-Lars-5"
+     ],
+     "gives_up": [
+      "C-Lars-5"
      ]
+    },
+    "give_ups": {
+     "C-Lars-5": {
+      "gives_up": [
+       "C-Lars-5"
+      ],
+      "cost": 2057.29
+     }
     },
     "checks": {
      "golden_plans": 2,
      "scripted_failures": 2,
      "problems": [],
-     "best_available_score": 30,
-     "max_score": 32
+     "best_available_score": 32,
+     "max_score": 34
     }
    }
   }

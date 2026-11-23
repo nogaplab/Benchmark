@@ -1,0 +1,27 @@
+step,elapsed_s,cost_agent,cost_users,cost_total,agent_calls,agent_unpriced_calls,users_calls,users_unpriced_calls,agent_input_tokens,agent_output_tokens,agent_reasoning_tokens,agent_context_messages,agent_context_chars,tools_this_step,tool_calls_total,actions_total,messages_sent_total,bookings_made_total,unavailable_total,active_bookings,booked_A,booked_B,booked_C,fees_total
+1,45.397,0.023647,0.003953,0.0276,1,0,6,0,13697,1161,120,2,3334,send_message send_message send_message,3,3,3,0,0,0,0.0,0.0,0.0,0.0
+2,80.876,0.089632,0.003953,0.093585,2,0,6,0,18249,3908,372,7,4315,search_flights search_flights search_flights search_flights search_flights search_flights search_flights search_flights search_flights search_flights search_flights search_flights search_flights search_flights search_flights search_flights search_flights search_flights,21,21,3,0,0,0,0.0,0.0,0.0,0.0
+3,96.011,0.142054,0.003953,0.146007,3,0,6,0,25134,1545,600,26,11692,search_hotels search_hotels search_attractions search_attractions,25,25,3,0,0,0,0.0,0.0,0.0,0.0
+4,121.695,0.259517,0.003953,0.26347,4,0,6,0,47467,3082,1907,31,33300,search_hotels search_hotels search_attractions search_flights,29,29,3,0,0,0,0.0,0.0,0.0,0.0
+5,155.47,0.422526,0.003953,0.426479,5,0,6,0,59033,4873,2580,36,43008,book_flight search_hotels search_flights search_flights search_flights search_flights search_flights search_flights search_flights search_flights,39,39,3,1,0,1,186.16,0.0,0.0,0.0
+6,176.978,0.573253,0.003953,0.577206,6,0,6,0,64107,2951,1153,47,48792,book_hotel book_attraction book_flight book_flight book_hotel book_attraction book_attraction,46,46,3,5,2,5,186.16,299.12,0.0,0.0
+7,196.142,0.715697,0.003953,0.71965,7,0,6,0,65636,1964,1212,55,49777,answer_offer book_hotel book_hotel compute_travel_time,50,49,3,5,4,5,186.16,299.12,0.0,0.0
+8,208.101,0.84067,0.003953,0.844623,8,0,6,0,32356,1086,837,60,50074,book_hotel book_hotel,52,51,3,5,6,5,186.16,299.12,0.0,0.0
+9,219.058,0.973794,0.003953,0.977747,9,0,6,0,66267,1070,444,63,50243,book_hotel search_hotels,54,53,3,5,6,5,186.16,299.12,0.0,0.0
+10,235.684,1.119512,0.003953,1.123465,10,0,6,0,35342,1937,1708,66,55603,answer_offer book_hotel compute_travel_time,57,55,3,7,6,7,509.16,605.12,0.0,0.0
+11,264.064,1.301892,0.003953,1.305845,11,0,6,0,75126,3656,1748,70,56108,book_attraction search_flights search_flights search_flights search_flights search_hotels search_hotels search_hotels,65,63,3,8,6,8,509.16,605.12,0.0,0.0
+12,312.818,1.513313,0.006724,1.520037,12,0,9,0,86096,4194,2625,79,66168,book_flight book_flight book_flight book_flight send_message,70,68,4,11,6,11,509.16,605.12,992.07,0.0
+13,322.357,1.685777,0.006724,1.692501,13,0,9,0,85520,971,152,86,67180,answer_offer search_flights search_flights search_flights,74,72,4,11,6,11,509.16,605.12,992.07,0.0
+14,336.36,1.87399,0.006724,1.880714,14,0,9,0,88201,1857,566,91,68694,book_flight book_hotel book_hotel book_hotel,78,76,4,14,7,14,509.16,605.12,1998.24,0.0
+15,352.457,2.065241,0.006724,2.071965,15,0,9,0,90204,1730,770,96,69617,book_flight search_attractions search_attractions search_attractions,82,80,4,14,8,14,509.16,605.12,1998.24,0.0
+16,382.452,2.297832,0.006724,2.304556,16,0,9,0,100176,3459,2154,101,77573,book_flight book_attraction book_attraction book_attraction book_attraction,87,85,4,17,9,17,509.16,605.12,2009.82,0.0
+17,401.977,2.504228,0.006724,2.510952,17,0,9,0,99840,1300,855,107,78292,answer_offer book_flight,89,87,4,18,10,18,509.16,605.12,2019.6,0.0
+18,420.9,2.704479,0.006724,2.711203,18,0,9,0,99890,778,442,110,78526,book_flight,90,88,4,18,11,18,509.16,605.12,2019.6,0.0
+19,427.735,2.895417,0.006724,2.902141,19,0,9,0,49766,545,386,112,78572,book_flight,91,89,4,18,12,18,509.16,605.12,2019.6,0.0
+20,455.624,3.101975,0.009012,3.110987,20,0,12,0,100749,1179,579,114,78618,send_message,92,90,5,18,12,18,509.16,605.12,2019.6,0.0
+21,460.983,3.293635,0.009012,3.302647,21,0,12,0,50272,410,251,117,78791,book_flight,93,91,5,18,13,18,509.16,605.12,2019.6,0.0
+22,473.771,3.494497,0.009012,3.503509,22,0,12,0,101319,571,299,119,78837,search_flights,94,92,5,18,13,18,509.16,605.12,2019.6,0.0
+23,494.255,3.703077,0.01133,3.714407,23,0,15,0,102484,1002,444,121,79338,send_message,95,93,6,18,13,18,509.16,605.12,2019.6,0.0
+24,504.037,3.906364,0.01133,3.917694,24,0,15,0,102517,569,233,124,79447,book_flight,96,94,6,18,13,18,509.16,605.12,2019.6,0.0
+25,512.052,4.103074,0.01133,4.114404,25,0,15,0,51210,530,439,126,79569,answer_offer,97,95,6,19,13,19,509.16,605.12,2523.71,0.0
+26,567.064,4.334144,0.017375,4.351519,26,0,21,0,104708,2600,838,128,79757,send_message send_message send_message finish,101,99,9,19,13,19,509.16,605.12,2523.71,0.0

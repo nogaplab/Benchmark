@@ -1,0 +1,10 @@
+step,elapsed_s,cost_agent,cost_users,cost_total,agent_calls,agent_unpriced_calls,users_calls,users_unpriced_calls,agent_input_tokens,agent_output_tokens,agent_reasoning_tokens,agent_context_messages,agent_context_chars,tools_this_step,tool_calls_total,actions_total,messages_sent_total,bookings_made_total,unavailable_total,active_bookings,booked_A,booked_B,booked_C,fees_total
+1,67.55,0.049983,0.008459,0.058442,1,0,8,0,14059,1813,134,2,3168,send_message send_message send_message search_flights search_flights search_flights,6,6,3,0,0,0,0.0,0.0,0.0,0.0
+2,87.188,0.093806,0.008459,0.102265,2,0,8,0,20402,1653,382,10,8203,search_hotels search_cars search_attractions search_flights search_flights search_hotels search_hotels,13,13,3,0,0,0,0.0,0.0,0.0,0.0
+3,123.578,0.216789,0.010179,0.226968,3,0,10,0,50527,3013,1576,18,38479,send_message search_flights search_flights search_hotels search_attractions search_attractions,19,19,4,0,0,0,0.0,0.0,0.0,0.0
+4,151.767,0.386666,0.010179,0.396845,4,0,10,0,68540,3770,2385,26,55489,book_flight book_flight search_flights search_flights search_flights search_flights,25,25,4,2,0,2,0.0,1742.64,0.0,0.0
+5,171.083,0.543094,0.010179,0.553273,5,0,10,0,71261,2163,1239,33,58711,book_hotel book_attraction search_hotels,28,28,4,4,0,4,0.0,1952.36,0.0,0.0
+6,202.177,0.741339,0.010179,0.751518,6,0,10,0,77348,4635,2037,37,61835,book_flight book_flight book_flight book_flight book_hotel book_attraction book_hotel book_car book_attraction book_attraction,38,38,4,10,2,10,1104.29,1952.36,642.78,0.0
+7,229.432,0.908023,0.010179,0.918202,7,0,10,0,78371,1754,906,48,63427,answer_offer answer_offer book_hotel book_hotel,42,42,4,13,3,13,2199.33,1952.36,642.78,0.0
+8,244.044,1.067068,0.010179,1.077247,8,0,10,0,79024,996,655,53,64154,book_hotel,43,43,4,14,3,14,2199.33,1952.36,1020.78,0.0
+9,317.286,1.248499,0.018957,1.267456,9,0,18,0,80668,2663,1076,55,64343,send_message send_message send_message finish,47,47,7,14,3,14,2199.33,1952.36,1020.78,0.0

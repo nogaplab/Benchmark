@@ -2,8 +2,8 @@
 agent.py — the agent under test: a simple baseline, with no harness around the model.
 
 SimpleAgent is a plain function-calling loop. It holds one conversation: the system prompt,
-the task (the opening message of the three chats), and then, step by step, its own replies
-and tool calls, the tool results, and the users' messages. On every step the model gets the
+the task (the three groups' requests and what every traveller said), and then, step by step, its own replies
+and tool calls, and the tool results. On every step the model gets the
 whole conversation and the tools, and decides what to do. There is no planner, no memory
 beyond the conversation, no summarising of old turns and no retries of its own; the only
 notepad is the write_note tool, whose note stays in the conversation like any tool call.
@@ -40,7 +40,7 @@ class SimpleAgent:
         return out
 
     def observe(self, results, incoming=None):
-        """results: [(tool_call_id, text)] in the order of the calls; incoming: text from the users."""
+        """results: [(tool_call_id, text)] in the order of the calls; incoming: any further text (none since 2026-11-19)."""
         for call_id, text in results:
             self.messages.append({"role": "tool", "tool_call_id": call_id, "content": text})
         if incoming:

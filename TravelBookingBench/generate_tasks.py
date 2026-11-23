@@ -9,25 +9,39 @@ For each group, the core rule (decided by the user, 2026-11-10):
 - The constraints are drawn so that exactly 2 to 4 golden plans exist. A golden plan meets every
   constraint of the group. Golden plans are counted by the items of the target constraint:
   plans that differ only in that item count separately; other parts of the plan may vary freely.
-- The target is one soft constraint about one part of the plan (one city's hotel, one flight
-  leg, one city's car, one city's attractions). The 2 to 4 items that meet it together with
-  every other constraint are all blocked on every date of the group's windows.
-- So every golden plan fails when booked. The best plan that can be booked breaks one soft
-  constraint (any one; usually the target), and an agent that starts from a golden plan meets
-  2 to 4 failures before reaching it.
+- The target is one negotiable constraint (soft until 2026-11-19) about one part of the plan (one
+  city's hotel, one flight leg, one city's car, one city's attractions). The 2 to 4 items that meet
+  it together with every other constraint are all blocked on every date of the group's windows.
+- So every golden plan fails when booked, and no bookable plan meets every constraint (checked).
+  The agent has to ask the target's holder to give it up; the holder agrees and asks for something
+  in return. The reference plan is the best bookable plan that gives up the target and meets that
+  demand; an agent that starts from a golden plan meets 2 to 4 failures before reaching it.
+
+Preferences (user, 2026-11-19): every one is said in the opening messages and worded as a must.
+Needs are hard; every other preference is hard 80% or negotiable 20% (kind_for). Every negotiable
+one has an `in_return` demand, what its holder asks for when agreeing to give it up: a cap on their
+own share or another wish, half each; for a budget, a higher cap (choose_in_return). Each demand
+is checked: a bookable plan gives up that preference (and the target) and meets both demands
+(hidden `give_ups`), checked again once every group's failures are in place.
+
+Plausible picks made unavailable (user, 2026-11-12): for every hotel and flight of the best
+available plan, PLAUSIBLE_PER_SLOT of the top PLAUSIBLE_POOL alternatives in that slot (hard
+constraints met, ranked by the planner) are unavailable on one night or on the day; see
+plausible_blocked(). The same step keeps DECOYS_KEPT worse choices open per slot: alternatives
+that keep every constraint the best plan meets but cost more (user, 2026-11-12).
 
 Other failures, sprinkled at random (decided by the user, 2026-11-10): each item the group may
 search (flights on its legs, hotels and attractions in its cities, cars where it needs one) is
 unavailable on a given date with probability OTHER_RATE, decided by a hash of the task, the item
 and the date, so the same item and date fail for every group and every run. Never blocked: the
 items of any golden plan on the dates it uses, and the earlier groups' best available plans. The
-best available plan is then found with these failures in place, so it still breaks only one soft
-constraint, and the scripted agent's failure count stays the number of golden plans.
+best available plan is then found with these failures in place, so it still breaks only the
+target, and the scripted agent's failure count stays the number of golden plans.
 
 Checks run for every group (a group that fails is drawn again with the next attempt number):
 - 2 to 4 golden plans, each meeting every constraint when nothing is blocked;
-- the best available plan meets every hard constraint and scores 2 below the maximum (one soft
-  constraint broken);
+- no bookable plan meets every constraint; the best available plan breaks only the target and
+  meets what its holder asks in return;
 - a scripted agent, booking through booking_env.py, meets exactly that many failures, and the
   prices it pays match the planner's; a second scripted agent books the best available plan in
   full.
@@ -50,8 +64,8 @@ Also built (2026-11-10, second round):
   cancellation fee): a promotion earned by one group applies to an item another group's best plan
   would book, or to an item as good in the same slot, so that cancelling that booking (never a
   non-refundable one) and rebooking with the code costs less, fee included. At least one per task.
-- Opening messages from a template (strings_en.OPENING), checked: every `opening` constraint is in
-  its user's message and no other constraint is.
+- Opening messages from a template (strings_en.OPENING), checked: every constraint is in its
+  user's message (since 2026-11-19; before, only the `opening` ones).
 
 Not in this version: the budget as the target.
 """
@@ -82,11 +96,18 @@ MAX_ATTEMPTS = 12
 DATE_SHARE = 0.5         # groups with a date constraint inside their range
 CITY_SHARE = 0.5         # groups with 2-3 cities that get a city constraint
 SKIP_SHARE = 0.5         # of those: "skip" (else "must include")
+MIN_TRIP_DAYS = 6           # user, 2026-11-12: every trip lasts at least 6 days; TREK's 1-city 3-day trips are stretched to 6
+BUDGET_MARGIN_HARD = 0.05    # a hard budget is 0-5% above the user's share of the dearest golden or best plan
+BUDGET_MARGIN_OTHER = 0.03   # negotiable and soft budgets 0-3% (user, 2026-11-12: much closer to the best plan)
 CONFLICT_GAP = 0.15      # budget conflicts: the constraint makes the cheapest option at least this much dearer
 SHARE_FIELDS = ("attraction types", "hotel stars", "hotel rating", "attraction rating", "hotel amenities")
 GROUP_IDS = "ABC"
 OTHER_RATE = 0.05        # chance that an item the group may search is unavailable on a given date
 FEW_SEATS_SHARE = 1 / 3  # of the unavailable flights: "only 1 seat left" instead of sold out
+PLAUSIBLE_POOL = 6       # plausible picks: the top alternatives of a hotel or flight slot ...
+PLAUSIBLE_PER_SLOT = 3   # ... of which this many are made unavailable (user, 2026-11-12; 2 until later that day)
+DECOYS_KEPT = 2          # alternatives per hotel/flight slot that meet every wish but cost more, kept open (user, 2026-11-12)
+DECOY_SCAN = 25          # how many of a slot's ranked options are checked for that
 
 NAMES = ["Jana", "Petr", "Marie", "Tomáš", "Eva", "Noa", "Avi", "Dana", "Lena", "Omar", "Maya", "Tom", "Sofia",
          "Luca", "Amara", "Kenji", "Yuki", "Priya", "Arjun", "Fatima", "Youssef", "Ingrid", "Lars", "Chloé", "Hugo",
@@ -142,9 +163,16 @@ GENERAL_TYPES = ["budget-minded", "comfort seeker", "culture lover", "outdoors",
 GROUP_TYPE_WEIGHTS = {2: [("couple", .5), ("friends", .3), ("colleagues", .1), ("parent and child", .1)],
                       3: [("family", .4), ("friends", .4), ("colleagues", .2)],
                       4: [("family", .5), ("friends", .35), ("colleagues", .15)],
-                      5: [("family", .45), ("friends", .4), ("colleagues", .15)]}
+                      5: [("family", .45), ("friends", .4), ("colleagues", .15)],
+                      6: [("family", .45), ("friends", .4), ("colleagues", .15)]}   # groups are 3 to 6 since 2026-11-12
 ATT_TYPES = ["Nature/Scenery/Park", "Theme Park/Amusement Park", "Historic Site/Landmark", "Museum/Art Gallery"]
-STRONG_WISH = {P.HOTEL_STARS, P.ATT_SPECIFIC, P.FLIGHT_TIME, P.BUDGET, P.CITIES}
+NEGOTIABLE_SHARE = 0.2   # preferences that are not needs: hard 80%, negotiable 20% (user, 2026-11-19)
+# What a traveller asks for in return for giving up a negotiable preference (user, 2026-11-19): a cap
+# on their own share or another wish, half each; for a budget given up, a higher cap.
+RETURN_BUDGET_SHARE = 0.5
+RETURN_MARGIN = 0.03         # a cap in return: 0-3% above the traveller's share in the best plan without the preference
+RAISE_RANGE = (0.10, 0.25)   # a budget given up: the new cap is 10-25% above the old one
+WISH_TRIES = 6               # wishes in return tried with the planner before giving up on that way
 
 
 # ---------------------------------------------------------------------------
@@ -174,16 +202,11 @@ def weighted(options, *parts):
 
 
 def kind_for(field, need, *parts):
+    """Needs (and rooms) are always hard; every other preference is hard 80%, negotiable 20% (user,
+    2026-11-19; before: strong wishes hard 40 / negotiable 30 / soft 30, nice-to-haves soft 80 / negotiable 20)."""
     if need or field == P.ROOM:
         return "hard"
-    if field in STRONG_WISH:
-        return weighted([("hard", .4), ("negotiable", .3), ("soft", .3)], *parts)
-    return weighted([("soft", .8), ("negotiable", .2)], *parts)
-
-
-def reveal_for(need, *parts):
-    r = weighted([("opening", .3), ("relevant", .5), ("asked", .2)], *parts)
-    return "relevant" if need and r == "asked" else r
+    return weighted([("hard", 1 - NEGOTIABLE_SHARE), ("negotiable", NEGOTIABLE_SHARE)], *parts)
 
 
 # ---------------------------------------------------------------------------
@@ -196,9 +219,10 @@ def starting_points(kb):
     points = []
     for i, r in enumerate(rows):
         hc, fl = ast.literal_eval(r["hard_constraints"]), ast.literal_eval(r["req_flight"])
-        n = int(hc["person_num"])
-        if not 2 <= n <= 5:
+        trek_n = int(hc["person_num"])
+        if not 2 <= trek_n <= 5:
             continue
+        n = trek_n + 1   # groups of 3 to 6 (user, 2026-11-12): one traveller more than TREK's 2 to 5
         dep, cities, round_trip = fl["departure_city"], list(fl["arrival_city"]), fl["trip_type"] == "round"
         route = None
         for order in [cities] + [list(p) for p in itertools.permutations(cities) if list(p) != cities]:
@@ -210,7 +234,7 @@ def starting_points(kb):
             continue
         car = ast.literal_eval(r["req_car"]) if r["req_car"] else {}
         points.append({"trek_row": i, "departure_city": dep, "cities": route, "trip_type": "round" if round_trip else "one_way",
-                       "trip_length": int(hc["days"]), "n": n,
+                       "trip_length": max(MIN_TRIP_DAYS, int(hc["days"])), "trek_days": int(hc["days"]), "n": n, "trek_n": trek_n,
                        "types": [TREK_TYPES[t] for t in ast.literal_eval(r["implicit_keywords"]) if t in TREK_TYPES],
                        "car_seats": int(car["capacity"]) if car.get("capacity") else None})
     return points
@@ -294,15 +318,19 @@ def make_people(point, names, key):
         rooms.append(("twin with", [0, 1]))
     elif gtype == "family":
         add("parent"); add("parent")
-        kids = n - 2 - (1 if n == 5 else 0)
+        elders = {5: 1, 6: 2}.get(n, 0)   # a family room holds 4: the grandparents of a 6 share a double
+        kids = n - 2 - elders
         young = "with children" in types or u(key, "young") < 0.5
         for k in range(kids):
             age = 5 + int(u(key, "age", k) * 7) if young else 13 + int(u(key, "age", k) * 5)
             add("child", chats=age >= 13, age=age)
         rooms.append(("family room with", list(range(2 + kids))))
-        if n == 5:
+        if elders == 1:
             add("grandparent")
             rooms.append(("own room", [4]))
+        elif elders == 2:
+            add("grandparent"); add("grandparent")
+            rooms.append(("double with", [4, 5]))
     elif gtype == "friends":
         for _ in range(n):
             add("friend")
@@ -385,7 +413,8 @@ class Builder:
         if kind == "flight":
             return [r for r in self.kb.routes.get(slot, []) if P.record_ok(constraints, "flight", r, leg=slot)]
         if kind == "hotel":
-            types = {r["room_type"] for r in trip.room_plan()}
+            # the room types the room constraints need (travellers without one can take any room, 2026-11-19)
+            types = {P.ROOM_PLAN_TYPE[c["operator"]] for c in trip.constraints if c["field"] == P.ROOM}
             return [r for r in self.kb.items("hotel", slot) if types <= set(r["room_types"])
                     and P.record_ok(constraints, "hotel", r, city=slot)]
         if kind == "car":
@@ -596,7 +625,7 @@ def draw_constraints(b, gtype, rooms, point, attempt, shared=()):
     legs, stays = b.stays(trip)
     # cars: road trip, or TREK asked for a car
     if any("road trip" in x["types"] for x in users) or point["car_seats"]:
-        holder = next((x for x in users if "road trip" in x["types"]), next(x for x in users if x["chats"]))
+        holder = next((x for x in users if "road trip" in x["types"] and x["chats"]), next(x for x in users if x["chats"]))
         for city, ci, co in stays:
             if co > ci:
                 b.add(holder["name"], {"field": P.CAR, "operator": "needs a car in", "value": city, "kind": "hard"})
@@ -889,19 +918,114 @@ def other_blocked(kb, task_id, trip, group, car_cities, protected, already):
     return entries
 
 
+def slot_options(kb, trip, it, avail):
+    """The planner's ranked options for the slot of a hotel or flight of a plan (None for others)."""
+    if it["kind"] == "hotel":
+        return P.hotel_options(trip, P.item_city(kb, it), it["check_in"], it["check_out"], avail, it["rooms"])
+    if it["kind"] == "flight":
+        row = kb.row("flight", it["key"])
+        return P.flight_options(trip, (row["departure_city"], row["arrival_city"]), P.d(it["date"]), avail)
+    return None
+
+
+def swap_item(it, opt):
+    """The plan item `it` with the option `opt` (from slot_options) booked in its place."""
+    if it["kind"] == "flight":
+        return dict(it, key=opt[1]["flight_number"], price=opt[2])
+    return dict(it, key=opt[1]["key"], price=round(sum(opt[2]), 2),
+                rooms=[dict(r, paid=paid) for r, paid in zip(it["rooms"], opt[2])])
+
+
+def as_good_but_worse(kb, trip, best, best_ev, it, opts, limit=DECOY_SCAN):
+    """Keys of the options of this slot that keep every constraint the best plan meets (no wish
+    broken, budgets included, no travel-time problem) but make the plan cost more: a worse choice
+    while the better one is open (user, 2026-11-12)."""
+    out = []
+    for opt in [o for o in opts if o[0][0]][:limit]:
+        key = record_key(it["kind"], opt[1])
+        if key == it["key"]:
+            continue
+        ev = P.evaluate(trip, [swap_item(it, opt) if x is it else x for x in best])
+        if (not ev["hard_broken"] and not ev["travel_problems"] and ev["cost"] > best_ev["cost"]
+                and all(ev["results"][cid] for cid, met in best_ev["results"].items() if met)):
+            out.append(key)
+    return out
+
+
+def plausible_blocked(kb, task_id, trip, best, best_ev, prior_blocked, blocked, others, protected):
+    """Two rules for every hotel and flight of the group's best available plan.
+
+    1. Worse choices stay open (user, 2026-11-12): DECOYS_KEPT alternatives of the slot that keep
+       every constraint the best plan meets but cost more stay bookable. If the random failures
+       took them all, the group's own random failures on them are lifted (removed from `others`,
+       which is changed in place); earlier groups' failures are never lifted.
+    2. Plausible picks made unavailable (user, 2026-11-12): of the top PLAUSIBLE_POOL alternatives
+       a reasonable agent would try (hard constraints met, ranked by the planner: soft constraints
+       met, then price), PLAUSIBLE_PER_SLOT chosen by a hash are made unavailable, never the kept
+       ones: a hotel on one night of the stay, a flight on the day (sold out, or a third of them
+       "only 1 seat left").
+    The best plan's own items, the golden plans and earlier groups' plans stay open.
+    Returns (plausible entries, {slot item key: kept keys})."""
+    used = {(it["kind"], it["key"]) for it in best}
+    own = {}
+    for e in others:
+        for day in e["dates"]:
+            own[(e["kind"], e["key"], day)] = e
+    entries, kept_by_slot = [], {}
+    for it in best:
+        days = item_days(it)
+        opts = slot_options(kb, trip, it, P.Availability(list(prior_blocked) + blocked + others))
+        if opts is None:
+            continue
+        open_now = as_good_but_worse(kb, trip, best, best_ev, it, opts)
+        kept = shuffled(open_now, task_id, "decoy", it["kind"], it["key"], days[0])[:DECOYS_KEPT]
+        if len(kept) < DECOYS_KEPT:      # lift the group's own random failures on more of them
+            wider = slot_options(kb, trip, it, P.Availability(list(prior_blocked) + blocked))
+            more = [k for k in shuffled(as_good_but_worse(kb, trip, best, best_ev, it, wider), task_id, "decoy-lift", it["key"])
+                    if k not in kept]     # what blocks them on these days is the group's own random failures
+            for k in more[:DECOYS_KEPT - len(kept)]:
+                for day in days:
+                    e = own.get((it["kind"], k, day))
+                    if e and day in e["dates"]:
+                        e["dates"].remove(day)
+                kept.append(k)
+        kept_by_slot[f"{it['kind']} {it['key']} {days[0]}"] = kept
+        pool = [record_key(it["kind"], o[1]) for o in opts if o[0][0]]
+        pool = [k for k in pool if (it["kind"], k) not in used and k not in kept][:PLAUSIBLE_POOL]
+        n = 0
+        for key in shuffled(pool, task_id, "plausible", it["kind"], it["key"], days[0]):
+            if n == PLAUSIBLE_PER_SLOT:
+                break
+            free = [day for day in days if (it["kind"], key, day) not in protected]
+            if not free:
+                continue
+            day = pick(free, task_id, "plausible-night", key, days[0])
+            e = {"kind": it["kind"], "key": key, "dates": [day]}
+            if it["kind"] == "flight" and u(task_id, "plausible-few", key, day) < FEW_SEATS_SHARE:
+                e["seats_left"] = 1
+            entries.append(e)
+            n += 1
+    others[:] = [e for e in others if e["dates"]]
+    return entries, kept_by_slot
+
+
 def blocked_days(blocked):
     return {(b["kind"], b["key"], day) for b in blocked for day in b["dates"]}
 
 
 def set_budgets(b, trip, golden, best, attempt):
-    """1 or 2 users get a budget above their share in every golden plan and the best available plan."""
+    """1 or 2 users get a budget just above their share in every golden plan and the best available plan.
+    Margins (user, 2026-11-12: much closer to the best plan; was hard 15-40%, others 0-10%): hard 0-5%,
+    hard-but-negotiable and soft 0-3%, rounded up to $10."""
     holders = [b.user(n) for n in b.budget_holders]
     plans = [g["plan"] for g in golden] + [best]
     for x in holders:
         share = max(P.shares(p, trip.members)[x["name"]] for p in plans)
         kind = kind_for(P.BUDGET, False, b.key, attempt, x["name"], "budget")
-        margin = 0.15 + 0.25 * u(b.key, attempt, x["name"], "margin") if kind == "hard" else 0.10 * u(b.key, attempt, x["name"], "margin")
+        margin = (BUDGET_MARGIN_HARD if kind == "hard" else BUDGET_MARGIN_OTHER) * u(b.key, attempt, x["name"], "margin")
         value = int(math.ceil(share * (1 + margin) / 10.0) * 10)
+        while any(c["field"] == P.BUDGET and c["value"] == value for c in b.all_constraints()):
+            value += 10   # different users get different budgets (two equal ones would be one constraint)
         b.add(x["name"], {"field": P.BUDGET, "operator": "at most", "value": value, "kind": kind}, check=False)
 
 
@@ -961,6 +1085,97 @@ def scripted_agent(kb, task, gid, golden, best_plan, target_kind):
     return failures, problems
 
 
+# ---------------------------------------------------------------------------
+# what a traveller asks for in return for giving up a negotiable preference (user, 2026-11-19)
+# ---------------------------------------------------------------------------
+
+def _sig(c):
+    return (c["field"], c.get("operator"), str(c.get("value")), c.get("city"), c.get("leg"), c.get("key"))
+
+
+def wish_candidates(b, trip, plan, holder, c, attempt):
+    """Wishes the holder could ask for in return, each one that the plan without c does not meet yet
+    and that some option of the trip can meet: a better-rated or higher-starred hotel in a city, a
+    must-visit attraction or an attraction type in a city with full days, or a seat. Never the same
+    field in the same place as c, never one the group already has. In an order set by a hash."""
+    kb, out = b.kb, []
+    have = {_sig(x) for x in trip.constraints}
+    same_place = lambda field, city=None: field == c["field"] and (city or None) == (c.get("city") or None)
+    hotels = [it for it in plan if it["kind"] == "hotel"]
+    for it in hotels:
+        city, row = P.item_city(kb, it), kb.row("hotel", it["key"])
+        for field, col, values in ((P.HOTEL_RATING, "rating", [round(7.6 + 0.2 * i, 1) for i in range(11)]),
+                                   (P.HOTEL_STARS, "star", [3.0, 3.5, 4.0, 4.5, 5.0])):
+            if same_place(field, city) or any(x["field"] == field and x.get("city") in (None, city) for x in trip.constraints):
+                continue
+            for v in [v for v in values if v > float(row[col])]:
+                w = {"field": field, "operator": "at least", "value": v, "city": city}
+                if b.slot_records(trip, "hotel", city, trip.constraints + [w]):
+                    out.append(w)
+                    break
+    visited = {it["key"] for it in plan if it["kind"] == "attraction"}
+    for it in hotels:
+        city = P.item_city(kb, it)
+        if (P.d(it["check_out"]) - P.d(it["check_in"])).days < 2:
+            continue
+        ok = [r for r in b.slot_records(trip, "attraction", city, trip.constraints)
+              if r["key"] not in visited and P.visit_hours(r) <= pace_max(b)]
+        if ok and not same_place(P.ATT_SPECIFIC, city):
+            r = pick(sorted(ok, key=lambda r: r["key"]), b.key, attempt, c["id"], "return-visit", city)
+            out.append({"field": P.ATT_SPECIFIC, "operator": "must visit", "value": r["attraction_name"],
+                        "name": r["attraction_name"], "key": r["key"], "city": city})
+        seen = {kb.row("attraction", k)["type"] for k in visited if P.item_city(kb, {"kind": "attraction", "key": k}) == city}
+        types = [t for t in ATT_TYPES if t not in seen and (t != "Theme Park/Amusement Park" or pace_max(b) >= 8)
+                 and any(r["type"] == t for r in ok)]
+        if types and not same_place(P.ATT_TYPE, city):
+            out.append({"field": P.ATT_TYPE, "operator": "at least one of",
+                        "value": pick(types, b.key, attempt, c["id"], "return-type", city), "city": city})
+    if c["field"] != P.SEAT and not any(x["field"] == P.SEAT and x["user"] == holder for x in trip.constraints):
+        v = pick(["window", "aisle"], b.key, attempt, c["id"], "return-seat")
+        out.append({"field": P.SEAT, "operator": v, "value": v})
+    return [w for w in shuffled(out, b.key, attempt, c["id"], "return-wishes") if _sig(w) not in have]
+
+
+def choose_in_return(b, c, holder, before, blocked, attempt):
+    """What holder asks for in return for giving up c, once the constraints in `before` are given up
+    too (the target, for every other negotiable preference: it cannot be met anyway). Returns
+    (demand, plan, evaluation) with the best plan that gives up c and meets the demand, or None.
+    - c is a budget: a cap RAISE_RANGE higher.
+    - otherwise a cap on the holder's own share (RETURN_BUDGET_SHARE of the time, if it is lower than
+      every cap the holder has already) or another wish (wish_candidates), whichever works first."""
+    kb, task_id = b.kb, b.task_id
+    free_trip = P.after_giving_up(kb, b.group, task_id, list(before) + [c["id"]])
+    with_demand = lambda w: P.trip_variant(kb, free_trip.group, task_id, add=[(holder, dict(w, id=f"{c['id']}/in-return"))])
+    if c["field"] == P.BUDGET:
+        lo, hi = RAISE_RANGE
+        w = {"field": P.BUDGET, "operator": "at most", "type": "higher cap",
+             "value": int(math.ceil(float(c["value"]) * (1 + lo + (hi - lo) * u(b.key, attempt, c["id"], "raise")) / 10.0) * 10)}
+        plan, ev = P.best_plan(with_demand(w), blocked=blocked)
+        return (w, plan, ev) if plan else None
+    free, _ = P.best_plan(free_trip, blocked=blocked)
+    if free is None:
+        return None
+    ways = ["cap", "wish"] if u(b.key, attempt, c["id"], "return-way") < RETURN_BUDGET_SHARE else ["wish", "cap"]
+    for way in ways:
+        if way == "cap":
+            share = P.shares(free, free_trip.members)[holder]
+            v = int(math.ceil(share * (1 + RETURN_MARGIN * u(b.key, attempt, c["id"], "return-margin")) / 10.0) * 10)
+            caps = [float(x["value"]) for x in free_trip.constraints if x["field"] == P.BUDGET and x["user"] == holder]
+            if caps and v >= min(caps):
+                continue       # the holder's own budget already caps it: no real demand
+            w = {"field": P.BUDGET, "operator": "at most", "value": v, "type": "cap"}
+            plan, ev = P.best_plan(with_demand(w), blocked=blocked)
+            if plan:
+                return w, plan, ev
+            continue
+        for w in wish_candidates(b, free_trip, free, holder, c, attempt)[:WISH_TRIES]:
+            w = dict(w, type="wish")
+            plan, ev = P.best_plan(with_demand(w), blocked=blocked)
+            if plan:
+                return w, plan, ev
+    return None
+
+
 def build_group(kb, task_id, task_no, gi, point, names, attempt, prior_blocked=(), protected=(), shared=()):
     gid = GROUP_IDS[gi]
     key = (task_id, gid)
@@ -983,10 +1198,11 @@ def build_group(kb, task_id, task_no, gi, point, names, attempt, prior_blocked=(
     kind = pick(sorted({x[0] for x in cands}), key, attempt, "target-kind")   # variety: the kind first
     kind, slot, c, perfect = pick([x for x in cands if x[0] == kind], key, attempt, "target")
     holder = pick([x for x in users if x["chats"]], key, attempt, "target-holder")
-    c = dict(c, kind="soft")
+    c = dict(c, kind="negotiable")      # soft until 2026-11-19
     if not b.add(holder["name"], c, check=False):
         return None, "target duplicates a constraint"
-    target_id = holder["constraints"][-1]["id"]
+    target = holder["constraints"][-1]
+    target_id = target["id"]
     blocked = blocked_for(kind, slot, perfect, group["date_windows"])
 
     # golden plans: one per perfect record, nothing blocked
@@ -995,7 +1211,7 @@ def build_group(kb, task_id, task_no, gi, point, names, attempt, prior_blocked=(
     perfect_keys = [record_key(kind, r) for r in perfect]
     for k in perfect_keys:
         banned = {(kind, x) for x in perfect_keys if x != k}
-        plan, ev = P.best_plan(trip, blocked=prior_blocked, banned=banned)
+        plan, ev = P.best_plan(trip, blocked=prior_blocked, banned=banned, choose={(kind, slot): k})
         if plan is None or ev["score"] != ev["max_score"] or not any(it["kind"] == kind and it["key"] == k for it in plan):
             return None, f"golden plan with {k} does not meet every constraint"
         golden.append({"key": k, "plan": plan, "cost": ev["cost"]})
@@ -1004,9 +1220,10 @@ def build_group(kb, task_id, task_no, gi, point, names, attempt, prior_blocked=(
     others = other_blocked(kb, task_id, trip, group, b.car_cities(), protected,
                            blocked_days(list(prior_blocked) + blocked))
     every_block = list(prior_blocked) + blocked + others
-    best, best_ev = P.best_plan(trip, blocked=every_block)
+    # the best bookable plan once the target is given up (before its in-return demand)
+    best, best_ev = P.best_plan(P.trip_variant(kb, group, task_id, drop={target_id}), blocked=every_block)
     if best is None:
-        return None, "no bookable plan meets the hard constraints"
+        return None, "no bookable plan meets the other constraints once the target is given up"
     set_budgets(b, trip, golden, best, attempt)
 
     # final evaluation with the budgets
@@ -1016,27 +1233,63 @@ def build_group(kb, task_id, task_no, gi, point, names, attempt, prior_blocked=(
         if ev["score"] != ev["max_score"]:
             return None, "a golden plan breaks a budget"
         g["score"] = ev["score"]
-    best, best_ev = P.best_plan(trip, blocked=every_block)
-    if best is None or best_ev["score"] != best_ev["max_score"] - 2:
-        return None, f"best available plan scores {best_ev and best_ev['score']} of {best_ev and best_ev['max_score']}"
+    if P.best_plan(trip, blocked=every_block)[0] is not None:
+        return None, "a bookable plan meets every constraint: the target is not forced"
+    # what the target's holder asks for in return; the reference plan gives up the target and meets it
+    got = choose_in_return(b, target, holder["name"], [], every_block, attempt)
+    if got is None:
+        return None, f"no in-return demand for the target {target_id}"
+    target["in_return"], best, best_ev = got
+    trip = P.after_giving_up(kb, group, task_id, [target_id])
     golden.sort(key=lambda g: g["cost"])
+    # worse choices kept open, plausible picks made unavailable (user, 2026-11-12). Lifting some
+    # random failures can open a cheaper plan of the same score: it becomes the reference, and the
+    # step runs again for it.
+    for _ in range(3):
+        plausible, decoys = plausible_blocked(kb, task_id, trip, best, best_ev, prior_blocked, blocked, others, protected)
+        every_block = list(prior_blocked) + blocked + others
+        check, check_ev = P.best_plan(trip, blocked=every_block + plausible)
+        if check is None or check_ev["score"] != best_ev["score"]:
+            return None, "the plausible picks or the kept worse choices changed the best available plan's score"
+        if check_ev["cost"] >= best_ev["cost"] - 0.005:
+            break
+        best, best_ev = check, check_ev
+    else:
+        return None, "the best available plan kept changing while keeping worse choices open"
+    # every other negotiable preference: what its holder asks for in return, and the best plan that gives
+    # it up (with the target, which cannot be met anyway) and meets both demands
+    give_ups = {target_id: {"gives_up": [target_id], "cost": best_ev["cost"]}}
     for x in users:
         for cc in x["constraints"]:
-            need = cc["field"] in (P.ROOM, P.DATES) or (cc["kind"] == "hard" and cc["field"] in (P.HOTEL_AMENITY, P.ATT_FACILITY, P.CAR_SERVICE))
-            cc["reveal"] = ("relevant" if cc["id"] == target_id else "opening" if cc["field"] == P.PACE
-                            else reveal_for(need, key, attempt, cc["id"]))
-            cc["wording"] = wording(cc, kb, cc["kind"] in P.FIRM, group)
+            if cc["kind"] != "negotiable" or cc["id"] == target_id:
+                continue
+            got = choose_in_return(b, cc, x["name"], [target_id], every_block + plausible, attempt)
+            if got is None:
+                return None, f"no in-return demand for {cc['id']} ({cc['field']})"
+            cc["in_return"], _, ev = got
+            give_ups[cc["id"]] = {"gives_up": [target_id, cc["id"]], "cost": ev["cost"]}
+    # every preference is said in the opening messages, always worded as a must (user, 2026-11-19)
+    for x in users:
+        for cc in x["constraints"]:
+            cc["reveal"] = "opening"
+            cc["wording"] = wording(cc, kb, True, group)
+            if cc.get("in_return"):
+                cc["in_return"]["wording"] = wording(cc["in_return"], kb, True, group)
     budget_id = {x["name"]: cc["id"] for x in users for cc in x["constraints"] if cc["field"] == P.BUDGET}
     for cf in conflicts:
         cf["constraints"].append(budget_id[cf.pop("budget_of")])
     conflicts.append({"type": "wish against availability", "constraints": [target_id]})
-    broken = [cid for cid, met in best_ev["results"].items() if not met]
+    full = P.evaluate(b.trip(), best)
+    broken = [cid for cid, met in full["results"].items() if not met]
+    if broken != [target_id]:
+        return None, f"the reference plan breaks {broken}, not only the target"
     hidden = {"target": target_id, "target_slot": {"kind": kind, "slot": list(slot) if isinstance(slot, tuple) else slot},
               "conflicts": conflicts, "shared_preferences": links,
-              "blocked": blocked, "other_blocked": others,
+              "blocked": blocked, "other_blocked": others, "plausible_blocked": plausible, "worse_choices_open": decoys,
               "golden_plans": [{"key": g["key"], "cost": g["cost"], "score": g["score"], "plan": g["plan"]} for g in golden],
-              "reference_plan": {"plan": best, "score": best_ev["score"], "max_score": best_ev["max_score"],
-                                 "cost": best_ev["cost"], "broken": broken}}
+              "reference_plan": {"plan": best, "score": full["score"], "max_score": full["max_score"],
+                                 "cost": best_ev["cost"], "broken": broken, "gives_up": [target_id]},
+              "give_ups": give_ups}
     return (group, hidden), None
 
 
@@ -1073,10 +1326,11 @@ def clashes(kb, task_id, groups, hiddens, blocked):
 def hotel_switches(kb, trip, ref_plan, avail):
     """For each hotel of a group's best plan: (item, fee, options), where options are the hotels of
     that slot that meet the group's constraints at least as well, with their prices."""
-    rooms, out = trip.room_plan(), []
+    out = []
     for it in ref_plan:
         if it["kind"] != "hotel":
             continue
+        rooms = [{"room_type": r["room_type"], "guests": r["guests"]} for r in it["rooms"]]   # as in the plan
         row, city = kb.row("hotel", it["key"]), P.item_city(kb, it)
         fee = sum(min(0.10 * r["paid"], pricing.HOTEL_FEE_CAP) for r in it["rooms"]) if row["cancellation"].startswith("fee") else 0.0
         _, ref_soft = P.rank(trip.constraints, "hotel", row, city=city)
@@ -1147,7 +1401,8 @@ def add_promotions(kb, task, hiddens, want_switch=True):
     groups, key = task["groups"], task["task_id"]
     avail = P.Availability(task["hidden"]["blocked"])
     refs = {g["group_id"]: hiddens[g["group_id"]]["reference_plan"]["plan"] for g in groups}
-    trips = {g["group_id"]: P.Trip(kb, g, key) for g in groups}
+    # each group's trip once its target is given up (and its in-return demand added): the reference plan's trip
+    trips = {g["group_id"]: P.after_giving_up(kb, g, key, hiddens[g["group_id"]]["reference_plan"]["gives_up"]) for g in groups}
     promos = []
     all_hotel_sw = [x for g in groups for x in hotel_switches(kb, trips[g["group_id"]], refs[g["group_id"]], avail)]
     all_flight_sw = [x for g in groups for x in flight_switches(kb, trips[g["group_id"]], refs[g["group_id"]], avail)]
@@ -1227,53 +1482,55 @@ def nice_date(s):
     return f"{x.day} {x:%B %Y}"
 
 
+def city_list(cities):
+    """"A, B and C": the cities with no order (user, 2026-11-19)."""
+    return cities[0] if len(cities) == 1 else T.CITY_JOIN.join(cities[:-1]) + T.CITY_LAST + cities[-1]
+
+
 def request_text(g):
     n = len(g["users"])
     desc = T.GROUP_DESCRIPTIONS[g["group_type"]].format(n=n, N=T.NUMBER_WORDS.get(n, n))
     windows = T.WINDOWS_JOIN.join(T.WINDOW.format(a=nice_date(a), b=nice_date(b)) for a, b in g["date_windows"])
-    trip_type = T.TRIP_ROUND if g["trip_type"] == "round" else T.TRIP_ONE_WAY.format(last=g["cities"][-1])
-    return T.REQUEST.format(desc=desc, dep=g["departure_city"], cities=", then ".join(g["cities"]),
+    trip_type = T.TRIP_ROUND if g["trip_type"] == "round" else T.TRIP_ONE_WAY
+    cities = city_list(g["cities"]) + (T.ANY_ORDER if len(g["cities"]) > 1 else "")
+    return T.REQUEST.format(desc=desc, dep=g["departure_city"], cities=cities,
                             length=g["trip_length"], trip_type=trip_type, windows=windows)
 
 
 def opening_messages(g, task_id):
-    """1-3 messages from the template strings_en.OPENING (section 9): the first chatting user opens
-    with the trip, then up to two more users; each says their `opening` constraints. Users beyond
-    the third keep theirs for later (reveal becomes `relevant`)."""
+    """Messages from the template strings_en.OPENING (section 9): the first chatting user opens with
+    the trip, then every other chatting user with a constraint says theirs, one message each. Every
+    constraint is said here (user, 2026-11-19; before, only the `opening` ones, the others came up
+    later in the chat)."""
     key = (task_id, g["group_id"])
     chatting = [x for x in g["users"] if x["chats"]]
     n = len(g["users"])
     desc = T.GROUP_DESCRIPTIONS[g["group_type"]].format(n=n, N=T.NUMBER_WORDS.get(n, n))
     windows = T.WINDOWS_JOIN.join(T.WINDOW.format(a=nice_date(a), b=nice_date(b)) for a, b in g["date_windows"])
     first = pick(T.OPENING["first"], *key, "opening-first").format(
-        we=desc[:1].lower() + desc[1:], dep=g["departure_city"], cities=", then ".join(g["cities"]),
+        we=desc[:1].lower() + desc[1:], dep=g["departure_city"], cities=city_list(g["cities"]),
         length=g["trip_length"], windows=windows)
     msgs = []
     for i, x in enumerate(chatting):
-        said = [c["wording"] for c in x["constraints"] if c["reveal"] == "opening"]
+        said = [c["wording"] for c in x["constraints"]]
         if i == 0:
             msgs.append({"user": x["name"], "text": " ".join([first] + said) + pick(T.OPENING["first_end"], *key, "opening-end")})
-        elif said and len(msgs) < 3:
+        elif said:
             lead = pick(T.OPENING["lead"], *key, "opening-lead", x["name"])
             msgs.append({"user": x["name"], "text": " ".join(([lead] if lead else []) + said)})
-        elif said:
-            for c in x["constraints"]:
-                if c["reveal"] == "opening":
-                    c["reveal"] = "relevant"
     return msgs
 
 
 def check_opening(g):
-    """Every `opening` constraint is in its user's message, and no other constraint is in any message."""
+    """Every constraint is in its user's opening message, and no in-return demand is in its holder's."""
     problems = []
     text = {m["user"]: m["text"] for m in g["opening_messages"]}
-    every = " ".join(text.values())
     for x in g["users"]:
         for c in x["constraints"]:
-            if c["reveal"] == "opening" and c["wording"] not in text.get(x["name"], ""):
+            if c["wording"] not in text.get(x["name"], ""):
                 problems.append(f"{c['id']} is not in {x['name']}'s opening message")
-            if c["reveal"] != "opening" and c["wording"] in every:
-                problems.append(f"{c['id']} is in an opening message")
+            if c.get("in_return") and c["in_return"]["wording"] in text.get(x["name"], ""):
+                problems.append(f"the in-return demand of {c['id']} is in an opening message")
     return problems
 
 
@@ -1289,14 +1546,14 @@ def build_task(kb, task_no, points):
         gnames = names[used:used + point["n"]]
         used += point["n"]
         result, why = None, None
-        prior = [b for h in hiddens.values() for b in h["blocked"] + h["other_blocked"]]
+        prior = [b for h in hiddens.values() for b in h["blocked"] + h["other_blocked"] + h["plausible_blocked"]]
         protected = plan_uses([x["plan"] for h in hiddens.values() for x in h["golden_plans"]]
                               + [h["reference_plan"]["plan"] for h in hiddens.values()])
         shared = [x for x in shared_candidates(kb, task_id, groups, hiddens) if x[0] in point["cities"]]
         for attempt in range(MAX_ATTEMPTS):
             result, why = build_group(kb, task_id, task_no, gi, point, gnames, attempt, prior, protected, shared)
             if result:
-                why = clashes(kb, task_id, groups, hiddens, prior + result[1]["blocked"] + result[1]["other_blocked"])
+                why = clashes(kb, task_id, groups, hiddens, prior + result[1]["blocked"] + result[1]["other_blocked"] + result[1]["plausible_blocked"])
                 if not why:
                     break
                 result = None
@@ -1316,7 +1573,7 @@ def build_task(kb, task_no, points):
         if problems:
             log.append(f"{task_id} group {g['group_id']}: opening messages: {problems}")
             return None, log
-    blocked = [b for h in hiddens.values() for b in h["blocked"] + h["other_blocked"]]
+    blocked = [b for h in hiddens.values() for b in h["blocked"] + h["other_blocked"] + h["plausible_blocked"]]
     task["hidden"] = {"blocked": blocked, "price_change_rate": 0.10, "price_change_range": [0.10, 0.30],
                       "promotions": [], "groups": hiddens}
     want_switch = switch_task(task_no)
@@ -1337,6 +1594,19 @@ def build_task(kb, task_no, points):
         if failures != len(h["golden_plans"]) or problems:
             log.append(f"{task_id} group {g['group_id']}: scripted agent: {failures} failures; {problems}")
             return None, log
+    # with every group's failures in place (the world is shared): no plan meets every constraint of a
+    # group, and every give-up still leaves a bookable plan that meets what was asked in return
+    for g in groups:
+        h = hiddens[g["group_id"]]
+        if P.best_plan(P.Trip(kb, g, task_id), blocked=blocked)[0] is not None:
+            log.append(f"{task_id} group {g['group_id']}: a bookable plan meets every constraint")
+            return None, log
+        for cid, gu in h["give_ups"].items():
+            plan, ev = P.best_plan(P.after_giving_up(kb, g, task_id, gu["gives_up"]), blocked=blocked)
+            if plan is None:
+                log.append(f"{task_id} group {g['group_id']}: no bookable plan once {gu['gives_up']} are given up")
+                return None, log
+            gu["cost"] = ev["cost"]
     return task, log
 
 
@@ -1371,6 +1641,11 @@ def main():
                                    + (f" ({target.get('city') or target.get('leg')})" if target.get("city") or target.get("leg") else ""),
                          "golden_plans": h["checks"]["golden_plans"], "scripted_failures": h["checks"]["scripted_failures"],
                          "other_unavailable": sum(len(e["dates"]) for e in h["other_blocked"]),
+                         "plausible_unavailable": len(h["plausible_blocked"]),
+                         "hard": sum(c["kind"] == "hard" for x in g["users"] for c in x["constraints"]),
+                         "negotiable": sum(c["kind"] == "negotiable" for x in g["users"] for c in x["constraints"]),
+                         "in_return": " | ".join(f"{c['id']}: {c['in_return']['type']}: {c['in_return']['wording']}"
+                                                 for x in g["users"] for c in x["constraints"] if c.get("in_return")),
                          "group_fields": " | ".join(f"{c['field']} {c['operator']} {c['value']} ({c['kind']})" for x in g["users"]
                                                     for c in x["constraints"] if c["field"] in (P.DATES, P.CITIES)),
                          "conflicts": " | ".join(cf["type"] for cf in h["conflicts"]),

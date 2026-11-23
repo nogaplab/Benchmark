@@ -59,7 +59,7 @@ def resolve(spec, role=None, reg=None):
         raise SystemExit(f"unknown model {spec!r}. Named models: {', '.join(models) or 'none'}; "
                          f"or PROVIDER:MODEL_ID with a provider among {', '.join(providers)}")
     prov = providers[entry["provider"]]
-    cfg = {"name": name, "provider": entry["provider"], "base_url": prov.get("base_url"),
+    cfg = {"name": name, "provider": entry["provider"], "base_url": prov.get("base_url"), "cli": prov.get("cli", False),
            "api_key_env": prov.get("api_key_env"), "key_optional": prov.get("key_optional", False),
            "temperature": 0.7}
     cfg.update(entry)
@@ -76,8 +76,10 @@ def api_key(cfg):
 
 
 def make_llm(cfg, base_url=None):
-    """A ChatLLM for these settings; base_url overrides the provider's."""
-    from llm import ChatLLM
+    """A ChatLLM for these settings (a ClaudeCodeLLM for the claude-code provider); base_url overrides the provider's."""
+    from llm import ChatLLM, ClaudeCodeLLM
+    if cfg.get("cli"):
+        return ClaudeCodeLLM(cfg["model"], effort=cfg.get("effort"))
     return ChatLLM(cfg["model"], api_key=api_key(cfg), base_url=base_url or cfg.get("base_url"),
                    temperature=cfg.get("temperature"), max_tokens=cfg.get("max_tokens"),
                    extra_body=cfg.get("extra_body"), params=cfg.get("params"))

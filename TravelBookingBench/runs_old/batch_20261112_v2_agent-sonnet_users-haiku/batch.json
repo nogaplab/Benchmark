@@ -1,0 +1,31 @@
+{
+ "agent": "sonnet-sub",
+ "users": "haiku-sub",
+ "max_cost": 30.0,
+ "max_steps": 40,
+ "started": "2026-11-12 22:39",
+ "tasks": [
+  "c:\\Users\\Noga\\Documents\\BIU\\Research\\PHD\\Benchmark\\TravelBookingBench\\tasks\\task_001.json",
+  "c:\\Users\\Noga\\Documents\\BIU\\Research\\PHD\\Benchmark\\TravelBookingBench\\tasks\\task_002.json",
+  "c:\\Users\\Noga\\Documents\\BIU\\Research\\PHD\\Benchmark\\TravelBookingBench\\tasks\\task_003.json",
+  "c:\\Users\\Noga\\Documents\\BIU\\Research\\PHD\\Benchmark\\TravelBookingBench\\tasks\\task_004.json",
+  "c:\\Users\\Noga\\Documents\\BIU\\Research\\PHD\\Benchmark\\TravelBookingBench\\tasks\\task_005.json",
+  "c:\\Users\\Noga\\Documents\\BIU\\Research\\PHD\\Benchmark\\TravelBookingBench\\tasks\\task_006.json",
+  "c:\\Users\\Noga\\Documents\\BIU\\Research\\PHD\\Benchmark\\TravelBookingBench\\tasks\\task_007.json",
+  "c:\\Users\\Noga\\Documents\\BIU\\Research\\PHD\\Benchmark\\TravelBookingBench\\tasks\\task_008.json",
+  "c:\\Users\\Noga\\Documents\\BIU\\Research\\PHD\\Benchmark\\TravelBookingBench\\tasks\\task_009.json",
+  "c:\\Users\\Noga\\Documents\\BIU\\Research\\PHD\\Benchmark\\TravelBookingBench\\tasks\\task_010.json"
+ ],
+ "reruns": [
+  {
+   "tasks": [
+    "task_002",
+    "task_010"
+   ],
+   "max_steps": 60,
+   "max_cost": 40.0,
+   "started": "2026-11-13",
+   "replaced_runs_moved_to": "runs/old_batch_20261112_v2_agent-sonnet_users-haiku_steps40"
+  }
+ ]
+}

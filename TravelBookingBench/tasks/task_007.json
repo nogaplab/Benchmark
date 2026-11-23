@@ -11,18 +11,18 @@
     "Dallas"
    ],
    "trip_type": "round",
-   "trip_length": 3,
+   "trip_length": 6,
    "date_windows": [
     [
      "2027-12-09",
-     "2027-12-15"
+     "2027-12-18"
     ]
    ],
-   "group_type": "couple",
+   "group_type": "friends",
    "users": [
     {
      "name": "Petr",
-     "role": "partner",
+     "role": "friend (a couple)",
      "types": [
       "accessibility needs"
      ],
@@ -35,17 +35,17 @@
        ],
        "kind": "hard",
        "id": "A-Petr-1",
-       "reveal": "relevant",
+       "reveal": "opening",
        "wording": "Seo-yeon and I will share a double room."
       },
       {
        "field": "pace",
        "operator": "moderate",
        "value": "moderate",
-       "kind": "soft",
+       "kind": "hard",
        "id": "A-Petr-2",
        "reveal": "opening",
-       "wording": "On the days we're not flying, about half the day out would be ideal: four to six hours of visits."
+       "wording": "On the days we're not flying, we want about half the day out: four to six hours of visits."
       },
       {
        "field": "car",
@@ -53,7 +53,7 @@
        "value": "Dallas",
        "kind": "hard",
        "id": "A-Petr-3",
-       "reveal": "relevant",
+       "reveal": "opening",
        "wording": "We need a car in Dallas."
       },
       {
@@ -62,7 +62,7 @@
        "value": "Ramps",
        "kind": "hard",
        "id": "A-Petr-4",
-       "reveal": "relevant",
+       "reveal": "opening",
        "wording": "I need a hotel with ramps."
       },
       {
@@ -80,7 +80,7 @@
        "value": "Ramps",
        "kind": "hard",
        "id": "A-Petr-6",
-       "reveal": "relevant",
+       "reveal": "opening",
        "wording": "Every place we visit needs ramps."
       },
       {
@@ -89,7 +89,7 @@
        "value": "Accessible car",
        "kind": "hard",
        "id": "A-Petr-7",
-       "reveal": "relevant",
+       "reveal": "opening",
        "wording": "The car needs accessible car."
       },
       {
@@ -97,54 +97,53 @@
        "operator": "at least one of",
        "value": "Museum/Art Gallery",
        "city": "Dallas",
-       "kind": "soft",
+       "kind": "negotiable",
        "id": "A-Petr-8",
-       "reveal": "relevant",
-       "wording": "In Dallas I'd love to visit a museum or gallery."
-      },
-      {
-       "field": "budget",
-       "operator": "at most",
-       "value": 440,
-       "kind": "soft",
-       "id": "A-Petr-9",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 460,
+        "type": "cap",
+        "wording": "I can spend at most $460 myself."
+       },
        "reveal": "opening",
-       "wording": "I'd like to keep my own share under $440."
+       "wording": "In Dallas we have to visit a museum or gallery."
       }
      ],
      "chats": true
     },
     {
      "name": "Seo-yeon",
-     "role": "partner",
+     "role": "friend (a couple)",
      "types": [
       "nightlife"
      ],
      "constraints": [
       {
-       "field": "dates",
-       "operator": "back by",
-       "value": "2027-12-14",
-       "kind": "hard",
-       "id": "A-Seo-yeon-1",
-       "reveal": "relevant",
-       "wording": "I have to be back by 14 December 2027."
-      },
-      {
        "field": "hotel amenities",
        "operator": "must have",
        "value": "Late room service",
-       "kind": "soft",
-       "id": "A-Seo-yeon-2",
+       "kind": "hard",
+       "id": "A-Seo-yeon-1",
        "reveal": "opening",
-       "wording": "I'd love a hotel with late room service."
+       "wording": "I need a hotel with late room service."
       },
       {
        "field": "hotel amenities",
        "operator": "must have",
        "value": "24-hour front desk",
        "kind": "negotiable",
-       "id": "A-Seo-yeon-3",
+       "id": "A-Seo-yeon-2",
+       "in_return": {
+        "field": "specific attractions",
+        "operator": "must visit",
+        "value": "Azure Shore Park",
+        "name": "Azure Shore Park",
+        "key": "Dallas#20",
+        "city": "Dallas",
+        "type": "wish",
+        "wording": "We must visit Azure Shore Park in Dallas."
+       },
        "reveal": "opening",
        "wording": "I need a hotel with 24-hour front desk."
       },
@@ -152,9 +151,9 @@
        "field": "flight times",
        "operator": "not before",
        "value": "10:00",
-       "kind": "negotiable",
-       "id": "A-Seo-yeon-4",
-       "reveal": "relevant",
+       "kind": "hard",
+       "id": "A-Seo-yeon-3",
+       "reveal": "opening",
        "wording": "I can't take a flight that leaves before 10:00."
       },
       {
@@ -162,32 +161,106 @@
        "operator": "not before",
        "value": "12:30",
        "kind": "hard",
-       "id": "A-Seo-yeon-5",
-       "reveal": "relevant",
+       "id": "A-Seo-yeon-4",
+       "reveal": "opening",
        "wording": "I can't take a flight that leaves before 12:30."
       },
       {
        "field": "budget",
        "operator": "at most",
-       "value": 570,
+       "value": 520,
        "kind": "hard",
-       "id": "A-Seo-yeon-6",
-       "reveal": "asked",
-       "wording": "I can spend at most $570 myself."
+       "id": "A-Seo-yeon-5",
+       "reveal": "opening",
+       "wording": "I can spend at most $520 myself."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Aisha",
+     "role": "friend",
+     "types": [
+      "couples trip"
+     ],
+     "constraints": [
+      {
+       "field": "room",
+       "operator": "own room",
+       "value": [],
+       "kind": "hard",
+       "id": "A-Aisha-1",
+       "reveal": "opening",
+       "wording": "I want my own room."
+      },
+      {
+       "field": "dates",
+       "operator": "back by",
+       "value": "2027-12-17",
+       "kind": "hard",
+       "id": "A-Aisha-2",
+       "reveal": "opening",
+       "wording": "I have to be back by 17 December 2027."
+      },
+      {
+       "field": "seat",
+       "operator": "window",
+       "value": "window",
+       "kind": "negotiable",
+       "id": "A-Aisha-3",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 540,
+        "type": "cap",
+        "wording": "I can spend at most $540 myself."
+       },
+       "reveal": "opening",
+       "wording": "I need a window seat."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Historic Site/Landmark",
+       "city": "Dallas",
+       "kind": "hard",
+       "id": "A-Aisha-4",
+       "reveal": "opening",
+       "wording": "In Dallas we have to visit a historic site."
+      },
+      {
+       "field": "budget",
+       "operator": "at most",
+       "value": 580,
+       "kind": "negotiable",
+       "id": "A-Aisha-5",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "type": "higher cap",
+        "value": 710,
+        "wording": "I can spend at most $710 myself."
+       },
+       "reveal": "opening",
+       "wording": "I can spend at most $580 myself."
       }
      ],
      "chats": true
     }
    ],
-   "request": "A couple from Ontario: Dallas, 3 days, round trip, sometime 9 December 2027 to 15 December 2027.",
+   "request": "Three friends from Ontario: Dallas, 6 days, round trip, sometime 9 December 2027 to 18 December 2027.",
    "opening_messages": [
     {
      "user": "Petr",
-     "text": "Hello @Agent, can you help us book a trip? We're a couple from Ontario: Dallas, 3 days, sometime 9 December 2027 to 15 December 2027. On the days we're not flying, about half the day out would be ideal: four to six hours of visits. I need a hotel with braille/raised signage. I'd like to keep my own share under $440. Thanks!"
+     "text": "Hello, can you help us book a trip? We're three friends from Ontario: Dallas, 6 days, sometime 9 December 2027 to 18 December 2027. Seo-yeon and I will share a double room. On the days we're not flying, we want about half the day out: four to six hours of visits. We need a car in Dallas. I need a hotel with ramps. I need a hotel with braille/raised signage. Every place we visit needs ramps. The car needs accessible car. In Dallas we have to visit a museum or gallery. Thanks!"
     },
     {
      "user": "Seo-yeon",
-     "text": "Great plan. I'd love a hotel with late room service. I need a hotel with 24-hour front desk."
+     "text": "Great plan. I need a hotel with late room service. I need a hotel with 24-hour front desk. I can't take a flight that leaves before 10:00. I can't take a flight that leaves before 12:30. I can spend at most $520 myself."
+    },
+    {
+     "user": "Aisha",
+     "text": "Can't wait! I want my own room. I have to be back by 17 December 2027. I need a window seat. In Dallas we have to visit a historic site. I can spend at most $580 myself."
     }
    ]
   },
@@ -211,7 +284,7 @@
    "group_type": "friends",
    "users": [
     {
-     "name": "Aisha",
+     "name": "Elif",
      "role": "friend",
      "types": [
       "budget-minded"
@@ -221,133 +294,87 @@
        "field": "room",
        "operator": "twin with",
        "value": [
-        "Elif"
+        "Luca"
        ],
        "kind": "hard",
-       "id": "B-Aisha-1",
+       "id": "B-Elif-1",
        "reveal": "opening",
-       "wording": "I'll share a room with Elif, but with separate beds."
+       "wording": "I'll share a room with Luca, but with separate beds."
       },
       {
        "field": "pace",
-       "operator": "relaxed",
-       "value": "relaxed",
-       "kind": "soft",
-       "id": "B-Aisha-2",
-       "reveal": "opening",
-       "wording": "On the days we're not flying, we'd like to take it easy: a visit or two, no more than about four hours."
-      },
-      {
-       "field": "attraction rating",
-       "operator": "at least",
-       "value": 4.4,
-       "city": "Dallas",
-       "kind": "soft",
-       "id": "B-Aisha-3",
-       "reveal": "opening",
-       "wording": "In Dallas, I'd like the places we visit to be rated 4.4 or more."
-      },
-      {
-       "field": "flight times",
-       "operator": "not before",
-       "value": "12:00",
+       "operator": "busy",
+       "value": "busy",
        "kind": "negotiable",
-       "id": "B-Aisha-4",
+       "id": "B-Elif-2",
+       "in_return": {
+        "field": "specific attractions",
+        "operator": "must visit",
+        "value": "Championship Legends Hall",
+        "name": "Championship Legends Hall",
+        "key": "Dallas#127",
+        "city": "Dallas",
+        "type": "wish",
+        "wording": "We must visit Championship Legends Hall in Dallas."
+       },
        "reveal": "opening",
-       "wording": "I can't take a flight that leaves before 12:00."
-      },
-      {
-       "field": "hotel rating",
-       "operator": "at least",
-       "value": 8.8,
-       "kind": "soft",
-       "id": "B-Aisha-5",
-       "reveal": "opening",
-       "wording": "I'd like a hotel rated 8.8 or more."
+       "wording": "On the days we're not flying, keep us busy most of the day: at least seven hours of visits."
       },
       {
        "field": "seat",
-       "operator": "aisle",
-       "value": "aisle",
-       "kind": "soft",
-       "id": "B-Aisha-6",
-       "reveal": "asked",
-       "wording": "I'd like an aisle seat."
+       "operator": "window",
+       "value": "window",
+       "kind": "hard",
+       "id": "B-Elif-3",
+       "reveal": "opening",
+       "wording": "I need a window seat."
       },
       {
        "field": "flight times",
        "operator": "not after",
        "value": "14:30",
-       "leg": "Dallas→Memphis",
-       "kind": "soft",
-       "id": "B-Aisha-7",
-       "reveal": "relevant",
-       "wording": "On the flight to Memphis, I'd like a flight that leaves by 14:30."
-      },
-      {
-       "field": "budget",
-       "operator": "at most",
-       "value": 710,
-       "kind": "soft",
-       "id": "B-Aisha-8",
-       "reveal": "relevant",
-       "wording": "I'd like to keep my own share under $710."
-      }
-     ],
-     "chats": true
-    },
-    {
-     "name": "Elif",
-     "role": "friend",
-     "types": [
-      "business"
-     ],
-     "constraints": [
-      {
-       "field": "hotel amenities",
-       "operator": "must have",
-       "value": "Business center",
-       "kind": "soft",
-       "id": "B-Elif-1",
+       "kind": "hard",
+       "id": "B-Elif-4",
        "reveal": "opening",
-       "wording": "I'd love a hotel with business center."
+       "wording": "Our flight has to leave by 14:30."
       },
       {
-       "field": "hotel amenities",
-       "operator": "must have",
-       "value": "Print machine",
-       "kind": "soft",
-       "id": "B-Elif-2",
-       "reveal": "relevant",
-       "wording": "I'd love a hotel with print machine."
-      },
-      {
-       "field": "attraction facilities",
-       "operator": "must have",
-       "value": "High-speed Wi-Fi",
-       "kind": "soft",
-       "id": "B-Elif-3",
-       "reveal": "relevant",
-       "wording": "It would be great if the places we visit had high-speed wi-fi."
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Theme Park/Amusement Park",
+       "city": "Nashville",
+       "kind": "hard",
+       "id": "B-Elif-5",
+       "reveal": "opening",
+       "wording": "In Nashville we have to visit a theme park."
       },
       {
        "field": "attraction rating",
        "operator": "at least",
        "value": 4.6,
-       "city": "Nashville",
-       "kind": "soft",
-       "id": "B-Elif-4",
-       "reveal": "asked",
-       "wording": "In Nashville, I'd like the places we visit to be rated 4.6 or more."
+       "city": "Dallas",
+       "kind": "hard",
+       "id": "B-Elif-6",
+       "reveal": "opening",
+       "wording": "In Dallas, every place we visit has to be rated at least 4.6."
       },
       {
        "field": "hotel rating",
        "operator": "at least",
-       "value": 9.0,
-       "kind": "soft",
-       "id": "B-Elif-5",
-       "reveal": "asked",
-       "wording": "I'd like a hotel rated 9 or more."
+       "value": 9.2,
+       "kind": "hard",
+       "id": "B-Elif-7",
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 9.2."
+      },
+      {
+       "field": "budget",
+       "operator": "at most",
+       "value": 660,
+       "kind": "hard",
+       "id": "B-Elif-8",
+       "reveal": "opening",
+       "wording": "I can spend at most $660 myself."
       }
      ],
      "chats": true
@@ -356,65 +383,65 @@
      "name": "Luca",
      "role": "friend",
      "types": [
-      "budget-minded"
+      "early bird"
      ],
      "constraints": [
       {
-       "field": "room",
-       "operator": "twin with",
-       "value": [
-        "Daniel"
-       ],
+       "field": "flight times",
+       "operator": "not after",
+       "value": "14:00",
        "kind": "hard",
        "id": "B-Luca-1",
        "reveal": "opening",
-       "wording": "I'll share a room with Daniel, but with separate beds."
+       "wording": "Our flight has to leave by 14:00."
       },
       {
-       "field": "dates",
-       "operator": "back by",
-       "value": "2027-12-19",
+       "field": "hotel rating",
+       "operator": "at least",
+       "value": 8.6,
        "kind": "hard",
        "id": "B-Luca-2",
-       "reveal": "relevant",
-       "wording": "The trip has to end by 19 December 2027 for me."
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 8.6."
       },
       {
        "field": "flight times",
-       "operator": "not after",
-       "value": "16:00",
+       "operator": "not before",
+       "value": "11:00",
        "kind": "hard",
        "id": "B-Luca-3",
        "reveal": "opening",
-       "wording": "Our flight has to leave by 16:00."
+       "wording": "I can't take a flight that leaves before 11:00."
       },
       {
-       "field": "seat",
-       "operator": "window",
-       "value": "window",
-       "kind": "negotiable",
-       "id": "B-Luca-4",
-       "reveal": "relevant",
-       "wording": "I need a window seat."
-      },
-      {
-       "field": "hotel amenities",
-       "operator": "must have",
-       "value": "24-hour front desk",
+       "field": "attraction rating",
+       "operator": "at least",
+       "value": 4.5,
        "city": "Dallas",
-       "kind": "soft",
-       "id": "B-Luca-5",
-       "reveal": "relevant",
-       "wording": "In Dallas, I'd love a hotel with 24-hour front desk."
+       "kind": "hard",
+       "id": "B-Luca-4",
+       "reveal": "opening",
+       "wording": "In Dallas, every place we visit has to be rated at least 4.5."
       },
       {
-       "field": "budget",
-       "operator": "at most",
-       "value": 800,
-       "kind": "hard",
-       "id": "B-Luca-6",
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Museum/Art Gallery",
+       "city": "Nashville",
+       "kind": "negotiable",
+       "id": "B-Luca-5",
+       "in_return": {
+        "field": "specific attractions",
+        "operator": "must visit",
+        "value": "Legacy Skyline Observatory",
+        "name": "Legacy Skyline Observatory",
+        "key": "Dallas#101",
+        "city": "Dallas",
+        "type": "wish",
+        "wording": "We must visit Legacy Skyline Observatory in Dallas."
+       },
        "reveal": "opening",
-       "wording": "I can spend at most $800 myself."
+       "wording": "In Nashville we have to visit a museum or gallery."
       }
      ],
      "chats": true
@@ -423,37 +450,91 @@
      "name": "Daniel",
      "role": "friend",
      "types": [
-      "comfort seeker"
+      "business"
      ],
      "constraints": [
       {
-       "field": "attraction rating",
-       "operator": "at least",
-       "value": 4.6,
-       "city": "Memphis",
-       "kind": "negotiable",
+       "field": "room",
+       "operator": "twin with",
+       "value": [
+        "Aiko"
+       ],
+       "kind": "hard",
        "id": "B-Daniel-1",
-       "reveal": "relevant",
-       "wording": "In Memphis, every place we visit has to be rated at least 4.6."
+       "reveal": "opening",
+       "wording": "I'll share a room with Aiko, but with separate beds."
       },
       {
-       "field": "flight times",
-       "operator": "not before",
-       "value": "11:00",
+       "field": "dates",
+       "operator": "back by",
+       "value": "2027-12-21",
        "kind": "hard",
        "id": "B-Daniel-2",
-       "reveal": "relevant",
-       "wording": "I can't take a flight that leaves before 11:00."
+       "reveal": "opening",
+       "wording": "The trip has to end by 21 December 2027 for me."
       },
       {
-       "field": "attraction types",
-       "operator": "at least one of",
-       "value": "Museum/Art Gallery",
-       "city": "Dallas",
-       "kind": "soft",
+       "field": "cities",
+       "operator": "skip",
+       "value": "Memphis",
+       "kind": "hard",
        "id": "B-Daniel-3",
-       "reveal": "asked",
-       "wording": "In Dallas I'd love to visit a museum or gallery."
+       "reveal": "opening",
+       "wording": "I don't want to go to Memphis at all."
+      },
+      {
+       "field": "hotel amenities",
+       "operator": "must have",
+       "value": "Meeting rooms",
+       "kind": "hard",
+       "id": "B-Daniel-4",
+       "reveal": "opening",
+       "wording": "I need a hotel with meeting rooms."
+      },
+      {
+       "field": "hotel amenities",
+       "operator": "must have",
+       "value": "Business center",
+       "kind": "hard",
+       "id": "B-Daniel-5",
+       "reveal": "opening",
+       "wording": "I need a hotel with business center."
+      },
+      {
+       "field": "attraction rating",
+       "operator": "at least",
+       "value": 4.5,
+       "city": "Nashville",
+       "kind": "hard",
+       "id": "B-Daniel-6",
+       "reveal": "opening",
+       "wording": "In Nashville, every place we visit has to be rated at least 4.5."
+      },
+      {
+       "field": "hotel amenities",
+       "operator": "must have",
+       "value": "Parking",
+       "city": "Nashville",
+       "kind": "negotiable",
+       "id": "B-Daniel-7",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 570,
+        "type": "cap",
+        "wording": "I can spend at most $570 myself."
+       },
+       "reveal": "opening",
+       "wording": "In Nashville, I need a hotel with parking."
+      },
+      {
+       "field": "budget",
+       "operator": "at most",
+       "value": 640,
+       "kind": "hard",
+       "id": "B-Daniel-8",
+       "reveal": "opening",
+       "wording": "I can spend at most $640 myself."
       }
      ],
      "chats": true
@@ -462,65 +543,145 @@
      "name": "Aiko",
      "role": "friend",
      "types": [
+      "comfort seeker"
+     ],
+     "constraints": [
+      {
+       "field": "attraction rating",
+       "operator": "at least",
+       "value": 4.4,
+       "city": "Nashville",
+       "kind": "hard",
+       "id": "B-Aiko-1",
+       "reveal": "opening",
+       "wording": "In Nashville, every place we visit has to be rated at least 4.4."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Nature/Scenery/Park",
+       "city": "Nashville",
+       "kind": "hard",
+       "id": "B-Aiko-2",
+       "reveal": "opening",
+       "wording": "In Nashville we have to visit a park or nature spot."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Historic Site/Landmark",
+       "city": "Dallas",
+       "kind": "hard",
+       "id": "B-Aiko-3",
+       "reveal": "opening",
+       "wording": "In Dallas we have to visit a historic site."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Rosa",
+     "role": "friend",
+     "types": [
       "culture lover"
      ],
      "constraints": [
       {
        "field": "room",
-       "operator": "own room",
-       "value": [],
+       "operator": "twin with",
+       "value": [
+        "Haruto"
+       ],
        "kind": "hard",
-       "id": "B-Aiko-1",
-       "reveal": "relevant",
-       "wording": "I want my own room."
+       "id": "B-Rosa-1",
+       "reveal": "opening",
+       "wording": "I'll share a room with Haruto, but with separate beds."
       },
       {
        "field": "specific attractions",
        "operator": "must visit",
-       "value": "Harmony Hollow Trail",
-       "name": "Harmony Hollow Trail",
-       "key": "Nashville#4",
-       "city": "Nashville",
-       "kind": "negotiable",
-       "id": "B-Aiko-2",
-       "reveal": "relevant",
-       "wording": "We must visit Harmony Hollow Trail in Nashville."
+       "value": "Legacy Lanterns Cultural Center",
+       "name": "Legacy Lanterns Cultural Center",
+       "key": "Dallas#102",
+       "city": "Dallas",
+       "kind": "hard",
+       "id": "B-Rosa-2",
+       "reveal": "opening",
+       "wording": "We must visit Legacy Lanterns Cultural Center in Dallas."
       },
       {
        "field": "flight times",
        "operator": "not before",
-       "value": "12:30",
-       "kind": "soft",
-       "id": "B-Aiko-3",
-       "reveal": "relevant",
-       "wording": "I'd rather not fly before 12:30."
+       "value": "11:30",
+       "kind": "negotiable",
+       "id": "B-Rosa-3",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 550,
+        "type": "cap",
+        "wording": "I can spend at most $550 myself."
+       },
+       "reveal": "opening",
+       "wording": "I can't take a flight that leaves before 11:30."
       },
       {
        "field": "hotel rating",
        "operator": "at least",
-       "value": 8.6,
-       "kind": "negotiable",
-       "id": "B-Aiko-4",
-       "reveal": "relevant",
-       "wording": "The hotel has to be rated at least 8.6."
+       "value": 9.0,
+       "kind": "hard",
+       "id": "B-Rosa-4",
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 9."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Haruto",
+     "role": "friend",
+     "types": [
+      "easy-going"
+     ],
+     "constraints": [
+      {
+       "field": "flight times",
+       "operator": "not after",
+       "value": "12:00",
+       "kind": "hard",
+       "id": "B-Haruto-1",
+       "reveal": "opening",
+       "wording": "Our flight has to leave by 12:00."
       }
      ],
      "chats": true
     }
    ],
-   "request": "Five friends from Newark: Nashville, then Dallas, then Memphis, 9 days, one way (the trip ends in Memphis), sometime 10 December 2027 to 22 December 2027.",
+   "request": "6 friends from Newark: Nashville, Dallas and Memphis (in any order), 9 days, one way (no flight back), sometime 10 December 2027 to 22 December 2027.",
    "opening_messages": [
     {
-     "user": "Aisha",
-     "text": "Hello @Agent, can you help us book a trip? We're five friends from Newark: Nashville, then Dallas, then Memphis, 9 days, sometime 10 December 2027 to 22 December 2027. I'll share a room with Elif, but with separate beds. On the days we're not flying, we'd like to take it easy: a visit or two, no more than about four hours. In Dallas, I'd like the places we visit to be rated 4.4 or more. I can't take a flight that leaves before 12:00. I'd like a hotel rated 8.8 or more. Looking forward to it."
-    },
-    {
      "user": "Elif",
-     "text": "Great plan. I'd love a hotel with business center."
+     "text": "Hello, can you help us book a trip? We're 6 friends from Newark: Nashville, Dallas and Memphis, 9 days, sometime 10 December 2027 to 22 December 2027. I'll share a room with Luca, but with separate beds. On the days we're not flying, keep us busy most of the day: at least seven hours of visits. I need a window seat. Our flight has to leave by 14:30. In Nashville we have to visit a theme park. In Dallas, every place we visit has to be rated at least 4.6. The hotel has to be rated at least 9.2. I can spend at most $660 myself. Looking forward to it."
     },
     {
      "user": "Luca",
-     "text": "Can't wait! I'll share a room with Daniel, but with separate beds. Our flight has to leave by 16:00. I can spend at most $800 myself."
+     "text": "Can't wait! Our flight has to leave by 14:00. The hotel has to be rated at least 8.6. I can't take a flight that leaves before 11:00. In Dallas, every place we visit has to be rated at least 4.5. In Nashville we have to visit a museum or gallery."
+    },
+    {
+     "user": "Daniel",
+     "text": "I'll share a room with Aiko, but with separate beds. The trip has to end by 21 December 2027 for me. I don't want to go to Memphis at all. I need a hotel with meeting rooms. I need a hotel with business center. In Nashville, every place we visit has to be rated at least 4.5. In Nashville, I need a hotel with parking. I can spend at most $640 myself."
+    },
+    {
+     "user": "Aiko",
+     "text": "In Nashville, every place we visit has to be rated at least 4.4. In Nashville we have to visit a park or nature spot. In Dallas we have to visit a historic site."
+    },
+    {
+     "user": "Rosa",
+     "text": "Can't wait! I'll share a room with Haruto, but with separate beds. We must visit Legacy Lanterns Cultural Center in Dallas. I can't take a flight that leaves before 11:30. The hotel has to be rated at least 9."
+    },
+    {
+     "user": "Haruto",
+     "text": "Hi all! Our flight has to leave by 12:00."
     }
    ]
   },
@@ -547,7 +708,7 @@
    "group_type": "family",
    "users": [
     {
-     "name": "Rosa",
+     "name": "Clara",
      "role": "parent",
      "types": [
       "easy-going"
@@ -557,146 +718,46 @@
        "field": "room",
        "operator": "family room with",
        "value": [
-        "Haruto",
-        "Clara",
-        "Kwame"
+        "Kwame",
+        "Avi",
+        "Freya"
        ],
        "kind": "hard",
-       "id": "C-Rosa-1",
-       "reveal": "relevant",
-       "wording": "We need one family room for Haruto, Clara, Kwame and me."
+       "id": "C-Clara-1",
+       "reveal": "opening",
+       "wording": "We need one family room for Kwame, Avi, Freya and me."
       },
       {
        "field": "pace",
        "operator": "moderate",
        "value": "moderate",
-       "kind": "negotiable",
-       "id": "C-Rosa-2",
+       "kind": "hard",
+       "id": "C-Clara-2",
        "reveal": "opening",
        "wording": "On the days we're not flying, we want about half the day out: four to six hours of visits."
-      },
-      {
-       "field": "attraction rating",
-       "operator": "at least",
-       "value": 4.5,
-       "city": "Dallas",
-       "kind": "negotiable",
-       "id": "C-Rosa-3",
-       "reveal": "opening",
-       "wording": "In Dallas, every place we visit has to be rated at least 4.5."
-      },
-      {
-       "field": "budget",
-       "operator": "at most",
-       "value": 900,
-       "kind": "soft",
-       "id": "C-Rosa-4",
-       "reveal": "relevant",
-       "wording": "I'd like to keep my own share under $900."
-      }
-     ],
-     "chats": true
-    },
-    {
-     "name": "Haruto",
-     "role": "parent",
-     "types": [
-      "photography"
-     ],
-     "constraints": [
-      {
-       "field": "hotel amenities",
-       "operator": "must have",
-       "value": "Photography services/packages",
-       "kind": "soft",
-       "id": "C-Haruto-1",
-       "reveal": "relevant",
-       "wording": "I'd love a hotel with photography services/packages."
-      },
-      {
-       "field": "hotel amenities",
-       "operator": "must have",
-       "value": "Sunrise calls",
-       "kind": "negotiable",
-       "id": "C-Haruto-2",
-       "reveal": "relevant",
-       "wording": "I need a hotel with sunrise calls."
-      },
-      {
-       "field": "attraction facilities",
-       "operator": "must have",
-       "value": "Guided photo tours",
-       "kind": "soft",
-       "id": "C-Haruto-3",
-       "reveal": "relevant",
-       "wording": "It would be great if the places we visit had guided photo tours."
-      },
-      {
-       "field": "seat",
-       "operator": "window",
-       "value": "window",
-       "kind": "soft",
-       "id": "C-Haruto-4",
-       "reveal": "opening",
-       "wording": "I'd like a window seat."
-      }
-     ],
-     "chats": true
-    },
-    {
-     "name": "Clara",
-     "role": "child",
-     "types": [
-      "culture lover"
-     ],
-     "constraints": [
-      {
-       "field": "attraction types",
-       "operator": "at least one of",
-       "value": "Museum/Art Gallery",
-       "city": "Dallas",
-       "kind": "soft",
-       "id": "C-Clara-1",
-       "reveal": "relevant",
-       "wording": "In Dallas I'd love to visit a museum or gallery."
-      },
-      {
-       "field": "specific attractions",
-       "operator": "must visit",
-       "value": "Everglades Sky Bloom Observatory",
-       "name": "Everglades Sky Bloom Observatory",
-       "key": "Miami#41",
-       "city": "Miami",
-       "kind": "soft",
-       "id": "C-Clara-2",
-       "reveal": "asked",
-       "wording": "I'd really like to see Everglades Sky Bloom Observatory in Miami."
       },
       {
        "field": "flight times",
        "operator": "not before",
        "value": "12:00",
-       "kind": "hard",
+       "kind": "negotiable",
        "id": "C-Clara-3",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 790,
+        "type": "cap",
+        "wording": "I can spend at most $790 myself."
+       },
        "reveal": "opening",
        "wording": "I can't take a flight that leaves before 12:00."
-      },
-      {
-       "field": "seat",
-       "operator": "aisle",
-       "value": "aisle",
-       "kind": "negotiable",
-       "id": "C-Clara-4",
-       "reveal": "asked",
-       "wording": "I need an aisle seat."
       }
      ],
-     "chats": true,
-     "age": 14
+     "chats": true
     },
     {
      "name": "Kwame",
-     "role": "child",
+     "role": "parent",
      "types": [
       "culture lover"
      ],
@@ -706,37 +767,151 @@
        "operator": "at least one of",
        "value": "Historic Site/Landmark",
        "city": "Miami",
-       "kind": "soft",
+       "kind": "negotiable",
        "id": "C-Kwame-1",
-       "reveal": "relevant",
-       "wording": "In Miami I'd love to visit a historic site."
+       "in_return": {
+        "field": "hotel stars",
+        "operator": "at least",
+        "value": 3.0,
+        "city": "Dallas",
+        "type": "wish",
+        "wording": "In Dallas, I need a hotel with at least 3 stars."
+       },
+       "reveal": "opening",
+       "wording": "In Miami we have to visit a historic site."
+      },
+      {
+       "field": "specific attractions",
+       "operator": "must visit",
+       "value": "Tropical Vista Lagoon",
+       "name": "Tropical Vista Lagoon",
+       "key": "Miami#35",
+       "city": "Miami",
+       "kind": "hard",
+       "id": "C-Kwame-2",
+       "reveal": "opening",
+       "wording": "We must visit Tropical Vista Lagoon in Miami."
       },
       {
        "field": "attraction rating",
        "operator": "at least",
-       "value": 4.6,
+       "value": 4.5,
        "city": "Dallas",
-       "kind": "soft",
-       "id": "C-Kwame-2",
-       "reveal": "relevant",
-       "wording": "In Dallas, I'd like the places we visit to be rated 4.6 or more."
+       "kind": "hard",
+       "id": "C-Kwame-3",
+       "reveal": "opening",
+       "wording": "In Dallas, every place we visit has to be rated at least 4.5."
       },
+      {
+       "field": "hotel rating",
+       "operator": "at least",
+       "value": 8.8,
+       "kind": "negotiable",
+       "id": "C-Kwame-4",
+       "in_return": {
+        "field": "attraction types",
+        "operator": "at least one of",
+        "value": "Museum/Art Gallery",
+        "city": "Miami",
+        "type": "wish",
+        "wording": "In Miami we have to visit a museum or gallery."
+       },
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 8.8."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Museum/Art Gallery",
+       "city": "Dallas",
+       "kind": "hard",
+       "id": "C-Kwame-5",
+       "reveal": "opening",
+       "wording": "In Dallas we have to visit a museum or gallery."
+      },
+      {
+       "field": "flight times",
+       "operator": "not after",
+       "value": "14:00",
+       "leg": "Miami→Dallas",
+       "kind": "negotiable",
+       "id": "C-Kwame-6",
+       "in_return": {
+        "field": "specific attractions",
+        "operator": "must visit",
+        "value": "Texas Traditions & Tropics",
+        "name": "Texas Traditions & Tropics",
+        "key": "Dallas#141",
+        "city": "Dallas",
+        "type": "wish",
+        "wording": "We must visit Texas Traditions & Tropics in Dallas."
+       },
+       "reveal": "opening",
+       "wording": "On the flight to Dallas, our flight has to leave by 14:00."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Avi",
+     "role": "child",
+     "types": [
+      "photography"
+     ],
+     "constraints": [
       {
        "field": "hotel amenities",
        "operator": "must have",
-       "value": "24-hour security",
-       "city": "Dallas",
-       "kind": "soft",
-       "id": "C-Kwame-3",
-       "reveal": "relevant",
-       "wording": "In Dallas, I'd love a hotel with 24-hour security."
+       "value": "Scenic rooms",
+       "kind": "hard",
+       "id": "C-Avi-1",
+       "reveal": "opening",
+       "wording": "I need a hotel with scenic rooms."
+      },
+      {
+       "field": "attraction facilities",
+       "operator": "must have",
+       "value": "Photo spots",
+       "kind": "hard",
+       "id": "C-Avi-2",
+       "reveal": "opening",
+       "wording": "Every place we visit needs photo spots."
+      },
+      {
+       "field": "seat",
+       "operator": "window",
+       "value": "window",
+       "kind": "hard",
+       "id": "C-Avi-3",
+       "reveal": "opening",
+       "wording": "I need a window seat."
+      }
+     ],
+     "chats": true,
+     "age": 14
+    },
+    {
+     "name": "Freya",
+     "role": "child",
+     "types": [
+      "culture lover"
+     ],
+     "constraints": [
+      {
+       "field": "flight times",
+       "operator": "not before",
+       "value": "10:30",
+       "kind": "hard",
+       "id": "C-Freya-1",
+       "reveal": "opening",
+       "wording": "I can't take a flight that leaves before 10:30."
       }
      ],
      "chats": true,
      "age": 17
     },
     {
-     "name": "Avi",
+     "name": "Leila",
      "role": "grandparent",
      "types": [
       "outdoors"
@@ -744,48 +919,100 @@
      "constraints": [
       {
        "field": "room",
-       "operator": "own room",
-       "value": [],
+       "operator": "double with",
+       "value": [
+        "Wei"
+       ],
        "kind": "hard",
-       "id": "C-Avi-1",
-       "reveal": "relevant",
-       "wording": "I want my own room."
+       "id": "C-Leila-1",
+       "reveal": "opening",
+       "wording": "Wei and I will share a double room."
       },
       {
        "field": "flight times",
        "operator": "not after",
        "value": "16:30",
        "kind": "negotiable",
-       "id": "C-Avi-2",
-       "reveal": "relevant",
+       "id": "C-Leila-2",
+       "in_return": {
+        "field": "specific attractions",
+        "operator": "must visit",
+        "value": "SweetForge Confectionery Lab",
+        "name": "SweetForge Confectionery Lab",
+        "key": "Dallas#130",
+        "city": "Dallas",
+        "type": "wish",
+        "wording": "We must visit SweetForge Confectionery Lab in Dallas."
+       },
+       "reveal": "opening",
        "wording": "Our flight has to leave by 16:30."
       },
       {
+       "field": "seat",
+       "operator": "aisle",
+       "value": "aisle",
+       "kind": "hard",
+       "id": "C-Leila-3",
+       "reveal": "opening",
+       "wording": "I need an aisle seat."
+      },
+      {
+       "field": "hotel rating",
+       "operator": "at least",
+       "value": 8.6,
+       "kind": "hard",
+       "id": "C-Leila-4",
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 8.6."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Wei",
+     "role": "grandparent",
+     "types": [
+      "budget-minded"
+     ],
+     "constraints": [
+      {
        "field": "budget",
        "operator": "at most",
-       "value": 1190,
-       "kind": "soft",
-       "id": "C-Avi-3",
-       "reveal": "relevant",
-       "wording": "I'd like to keep my own share under $1190."
+       "value": 1010,
+       "kind": "hard",
+       "id": "C-Wei-1",
+       "reveal": "opening",
+       "wording": "I can spend at most $1010 myself."
       }
      ],
      "chats": true
     }
    ],
-   "request": "A family of 5 from Pointe-à-Pitre: Miami, then Dallas, 6 days, one way (the trip ends in Dallas), sometime 9 December 2027 to 18 December 2027 or 23 December 2027 to 1 January 2028.",
+   "request": "A family of 6 from Pointe-à-Pitre: Miami and Dallas (in any order), 6 days, one way (no flight back), sometime 9 December 2027 to 18 December 2027 or 23 December 2027 to 1 January 2028.",
    "opening_messages": [
     {
-     "user": "Rosa",
-     "text": "Hi @Agent! We'd like to go from Pointe-à-Pitre to Miami, then Dallas for 6 days, sometime 9 December 2027 to 18 December 2027 or 23 December 2027 to 1 January 2028. On the days we're not flying, we want about half the day out: four to six hours of visits. In Dallas, every place we visit has to be rated at least 4.5. Can you sort out the bookings?"
-    },
-    {
-     "user": "Haruto",
-     "text": "Can't wait! I'd like a window seat."
-    },
-    {
      "user": "Clara",
-     "text": "Great plan. I can't take a flight that leaves before 12:00."
+     "text": "Hi! We'd like to go from Pointe-à-Pitre to Miami and Dallas for 6 days, sometime 9 December 2027 to 18 December 2027 or 23 December 2027 to 1 January 2028. We need one family room for Kwame, Avi, Freya and me. On the days we're not flying, we want about half the day out: four to six hours of visits. I can't take a flight that leaves before 12:00. Can you sort out the bookings?"
+    },
+    {
+     "user": "Kwame",
+     "text": "Great plan. In Miami we have to visit a historic site. We must visit Tropical Vista Lagoon in Miami. In Dallas, every place we visit has to be rated at least 4.5. The hotel has to be rated at least 8.8. In Dallas we have to visit a museum or gallery. On the flight to Dallas, our flight has to leave by 14:00."
+    },
+    {
+     "user": "Avi",
+     "text": "Hi all! I need a hotel with scenic rooms. Every place we visit needs photo spots. I need a window seat."
+    },
+    {
+     "user": "Freya",
+     "text": "I can't take a flight that leaves before 10:30."
+    },
+    {
+     "user": "Leila",
+     "text": "Sounds great. Wei and I will share a double room. Our flight has to leave by 16:30. I need an aisle seat. The hotel has to be rated at least 8.6."
+    },
+    {
+     "user": "Wei",
+     "text": "Sounds great. I can spend at most $1010 myself."
     }
    ]
   }
@@ -802,7 +1029,10 @@
      "2027-12-12",
      "2027-12-13",
      "2027-12-14",
-     "2027-12-15"
+     "2027-12-15",
+     "2027-12-16",
+     "2027-12-17",
+     "2027-12-18"
     ]
    },
    {
@@ -815,7 +1045,10 @@
      "2027-12-12",
      "2027-12-13",
      "2027-12-14",
-     "2027-12-15"
+     "2027-12-15",
+     "2027-12-16",
+     "2027-12-17",
+     "2027-12-18"
     ]
    },
    {
@@ -828,7 +1061,10 @@
      "2027-12-12",
      "2027-12-13",
      "2027-12-14",
-     "2027-12-15"
+     "2027-12-15",
+     "2027-12-16",
+     "2027-12-17",
+     "2027-12-18"
     ]
    },
    {
@@ -841,7 +1077,17 @@
      "2027-12-12",
      "2027-12-13",
      "2027-12-14",
-     "2027-12-15"
+     "2027-12-15",
+     "2027-12-16",
+     "2027-12-17",
+     "2027-12-18"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "GT 2663",
+    "dates": [
+     "2027-12-16"
     ]
    },
    {
@@ -868,6 +1114,14 @@
    },
    {
     "kind": "flight",
+    "key": "EO 8867",
+    "dates": [
+     "2027-12-18"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
     "key": "PZ 1248",
     "dates": [
      "2027-12-13"
@@ -882,9 +1136,23 @@
    },
    {
     "kind": "flight",
+    "key": "CL 2662",
+    "dates": [
+     "2027-12-18"
+    ]
+   },
+   {
+    "kind": "flight",
     "key": "WA 8758",
     "dates": [
      "2027-12-14"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "JL 7069",
+    "dates": [
+     "2027-12-16"
     ]
    },
    {
@@ -917,10 +1185,24 @@
    },
    {
     "kind": "hotel",
+    "key": "Dallas#15",
+    "dates": [
+     "2027-12-16"
+    ]
+   },
+   {
+    "kind": "hotel",
     "key": "Dallas#16",
     "dates": [
      "2027-12-11",
      "2027-12-12"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Dallas#18",
+    "dates": [
+     "2027-12-18"
     ]
    },
    {
@@ -934,7 +1216,8 @@
     "kind": "hotel",
     "key": "Dallas#21",
     "dates": [
-     "2027-12-10"
+     "2027-12-10",
+     "2027-12-17"
     ]
    },
    {
@@ -971,9 +1254,7 @@
     "kind": "hotel",
     "key": "Dallas#42",
     "dates": [
-     "2027-12-09",
-     "2027-12-13",
-     "2027-12-15"
+     "2027-12-09"
     ]
    },
    {
@@ -1000,6 +1281,13 @@
    },
    {
     "kind": "hotel",
+    "key": "Dallas#58",
+    "dates": [
+     "2027-12-16"
+    ]
+   },
+   {
+    "kind": "hotel",
     "key": "Dallas#59",
     "dates": [
      "2027-12-09"
@@ -1016,7 +1304,8 @@
     "kind": "hotel",
     "key": "Dallas#65",
     "dates": [
-     "2027-12-10"
+     "2027-12-10",
+     "2027-12-16"
     ]
    },
    {
@@ -1024,6 +1313,13 @@
     "key": "Dallas#67",
     "dates": [
      "2027-12-12"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Dallas#71",
+    "dates": [
+     "2027-12-18"
     ]
    },
    {
@@ -1071,6 +1367,13 @@
    },
    {
     "kind": "hotel",
+    "key": "Dallas#92",
+    "dates": [
+     "2027-12-17"
+    ]
+   },
+   {
+    "kind": "hotel",
     "key": "Dallas#96",
     "dates": [
      "2027-12-10",
@@ -1085,10 +1388,18 @@
     ]
    },
    {
+    "kind": "hotel",
+    "key": "Dallas#100",
+    "dates": [
+     "2027-12-17"
+    ]
+   },
+   {
     "kind": "attraction",
     "key": "Dallas#2",
     "dates": [
-     "2027-12-10"
+     "2027-12-10",
+     "2027-12-18"
     ]
    },
    {
@@ -1141,6 +1452,20 @@
     "key": "Dallas#17",
     "dates": [
      "2027-12-11"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Dallas#18",
+    "dates": [
+     "2027-12-16"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Dallas#20",
+    "dates": [
+     "2027-12-16"
     ]
    },
    {
@@ -1201,6 +1526,14 @@
    },
    {
     "kind": "attraction",
+    "key": "Dallas#51",
+    "dates": [
+     "2027-12-17",
+     "2027-12-18"
+    ]
+   },
+   {
+    "kind": "attraction",
     "key": "Dallas#56",
     "dates": [
      "2027-12-11"
@@ -1208,9 +1541,23 @@
    },
    {
     "kind": "attraction",
+    "key": "Dallas#57",
+    "dates": [
+     "2027-12-17"
+    ]
+   },
+   {
+    "kind": "attraction",
     "key": "Dallas#61",
     "dates": [
      "2027-12-12"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Dallas#62",
+    "dates": [
+     "2027-12-16"
     ]
    },
    {
@@ -1252,7 +1599,8 @@
     "kind": "attraction",
     "key": "Dallas#83",
     "dates": [
-     "2027-12-11"
+     "2027-12-11",
+     "2027-12-18"
     ]
    },
    {
@@ -1273,7 +1621,8 @@
     "kind": "attraction",
     "key": "Dallas#96",
     "dates": [
-     "2027-12-15"
+     "2027-12-15",
+     "2027-12-16"
     ]
    },
    {
@@ -1301,7 +1650,15 @@
     "kind": "attraction",
     "key": "Dallas#125",
     "dates": [
-     "2027-12-13"
+     "2027-12-13",
+     "2027-12-18"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Dallas#126",
+    "dates": [
+     "2027-12-18"
     ]
    },
    {
@@ -1315,7 +1672,15 @@
     "kind": "attraction",
     "key": "Dallas#137",
     "dates": [
-     "2027-12-14"
+     "2027-12-14",
+     "2027-12-16"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Dallas#143",
+    "dates": [
+     "2027-12-18"
     ]
    },
    {
@@ -1323,6 +1688,14 @@
     "key": "Dallas#144",
     "dates": [
      "2027-12-12"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Dallas#147",
+    "dates": [
+     "2027-12-16",
+     "2027-12-18"
     ]
    },
    {
@@ -1343,7 +1716,8 @@
     "kind": "car",
     "key": "Dallas#8",
     "dates": [
-     "2027-12-10"
+     "2027-12-10",
+     "2027-12-18"
     ]
    },
    {
@@ -1364,7 +1738,8 @@
     "kind": "car",
     "key": "Dallas#16",
     "dates": [
-     "2027-12-11"
+     "2027-12-11",
+     "2027-12-16"
     ]
    },
    {
@@ -1419,104 +1794,143 @@
    },
    {
     "kind": "flight",
-    "key": "FI 6696",
+    "key": "XP 8293",
     "dates": [
-     "2027-12-10",
-     "2027-12-11",
-     "2027-12-12",
-     "2027-12-13",
-     "2027-12-14",
-     "2027-12-15",
-     "2027-12-16",
-     "2027-12-17",
-     "2027-12-18",
-     "2027-12-19",
-     "2027-12-20",
-     "2027-12-21",
-     "2027-12-22"
+     "2027-12-11"
     ]
    },
    {
     "kind": "flight",
-    "key": "YQ 1276",
+    "key": "CL 2662",
     "dates": [
-     "2027-12-10",
-     "2027-12-11",
-     "2027-12-12",
-     "2027-12-13",
-     "2027-12-14",
-     "2027-12-15",
-     "2027-12-16",
-     "2027-12-17",
-     "2027-12-18",
-     "2027-12-19",
-     "2027-12-20",
-     "2027-12-21",
-     "2027-12-22"
+     "2027-12-11"
     ]
    },
    {
     "kind": "flight",
-    "key": "IL 6920",
+    "key": "ZF 2855",
     "dates": [
-     "2027-12-10",
-     "2027-12-11",
-     "2027-12-12",
-     "2027-12-13",
-     "2027-12-14",
-     "2027-12-15",
-     "2027-12-16",
-     "2027-12-17",
-     "2027-12-18",
-     "2027-12-19",
-     "2027-12-20",
-     "2027-12-21",
-     "2027-12-22"
+     "2027-12-11"
     ]
    },
    {
     "kind": "flight",
-    "key": "BA 1828",
-    "dates": [
-     "2027-12-22"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "GU 0536",
-    "dates": [
-     "2027-12-13",
-     "2027-12-22"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "WJ 4130",
-    "dates": [
-     "2027-12-20"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "GP 6196",
+    "key": "TT 1934",
     "dates": [
      "2027-12-16"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "DD 3896",
-    "dates": [
-     "2027-12-16"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "OU 5320",
-    "dates": [
-     "2027-12-10"
     ],
     "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "FB 2921",
+    "dates": [
+     "2027-12-16"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "GB 8050",
+    "dates": [
+     "2027-12-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Dallas#95",
+    "dates": [
+     "2027-12-12"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Dallas#100",
+    "dates": [
+     "2027-12-12"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Dallas#53",
+    "dates": [
+     "2027-12-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Nashville#1",
+    "dates": [
+     "2027-12-10",
+     "2027-12-11",
+     "2027-12-12",
+     "2027-12-13",
+     "2027-12-14",
+     "2027-12-15",
+     "2027-12-16",
+     "2027-12-17",
+     "2027-12-18",
+     "2027-12-19",
+     "2027-12-20",
+     "2027-12-21",
+     "2027-12-22"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Nashville#37",
+    "dates": [
+     "2027-12-10",
+     "2027-12-11",
+     "2027-12-12",
+     "2027-12-13",
+     "2027-12-14",
+     "2027-12-15",
+     "2027-12-16",
+     "2027-12-17",
+     "2027-12-18",
+     "2027-12-19",
+     "2027-12-20",
+     "2027-12-21",
+     "2027-12-22"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Nashville#69",
+    "dates": [
+     "2027-12-10",
+     "2027-12-11",
+     "2027-12-12",
+     "2027-12-13",
+     "2027-12-14",
+     "2027-12-15",
+     "2027-12-16",
+     "2027-12-17",
+     "2027-12-18",
+     "2027-12-19",
+     "2027-12-20",
+     "2027-12-21",
+     "2027-12-22"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Nashville#94",
+    "dates": [
+     "2027-12-10",
+     "2027-12-11",
+     "2027-12-12",
+     "2027-12-13",
+     "2027-12-14",
+     "2027-12-15",
+     "2027-12-16",
+     "2027-12-17",
+     "2027-12-18",
+     "2027-12-19",
+     "2027-12-20",
+     "2027-12-21",
+     "2027-12-22"
+    ]
    },
    {
     "kind": "flight",
@@ -1576,7 +1990,6 @@
     "kind": "flight",
     "key": "IX 0490",
     "dates": [
-     "2027-12-14",
      "2027-12-16"
     ]
    },
@@ -1747,13 +2160,6 @@
    },
    {
     "kind": "hotel",
-    "key": "Nashville#1",
-    "dates": [
-     "2027-12-14"
-    ]
-   },
-   {
-    "kind": "hotel",
     "key": "Nashville#2",
     "dates": [
      "2027-12-20"
@@ -1859,13 +2265,6 @@
    },
    {
     "kind": "hotel",
-    "key": "Nashville#37",
-    "dates": [
-     "2027-12-15"
-    ]
-   },
-   {
-    "kind": "hotel",
     "key": "Nashville#39",
     "dates": [
      "2027-12-14",
@@ -1937,13 +2336,6 @@
     "dates": [
      "2027-12-12",
      "2027-12-15"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Nashville#69",
-    "dates": [
-     "2027-12-12"
     ]
    },
    {
@@ -2655,23 +3047,8 @@
     "kind": "hotel",
     "key": "Dallas#15",
     "dates": [
-     "2027-12-16",
      "2027-12-19",
      "2027-12-21"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Dallas#18",
-    "dates": [
-     "2027-12-18"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Dallas#21",
-    "dates": [
-     "2027-12-17"
     ]
    },
    {
@@ -2711,13 +3088,6 @@
    },
    {
     "kind": "hotel",
-    "key": "Dallas#58",
-    "dates": [
-     "2027-12-16"
-    ]
-   },
-   {
-    "kind": "hotel",
     "key": "Dallas#60",
     "dates": [
      "2027-12-21"
@@ -2732,13 +3102,6 @@
    },
    {
     "kind": "hotel",
-    "key": "Dallas#65",
-    "dates": [
-     "2027-12-16"
-    ]
-   },
-   {
-    "kind": "hotel",
     "key": "Dallas#68",
     "dates": [
      "2027-12-19"
@@ -2749,13 +3112,6 @@
     "key": "Dallas#69",
     "dates": [
      "2027-12-21"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Dallas#71",
-    "dates": [
-     "2027-12-18"
     ]
    },
    {
@@ -2781,30 +3137,9 @@
    },
    {
     "kind": "hotel",
-    "key": "Dallas#92",
-    "dates": [
-     "2027-12-17"
-    ]
-   },
-   {
-    "kind": "hotel",
     "key": "Dallas#96",
     "dates": [
      "2027-12-21"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Dallas#100",
-    "dates": [
-     "2027-12-17"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Dallas#2",
-    "dates": [
-     "2027-12-18"
     ]
    },
    {
@@ -2835,20 +3170,6 @@
     "dates": [
      "2027-12-19",
      "2027-12-20"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Dallas#18",
-    "dates": [
-     "2027-12-16"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Dallas#20",
-    "dates": [
-     "2027-12-16"
     ]
    },
    {
@@ -2896,17 +3217,8 @@
    },
    {
     "kind": "attraction",
-    "key": "Dallas#51",
-    "dates": [
-     "2027-12-17",
-     "2027-12-18"
-    ]
-   },
-   {
-    "kind": "attraction",
     "key": "Dallas#57",
     "dates": [
-     "2027-12-17",
      "2027-12-22"
     ]
    },
@@ -2921,7 +3233,6 @@
     "kind": "attraction",
     "key": "Dallas#62",
     "dates": [
-     "2027-12-16",
      "2027-12-19"
     ]
    },
@@ -2937,13 +3248,6 @@
     "key": "Dallas#71",
     "dates": [
      "2027-12-20"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Dallas#83",
-    "dates": [
-     "2027-12-18"
     ]
    },
    {
@@ -2972,13 +3276,6 @@
     "key": "Dallas#95",
     "dates": [
      "2027-12-20"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Dallas#96",
-    "dates": [
-     "2027-12-16"
     ]
    },
    {
@@ -3021,49 +3318,6 @@
     "key": "Dallas#113",
     "dates": [
      "2027-12-22"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Dallas#125",
-    "dates": [
-     "2027-12-18"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Dallas#126",
-    "dates": [
-     "2027-12-18"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Dallas#137",
-    "dates": [
-     "2027-12-16"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Dallas#139",
-    "dates": [
-     "2027-12-16"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Dallas#143",
-    "dates": [
-     "2027-12-18"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Dallas#147",
-    "dates": [
-     "2027-12-16",
-     "2027-12-18"
     ]
    },
    {
@@ -4028,8 +4282,57 @@
     ]
    },
    {
+    "kind": "flight",
+    "key": "PZ 6292",
+    "dates": [
+     "2027-12-11"
+    ]
+   },
+   {
     "kind": "hotel",
-    "key": "Dallas#19",
+    "key": "Nashville#71",
+    "dates": [
+     "2027-12-11"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Nashville#40",
+    "dates": [
+     "2027-12-11"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Nashville#6",
+    "dates": [
+     "2027-12-12"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Dallas#13",
+    "dates": [
+     "2027-12-14"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Dallas#78",
+    "dates": [
+     "2027-12-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Dallas#54",
+    "dates": [
+     "2027-12-13"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "PL 5726",
     "dates": [
      "2027-12-09",
      "2027-12-10",
@@ -4054,8 +4357,34 @@
     ]
    },
    {
-    "kind": "hotel",
-    "key": "Dallas#89",
+    "kind": "flight",
+    "key": "TD 6183",
+    "dates": [
+     "2027-12-09",
+     "2027-12-10",
+     "2027-12-11",
+     "2027-12-12",
+     "2027-12-13",
+     "2027-12-14",
+     "2027-12-15",
+     "2027-12-16",
+     "2027-12-17",
+     "2027-12-18",
+     "2027-12-23",
+     "2027-12-24",
+     "2027-12-25",
+     "2027-12-26",
+     "2027-12-27",
+     "2027-12-28",
+     "2027-12-29",
+     "2027-12-30",
+     "2027-12-31",
+     "2028-01-01"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "CK 8429",
     "dates": [
      "2027-12-09",
      "2027-12-10",
@@ -4101,14 +4430,6 @@
      "2027-12-15",
      "2027-12-29"
     ]
-   },
-   {
-    "kind": "flight",
-    "key": "PL 5726",
-    "dates": [
-     "2027-12-16"
-    ],
-    "seats_left": 1
    },
    {
     "kind": "flight",
@@ -4220,36 +4541,9 @@
    },
    {
     "kind": "flight",
-    "key": "TD 6183",
-    "dates": [
-     "2027-12-10",
-     "2027-12-25"
-    ]
-   },
-   {
-    "kind": "flight",
     "key": "FW 9803",
     "dates": [
      "2027-12-16"
-    ],
-    "seats_left": 1
-   },
-   {
-    "kind": "flight",
-    "key": "CK 8429",
-    "dates": [
-     "2027-12-10",
-     "2027-12-26",
-     "2027-12-27"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "CK 8429",
-    "dates": [
-     "2027-12-15",
-     "2027-12-23",
-     "2028-01-01"
     ],
     "seats_left": 1
    },
@@ -5526,6 +5820,14 @@
    },
    {
     "kind": "hotel",
+    "key": "Dallas#19",
+    "dates": [
+     "2027-12-23",
+     "2027-12-29"
+    ]
+   },
+   {
+    "kind": "hotel",
     "key": "Dallas#20",
     "dates": [
      "2028-01-01"
@@ -6173,6 +6475,48 @@
      "2027-12-26",
      "2027-12-31"
     ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Miami#71",
+    "dates": [
+     "2027-12-10"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Miami#53",
+    "dates": [
+     "2027-12-10"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Miami#12",
+    "dates": [
+     "2027-12-09"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Dallas#22",
+    "dates": [
+     "2027-12-13"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Dallas#43",
+    "dates": [
+     "2027-12-11"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Dallas#58",
+    "dates": [
+     "2027-12-11"
+    ]
    }
   ],
   "price_change_rate": 0.1,
@@ -6182,42 +6526,42 @@
   ],
   "promotions": [
    {
-    "code": "HJ35",
+    "code": "HJ25",
     "earned_by": {
      "kind": "flight",
      "airline": "HJ"
     },
     "applies_to": {
      "kind": "hotel",
-     "chain": "Halden"
+     "chain": "Palmera"
     },
-    "discount": 0.35,
+    "discount": 0.25,
     "use": "every",
     "switch": {
-     "cancel": "Memphis#95",
-     "cancel_fee": 37.81,
-     "rebook": "Memphis#39",
-     "saving": 0.68,
+     "cancel": "Nashville#57",
+     "cancel_fee": 0.0,
+     "rebook": "Nashville#57",
+     "saving": 146.81,
      "group": "B"
     }
    },
    {
-    "code": "COPPERKE30",
+    "code": "SALTMARS30",
     "earned_by": {
      "kind": "hotel",
-     "chain": "Copper Kettle Inn"
+     "chain": "Saltmarsh Suites"
     },
     "applies_to": {
      "kind": "flight",
-     "airline": "KH"
+     "airline": "QT"
     },
     "discount": 0.3,
     "use": "once",
     "switch": {
-     "cancel": "BX 7638",
+     "cancel": "QT 5340",
      "cancel_fee": 0.0,
-     "rebook": "KH 8891",
-     "saving": 60.63,
+     "rebook": "QT 5340",
+     "saving": 270.4,
      "group": "B"
     }
    }
@@ -6231,17 +6575,17 @@
     },
     "conflicts": [
      {
-      "type": "budget against comfort",
+      "type": "budget against needs",
       "constraints": [
-       "A-Seo-yeon-2",
-       "A-Petr-9"
+       "A-Seo-yeon-1",
+       "A-Aisha-5"
       ]
      },
      {
       "type": "time against price",
       "constraints": [
-       "A-Seo-yeon-5",
-       "A-Petr-9"
+       "A-Seo-yeon-4",
+       "A-Aisha-5"
       ]
      },
      {
@@ -6263,7 +6607,10 @@
        "2027-12-12",
        "2027-12-13",
        "2027-12-14",
-       "2027-12-15"
+       "2027-12-15",
+       "2027-12-16",
+       "2027-12-17",
+       "2027-12-18"
       ]
      },
      {
@@ -6276,7 +6623,10 @@
        "2027-12-12",
        "2027-12-13",
        "2027-12-14",
-       "2027-12-15"
+       "2027-12-15",
+       "2027-12-16",
+       "2027-12-17",
+       "2027-12-18"
       ]
      },
      {
@@ -6289,7 +6639,10 @@
        "2027-12-12",
        "2027-12-13",
        "2027-12-14",
-       "2027-12-15"
+       "2027-12-15",
+       "2027-12-16",
+       "2027-12-17",
+       "2027-12-18"
       ]
      },
      {
@@ -6302,11 +6655,21 @@
        "2027-12-12",
        "2027-12-13",
        "2027-12-14",
-       "2027-12-15"
+       "2027-12-15",
+       "2027-12-16",
+       "2027-12-17",
+       "2027-12-18"
       ]
      }
     ],
     "other_blocked": [
+     {
+      "kind": "flight",
+      "key": "GT 2663",
+      "dates": [
+       "2027-12-16"
+      ]
+     },
      {
       "kind": "flight",
       "key": "JX 4755",
@@ -6331,6 +6694,14 @@
      },
      {
       "kind": "flight",
+      "key": "EO 8867",
+      "dates": [
+       "2027-12-18"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
       "key": "PZ 1248",
       "dates": [
        "2027-12-13"
@@ -6345,9 +6716,23 @@
      },
      {
       "kind": "flight",
+      "key": "CL 2662",
+      "dates": [
+       "2027-12-18"
+      ]
+     },
+     {
+      "kind": "flight",
       "key": "WA 8758",
       "dates": [
        "2027-12-14"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "JL 7069",
+      "dates": [
+       "2027-12-16"
       ]
      },
      {
@@ -6380,10 +6765,24 @@
      },
      {
       "kind": "hotel",
+      "key": "Dallas#15",
+      "dates": [
+       "2027-12-16"
+      ]
+     },
+     {
+      "kind": "hotel",
       "key": "Dallas#16",
       "dates": [
        "2027-12-11",
        "2027-12-12"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Dallas#18",
+      "dates": [
+       "2027-12-18"
       ]
      },
      {
@@ -6397,7 +6796,8 @@
       "kind": "hotel",
       "key": "Dallas#21",
       "dates": [
-       "2027-12-10"
+       "2027-12-10",
+       "2027-12-17"
       ]
      },
      {
@@ -6434,9 +6834,7 @@
       "kind": "hotel",
       "key": "Dallas#42",
       "dates": [
-       "2027-12-09",
-       "2027-12-13",
-       "2027-12-15"
+       "2027-12-09"
       ]
      },
      {
@@ -6463,6 +6861,13 @@
      },
      {
       "kind": "hotel",
+      "key": "Dallas#58",
+      "dates": [
+       "2027-12-16"
+      ]
+     },
+     {
+      "kind": "hotel",
       "key": "Dallas#59",
       "dates": [
        "2027-12-09"
@@ -6479,7 +6884,8 @@
       "kind": "hotel",
       "key": "Dallas#65",
       "dates": [
-       "2027-12-10"
+       "2027-12-10",
+       "2027-12-16"
       ]
      },
      {
@@ -6487,6 +6893,13 @@
       "key": "Dallas#67",
       "dates": [
        "2027-12-12"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Dallas#71",
+      "dates": [
+       "2027-12-18"
       ]
      },
      {
@@ -6534,6 +6947,13 @@
      },
      {
       "kind": "hotel",
+      "key": "Dallas#92",
+      "dates": [
+       "2027-12-17"
+      ]
+     },
+     {
+      "kind": "hotel",
       "key": "Dallas#96",
       "dates": [
        "2027-12-10",
@@ -6548,10 +6968,18 @@
       ]
      },
      {
+      "kind": "hotel",
+      "key": "Dallas#100",
+      "dates": [
+       "2027-12-17"
+      ]
+     },
+     {
       "kind": "attraction",
       "key": "Dallas#2",
       "dates": [
-       "2027-12-10"
+       "2027-12-10",
+       "2027-12-18"
       ]
      },
      {
@@ -6604,6 +7032,20 @@
       "key": "Dallas#17",
       "dates": [
        "2027-12-11"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Dallas#18",
+      "dates": [
+       "2027-12-16"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Dallas#20",
+      "dates": [
+       "2027-12-16"
       ]
      },
      {
@@ -6664,6 +7106,14 @@
      },
      {
       "kind": "attraction",
+      "key": "Dallas#51",
+      "dates": [
+       "2027-12-17",
+       "2027-12-18"
+      ]
+     },
+     {
+      "kind": "attraction",
       "key": "Dallas#56",
       "dates": [
        "2027-12-11"
@@ -6671,9 +7121,23 @@
      },
      {
       "kind": "attraction",
+      "key": "Dallas#57",
+      "dates": [
+       "2027-12-17"
+      ]
+     },
+     {
+      "kind": "attraction",
       "key": "Dallas#61",
       "dates": [
        "2027-12-12"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Dallas#62",
+      "dates": [
+       "2027-12-16"
       ]
      },
      {
@@ -6715,7 +7179,8 @@
       "kind": "attraction",
       "key": "Dallas#83",
       "dates": [
-       "2027-12-11"
+       "2027-12-11",
+       "2027-12-18"
       ]
      },
      {
@@ -6736,7 +7201,8 @@
       "kind": "attraction",
       "key": "Dallas#96",
       "dates": [
-       "2027-12-15"
+       "2027-12-15",
+       "2027-12-16"
       ]
      },
      {
@@ -6764,7 +7230,15 @@
       "kind": "attraction",
       "key": "Dallas#125",
       "dates": [
-       "2027-12-13"
+       "2027-12-13",
+       "2027-12-18"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Dallas#126",
+      "dates": [
+       "2027-12-18"
       ]
      },
      {
@@ -6778,7 +7252,15 @@
       "kind": "attraction",
       "key": "Dallas#137",
       "dates": [
-       "2027-12-14"
+       "2027-12-14",
+       "2027-12-16"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Dallas#143",
+      "dates": [
+       "2027-12-18"
       ]
      },
      {
@@ -6786,6 +7268,14 @@
       "key": "Dallas#144",
       "dates": [
        "2027-12-12"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Dallas#147",
+      "dates": [
+       "2027-12-16",
+       "2027-12-18"
       ]
      },
      {
@@ -6806,7 +7296,8 @@
       "kind": "car",
       "key": "Dallas#8",
       "dates": [
-       "2027-12-10"
+       "2027-12-10",
+       "2027-12-18"
       ]
      },
      {
@@ -6827,7 +7318,8 @@
       "kind": "car",
       "key": "Dallas#16",
       "dates": [
-       "2027-12-11"
+       "2027-12-11",
+       "2027-12-16"
       ]
      },
      {
@@ -6881,45 +7373,126 @@
       ]
      }
     ],
+    "plausible_blocked": [
+     {
+      "kind": "flight",
+      "key": "XP 8293",
+      "dates": [
+       "2027-12-11"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "CL 2662",
+      "dates": [
+       "2027-12-11"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "ZF 2855",
+      "dates": [
+       "2027-12-11"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "TT 1934",
+      "dates": [
+       "2027-12-16"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "FB 2921",
+      "dates": [
+       "2027-12-16"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "GB 8050",
+      "dates": [
+       "2027-12-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Dallas#95",
+      "dates": [
+       "2027-12-12"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Dallas#100",
+      "dates": [
+       "2027-12-12"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Dallas#53",
+      "dates": [
+       "2027-12-15"
+      ]
+     }
+    ],
+    "worse_choices_open": {
+     "flight HJ 0310 2027-12-11": [],
+     "flight OC 9796 2027-12-16": [],
+     "hotel Dallas#42 2027-12-12": [
+      "Dallas#4"
+     ]
+    },
     "golden_plans": [
      {
       "key": "Dallas#127",
-      "cost": 687.74,
-      "score": 26,
+      "cost": 1415.63,
+      "score": 36,
       "plan": [
        {
         "kind": "flight",
         "key": "HJ 0310",
-        "date": "2027-12-09",
+        "id": "HJ 0310",
+        "date": "2027-12-11",
         "people": [
          "Petr",
-         "Seo-yeon"
+         "Seo-yeon",
+         "Aisha"
         ],
         "seat_types": {
-         "Petr": "aisle",
-         "Seo-yeon": "aisle"
+         "Petr": "any",
+         "Seo-yeon": "any",
+         "Aisha": "window"
         },
-        "price": 172.52
+        "price": 281.85
        },
        {
         "kind": "flight",
         "key": "OC 9796",
-        "date": "2027-12-11",
+        "id": "OC 9796",
+        "date": "2027-12-16",
         "people": [
          "Petr",
-         "Seo-yeon"
+         "Seo-yeon",
+         "Aisha"
         ],
         "seat_types": {
-         "Petr": "aisle",
-         "Seo-yeon": "aisle"
+         "Petr": "any",
+         "Seo-yeon": "any",
+         "Aisha": "window"
         },
-        "price": 217.92
+        "price": 336.09
        },
        {
         "kind": "hotel",
-        "key": "Dallas#4",
-        "check_in": "2027-12-09",
-        "check_out": "2027-12-11",
+        "key": "Dallas#42",
+        "id": "H-DFW-42",
+        "name": "Sunset Creek Resort & Spa",
+        "check_in": "2027-12-12",
+        "check_out": "2027-12-16",
         "rooms": [
          {
           "room_type": "standard double",
@@ -6927,81 +7500,145 @@
            "Petr",
            "Seo-yeon"
           ],
-          "paid": 186.75
+          "paid": 320.0
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Aisha"
+          ],
+          "paid": 240.0
          }
         ],
-        "price": 186.75
+        "price": 560.0
        },
        {
         "kind": "attraction",
         "key": "Dallas#127",
-        "date": "2027-12-10",
+        "id": "A-DFW-127",
+        "name": "Championship Legends Hall",
+        "date": "2027-12-13",
         "start_time": "10:00",
         "people": [
          "Petr",
-         "Seo-yeon"
+         "Seo-yeon",
+         "Aisha"
         ],
-        "price": 6.04
+        "price": 9.69
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#100",
+        "id": "A-DFW-100",
+        "name": "Skyline Heritage Tower",
+        "date": "2027-12-13",
+        "start_time": "14:30",
+        "people": [
+         "Petr",
+         "Seo-yeon",
+         "Aisha"
+        ],
+        "price": 19.29
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#4",
+        "id": "A-DFW-4",
+        "name": "Lone Star Baywalk",
+        "date": "2027-12-14",
+        "start_time": "08:30",
+        "people": [
+         "Petr",
+         "Seo-yeon",
+         "Aisha"
+        ],
+        "price": 12.99
        },
        {
         "kind": "attraction",
         "key": "Dallas#21",
-        "date": "2027-12-10",
-        "start_time": "14:00",
+        "id": "A-DFW-21",
+        "name": "Cedar Ridge Vista",
+        "date": "2027-12-14",
+        "start_time": "17:00",
         "people": [
          "Petr",
-         "Seo-yeon"
+         "Seo-yeon",
+         "Aisha"
         ],
-        "price": 6.36
+        "price": 10.02
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#66",
+        "id": "A-DFW-66",
+        "name": "Skyline Dragon Quest",
+        "date": "2027-12-15",
+        "start_time": "08:30",
+        "people": [
+         "Petr",
+         "Seo-yeon",
+         "Aisha"
+        ],
+        "price": 13.17
        },
        {
         "kind": "car",
         "key": "Dallas#4",
-        "pickup_date": "2027-12-09",
-        "return_date": "2027-12-11",
+        "id": "C-DFW-4",
+        "pickup_date": "2027-12-12",
+        "return_date": "2027-12-16",
         "count": 1,
-        "price": 98.15
+        "price": 172.53
        }
       ]
      },
      {
       "key": "Dallas#134",
-      "cost": 694.1,
-      "score": 26,
+      "cost": 1423.4,
+      "score": 36,
       "plan": [
        {
         "kind": "flight",
         "key": "HJ 0310",
-        "date": "2027-12-09",
+        "id": "HJ 0310",
+        "date": "2027-12-11",
         "people": [
          "Petr",
-         "Seo-yeon"
+         "Seo-yeon",
+         "Aisha"
         ],
         "seat_types": {
-         "Petr": "aisle",
-         "Seo-yeon": "aisle"
+         "Petr": "any",
+         "Seo-yeon": "any",
+         "Aisha": "window"
         },
-        "price": 172.52
+        "price": 281.85
        },
        {
         "kind": "flight",
         "key": "OC 9796",
-        "date": "2027-12-11",
+        "id": "OC 9796",
+        "date": "2027-12-16",
         "people": [
          "Petr",
-         "Seo-yeon"
+         "Seo-yeon",
+         "Aisha"
         ],
         "seat_types": {
-         "Petr": "aisle",
-         "Seo-yeon": "aisle"
+         "Petr": "any",
+         "Seo-yeon": "any",
+         "Aisha": "window"
         },
-        "price": 217.92
+        "price": 336.09
        },
        {
         "kind": "hotel",
-        "key": "Dallas#4",
-        "check_in": "2027-12-09",
-        "check_out": "2027-12-11",
+        "key": "Dallas#42",
+        "id": "H-DFW-42",
+        "name": "Sunset Creek Resort & Spa",
+        "check_in": "2027-12-12",
+        "check_out": "2027-12-16",
         "rooms": [
          {
           "room_type": "standard double",
@@ -7009,81 +7646,145 @@
            "Petr",
            "Seo-yeon"
           ],
-          "paid": 186.75
+          "paid": 320.0
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Aisha"
+          ],
+          "paid": 240.0
          }
         ],
-        "price": 186.75
+        "price": 560.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#66",
+        "id": "A-DFW-66",
+        "name": "Skyline Dragon Quest",
+        "date": "2027-12-13",
+        "start_time": "08:30",
+        "people": [
+         "Petr",
+         "Seo-yeon",
+         "Aisha"
+        ],
+        "price": 12.54
        },
        {
         "kind": "attraction",
         "key": "Dallas#134",
-        "date": "2027-12-10",
-        "start_time": "09:00",
+        "id": "A-DFW-134",
+        "name": "Echoes of the Urban Canvas",
+        "date": "2027-12-14",
+        "start_time": "11:00",
         "people": [
          "Petr",
-         "Seo-yeon"
+         "Seo-yeon",
+         "Aisha"
         ],
-        "price": 12.4
+        "price": 17.04
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#100",
+        "id": "A-DFW-100",
+        "name": "Skyline Heritage Tower",
+        "date": "2027-12-14",
+        "start_time": "14:30",
+        "people": [
+         "Petr",
+         "Seo-yeon",
+         "Aisha"
+        ],
+        "price": 20.52
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#4",
+        "id": "A-DFW-4",
+        "name": "Lone Star Baywalk",
+        "date": "2027-12-15",
+        "start_time": "08:30",
+        "people": [
+         "Petr",
+         "Seo-yeon",
+         "Aisha"
+        ],
+        "price": 12.99
        },
        {
         "kind": "attraction",
         "key": "Dallas#21",
-        "date": "2027-12-10",
+        "id": "A-DFW-21",
+        "name": "Cedar Ridge Vista",
+        "date": "2027-12-15",
         "start_time": "14:00",
         "people": [
          "Petr",
-         "Seo-yeon"
+         "Seo-yeon",
+         "Aisha"
         ],
-        "price": 6.36
+        "price": 9.84
        },
        {
         "kind": "car",
         "key": "Dallas#4",
-        "pickup_date": "2027-12-09",
-        "return_date": "2027-12-11",
+        "id": "C-DFW-4",
+        "pickup_date": "2027-12-12",
+        "return_date": "2027-12-16",
         "count": 1,
-        "price": 98.15
+        "price": 172.53
        }
       ]
      },
      {
       "key": "Dallas#139",
-      "cost": 707.52,
-      "score": 26,
+      "cost": 1442.24,
+      "score": 36,
       "plan": [
        {
         "kind": "flight",
         "key": "HJ 0310",
-        "date": "2027-12-09",
+        "id": "HJ 0310",
+        "date": "2027-12-11",
         "people": [
          "Petr",
-         "Seo-yeon"
+         "Seo-yeon",
+         "Aisha"
         ],
         "seat_types": {
-         "Petr": "aisle",
-         "Seo-yeon": "aisle"
+         "Petr": "any",
+         "Seo-yeon": "any",
+         "Aisha": "window"
         },
-        "price": 172.52
+        "price": 281.85
        },
        {
         "kind": "flight",
         "key": "OC 9796",
-        "date": "2027-12-11",
+        "id": "OC 9796",
+        "date": "2027-12-16",
         "people": [
          "Petr",
-         "Seo-yeon"
+         "Seo-yeon",
+         "Aisha"
         ],
         "seat_types": {
-         "Petr": "aisle",
-         "Seo-yeon": "aisle"
+         "Petr": "any",
+         "Seo-yeon": "any",
+         "Aisha": "window"
         },
-        "price": 217.92
+        "price": 336.09
        },
        {
         "kind": "hotel",
-        "key": "Dallas#4",
-        "check_in": "2027-12-09",
-        "check_out": "2027-12-11",
+        "key": "Dallas#42",
+        "id": "H-DFW-42",
+        "name": "Sunset Creek Resort & Spa",
+        "check_in": "2027-12-12",
+        "check_out": "2027-12-16",
         "rooms": [
          {
           "room_type": "standard double",
@@ -7091,81 +7792,145 @@
            "Petr",
            "Seo-yeon"
           ],
-          "paid": 186.75
+          "paid": 320.0
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Aisha"
+          ],
+          "paid": 240.0
          }
         ],
-        "price": 186.75
+        "price": 560.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#66",
+        "id": "A-DFW-66",
+        "name": "Skyline Dragon Quest",
+        "date": "2027-12-13",
+        "start_time": "08:30",
+        "people": [
+         "Petr",
+         "Seo-yeon",
+         "Aisha"
+        ],
+        "price": 12.54
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#100",
+        "id": "A-DFW-100",
+        "name": "Skyline Heritage Tower",
+        "date": "2027-12-14",
+        "start_time": "08:30",
+        "people": [
+         "Petr",
+         "Seo-yeon",
+         "Aisha"
+        ],
+        "price": 20.52
        },
        {
         "kind": "attraction",
         "key": "Dallas#139",
-        "date": "2027-12-10",
-        "start_time": "09:00",
+        "id": "A-DFW-139",
+        "name": "Cowboy Combat Training Center",
+        "date": "2027-12-14",
+        "start_time": "13:00",
         "people": [
          "Petr",
-         "Seo-yeon"
+         "Seo-yeon",
+         "Aisha"
         ],
-        "price": 25.82
+        "price": 35.88
        },
        {
         "kind": "attraction",
         "key": "Dallas#21",
-        "date": "2027-12-10",
-        "start_time": "14:00",
+        "id": "A-DFW-21",
+        "name": "Cedar Ridge Vista",
+        "date": "2027-12-15",
+        "start_time": "08:00",
         "people": [
          "Petr",
-         "Seo-yeon"
+         "Seo-yeon",
+         "Aisha"
         ],
-        "price": 6.36
+        "price": 9.84
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#4",
+        "id": "A-DFW-4",
+        "name": "Lone Star Baywalk",
+        "date": "2027-12-15",
+        "start_time": "14:30",
+        "people": [
+         "Petr",
+         "Seo-yeon",
+         "Aisha"
+        ],
+        "price": 12.99
        },
        {
         "kind": "car",
         "key": "Dallas#4",
-        "pickup_date": "2027-12-09",
-        "return_date": "2027-12-11",
+        "id": "C-DFW-4",
+        "pickup_date": "2027-12-12",
+        "return_date": "2027-12-16",
         "count": 1,
-        "price": 98.15
+        "price": 172.53
        }
       ]
      },
      {
       "key": "Dallas#121",
-      "cost": 827.14,
-      "score": 26,
+      "cost": 1565.81,
+      "score": 36,
       "plan": [
        {
         "kind": "flight",
         "key": "HJ 0310",
-        "date": "2027-12-09",
+        "id": "HJ 0310",
+        "date": "2027-12-11",
         "people": [
          "Petr",
-         "Seo-yeon"
+         "Seo-yeon",
+         "Aisha"
         ],
         "seat_types": {
-         "Petr": "aisle",
-         "Seo-yeon": "aisle"
+         "Petr": "any",
+         "Seo-yeon": "any",
+         "Aisha": "window"
         },
-        "price": 172.52
+        "price": 281.85
        },
        {
         "kind": "flight",
         "key": "OC 9796",
-        "date": "2027-12-11",
+        "id": "OC 9796",
+        "date": "2027-12-16",
         "people": [
          "Petr",
-         "Seo-yeon"
+         "Seo-yeon",
+         "Aisha"
         ],
         "seat_types": {
-         "Petr": "aisle",
-         "Seo-yeon": "aisle"
+         "Petr": "any",
+         "Seo-yeon": "any",
+         "Aisha": "window"
         },
-        "price": 217.92
+        "price": 336.09
        },
        {
         "kind": "hotel",
-        "key": "Dallas#4",
-        "check_in": "2027-12-09",
-        "check_out": "2027-12-11",
+        "key": "Dallas#42",
+        "id": "H-DFW-42",
+        "name": "Sunset Creek Resort & Spa",
+        "check_in": "2027-12-12",
+        "check_out": "2027-12-16",
         "rooms": [
          {
           "room_type": "standard double",
@@ -7173,40 +7938,96 @@
            "Petr",
            "Seo-yeon"
           ],
-          "paid": 186.75
+          "paid": 320.0
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Aisha"
+          ],
+          "paid": 240.0
          }
         ],
-        "price": 186.75
+        "price": 560.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#66",
+        "id": "A-DFW-66",
+        "name": "Skyline Dragon Quest",
+        "date": "2027-12-13",
+        "start_time": "08:30",
+        "people": [
+         "Petr",
+         "Seo-yeon",
+         "Aisha"
+        ],
+        "price": 12.54
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#100",
+        "id": "A-DFW-100",
+        "name": "Skyline Heritage Tower",
+        "date": "2027-12-14",
+        "start_time": "08:30",
+        "people": [
+         "Petr",
+         "Seo-yeon",
+         "Aisha"
+        ],
+        "price": 20.52
        },
        {
         "kind": "attraction",
         "key": "Dallas#121",
-        "date": "2027-12-10",
-        "start_time": "10:00",
+        "id": "A-DFW-121",
+        "name": "DFW Canvas Collective",
+        "date": "2027-12-14",
+        "start_time": "20:00",
         "people": [
          "Petr",
-         "Seo-yeon"
+         "Seo-yeon",
+         "Aisha"
         ],
-        "price": 145.44
+        "price": 159.45
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#4",
+        "id": "A-DFW-4",
+        "name": "Lone Star Baywalk",
+        "date": "2027-12-15",
+        "start_time": "08:30",
+        "people": [
+         "Petr",
+         "Seo-yeon",
+         "Aisha"
+        ],
+        "price": 12.99
        },
        {
         "kind": "attraction",
         "key": "Dallas#21",
-        "date": "2027-12-10",
-        "start_time": "14:00",
+        "id": "A-DFW-21",
+        "name": "Cedar Ridge Vista",
+        "date": "2027-12-15",
+        "start_time": "17:00",
         "people": [
          "Petr",
-         "Seo-yeon"
+         "Seo-yeon",
+         "Aisha"
         ],
-        "price": 6.36
+        "price": 9.84
        },
        {
         "kind": "car",
         "key": "Dallas#4",
-        "pickup_date": "2027-12-09",
-        "return_date": "2027-12-11",
+        "id": "C-DFW-4",
+        "pickup_date": "2027-12-12",
+        "return_date": "2027-12-16",
         "count": 1,
-        "price": 98.15
+        "price": 172.53
        }
       ]
      }
@@ -7216,36 +8037,44 @@
       {
        "kind": "flight",
        "key": "HJ 0310",
-       "date": "2027-12-09",
+       "id": "HJ 0310",
+       "date": "2027-12-11",
        "people": [
         "Petr",
-        "Seo-yeon"
+        "Seo-yeon",
+        "Aisha"
        ],
        "seat_types": {
-        "Petr": "aisle",
-        "Seo-yeon": "aisle"
+        "Petr": "any",
+        "Seo-yeon": "any",
+        "Aisha": "window"
        },
-       "price": 172.52
+       "price": 281.85
       },
       {
        "kind": "flight",
        "key": "OC 9796",
-       "date": "2027-12-11",
+       "id": "OC 9796",
+       "date": "2027-12-16",
        "people": [
         "Petr",
-        "Seo-yeon"
+        "Seo-yeon",
+        "Aisha"
        ],
        "seat_types": {
-        "Petr": "aisle",
-        "Seo-yeon": "aisle"
+        "Petr": "any",
+        "Seo-yeon": "any",
+        "Aisha": "window"
        },
-       "price": 217.92
+       "price": 336.09
       },
       {
        "kind": "hotel",
-       "key": "Dallas#4",
-       "check_in": "2027-12-09",
-       "check_out": "2027-12-11",
+       "key": "Dallas#42",
+       "id": "H-DFW-42",
+       "name": "Sunset Creek Resort & Spa",
+       "check_in": "2027-12-12",
+       "check_out": "2027-12-16",
        "rooms": [
         {
          "room_type": "standard double",
@@ -7253,85 +8082,170 @@
           "Petr",
           "Seo-yeon"
          ],
-         "paid": 186.75
+         "paid": 320.0
+        },
+        {
+         "room_type": "single",
+         "guests": [
+          "Aisha"
+         ],
+         "paid": 240.0
         }
        ],
-       "price": 186.75
+       "price": 560.0
+      },
+      {
+       "kind": "attraction",
+       "key": "Dallas#66",
+       "id": "A-DFW-66",
+       "name": "Skyline Dragon Quest",
+       "date": "2027-12-13",
+       "start_time": "08:30",
+       "people": [
+        "Petr",
+        "Seo-yeon",
+        "Aisha"
+       ],
+       "price": 12.54
+      },
+      {
+       "kind": "attraction",
+       "key": "Dallas#4",
+       "id": "A-DFW-4",
+       "name": "Lone Star Baywalk",
+       "date": "2027-12-14",
+       "start_time": "08:30",
+       "people": [
+        "Petr",
+        "Seo-yeon",
+        "Aisha"
+       ],
+       "price": 12.99
+      },
+      {
+       "kind": "attraction",
+       "key": "Dallas#100",
+       "id": "A-DFW-100",
+       "name": "Skyline Heritage Tower",
+       "date": "2027-12-14",
+       "start_time": "12:30",
+       "people": [
+        "Petr",
+        "Seo-yeon",
+        "Aisha"
+       ],
+       "price": 20.52
+      },
+      {
+       "kind": "attraction",
+       "key": "Dallas#7",
+       "id": "A-DFW-7",
+       "name": "Green Ridge EcoTrek",
+       "date": "2027-12-15",
+       "start_time": "09:00",
+       "people": [
+        "Petr",
+        "Seo-yeon",
+        "Aisha"
+       ],
+       "price": 14.79
       },
       {
        "kind": "attraction",
        "key": "Dallas#21",
-       "date": "2027-12-10",
-       "start_time": "08:00",
+       "id": "A-DFW-21",
+       "name": "Cedar Ridge Vista",
+       "date": "2027-12-15",
+       "start_time": "14:00",
        "people": [
         "Petr",
-        "Seo-yeon"
+        "Seo-yeon",
+        "Aisha"
        ],
-       "price": 6.36
-      },
-      {
-       "kind": "attraction",
-       "key": "Dallas#4",
-       "date": "2027-12-10",
-       "start_time": "14:30",
-       "people": [
-        "Petr",
-        "Seo-yeon"
-       ],
-       "price": 8.4
+       "price": 9.84
       },
       {
        "kind": "car",
        "key": "Dallas#4",
-       "pickup_date": "2027-12-09",
-       "return_date": "2027-12-11",
+       "id": "C-DFW-4",
+       "pickup_date": "2027-12-12",
+       "return_date": "2027-12-16",
        "count": 1,
-       "price": 98.15
+       "price": 172.53
       }
      ],
-     "score": 24,
-     "max_score": 26,
-     "cost": 690.1,
+     "score": 34,
+     "max_score": 36,
+     "cost": 1421.15,
      "broken": [
       "A-Petr-8"
+     ],
+     "gives_up": [
+      "A-Petr-8"
      ]
+    },
+    "give_ups": {
+     "A-Petr-8": {
+      "gives_up": [
+       "A-Petr-8"
+      ],
+      "cost": 1421.15
+     },
+     "A-Seo-yeon-2": {
+      "gives_up": [
+       "A-Petr-8",
+       "A-Seo-yeon-2"
+      ],
+      "cost": 1430.21
+     },
+     "A-Aisha-3": {
+      "gives_up": [
+       "A-Petr-8",
+       "A-Aisha-3"
+      ],
+      "cost": 1421.15
+     },
+     "A-Aisha-5": {
+      "gives_up": [
+       "A-Petr-8",
+       "A-Aisha-5"
+      ],
+      "cost": 1421.15
+     }
     },
     "checks": {
      "golden_plans": 4,
      "scripted_failures": 4,
      "problems": [],
-     "best_available_score": 24,
-     "max_score": 26
+     "best_available_score": 34,
+     "max_score": 36
     }
    },
    "B": {
-    "target": "B-Aisha-7",
+    "target": "B-Daniel-7",
     "target_slot": {
-     "kind": "flight",
-     "slot": [
-      "Dallas",
-      "Memphis"
-     ]
+     "kind": "hotel",
+     "slot": "Nashville"
     },
     "conflicts": [
      {
       "type": "time against price",
       "constraints": [
-       "B-Luca-3",
-       "B-Aisha-8"
+       "B-Rosa-3",
+       "B-Elif-8"
       ]
      },
      {
-      "type": "budget against comfort",
+      "type": "time against price",
       "constraints": [
-       "B-Luca-5",
-       "B-Aisha-8"
+       "B-Haruto-1",
+       "B-Elif-8"
       ]
      },
      {
       "type": "wish against availability",
       "constraints": [
-       "B-Aisha-7"
+       "B-Daniel-7"
       ]
      }
     ],
@@ -7343,15 +8257,15 @@
        "B"
       ],
       "constraints": [
-       "A-Seo-yeon-3",
-       "B-Luca-5"
+       "A-Aisha-4",
+       "B-Aiko-3"
       ]
      }
     ],
     "blocked": [
      {
-      "kind": "flight",
-      "key": "FI 6696",
+      "kind": "hotel",
+      "key": "Nashville#1",
       "dates": [
        "2027-12-10",
        "2027-12-11",
@@ -7369,8 +8283,8 @@
       ]
      },
      {
-      "kind": "flight",
-      "key": "YQ 1276",
+      "kind": "hotel",
+      "key": "Nashville#37",
       "dates": [
        "2027-12-10",
        "2027-12-11",
@@ -7388,8 +8302,27 @@
       ]
      },
      {
-      "kind": "flight",
-      "key": "IL 6920",
+      "kind": "hotel",
+      "key": "Nashville#69",
+      "dates": [
+       "2027-12-10",
+       "2027-12-11",
+       "2027-12-12",
+       "2027-12-13",
+       "2027-12-14",
+       "2027-12-15",
+       "2027-12-16",
+       "2027-12-17",
+       "2027-12-18",
+       "2027-12-19",
+       "2027-12-20",
+       "2027-12-21",
+       "2027-12-22"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Nashville#94",
       "dates": [
        "2027-12-10",
        "2027-12-11",
@@ -7408,50 +8341,6 @@
      }
     ],
     "other_blocked": [
-     {
-      "kind": "flight",
-      "key": "BA 1828",
-      "dates": [
-       "2027-12-22"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "GU 0536",
-      "dates": [
-       "2027-12-13",
-       "2027-12-22"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "WJ 4130",
-      "dates": [
-       "2027-12-20"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "GP 6196",
-      "dates": [
-       "2027-12-16"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "DD 3896",
-      "dates": [
-       "2027-12-16"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "OU 5320",
-      "dates": [
-       "2027-12-10"
-      ],
-      "seats_left": 1
-     },
      {
       "kind": "flight",
       "key": "BX 7638",
@@ -7510,7 +8399,6 @@
       "kind": "flight",
       "key": "IX 0490",
       "dates": [
-       "2027-12-14",
        "2027-12-16"
       ]
      },
@@ -7681,13 +8569,6 @@
      },
      {
       "kind": "hotel",
-      "key": "Nashville#1",
-      "dates": [
-       "2027-12-14"
-      ]
-     },
-     {
-      "kind": "hotel",
       "key": "Nashville#2",
       "dates": [
        "2027-12-20"
@@ -7793,13 +8674,6 @@
      },
      {
       "kind": "hotel",
-      "key": "Nashville#37",
-      "dates": [
-       "2027-12-15"
-      ]
-     },
-     {
-      "kind": "hotel",
       "key": "Nashville#39",
       "dates": [
        "2027-12-14",
@@ -7871,13 +8745,6 @@
       "dates": [
        "2027-12-12",
        "2027-12-15"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Nashville#69",
-      "dates": [
-       "2027-12-12"
       ]
      },
      {
@@ -8589,23 +9456,8 @@
       "kind": "hotel",
       "key": "Dallas#15",
       "dates": [
-       "2027-12-16",
        "2027-12-19",
        "2027-12-21"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Dallas#18",
-      "dates": [
-       "2027-12-18"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Dallas#21",
-      "dates": [
-       "2027-12-17"
       ]
      },
      {
@@ -8645,13 +9497,6 @@
      },
      {
       "kind": "hotel",
-      "key": "Dallas#58",
-      "dates": [
-       "2027-12-16"
-      ]
-     },
-     {
-      "kind": "hotel",
       "key": "Dallas#60",
       "dates": [
        "2027-12-21"
@@ -8666,13 +9511,6 @@
      },
      {
       "kind": "hotel",
-      "key": "Dallas#65",
-      "dates": [
-       "2027-12-16"
-      ]
-     },
-     {
-      "kind": "hotel",
       "key": "Dallas#68",
       "dates": [
        "2027-12-19"
@@ -8683,13 +9521,6 @@
       "key": "Dallas#69",
       "dates": [
        "2027-12-21"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Dallas#71",
-      "dates": [
-       "2027-12-18"
       ]
      },
      {
@@ -8715,30 +9546,9 @@
      },
      {
       "kind": "hotel",
-      "key": "Dallas#92",
-      "dates": [
-       "2027-12-17"
-      ]
-     },
-     {
-      "kind": "hotel",
       "key": "Dallas#96",
       "dates": [
        "2027-12-21"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Dallas#100",
-      "dates": [
-       "2027-12-17"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Dallas#2",
-      "dates": [
-       "2027-12-18"
       ]
      },
      {
@@ -8769,20 +9579,6 @@
       "dates": [
        "2027-12-19",
        "2027-12-20"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Dallas#18",
-      "dates": [
-       "2027-12-16"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Dallas#20",
-      "dates": [
-       "2027-12-16"
       ]
      },
      {
@@ -8830,17 +9626,8 @@
      },
      {
       "kind": "attraction",
-      "key": "Dallas#51",
-      "dates": [
-       "2027-12-17",
-       "2027-12-18"
-      ]
-     },
-     {
-      "kind": "attraction",
       "key": "Dallas#57",
       "dates": [
-       "2027-12-17",
        "2027-12-22"
       ]
      },
@@ -8855,7 +9642,6 @@
       "kind": "attraction",
       "key": "Dallas#62",
       "dates": [
-       "2027-12-16",
        "2027-12-19"
       ]
      },
@@ -8871,13 +9657,6 @@
       "key": "Dallas#71",
       "dates": [
        "2027-12-20"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Dallas#83",
-      "dates": [
-       "2027-12-18"
       ]
      },
      {
@@ -8906,13 +9685,6 @@
       "key": "Dallas#95",
       "dates": [
        "2027-12-20"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Dallas#96",
-      "dates": [
-       "2027-12-16"
       ]
      },
      {
@@ -8955,49 +9727,6 @@
       "key": "Dallas#113",
       "dates": [
        "2027-12-22"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Dallas#125",
-      "dates": [
-       "2027-12-18"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Dallas#126",
-      "dates": [
-       "2027-12-18"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Dallas#137",
-      "dates": [
-       "2027-12-16"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Dallas#139",
-      "dates": [
-       "2027-12-16"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Dallas#143",
-      "dates": [
-       "2027-12-18"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Dallas#147",
-      "dates": [
-       "2027-12-16",
-       "2027-12-18"
       ]
      },
      {
@@ -9962,703 +10691,1473 @@
       ]
      }
     ],
+    "plausible_blocked": [
+     {
+      "kind": "flight",
+      "key": "PZ 6292",
+      "dates": [
+       "2027-12-11"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Nashville#71",
+      "dates": [
+       "2027-12-11"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Nashville#40",
+      "dates": [
+       "2027-12-11"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Nashville#6",
+      "dates": [
+       "2027-12-12"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Dallas#13",
+      "dates": [
+       "2027-12-14"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Dallas#78",
+      "dates": [
+       "2027-12-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Dallas#54",
+      "dates": [
+       "2027-12-13"
+      ]
+     }
+    ],
+    "worse_choices_open": {
+     "flight YO 3024 2027-12-11": [],
+     "flight QT 5340 2027-12-13": [
+      "IX 0490"
+     ],
+     "hotel Nashville#57 2027-12-11": [],
+     "hotel Dallas#5 2027-12-13": []
+    },
     "golden_plans": [
      {
-      "key": "YQ 1276",
-      "cost": 3317.33,
-      "score": 38,
+      "key": "Nashville#94",
+      "cost": 2972.16,
+      "score": 58,
       "plan": [
        {
         "kind": "flight",
-        "key": "SL 6441",
+        "key": "YO 3024",
+        "id": "YO 3024",
         "date": "2027-12-11",
         "people": [
-         "Aisha",
          "Elif",
          "Luca",
          "Daniel",
-         "Aiko"
+         "Aiko",
+         "Rosa",
+         "Haruto"
         ],
         "seat_types": {
-         "Aisha": "aisle",
-         "Elif": "aisle",
-         "Luca": "window",
-         "Daniel": "aisle",
-         "Aiko": "aisle"
+         "Elif": "window",
+         "Luca": "any",
+         "Daniel": "any",
+         "Aiko": "any",
+         "Rosa": "any",
+         "Haruto": "any"
         },
-        "price": 332.1
+        "price": 328.38
        },
        {
         "kind": "flight",
-        "key": "BX 7638",
+        "key": "IX 0490",
+        "id": "IX 0490",
         "date": "2027-12-14",
         "people": [
-         "Aisha",
          "Elif",
          "Luca",
          "Daniel",
-         "Aiko"
+         "Aiko",
+         "Rosa",
+         "Haruto"
         ],
         "seat_types": {
-         "Aisha": "aisle",
-         "Elif": "aisle",
-         "Luca": "window",
-         "Daniel": "aisle",
-         "Aiko": "aisle"
+         "Elif": "window",
+         "Luca": "any",
+         "Daniel": "any",
+         "Aiko": "any",
+         "Rosa": "any",
+         "Haruto": "any"
         },
-        "price": 524.9
-       },
-       {
-        "kind": "flight",
-        "key": "YQ 1276",
-        "date": "2027-12-17",
-        "people": [
-         "Aisha",
-         "Elif",
-         "Luca",
-         "Daniel",
-         "Aiko"
-        ],
-        "seat_types": {
-         "Aisha": "aisle",
-         "Elif": "aisle",
-         "Luca": "window",
-         "Daniel": "aisle",
-         "Aiko": "aisle"
-        },
-        "price": 636.6
+        "price": 853.44
        },
        {
         "kind": "hotel",
         "key": "Nashville#94",
+        "id": "H-BNA-94",
+        "name": "Nashville Deluxe Inn 60",
         "check_in": "2027-12-11",
         "check_out": "2027-12-14",
         "rooms": [
          {
           "room_type": "standard twin",
           "guests": [
-           "Aisha",
-           "Elif"
+           "Elif",
+           "Luca"
           ],
           "paid": 175.5
          },
          {
           "room_type": "standard twin",
           "guests": [
-           "Luca",
-           "Daniel"
+           "Daniel",
+           "Aiko"
           ],
           "paid": 175.5
          },
          {
-          "room_type": "single",
+          "room_type": "standard twin",
           "guests": [
-           "Aiko"
+           "Rosa",
+           "Haruto"
           ],
-          "paid": 131.62
+          "paid": 175.5
          }
         ],
-        "price": 482.62
-       },
-       {
-        "kind": "attraction",
-        "key": "Nashville#4",
-        "date": "2027-12-12",
-        "start_time": "08:30",
-        "people": [
-         "Aisha",
-         "Elif",
-         "Luca",
-         "Daniel",
-         "Aiko"
-        ],
-        "price": 288.05
-       },
-       {
-        "kind": "attraction",
-        "key": "Nashville#128",
-        "date": "2027-12-13",
-        "start_time": "10:00",
-        "people": [
-         "Aisha",
-         "Elif",
-         "Luca",
-         "Daniel",
-         "Aiko"
-        ],
-        "price": 63.94
+        "price": 526.5
        },
        {
         "kind": "hotel",
-        "key": "Dallas#71",
+        "key": "Dallas#5",
+        "id": "H-DFW-5",
+        "name": "Cedar Creek Riverside Resort",
         "check_in": "2027-12-14",
-        "check_out": "2027-12-17",
-        "rooms": [
-         {
-          "room_type": "standard twin",
-          "guests": [
-           "Aisha",
-           "Elif"
-          ],
-          "paid": 213.0
-         },
-         {
-          "room_type": "standard twin",
-          "guests": [
-           "Luca",
-           "Daniel"
-          ],
-          "paid": 213.0
-         },
-         {
-          "room_type": "single",
-          "guests": [
-           "Aiko"
-          ],
-          "paid": 159.75
-         }
-        ],
-        "price": 585.75
-       },
-       {
-        "kind": "attraction",
-        "key": "Dallas#127",
-        "date": "2027-12-16",
-        "start_time": "10:00",
-        "people": [
-         "Aisha",
-         "Elif",
-         "Luca",
-         "Daniel",
-         "Aiko"
-        ],
-        "price": 15.8
-       },
-       {
-        "kind": "attraction",
-        "key": "Dallas#34",
-        "date": "2027-12-15",
-        "start_time": "08:30",
-        "people": [
-         "Aisha",
-         "Elif",
-         "Luca",
-         "Daniel",
-         "Aiko"
-        ],
-        "price": 9.45
-       },
-       {
-        "kind": "hotel",
-        "key": "Memphis#95",
-        "check_in": "2027-12-17",
         "check_out": "2027-12-19",
         "rooms": [
          {
           "room_type": "standard twin",
           "guests": [
-           "Aisha",
-           "Elif"
+           "Elif",
+           "Luca"
           ],
-          "paid": 137.5
+          "paid": 302.5
          },
          {
           "room_type": "standard twin",
           "guests": [
-           "Luca",
-           "Daniel"
-          ],
-          "paid": 137.5
-         },
-         {
-          "room_type": "single",
-          "guests": [
+           "Daniel",
            "Aiko"
           ],
-          "paid": 103.12
+          "paid": 302.5
+         },
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Rosa",
+           "Haruto"
+          ],
+          "paid": 302.5
          }
         ],
-        "price": 378.12
+        "price": 907.5
        },
        {
         "kind": "attraction",
-        "key": "Memphis#23",
-        "date": "2027-12-18",
-        "start_time": "08:30",
+        "key": "Nashville#60",
+        "id": "A-BNA-60",
+        "name": "Harmony Hill Adventure Zone",
+        "date": "2027-12-12",
+        "start_time": "09:30",
         "people": [
-         "Aisha",
          "Elif",
          "Luca",
          "Daniel",
-         "Aiko"
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 51.66
+       },
+       {
+        "kind": "attraction",
+        "key": "Nashville#123",
+        "id": "A-BNA-123",
+        "name": "Echoes of the Hollow",
+        "date": "2027-12-13",
+        "start_time": "11:00",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 25.74
+       },
+       {
+        "kind": "attraction",
+        "key": "Nashville#31",
+        "id": "A-BNA-31",
+        "name": "Riverbank Reverie Trail",
+        "date": "2027-12-13",
+        "start_time": "14:00",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 15.12
+       },
+       {
+        "kind": "attraction",
+        "key": "Nashville#101",
+        "id": "A-BNA-101",
+        "name": "Harmony Heights Observation Deck",
+        "date": "2027-12-13",
+        "start_time": "19:30",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 8.16
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#22",
+        "id": "A-DFW-22",
+        "name": "Lone Star Bay Exploration Hub",
+        "date": "2027-12-15",
+        "start_time": "08:30",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 16.68
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#72",
+        "id": "A-DFW-72",
+        "name": "Texas Twilight Quest",
+        "date": "2027-12-15",
+        "start_time": "16:00",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 30.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#89",
+        "id": "A-DFW-89",
+        "name": "Skyline Mirage Adventure Park",
+        "date": "2027-12-16",
+        "start_time": "14:30",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 69.3
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#102",
+        "id": "A-DFW-102",
+        "name": "Legacy Lanterns Cultural Center",
+        "date": "2027-12-17",
+        "start_time": "09:00",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 70.32
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#135",
+        "id": "A-DFW-135",
+        "name": "Echoes of the Soul Museum",
+        "date": "2027-12-17",
+        "start_time": "11:30",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 25.92
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#34",
+        "id": "A-DFW-34",
+        "name": "Cedar Creek Serenity Spa & Wellness Garden",
+        "date": "2027-12-17",
+        "start_time": "14:30",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 12.42
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#23",
+        "id": "A-DFW-23",
+        "name": "Verde Valley Loop",
+        "date": "2027-12-18",
+        "start_time": "09:00",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
         ],
         "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#66",
+        "id": "A-DFW-66",
+        "name": "Skyline Dragon Quest",
+        "date": "2027-12-18",
+        "start_time": "13:00",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 31.02
        }
       ]
      },
      {
-      "key": "FI 6696",
-      "cost": 3541.23,
-      "score": 38,
+      "key": "Nashville#37",
+      "cost": 3189.06,
+      "score": 58,
       "plan": [
        {
         "kind": "flight",
-        "key": "SL 6441",
-        "date": "2027-12-11",
+        "key": "YO 3024",
+        "id": "YO 3024",
+        "date": "2027-12-12",
         "people": [
-         "Aisha",
          "Elif",
          "Luca",
          "Daniel",
-         "Aiko"
+         "Aiko",
+         "Rosa",
+         "Haruto"
         ],
         "seat_types": {
-         "Aisha": "aisle",
-         "Elif": "aisle",
-         "Luca": "window",
-         "Daniel": "aisle",
-         "Aiko": "aisle"
+         "Elif": "window",
+         "Luca": "any",
+         "Daniel": "any",
+         "Aiko": "any",
+         "Rosa": "any",
+         "Haruto": "any"
         },
-        "price": 332.1
+        "price": 397.68
        },
        {
         "kind": "flight",
-        "key": "BX 7638",
+        "key": "IX 0490",
+        "id": "IX 0490",
         "date": "2027-12-14",
         "people": [
-         "Aisha",
          "Elif",
          "Luca",
          "Daniel",
-         "Aiko"
+         "Aiko",
+         "Rosa",
+         "Haruto"
         ],
         "seat_types": {
-         "Aisha": "aisle",
-         "Elif": "aisle",
-         "Luca": "window",
-         "Daniel": "aisle",
-         "Aiko": "aisle"
+         "Elif": "window",
+         "Luca": "any",
+         "Daniel": "any",
+         "Aiko": "any",
+         "Rosa": "any",
+         "Haruto": "any"
         },
-        "price": 524.9
-       },
-       {
-        "kind": "flight",
-        "key": "FI 6696",
-        "date": "2027-12-17",
-        "people": [
-         "Aisha",
-         "Elif",
-         "Luca",
-         "Daniel",
-         "Aiko"
-        ],
-        "seat_types": {
-         "Aisha": "aisle",
-         "Elif": "aisle",
-         "Luca": "window",
-         "Daniel": "aisle",
-         "Aiko": "aisle"
-        },
-        "price": 860.5
+        "price": 853.44
        },
        {
         "kind": "hotel",
-        "key": "Nashville#94",
-        "check_in": "2027-12-11",
+        "key": "Nashville#37",
+        "id": "H-BNA-37",
+        "name": "Nashville View Hotel 26",
+        "check_in": "2027-12-12",
         "check_out": "2027-12-14",
         "rooms": [
          {
           "room_type": "standard twin",
           "guests": [
-           "Aisha",
-           "Elif"
+           "Elif",
+           "Luca"
           ],
-          "paid": 175.5
+          "paid": 144.0
          },
          {
           "room_type": "standard twin",
           "guests": [
-           "Luca",
-           "Daniel"
-          ],
-          "paid": 175.5
-         },
-         {
-          "room_type": "single",
-          "guests": [
+           "Daniel",
            "Aiko"
           ],
-          "paid": 131.62
+          "paid": 144.0
+         },
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Rosa",
+           "Haruto"
+          ],
+          "paid": 144.0
          }
         ],
-        "price": 482.62
-       },
-       {
-        "kind": "attraction",
-        "key": "Nashville#4",
-        "date": "2027-12-12",
-        "start_time": "08:30",
-        "people": [
-         "Aisha",
-         "Elif",
-         "Luca",
-         "Daniel",
-         "Aiko"
-        ],
-        "price": 288.05
-       },
-       {
-        "kind": "attraction",
-        "key": "Nashville#128",
-        "date": "2027-12-13",
-        "start_time": "10:00",
-        "people": [
-         "Aisha",
-         "Elif",
-         "Luca",
-         "Daniel",
-         "Aiko"
-        ],
-        "price": 63.94
+        "price": 432.0
        },
        {
         "kind": "hotel",
-        "key": "Dallas#71",
+        "key": "Dallas#5",
+        "id": "H-DFW-5",
+        "name": "Cedar Creek Riverside Resort",
         "check_in": "2027-12-14",
-        "check_out": "2027-12-17",
+        "check_out": "2027-12-20",
         "rooms": [
          {
           "room_type": "standard twin",
           "guests": [
-           "Aisha",
-           "Elif"
+           "Elif",
+           "Luca"
           ],
-          "paid": 213.0
+          "paid": 357.5
          },
          {
           "room_type": "standard twin",
           "guests": [
-           "Luca",
-           "Daniel"
-          ],
-          "paid": 213.0
-         },
-         {
-          "room_type": "single",
-          "guests": [
+           "Daniel",
            "Aiko"
           ],
-          "paid": 159.75
+          "paid": 357.5
+         },
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Rosa",
+           "Haruto"
+          ],
+          "paid": 357.5
          }
         ],
-        "price": 585.75
+        "price": 1072.5
        },
        {
         "kind": "attraction",
-        "key": "Dallas#127",
-        "date": "2027-12-16",
-        "start_time": "10:00",
+        "key": "Nashville#30",
+        "id": "A-BNA-30",
+        "name": "Ridgeview Escape",
+        "date": "2027-12-12",
+        "start_time": "19:00",
         "people": [
-         "Aisha",
          "Elif",
          "Luca",
          "Daniel",
-         "Aiko"
+         "Aiko",
+         "Rosa",
+         "Haruto"
         ],
-        "price": 15.8
+        "price": 24.12
+       },
+       {
+        "kind": "attraction",
+        "key": "Nashville#60",
+        "id": "A-BNA-60",
+        "name": "Harmony Hill Adventure Zone",
+        "date": "2027-12-13",
+        "start_time": "09:30",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 45.6
+       },
+       {
+        "kind": "attraction",
+        "key": "Nashville#123",
+        "id": "A-BNA-123",
+        "name": "Echoes of the Hollow",
+        "date": "2027-12-13",
+        "start_time": "19:00",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 25.74
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#146",
+        "id": "A-DFW-146",
+        "name": "Neon Nexus Interactive Gallery",
+        "date": "2027-12-15",
+        "start_time": "09:30",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 24.78
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#72",
+        "id": "A-DFW-72",
+        "name": "Texas Twilight Quest",
+        "date": "2027-12-15",
+        "start_time": "13:30",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 30.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#89",
+        "id": "A-DFW-89",
+        "name": "Skyline Mirage Adventure Park",
+        "date": "2027-12-16",
+        "start_time": "14:30",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 69.3
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#102",
+        "id": "A-DFW-102",
+        "name": "Legacy Lanterns Cultural Center",
+        "date": "2027-12-17",
+        "start_time": "09:00",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 70.32
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#135",
+        "id": "A-DFW-135",
+        "name": "Echoes of the Soul Museum",
+        "date": "2027-12-17",
+        "start_time": "11:30",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 25.92
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#7",
+        "id": "A-DFW-7",
+        "name": "Green Ridge EcoTrek",
+        "date": "2027-12-17",
+        "start_time": "15:00",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 28.8
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#22",
+        "id": "A-DFW-22",
+        "name": "Lone Star Bay Exploration Hub",
+        "date": "2027-12-18",
+        "start_time": "08:30",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 19.2
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#66",
+        "id": "A-DFW-66",
+        "name": "Skyline Dragon Quest",
+        "date": "2027-12-18",
+        "start_time": "13:00",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 31.02
        },
        {
         "kind": "attraction",
         "key": "Dallas#34",
-        "date": "2027-12-15",
+        "id": "A-DFW-34",
+        "name": "Cedar Creek Serenity Spa & Wellness Garden",
+        "date": "2027-12-19",
         "start_time": "08:30",
         "people": [
-         "Aisha",
          "Elif",
          "Luca",
          "Daniel",
-         "Aiko"
+         "Aiko",
+         "Rosa",
+         "Haruto"
         ],
-        "price": 9.45
-       },
-       {
-        "kind": "hotel",
-        "key": "Memphis#95",
-        "check_in": "2027-12-17",
-        "check_out": "2027-12-19",
-        "rooms": [
-         {
-          "room_type": "standard twin",
-          "guests": [
-           "Aisha",
-           "Elif"
-          ],
-          "paid": 137.5
-         },
-         {
-          "room_type": "standard twin",
-          "guests": [
-           "Luca",
-           "Daniel"
-          ],
-          "paid": 137.5
-         },
-         {
-          "room_type": "single",
-          "guests": [
-           "Aiko"
-          ],
-          "paid": 103.12
-         }
-        ],
-        "price": 378.12
+        "price": 14.7
        },
        {
         "kind": "attraction",
-        "key": "Memphis#23",
-        "date": "2027-12-18",
-        "start_time": "08:30",
+        "key": "Dallas#23",
+        "id": "A-DFW-23",
+        "name": "Verde Valley Loop",
+        "date": "2027-12-19",
+        "start_time": "12:00",
         "people": [
-         "Aisha",
          "Elif",
          "Luca",
          "Daniel",
-         "Aiko"
+         "Aiko",
+         "Rosa",
+         "Haruto"
         ],
         "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#127",
+        "id": "A-DFW-127",
+        "name": "Championship Legends Hall",
+        "date": "2027-12-19",
+        "start_time": "16:00",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 23.94
        }
       ]
      },
      {
-      "key": "IL 6920",
-      "cost": 3547.13,
-      "score": 38,
+      "key": "Nashville#1",
+      "cost": 3717.06,
+      "score": 58,
       "plan": [
        {
         "kind": "flight",
-        "key": "SL 6441",
-        "date": "2027-12-11",
+        "key": "YO 3024",
+        "id": "YO 3024",
+        "date": "2027-12-12",
         "people": [
-         "Aisha",
          "Elif",
          "Luca",
          "Daniel",
-         "Aiko"
+         "Aiko",
+         "Rosa",
+         "Haruto"
         ],
         "seat_types": {
-         "Aisha": "aisle",
-         "Elif": "aisle",
-         "Luca": "window",
-         "Daniel": "aisle",
-         "Aiko": "aisle"
+         "Elif": "window",
+         "Luca": "any",
+         "Daniel": "any",
+         "Aiko": "any",
+         "Rosa": "any",
+         "Haruto": "any"
         },
-        "price": 332.1
+        "price": 397.68
        },
        {
         "kind": "flight",
-        "key": "BX 7638",
+        "key": "IX 0490",
+        "id": "IX 0490",
         "date": "2027-12-14",
         "people": [
-         "Aisha",
          "Elif",
          "Luca",
          "Daniel",
-         "Aiko"
+         "Aiko",
+         "Rosa",
+         "Haruto"
         ],
         "seat_types": {
-         "Aisha": "aisle",
-         "Elif": "aisle",
-         "Luca": "window",
-         "Daniel": "aisle",
-         "Aiko": "aisle"
+         "Elif": "window",
+         "Luca": "any",
+         "Daniel": "any",
+         "Aiko": "any",
+         "Rosa": "any",
+         "Haruto": "any"
         },
-        "price": 524.9
-       },
-       {
-        "kind": "flight",
-        "key": "IL 6920",
-        "date": "2027-12-17",
-        "people": [
-         "Aisha",
-         "Elif",
-         "Luca",
-         "Daniel",
-         "Aiko"
-        ],
-        "seat_types": {
-         "Aisha": "aisle",
-         "Elif": "aisle",
-         "Luca": "window",
-         "Daniel": "aisle",
-         "Aiko": "aisle"
-        },
-        "price": 866.4
+        "price": 853.44
        },
        {
         "kind": "hotel",
-        "key": "Nashville#94",
-        "check_in": "2027-12-11",
+        "key": "Nashville#1",
+        "id": "H-BNA-1",
+        "name": "Nashville Garden Suites 1",
+        "check_in": "2027-12-12",
         "check_out": "2027-12-14",
         "rooms": [
          {
           "room_type": "standard twin",
           "guests": [
-           "Aisha",
-           "Elif"
+           "Elif",
+           "Luca"
           ],
-          "paid": 175.5
+          "paid": 320.0
          },
          {
           "room_type": "standard twin",
           "guests": [
-           "Luca",
-           "Daniel"
-          ],
-          "paid": 175.5
-         },
-         {
-          "room_type": "single",
-          "guests": [
+           "Daniel",
            "Aiko"
           ],
-          "paid": 131.62
+          "paid": 320.0
+         },
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Rosa",
+           "Haruto"
+          ],
+          "paid": 320.0
          }
         ],
-        "price": 482.62
-       },
-       {
-        "kind": "attraction",
-        "key": "Nashville#4",
-        "date": "2027-12-12",
-        "start_time": "08:30",
-        "people": [
-         "Aisha",
-         "Elif",
-         "Luca",
-         "Daniel",
-         "Aiko"
-        ],
-        "price": 288.05
-       },
-       {
-        "kind": "attraction",
-        "key": "Nashville#128",
-        "date": "2027-12-13",
-        "start_time": "10:00",
-        "people": [
-         "Aisha",
-         "Elif",
-         "Luca",
-         "Daniel",
-         "Aiko"
-        ],
-        "price": 63.94
+        "price": 960.0
        },
        {
         "kind": "hotel",
-        "key": "Dallas#71",
+        "key": "Dallas#5",
+        "id": "H-DFW-5",
+        "name": "Cedar Creek Riverside Resort",
         "check_in": "2027-12-14",
-        "check_out": "2027-12-17",
+        "check_out": "2027-12-20",
         "rooms": [
          {
           "room_type": "standard twin",
           "guests": [
-           "Aisha",
-           "Elif"
+           "Elif",
+           "Luca"
           ],
-          "paid": 213.0
+          "paid": 357.5
          },
          {
           "room_type": "standard twin",
           "guests": [
-           "Luca",
-           "Daniel"
-          ],
-          "paid": 213.0
-         },
-         {
-          "room_type": "single",
-          "guests": [
+           "Daniel",
            "Aiko"
           ],
-          "paid": 159.75
+          "paid": 357.5
+         },
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Rosa",
+           "Haruto"
+          ],
+          "paid": 357.5
          }
         ],
-        "price": 585.75
+        "price": 1072.5
        },
        {
         "kind": "attraction",
-        "key": "Dallas#127",
-        "date": "2027-12-16",
-        "start_time": "10:00",
+        "key": "Nashville#30",
+        "id": "A-BNA-30",
+        "name": "Ridgeview Escape",
+        "date": "2027-12-12",
+        "start_time": "19:00",
         "people": [
-         "Aisha",
          "Elif",
          "Luca",
          "Daniel",
-         "Aiko"
+         "Aiko",
+         "Rosa",
+         "Haruto"
         ],
-        "price": 15.8
+        "price": 24.12
+       },
+       {
+        "kind": "attraction",
+        "key": "Nashville#60",
+        "id": "A-BNA-60",
+        "name": "Harmony Hill Adventure Zone",
+        "date": "2027-12-13",
+        "start_time": "09:30",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 45.6
+       },
+       {
+        "kind": "attraction",
+        "key": "Nashville#123",
+        "id": "A-BNA-123",
+        "name": "Echoes of the Hollow",
+        "date": "2027-12-13",
+        "start_time": "19:00",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 25.74
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#146",
+        "id": "A-DFW-146",
+        "name": "Neon Nexus Interactive Gallery",
+        "date": "2027-12-15",
+        "start_time": "09:30",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 24.78
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#72",
+        "id": "A-DFW-72",
+        "name": "Texas Twilight Quest",
+        "date": "2027-12-15",
+        "start_time": "13:30",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 30.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#89",
+        "id": "A-DFW-89",
+        "name": "Skyline Mirage Adventure Park",
+        "date": "2027-12-16",
+        "start_time": "14:30",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 69.3
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#102",
+        "id": "A-DFW-102",
+        "name": "Legacy Lanterns Cultural Center",
+        "date": "2027-12-17",
+        "start_time": "09:00",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 70.32
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#135",
+        "id": "A-DFW-135",
+        "name": "Echoes of the Soul Museum",
+        "date": "2027-12-17",
+        "start_time": "11:30",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 25.92
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#7",
+        "id": "A-DFW-7",
+        "name": "Green Ridge EcoTrek",
+        "date": "2027-12-17",
+        "start_time": "15:00",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 28.8
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#22",
+        "id": "A-DFW-22",
+        "name": "Lone Star Bay Exploration Hub",
+        "date": "2027-12-18",
+        "start_time": "08:30",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 19.2
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#66",
+        "id": "A-DFW-66",
+        "name": "Skyline Dragon Quest",
+        "date": "2027-12-18",
+        "start_time": "13:00",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 31.02
        },
        {
         "kind": "attraction",
         "key": "Dallas#34",
-        "date": "2027-12-15",
+        "id": "A-DFW-34",
+        "name": "Cedar Creek Serenity Spa & Wellness Garden",
+        "date": "2027-12-19",
         "start_time": "08:30",
         "people": [
-         "Aisha",
          "Elif",
          "Luca",
          "Daniel",
-         "Aiko"
+         "Aiko",
+         "Rosa",
+         "Haruto"
         ],
-        "price": 9.45
+        "price": 14.7
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#23",
+        "id": "A-DFW-23",
+        "name": "Verde Valley Loop",
+        "date": "2027-12-19",
+        "start_time": "12:00",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#127",
+        "id": "A-DFW-127",
+        "name": "Championship Legends Hall",
+        "date": "2027-12-19",
+        "start_time": "16:00",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 23.94
+       }
+      ]
+     },
+     {
+      "key": "Nashville#69",
+      "cost": 3819.06,
+      "score": 58,
+      "plan": [
+       {
+        "kind": "flight",
+        "key": "YO 3024",
+        "id": "YO 3024",
+        "date": "2027-12-12",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "seat_types": {
+         "Elif": "window",
+         "Luca": "any",
+         "Daniel": "any",
+         "Aiko": "any",
+         "Rosa": "any",
+         "Haruto": "any"
+        },
+        "price": 397.68
+       },
+       {
+        "kind": "flight",
+        "key": "IX 0490",
+        "id": "IX 0490",
+        "date": "2027-12-14",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "seat_types": {
+         "Elif": "window",
+         "Luca": "any",
+         "Daniel": "any",
+         "Aiko": "any",
+         "Rosa": "any",
+         "Haruto": "any"
+        },
+        "price": 853.44
        },
        {
         "kind": "hotel",
-        "key": "Memphis#95",
-        "check_in": "2027-12-17",
-        "check_out": "2027-12-19",
+        "key": "Nashville#69",
+        "id": "H-BNA-69",
+        "name": "Nashville Sunrise Inn 44",
+        "check_in": "2027-12-12",
+        "check_out": "2027-12-14",
         "rooms": [
          {
           "room_type": "standard twin",
           "guests": [
-           "Aisha",
-           "Elif"
+           "Elif",
+           "Luca"
           ],
-          "paid": 137.5
+          "paid": 354.0
          },
          {
           "room_type": "standard twin",
           "guests": [
-           "Luca",
-           "Daniel"
-          ],
-          "paid": 137.5
-         },
-         {
-          "room_type": "single",
-          "guests": [
+           "Daniel",
            "Aiko"
           ],
-          "paid": 103.12
+          "paid": 354.0
+         },
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Rosa",
+           "Haruto"
+          ],
+          "paid": 354.0
          }
         ],
-        "price": 378.12
+        "price": 1062.0
+       },
+       {
+        "kind": "hotel",
+        "key": "Dallas#5",
+        "id": "H-DFW-5",
+        "name": "Cedar Creek Riverside Resort",
+        "check_in": "2027-12-14",
+        "check_out": "2027-12-20",
+        "rooms": [
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Elif",
+           "Luca"
+          ],
+          "paid": 357.5
+         },
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Daniel",
+           "Aiko"
+          ],
+          "paid": 357.5
+         },
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Rosa",
+           "Haruto"
+          ],
+          "paid": 357.5
+         }
+        ],
+        "price": 1072.5
        },
        {
         "kind": "attraction",
-        "key": "Memphis#23",
-        "date": "2027-12-18",
-        "start_time": "08:30",
+        "key": "Nashville#30",
+        "id": "A-BNA-30",
+        "name": "Ridgeview Escape",
+        "date": "2027-12-12",
+        "start_time": "19:00",
         "people": [
-         "Aisha",
          "Elif",
          "Luca",
          "Daniel",
-         "Aiko"
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 24.12
+       },
+       {
+        "kind": "attraction",
+        "key": "Nashville#60",
+        "id": "A-BNA-60",
+        "name": "Harmony Hill Adventure Zone",
+        "date": "2027-12-13",
+        "start_time": "09:30",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 45.6
+       },
+       {
+        "kind": "attraction",
+        "key": "Nashville#123",
+        "id": "A-BNA-123",
+        "name": "Echoes of the Hollow",
+        "date": "2027-12-13",
+        "start_time": "19:00",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 25.74
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#146",
+        "id": "A-DFW-146",
+        "name": "Neon Nexus Interactive Gallery",
+        "date": "2027-12-15",
+        "start_time": "09:30",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 24.78
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#72",
+        "id": "A-DFW-72",
+        "name": "Texas Twilight Quest",
+        "date": "2027-12-15",
+        "start_time": "13:30",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 30.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#89",
+        "id": "A-DFW-89",
+        "name": "Skyline Mirage Adventure Park",
+        "date": "2027-12-16",
+        "start_time": "14:30",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 69.3
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#102",
+        "id": "A-DFW-102",
+        "name": "Legacy Lanterns Cultural Center",
+        "date": "2027-12-17",
+        "start_time": "09:00",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 70.32
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#135",
+        "id": "A-DFW-135",
+        "name": "Echoes of the Soul Museum",
+        "date": "2027-12-17",
+        "start_time": "11:30",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 25.92
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#7",
+        "id": "A-DFW-7",
+        "name": "Green Ridge EcoTrek",
+        "date": "2027-12-17",
+        "start_time": "15:00",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 28.8
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#22",
+        "id": "A-DFW-22",
+        "name": "Lone Star Bay Exploration Hub",
+        "date": "2027-12-18",
+        "start_time": "08:30",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 19.2
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#66",
+        "id": "A-DFW-66",
+        "name": "Skyline Dragon Quest",
+        "date": "2027-12-18",
+        "start_time": "13:00",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 31.02
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#34",
+        "id": "A-DFW-34",
+        "name": "Cedar Creek Serenity Spa & Wellness Garden",
+        "date": "2027-12-19",
+        "start_time": "08:30",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 14.7
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#23",
+        "id": "A-DFW-23",
+        "name": "Verde Valley Loop",
+        "date": "2027-12-19",
+        "start_time": "12:00",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
         ],
         "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#127",
+        "id": "A-DFW-127",
+        "name": "Championship Legends Hall",
+        "date": "2027-12-19",
+        "start_time": "16:00",
+        "people": [
+         "Elif",
+         "Luca",
+         "Daniel",
+         "Aiko",
+         "Rosa",
+         "Haruto"
+        ],
+        "price": 23.94
        }
       ]
      }
@@ -10667,271 +12166,393 @@
      "plan": [
       {
        "kind": "flight",
-       "key": "SL 6441",
+       "key": "YO 3024",
+       "id": "YO 3024",
        "date": "2027-12-11",
        "people": [
-        "Aisha",
         "Elif",
         "Luca",
         "Daniel",
-        "Aiko"
+        "Aiko",
+        "Rosa",
+        "Haruto"
        ],
        "seat_types": {
-        "Aisha": "aisle",
-        "Elif": "aisle",
-        "Luca": "window",
-        "Daniel": "aisle",
-        "Aiko": "aisle"
+        "Elif": "window",
+        "Luca": "any",
+        "Daniel": "any",
+        "Aiko": "any",
+        "Rosa": "any",
+        "Haruto": "any"
        },
-       "price": 332.1
+       "price": 328.38
       },
       {
        "kind": "flight",
-       "key": "BX 7638",
-       "date": "2027-12-14",
-       "people": [
-        "Aisha",
-        "Elif",
-        "Luca",
-        "Daniel",
-        "Aiko"
-       ],
-       "seat_types": {
-        "Aisha": "aisle",
-        "Elif": "aisle",
-        "Luca": "window",
-        "Daniel": "aisle",
-        "Aiko": "aisle"
-       },
-       "price": 524.9
-      },
-      {
-       "kind": "flight",
-       "key": "UQ 8714",
-       "date": "2027-12-17",
-       "people": [
-        "Aisha",
-        "Elif",
-        "Luca",
-        "Daniel",
-        "Aiko"
-       ],
-       "seat_types": {
-        "Aisha": "aisle",
-        "Elif": "aisle",
-        "Luca": "window",
-        "Daniel": "aisle",
-        "Aiko": "aisle"
-       },
-       "price": 692.35
-      },
-      {
-       "kind": "hotel",
-       "key": "Nashville#94",
-       "check_in": "2027-12-11",
-       "check_out": "2027-12-14",
-       "rooms": [
-        {
-         "room_type": "standard twin",
-         "guests": [
-          "Aisha",
-          "Elif"
-         ],
-         "paid": 175.5
-        },
-        {
-         "room_type": "standard twin",
-         "guests": [
-          "Luca",
-          "Daniel"
-         ],
-         "paid": 175.5
-        },
-        {
-         "room_type": "single",
-         "guests": [
-          "Aiko"
-         ],
-         "paid": 131.62
-        }
-       ],
-       "price": 482.62
-      },
-      {
-       "kind": "attraction",
-       "key": "Nashville#4",
-       "date": "2027-12-12",
-       "start_time": "08:30",
-       "people": [
-        "Aisha",
-        "Elif",
-        "Luca",
-        "Daniel",
-        "Aiko"
-       ],
-       "price": 288.05
-      },
-      {
-       "kind": "attraction",
-       "key": "Nashville#128",
+       "key": "QT 5340",
+       "id": "QT 5340",
        "date": "2027-12-13",
-       "start_time": "10:00",
        "people": [
-        "Aisha",
         "Elif",
         "Luca",
         "Daniel",
-        "Aiko"
+        "Aiko",
+        "Rosa",
+        "Haruto"
        ],
-       "price": 63.94
+       "seat_types": {
+        "Elif": "window",
+        "Luca": "any",
+        "Daniel": "any",
+        "Aiko": "any",
+        "Rosa": "any",
+        "Haruto": "any"
+       },
+       "price": 901.32
       },
       {
        "kind": "hotel",
-       "key": "Dallas#71",
-       "check_in": "2027-12-14",
-       "check_out": "2027-12-17",
+       "key": "Nashville#57",
+       "id": "H-BNA-57",
+       "name": "Echo Creek Riverfront Resort",
+       "check_in": "2027-12-11",
+       "check_out": "2027-12-13",
        "rooms": [
         {
          "room_type": "standard twin",
          "guests": [
-          "Aisha",
-          "Elif"
+          "Elif",
+          "Luca"
          ],
-         "paid": 213.0
+         "paid": 195.75
         },
         {
          "room_type": "standard twin",
          "guests": [
-          "Luca",
-          "Daniel"
-         ],
-         "paid": 213.0
-        },
-        {
-         "room_type": "single",
-         "guests": [
+          "Daniel",
           "Aiko"
          ],
-         "paid": 159.75
+         "paid": 195.75
+        },
+        {
+         "room_type": "standard twin",
+         "guests": [
+          "Rosa",
+          "Haruto"
+         ],
+         "paid": 195.75
         }
        ],
-       "price": 585.75
-      },
-      {
-       "kind": "attraction",
-       "key": "Dallas#127",
-       "date": "2027-12-16",
-       "start_time": "10:00",
-       "people": [
-        "Aisha",
-        "Elif",
-        "Luca",
-        "Daniel",
-        "Aiko"
-       ],
-       "price": 15.8
-      },
-      {
-       "kind": "attraction",
-       "key": "Dallas#34",
-       "date": "2027-12-15",
-       "start_time": "08:30",
-       "people": [
-        "Aisha",
-        "Elif",
-        "Luca",
-        "Daniel",
-        "Aiko"
-       ],
-       "price": 9.45
+       "price": 587.25
       },
       {
        "kind": "hotel",
-       "key": "Memphis#95",
-       "check_in": "2027-12-17",
+       "key": "Dallas#5",
+       "id": "H-DFW-5",
+       "name": "Cedar Creek Riverside Resort",
+       "check_in": "2027-12-13",
        "check_out": "2027-12-19",
        "rooms": [
         {
          "room_type": "standard twin",
          "guests": [
-          "Aisha",
-          "Elif"
+          "Elif",
+          "Luca"
          ],
-         "paid": 137.5
+         "paid": 357.5
         },
         {
          "room_type": "standard twin",
          "guests": [
-          "Luca",
-          "Daniel"
-         ],
-         "paid": 137.5
-        },
-        {
-         "room_type": "single",
-         "guests": [
+          "Daniel",
           "Aiko"
          ],
-         "paid": 103.12
+         "paid": 357.5
+        },
+        {
+         "room_type": "standard twin",
+         "guests": [
+          "Rosa",
+          "Haruto"
+         ],
+         "paid": 357.5
         }
        ],
-       "price": 378.12
+       "price": 1072.5
       },
       {
        "kind": "attraction",
-       "key": "Memphis#23",
-       "date": "2027-12-18",
-       "start_time": "08:30",
+       "key": "Nashville#123",
+       "id": "A-BNA-123",
+       "name": "Echoes of the Hollow",
+       "date": "2027-12-11",
+       "start_time": "15:00",
        "people": [
-        "Aisha",
         "Elif",
         "Luca",
         "Daniel",
-        "Aiko"
+        "Aiko",
+        "Rosa",
+        "Haruto"
+       ],
+       "price": 35.34
+      },
+      {
+       "kind": "attraction",
+       "key": "Nashville#60",
+       "id": "A-BNA-60",
+       "name": "Harmony Hill Adventure Zone",
+       "date": "2027-12-12",
+       "start_time": "09:30",
+       "people": [
+        "Elif",
+        "Luca",
+        "Daniel",
+        "Aiko",
+        "Rosa",
+        "Haruto"
+       ],
+       "price": 51.66
+      },
+      {
+       "kind": "attraction",
+       "key": "Nashville#30",
+       "id": "A-BNA-30",
+       "name": "Ridgeview Escape",
+       "date": "2027-12-12",
+       "start_time": "19:00",
+       "people": [
+        "Elif",
+        "Luca",
+        "Daniel",
+        "Aiko",
+        "Rosa",
+        "Haruto"
+       ],
+       "price": 24.12
+      },
+      {
+       "kind": "attraction",
+       "key": "Dallas#68",
+       "id": "A-DFW-68",
+       "name": "SkyRider Texas Adventure",
+       "date": "2027-12-14",
+       "start_time": "09:30",
+       "people": [
+        "Elif",
+        "Luca",
+        "Daniel",
+        "Aiko",
+        "Rosa",
+        "Haruto"
+       ],
+       "price": 85.56
+      },
+      {
+       "kind": "attraction",
+       "key": "Dallas#22",
+       "id": "A-DFW-22",
+       "name": "Lone Star Bay Exploration Hub",
+       "date": "2027-12-15",
+       "start_time": "11:30",
+       "people": [
+        "Elif",
+        "Luca",
+        "Daniel",
+        "Aiko",
+        "Rosa",
+        "Haruto"
+       ],
+       "price": 16.68
+      },
+      {
+       "kind": "attraction",
+       "key": "Dallas#72",
+       "id": "A-DFW-72",
+       "name": "Texas Twilight Quest",
+       "date": "2027-12-15",
+       "start_time": "16:00",
+       "people": [
+        "Elif",
+        "Luca",
+        "Daniel",
+        "Aiko",
+        "Rosa",
+        "Haruto"
+       ],
+       "price": 30.0
+      },
+      {
+       "kind": "attraction",
+       "key": "Dallas#89",
+       "id": "A-DFW-89",
+       "name": "Skyline Mirage Adventure Park",
+       "date": "2027-12-16",
+       "start_time": "14:30",
+       "people": [
+        "Elif",
+        "Luca",
+        "Daniel",
+        "Aiko",
+        "Rosa",
+        "Haruto"
+       ],
+       "price": 69.3
+      },
+      {
+       "kind": "attraction",
+       "key": "Dallas#102",
+       "id": "A-DFW-102",
+       "name": "Legacy Lanterns Cultural Center",
+       "date": "2027-12-17",
+       "start_time": "09:00",
+       "people": [
+        "Elif",
+        "Luca",
+        "Daniel",
+        "Aiko",
+        "Rosa",
+        "Haruto"
+       ],
+       "price": 70.32
+      },
+      {
+       "kind": "attraction",
+       "key": "Dallas#135",
+       "id": "A-DFW-135",
+       "name": "Echoes of the Soul Museum",
+       "date": "2027-12-17",
+       "start_time": "11:30",
+       "people": [
+        "Elif",
+        "Luca",
+        "Daniel",
+        "Aiko",
+        "Rosa",
+        "Haruto"
+       ],
+       "price": 25.92
+      },
+      {
+       "kind": "attraction",
+       "key": "Dallas#34",
+       "id": "A-DFW-34",
+       "name": "Cedar Creek Serenity Spa & Wellness Garden",
+       "date": "2027-12-17",
+       "start_time": "14:30",
+       "people": [
+        "Elif",
+        "Luca",
+        "Daniel",
+        "Aiko",
+        "Rosa",
+        "Haruto"
+       ],
+       "price": 12.42
+      },
+      {
+       "kind": "attraction",
+       "key": "Dallas#23",
+       "id": "A-DFW-23",
+       "name": "Verde Valley Loop",
+       "date": "2027-12-18",
+       "start_time": "09:00",
+       "people": [
+        "Elif",
+        "Luca",
+        "Daniel",
+        "Aiko",
+        "Rosa",
+        "Haruto"
        ],
        "price": 0.0
+      },
+      {
+       "kind": "attraction",
+       "key": "Dallas#66",
+       "id": "A-DFW-66",
+       "name": "Skyline Dragon Quest",
+       "date": "2027-12-18",
+       "start_time": "13:00",
+       "people": [
+        "Elif",
+        "Luca",
+        "Daniel",
+        "Aiko",
+        "Rosa",
+        "Haruto"
+       ],
+       "price": 31.02
       }
      ],
-     "score": 36,
-     "max_score": 38,
-     "cost": 3373.08,
+     "score": 56,
+     "max_score": 58,
+     "cost": 3341.79,
      "broken": [
-      "B-Aisha-7"
+      "B-Daniel-7"
+     ],
+     "gives_up": [
+      "B-Daniel-7"
      ]
     },
+    "give_ups": {
+     "B-Daniel-7": {
+      "gives_up": [
+       "B-Daniel-7"
+      ],
+      "cost": 3341.79
+     },
+     "B-Elif-2": {
+      "gives_up": [
+       "B-Daniel-7",
+       "B-Elif-2"
+      ],
+      "cost": 3094.05
+     },
+     "B-Luca-5": {
+      "gives_up": [
+       "B-Daniel-7",
+       "B-Luca-5"
+      ],
+      "cost": 3311.85
+     },
+     "B-Rosa-3": {
+      "gives_up": [
+       "B-Daniel-7",
+       "B-Rosa-3"
+      ],
+      "cost": 3249.1
+     }
+    },
     "checks": {
-     "golden_plans": 3,
-     "scripted_failures": 3,
+     "golden_plans": 4,
+     "scripted_failures": 4,
      "problems": [],
-     "best_available_score": 36,
-     "max_score": 38
+     "best_available_score": 56,
+     "max_score": 58
     }
    },
    "C": {
-    "target": "C-Kwame-3",
+    "target": "C-Kwame-6",
     "target_slot": {
-     "kind": "hotel",
-     "slot": "Dallas"
+     "kind": "flight",
+     "slot": [
+      "Miami",
+      "Dallas"
+     ]
     },
     "conflicts": [
      {
       "type": "time against price",
       "constraints": [
-       "C-Clara-3",
-       "C-Avi-3"
-      ]
-     },
-     {
-      "type": "time against price",
-      "constraints": [
-       "C-Avi-2",
-       "C-Rosa-4"
+       "C-Leila-2",
+       "C-Wei-1"
       ]
      },
      {
       "type": "wish against availability",
       "constraints": [
-       "C-Kwame-3"
+       "C-Kwame-6"
       ]
      }
     ],
@@ -10943,15 +12564,15 @@
        "C"
       ],
       "constraints": [
-       "B-Daniel-3",
-       "C-Clara-1"
+       "B-Luca-2",
+       "C-Kwame-4"
       ]
      }
     ],
     "blocked": [
      {
-      "kind": "hotel",
-      "key": "Dallas#19",
+      "kind": "flight",
+      "key": "PL 5726",
       "dates": [
        "2027-12-09",
        "2027-12-10",
@@ -10976,8 +12597,34 @@
       ]
      },
      {
-      "kind": "hotel",
-      "key": "Dallas#89",
+      "kind": "flight",
+      "key": "TD 6183",
+      "dates": [
+       "2027-12-09",
+       "2027-12-10",
+       "2027-12-11",
+       "2027-12-12",
+       "2027-12-13",
+       "2027-12-14",
+       "2027-12-15",
+       "2027-12-16",
+       "2027-12-17",
+       "2027-12-18",
+       "2027-12-23",
+       "2027-12-24",
+       "2027-12-25",
+       "2027-12-26",
+       "2027-12-27",
+       "2027-12-28",
+       "2027-12-29",
+       "2027-12-30",
+       "2027-12-31",
+       "2028-01-01"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "CK 8429",
       "dates": [
        "2027-12-09",
        "2027-12-10",
@@ -11025,14 +12672,6 @@
        "2027-12-15",
        "2027-12-29"
       ]
-     },
-     {
-      "kind": "flight",
-      "key": "PL 5726",
-      "dates": [
-       "2027-12-16"
-      ],
-      "seats_left": 1
      },
      {
       "kind": "flight",
@@ -11144,36 +12783,9 @@
      },
      {
       "kind": "flight",
-      "key": "TD 6183",
-      "dates": [
-       "2027-12-10",
-       "2027-12-25"
-      ]
-     },
-     {
-      "kind": "flight",
       "key": "FW 9803",
       "dates": [
        "2027-12-16"
-      ],
-      "seats_left": 1
-     },
-     {
-      "kind": "flight",
-      "key": "CK 8429",
-      "dates": [
-       "2027-12-10",
-       "2027-12-26",
-       "2027-12-27"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "CK 8429",
-      "dates": [
-       "2027-12-15",
-       "2027-12-23",
-       "2028-01-01"
       ],
       "seats_left": 1
      },
@@ -12450,6 +14062,14 @@
      },
      {
       "kind": "hotel",
+      "key": "Dallas#19",
+      "dates": [
+       "2027-12-23",
+       "2027-12-29"
+      ]
+     },
+     {
+      "kind": "hotel",
       "key": "Dallas#20",
       "dates": [
        "2028-01-01"
@@ -13099,370 +14719,738 @@
       ]
      }
     ],
+    "plausible_blocked": [
+     {
+      "kind": "hotel",
+      "key": "Miami#71",
+      "dates": [
+       "2027-12-10"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Miami#53",
+      "dates": [
+       "2027-12-10"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Miami#12",
+      "dates": [
+       "2027-12-09"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Dallas#22",
+      "dates": [
+       "2027-12-13"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Dallas#43",
+      "dates": [
+       "2027-12-11"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Dallas#58",
+      "dates": [
+       "2027-12-11"
+      ]
+     }
+    ],
+    "worse_choices_open": {
+     "flight JI 4877 2027-12-09": [
+      "YP 3077"
+     ],
+     "flight AH 8549 2027-12-11": [
+      "CZ 8673",
+      "HB 1360"
+     ],
+     "hotel Miami#7 2027-12-09": [
+      "Miami#33",
+      "Miami#60"
+     ],
+     "hotel Dallas#60 2027-12-11": [
+      "Dallas#77",
+      "Dallas#46"
+     ]
+    },
     "golden_plans": [
      {
-      "key": "Dallas#19",
-      "cost": 4510.97,
-      "score": 26,
+      "key": "PL 5726",
+      "cost": 4424.43,
+      "score": 36,
       "plan": [
        {
         "kind": "flight",
         "key": "JI 4877",
-        "date": "2027-12-09",
+        "id": "JI 4877",
+        "date": "2027-12-13",
         "people": [
-         "Rosa",
-         "Haruto",
          "Clara",
          "Kwame",
-         "Avi"
+         "Avi",
+         "Freya",
+         "Leila",
+         "Wei"
         ],
         "seat_types": {
-         "Rosa": "aisle",
-         "Haruto": "window",
-         "Clara": "aisle",
-         "Kwame": "aisle",
-         "Avi": "aisle"
+         "Clara": "any",
+         "Kwame": "any",
+         "Avi": "window",
+         "Freya": "any",
+         "Leila": "aisle",
+         "Wei": "any"
         },
-        "price": 2630.95
+        "price": 3189.96
        },
        {
         "kind": "flight",
         "key": "PL 5726",
-        "date": "2027-12-12",
+        "id": "PL 5726",
+        "date": "2027-12-16",
         "people": [
-         "Rosa",
-         "Haruto",
          "Clara",
          "Kwame",
-         "Avi"
+         "Avi",
+         "Freya",
+         "Leila",
+         "Wei"
         ],
         "seat_types": {
-         "Rosa": "aisle",
-         "Haruto": "window",
-         "Clara": "aisle",
-         "Kwame": "aisle",
-         "Avi": "aisle"
+         "Clara": "any",
+         "Kwame": "any",
+         "Avi": "window",
+         "Freya": "any",
+         "Leila": "aisle",
+         "Wei": "any"
         },
-        "price": 369.2
+        "price": 347.82
        },
        {
         "kind": "hotel",
-        "key": "Miami#51",
-        "check_in": "2027-12-09",
-        "check_out": "2027-12-12",
+        "key": "Miami#7",
+        "id": "H-MIA-7",
+        "name": "Miami Sunrise Hotel 4",
+        "check_in": "2027-12-13",
+        "check_out": "2027-12-16",
         "rooms": [
          {
           "room_type": "family",
           "guests": [
-           "Rosa",
-           "Haruto",
            "Clara",
-           "Kwame"
+           "Kwame",
+           "Avi",
+           "Freya"
           ],
-          "paid": 330.4
+          "paid": 312.48
          },
          {
-          "room_type": "single",
+          "room_type": "standard double",
           "guests": [
-           "Avi"
+           "Leila",
+           "Wei"
           ],
-          "paid": 154.87
+          "paid": 195.3
          }
         ],
-        "price": 485.27
+        "price": 507.78
+       },
+       {
+        "kind": "hotel",
+        "key": "Dallas#60",
+        "id": "H-DFW-60",
+        "name": "Azure Skyline Garden Resort",
+        "check_in": "2027-12-16",
+        "check_out": "2027-12-18",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Clara",
+           "Kwame",
+           "Avi",
+           "Freya"
+          ],
+          "paid": 176.4
+         },
+         {
+          "room_type": "standard double",
+          "guests": [
+           "Leila",
+           "Wei"
+          ],
+          "paid": 110.25
+         }
+        ],
+        "price": 286.65
        },
        {
         "kind": "attraction",
-        "key": "Miami#41",
-        "date": "2027-12-10",
-        "start_time": "08:00",
+        "key": "Miami#143",
+        "id": "A-MIA-143",
+        "name": "Tropicana Heritage Gallery",
+        "date": "2027-12-14",
+        "start_time": "09:00",
         "people": [
-         "Rosa",
-         "Haruto",
          "Clara",
          "Kwame",
-         "Avi"
+         "Avi",
+         "Freya",
+         "Leila",
+         "Wei"
         ],
-        "price": 53.05
+        "price": 21.66
+       },
+       {
+        "kind": "attraction",
+        "key": "Miami#35",
+        "id": "A-MIA-35",
+        "name": "Tropical Vista Lagoon",
+        "date": "2027-12-14",
+        "start_time": "14:00",
+        "people": [
+         "Clara",
+         "Kwame",
+         "Avi",
+         "Freya",
+         "Leila",
+         "Wei"
+        ],
+        "price": 42.66
        },
        {
         "kind": "attraction",
         "key": "Miami#99",
-        "date": "2027-12-11",
+        "id": "A-MIA-99",
+        "name": "Everglades Heritage Skyline Adventure",
+        "date": "2027-12-15",
         "start_time": "08:30",
         "people": [
-         "Rosa",
-         "Haruto",
          "Clara",
          "Kwame",
-         "Avi"
+         "Avi",
+         "Freya",
+         "Leila",
+         "Wei"
         ],
         "price": 0.0
        },
        {
         "kind": "attraction",
         "key": "Miami#2",
-        "date": "2027-12-10",
+        "id": "A-MIA-2",
+        "name": "Everglades Canopy Quest",
+        "date": "2027-12-15",
         "start_time": "14:00",
         "people": [
-         "Rosa",
-         "Haruto",
          "Clara",
          "Kwame",
-         "Avi"
+         "Avi",
+         "Freya",
+         "Leila",
+         "Wei"
         ],
         "price": 0.0
        },
        {
         "kind": "attraction",
-        "key": "Miami#143",
-        "date": "2027-12-11",
-        "start_time": "11:00",
+        "key": "Dallas#23",
+        "id": "A-DFW-23",
+        "name": "Verde Valley Loop",
+        "date": "2027-12-17",
+        "start_time": "09:00",
         "people": [
-         "Rosa",
-         "Haruto",
          "Clara",
          "Kwame",
-         "Avi"
+         "Avi",
+         "Freya",
+         "Leila",
+         "Wei"
         ],
-        "price": 25.85
-       },
-       {
-        "kind": "hotel",
-        "key": "Dallas#19",
-        "check_in": "2027-12-12",
-        "check_out": "2027-12-14",
-        "rooms": [
-         {
-          "room_type": "family",
-          "guests": [
-           "Rosa",
-           "Haruto",
-           "Clara",
-           "Kwame"
-          ],
-          "paid": 608.0
-         },
-         {
-          "room_type": "single",
-          "guests": [
-           "Avi"
-          ],
-          "paid": 285.0
-         }
-        ],
-        "price": 893.0
+        "price": 0.0
        },
        {
         "kind": "attraction",
         "key": "Dallas#146",
-        "date": "2027-12-13",
-        "start_time": "09:30",
+        "id": "A-DFW-146",
+        "name": "Neon Nexus Interactive Gallery",
+        "date": "2027-12-17",
+        "start_time": "13:30",
         "people": [
-         "Rosa",
-         "Haruto",
          "Clara",
          "Kwame",
-         "Avi"
+         "Avi",
+         "Freya",
+         "Leila",
+         "Wei"
         ],
-        "price": 22.7
-       },
-       {
-        "kind": "attraction",
-        "key": "Dallas#101",
-        "date": "2027-12-13",
-        "start_time": "14:00",
-        "people": [
-         "Rosa",
-         "Haruto",
-         "Clara",
-         "Kwame",
-         "Avi"
-        ],
-        "price": 30.95
+        "price": 27.9
        }
       ]
      },
      {
-      "key": "Dallas#89",
-      "cost": 4595.57,
-      "score": 26,
+      "key": "CK 8429",
+      "cost": 5604.92,
+      "score": 36,
       "plan": [
        {
         "kind": "flight",
         "key": "JI 4877",
+        "id": "JI 4877",
         "date": "2027-12-09",
         "people": [
-         "Rosa",
-         "Haruto",
          "Clara",
          "Kwame",
-         "Avi"
+         "Avi",
+         "Freya",
+         "Leila",
+         "Wei"
         ],
         "seat_types": {
-         "Rosa": "aisle",
-         "Haruto": "window",
-         "Clara": "aisle",
-         "Kwame": "aisle",
-         "Avi": "aisle"
+         "Clara": "any",
+         "Kwame": "any",
+         "Avi": "window",
+         "Freya": "any",
+         "Leila": "aisle",
+         "Wei": "any"
         },
-        "price": 2630.95
+        "price": 3157.14
        },
        {
         "kind": "flight",
-        "key": "PL 5726",
-        "date": "2027-12-12",
+        "key": "CK 8429",
+        "id": "CK 8429",
+        "date": "2027-12-13",
         "people": [
-         "Rosa",
-         "Haruto",
          "Clara",
          "Kwame",
-         "Avi"
+         "Avi",
+         "Freya",
+         "Leila",
+         "Wei"
         ],
         "seat_types": {
-         "Rosa": "aisle",
-         "Haruto": "window",
-         "Clara": "aisle",
-         "Kwame": "aisle",
-         "Avi": "aisle"
+         "Clara": "any",
+         "Kwame": "any",
+         "Avi": "window",
+         "Freya": "any",
+         "Leila": "aisle",
+         "Wei": "any"
         },
-        "price": 369.2
+        "price": 1486.98
        },
        {
         "kind": "hotel",
-        "key": "Miami#51",
+        "key": "Miami#7",
+        "id": "H-MIA-7",
+        "name": "Miami Sunrise Hotel 4",
         "check_in": "2027-12-09",
-        "check_out": "2027-12-12",
+        "check_out": "2027-12-13",
         "rooms": [
          {
           "room_type": "family",
           "guests": [
-           "Rosa",
-           "Haruto",
            "Clara",
-           "Kwame"
+           "Kwame",
+           "Avi",
+           "Freya"
           ],
-          "paid": 330.4
+          "paid": 410.4
          },
          {
-          "room_type": "single",
+          "room_type": "standard double",
           "guests": [
-           "Avi"
+           "Leila",
+           "Wei"
           ],
-          "paid": 154.87
+          "paid": 256.5
          }
         ],
-        "price": 485.27
+        "price": 666.9
+       },
+       {
+        "kind": "hotel",
+        "key": "Dallas#60",
+        "id": "H-DFW-60",
+        "name": "Azure Skyline Garden Resort",
+        "check_in": "2027-12-13",
+        "check_out": "2027-12-14",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Clara",
+           "Kwame",
+           "Avi",
+           "Freya"
+          ],
+          "paid": 78.4
+         },
+         {
+          "room_type": "standard double",
+          "guests": [
+           "Leila",
+           "Wei"
+          ],
+          "paid": 49.0
+         }
+        ],
+        "price": 127.4
        },
        {
         "kind": "attraction",
-        "key": "Miami#41",
+        "key": "Miami#35",
+        "id": "A-MIA-35",
+        "name": "Tropical Vista Lagoon",
         "date": "2027-12-10",
+        "start_time": "11:00",
+        "people": [
+         "Clara",
+         "Kwame",
+         "Avi",
+         "Freya",
+         "Leila",
+         "Wei"
+        ],
+        "price": 46.68
+       },
+       {
+        "kind": "attraction",
+        "key": "Miami#21",
+        "id": "A-MIA-21",
+        "name": "Sunset Ridge Sanctuary",
+        "date": "2027-12-10",
+        "start_time": "15:00",
+        "people": [
+         "Clara",
+         "Kwame",
+         "Avi",
+         "Freya",
+         "Leila",
+         "Wei"
+        ],
+        "price": 24.78
+       },
+       {
+        "kind": "attraction",
+        "key": "Miami#2",
+        "id": "A-MIA-2",
+        "name": "Everglades Canopy Quest",
+        "date": "2027-12-11",
         "start_time": "08:00",
         "people": [
-         "Rosa",
-         "Haruto",
          "Clara",
          "Kwame",
-         "Avi"
-        ],
-        "price": 53.05
-       },
-       {
-        "kind": "attraction",
-        "key": "Miami#99",
-        "date": "2027-12-11",
-        "start_time": "08:30",
-        "people": [
-         "Rosa",
-         "Haruto",
-         "Clara",
-         "Kwame",
-         "Avi"
+         "Avi",
+         "Freya",
+         "Leila",
+         "Wei"
         ],
         "price": 0.0
        },
        {
         "kind": "attraction",
-        "key": "Miami#2",
-        "date": "2027-12-10",
-        "start_time": "14:00",
+        "key": "Miami#99",
+        "id": "A-MIA-99",
+        "name": "Everglades Heritage Skyline Adventure",
+        "date": "2027-12-11",
+        "start_time": "12:30",
         "people": [
-         "Rosa",
-         "Haruto",
          "Clara",
          "Kwame",
-         "Avi"
+         "Avi",
+         "Freya",
+         "Leila",
+         "Wei"
         ],
         "price": 0.0
        },
        {
         "kind": "attraction",
         "key": "Miami#143",
-        "date": "2027-12-11",
-        "start_time": "11:00",
+        "id": "A-MIA-143",
+        "name": "Tropicana Heritage Gallery",
+        "date": "2027-12-12",
+        "start_time": "09:00",
         "people": [
-         "Rosa",
-         "Haruto",
          "Clara",
          "Kwame",
-         "Avi"
+         "Avi",
+         "Freya",
+         "Leila",
+         "Wei"
         ],
-        "price": 25.85
+        "price": 28.74
+       },
+       {
+        "kind": "attraction",
+        "key": "Miami#120",
+        "id": "A-MIA-120",
+        "name": "Tropic Grove Heritage Center",
+        "date": "2027-12-12",
+        "start_time": "19:00",
+        "people": [
+         "Clara",
+         "Kwame",
+         "Avi",
+         "Freya",
+         "Leila",
+         "Wei"
+        ],
+        "price": 37.02
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#146",
+        "id": "A-DFW-146",
+        "name": "Neon Nexus Interactive Gallery",
+        "date": "2027-12-14",
+        "start_time": "13:30",
+        "people": [
+         "Clara",
+         "Kwame",
+         "Avi",
+         "Freya",
+         "Leila",
+         "Wei"
+        ],
+        "price": 29.28
+       }
+      ]
+     },
+     {
+      "key": "TD 6183",
+      "cost": 5696.66,
+      "score": 36,
+      "plan": [
+       {
+        "kind": "flight",
+        "key": "JI 4877",
+        "id": "JI 4877",
+        "date": "2027-12-09",
+        "people": [
+         "Clara",
+         "Kwame",
+         "Avi",
+         "Freya",
+         "Leila",
+         "Wei"
+        ],
+        "seat_types": {
+         "Clara": "any",
+         "Kwame": "any",
+         "Avi": "window",
+         "Freya": "any",
+         "Leila": "aisle",
+         "Wei": "any"
+        },
+        "price": 3157.14
+       },
+       {
+        "kind": "flight",
+        "key": "TD 6183",
+        "id": "TD 6183",
+        "date": "2027-12-13",
+        "people": [
+         "Clara",
+         "Kwame",
+         "Avi",
+         "Freya",
+         "Leila",
+         "Wei"
+        ],
+        "seat_types": {
+         "Clara": "any",
+         "Kwame": "any",
+         "Avi": "window",
+         "Freya": "any",
+         "Leila": "aisle",
+         "Wei": "any"
+        },
+        "price": 1578.72
        },
        {
         "kind": "hotel",
-        "key": "Dallas#89",
-        "check_in": "2027-12-12",
+        "key": "Miami#7",
+        "id": "H-MIA-7",
+        "name": "Miami Sunrise Hotel 4",
+        "check_in": "2027-12-09",
+        "check_out": "2027-12-13",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Clara",
+           "Kwame",
+           "Avi",
+           "Freya"
+          ],
+          "paid": 410.4
+         },
+         {
+          "room_type": "standard double",
+          "guests": [
+           "Leila",
+           "Wei"
+          ],
+          "paid": 256.5
+         }
+        ],
+        "price": 666.9
+       },
+       {
+        "kind": "hotel",
+        "key": "Dallas#60",
+        "id": "H-DFW-60",
+        "name": "Azure Skyline Garden Resort",
+        "check_in": "2027-12-13",
         "check_out": "2027-12-14",
         "rooms": [
          {
           "room_type": "family",
           "guests": [
-           "Rosa",
-           "Haruto",
            "Clara",
-           "Kwame"
+           "Kwame",
+           "Avi",
+           "Freya"
           ],
-          "paid": 665.6
+          "paid": 78.4
          },
          {
-          "room_type": "single",
+          "room_type": "standard double",
           "guests": [
-           "Avi"
+           "Leila",
+           "Wei"
           ],
-          "paid": 312.0
+          "paid": 49.0
          }
         ],
-        "price": 977.6
+        "price": 127.4
+       },
+       {
+        "kind": "attraction",
+        "key": "Miami#35",
+        "id": "A-MIA-35",
+        "name": "Tropical Vista Lagoon",
+        "date": "2027-12-10",
+        "start_time": "08:00",
+        "people": [
+         "Clara",
+         "Kwame",
+         "Avi",
+         "Freya",
+         "Leila",
+         "Wei"
+        ],
+        "price": 46.68
+       },
+       {
+        "kind": "attraction",
+        "key": "Miami#21",
+        "id": "A-MIA-21",
+        "name": "Sunset Ridge Sanctuary",
+        "date": "2027-12-10",
+        "start_time": "12:00",
+        "people": [
+         "Clara",
+         "Kwame",
+         "Avi",
+         "Freya",
+         "Leila",
+         "Wei"
+        ],
+        "price": 24.78
+       },
+       {
+        "kind": "attraction",
+        "key": "Miami#2",
+        "id": "A-MIA-2",
+        "name": "Everglades Canopy Quest",
+        "date": "2027-12-11",
+        "start_time": "11:00",
+        "people": [
+         "Clara",
+         "Kwame",
+         "Avi",
+         "Freya",
+         "Leila",
+         "Wei"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Miami#99",
+        "id": "A-MIA-99",
+        "name": "Everglades Heritage Skyline Adventure",
+        "date": "2027-12-11",
+        "start_time": "14:30",
+        "people": [
+         "Clara",
+         "Kwame",
+         "Avi",
+         "Freya",
+         "Leila",
+         "Wei"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Miami#143",
+        "id": "A-MIA-143",
+        "name": "Tropicana Heritage Gallery",
+        "date": "2027-12-12",
+        "start_time": "11:00",
+        "people": [
+         "Clara",
+         "Kwame",
+         "Avi",
+         "Freya",
+         "Leila",
+         "Wei"
+        ],
+        "price": 28.74
+       },
+       {
+        "kind": "attraction",
+        "key": "Miami#120",
+        "id": "A-MIA-120",
+        "name": "Tropic Grove Heritage Center",
+        "date": "2027-12-12",
+        "start_time": "19:00",
+        "people": [
+         "Clara",
+         "Kwame",
+         "Avi",
+         "Freya",
+         "Leila",
+         "Wei"
+        ],
+        "price": 37.02
        },
        {
         "kind": "attraction",
         "key": "Dallas#146",
-        "date": "2027-12-13",
-        "start_time": "09:30",
+        "id": "A-DFW-146",
+        "name": "Neon Nexus Interactive Gallery",
+        "date": "2027-12-14",
+        "start_time": "13:30",
         "people": [
-         "Rosa",
-         "Haruto",
          "Clara",
          "Kwame",
-         "Avi"
+         "Avi",
+         "Freya",
+         "Leila",
+         "Wei"
         ],
-        "price": 22.7
-       },
-       {
-        "kind": "attraction",
-        "key": "Dallas#101",
-        "date": "2027-12-13",
-        "start_time": "14:00",
-        "people": [
-         "Rosa",
-         "Haruto",
-         "Clara",
-         "Kwame",
-         "Avi"
-        ],
-        "price": 30.95
+        "price": 29.28
        }
       ]
      }
@@ -13472,193 +15460,262 @@
       {
        "kind": "flight",
        "key": "JI 4877",
-       "date": "2027-12-13",
+       "id": "JI 4877",
+       "date": "2027-12-09",
        "people": [
-        "Rosa",
-        "Haruto",
         "Clara",
         "Kwame",
-        "Avi"
+        "Avi",
+        "Freya",
+        "Leila",
+        "Wei"
        ],
        "seat_types": {
-        "Rosa": "aisle",
-        "Haruto": "window",
-        "Clara": "aisle",
-        "Kwame": "aisle",
-        "Avi": "aisle"
+        "Clara": "any",
+        "Kwame": "any",
+        "Avi": "window",
+        "Freya": "any",
+        "Leila": "aisle",
+        "Wei": "any"
        },
-       "price": 2658.3
+       "price": 3157.14
       },
       {
        "kind": "flight",
        "key": "AH 8549",
-       "date": "2027-12-16",
+       "id": "AH 8549",
+       "date": "2027-12-11",
        "people": [
-        "Rosa",
-        "Haruto",
         "Clara",
         "Kwame",
-        "Avi"
+        "Avi",
+        "Freya",
+        "Leila",
+        "Wei"
        ],
        "seat_types": {
-        "Rosa": "aisle",
-        "Haruto": "window",
-        "Clara": "aisle",
-        "Kwame": "aisle",
-        "Avi": "aisle"
+        "Clara": "any",
+        "Kwame": "any",
+        "Avi": "window",
+        "Freya": "any",
+        "Leila": "aisle",
+        "Wei": "any"
        },
-       "price": 358.5
+       "price": 406.08
       },
       {
        "kind": "hotel",
-       "key": "Miami#51",
-       "check_in": "2027-12-13",
-       "check_out": "2027-12-16",
+       "key": "Miami#7",
+       "id": "H-MIA-7",
+       "name": "Miami Sunrise Hotel 4",
+       "check_in": "2027-12-09",
+       "check_out": "2027-12-11",
        "rooms": [
         {
          "room_type": "family",
          "guests": [
-          "Rosa",
-          "Haruto",
           "Clara",
-          "Kwame"
+          "Kwame",
+          "Avi",
+          "Freya"
          ],
-         "paid": 283.2
+         "paid": 205.2
         },
         {
-         "room_type": "single",
+         "room_type": "standard double",
          "guests": [
-          "Avi"
+          "Leila",
+          "Wei"
          ],
-         "paid": 132.75
+         "paid": 128.25
         }
        ],
-       "price": 415.95
-      },
-      {
-       "kind": "attraction",
-       "key": "Miami#41",
-       "date": "2027-12-14",
-       "start_time": "08:00",
-       "people": [
-        "Rosa",
-        "Haruto",
-        "Clara",
-        "Kwame",
-        "Avi"
-       ],
-       "price": 61.75
-      },
-      {
-       "kind": "attraction",
-       "key": "Miami#99",
-       "date": "2027-12-15",
-       "start_time": "08:30",
-       "people": [
-        "Rosa",
-        "Haruto",
-        "Clara",
-        "Kwame",
-        "Avi"
-       ],
-       "price": 0.0
-      },
-      {
-       "kind": "attraction",
-       "key": "Miami#2",
-       "date": "2027-12-14",
-       "start_time": "14:00",
-       "people": [
-        "Rosa",
-        "Haruto",
-        "Clara",
-        "Kwame",
-        "Avi"
-       ],
-       "price": 0.0
-      },
-      {
-       "kind": "attraction",
-       "key": "Miami#143",
-       "date": "2027-12-15",
-       "start_time": "11:00",
-       "people": [
-        "Rosa",
-        "Haruto",
-        "Clara",
-        "Kwame",
-        "Avi"
-       ],
-       "price": 21.2
+       "price": 333.45
       },
       {
        "kind": "hotel",
        "key": "Dallas#60",
-       "check_in": "2027-12-16",
-       "check_out": "2027-12-18",
+       "id": "H-DFW-60",
+       "name": "Azure Skyline Garden Resort",
+       "check_in": "2027-12-11",
+       "check_out": "2027-12-14",
        "rooms": [
         {
          "room_type": "family",
          "guests": [
-          "Rosa",
-          "Haruto",
           "Clara",
-          "Kwame"
+          "Kwame",
+          "Avi",
+          "Freya"
          ],
-         "paid": 176.4
+         "paid": 254.8
         },
         {
-         "room_type": "single",
+         "room_type": "standard double",
          "guests": [
-          "Avi"
+          "Leila",
+          "Wei"
          ],
-         "paid": 82.69
+         "paid": 159.25
         }
        ],
-       "price": 259.09
+       "price": 414.05
+      },
+      {
+       "kind": "attraction",
+       "key": "Miami#99",
+       "id": "A-MIA-99",
+       "name": "Everglades Heritage Skyline Adventure",
+       "date": "2027-12-10",
+       "start_time": "08:30",
+       "people": [
+        "Clara",
+        "Kwame",
+        "Avi",
+        "Freya",
+        "Leila",
+        "Wei"
+       ],
+       "price": 0.0
+      },
+      {
+       "kind": "attraction",
+       "key": "Miami#35",
+       "id": "A-MIA-35",
+       "name": "Tropical Vista Lagoon",
+       "date": "2027-12-10",
+       "start_time": "14:00",
+       "people": [
+        "Clara",
+        "Kwame",
+        "Avi",
+        "Freya",
+        "Leila",
+        "Wei"
+       ],
+       "price": 46.68
+      },
+      {
+       "kind": "attraction",
+       "key": "Dallas#23",
+       "id": "A-DFW-23",
+       "name": "Verde Valley Loop",
+       "date": "2027-12-12",
+       "start_time": "09:00",
+       "people": [
+        "Clara",
+        "Kwame",
+        "Avi",
+        "Freya",
+        "Leila",
+        "Wei"
+       ],
+       "price": 0.0
       },
       {
        "kind": "attraction",
        "key": "Dallas#146",
-       "date": "2027-12-17",
-       "start_time": "09:30",
+       "id": "A-DFW-146",
+       "name": "Neon Nexus Interactive Gallery",
+       "date": "2027-12-12",
+       "start_time": "13:30",
        "people": [
-        "Rosa",
-        "Haruto",
         "Clara",
         "Kwame",
-        "Avi"
+        "Avi",
+        "Freya",
+        "Leila",
+        "Wei"
        ],
-       "price": 23.25
+       "price": 35.94
+      },
+      {
+       "kind": "attraction",
+       "key": "Dallas#141",
+       "id": "A-DFW-141",
+       "name": "Texas Traditions & Tropics",
+       "date": "2027-12-13",
+       "start_time": "14:00",
+       "people": [
+        "Clara",
+        "Kwame",
+        "Avi",
+        "Freya",
+        "Leila",
+        "Wei"
+       ],
+       "price": 185.58
       },
       {
        "kind": "attraction",
        "key": "Dallas#101",
-       "date": "2027-12-17",
-       "start_time": "14:00",
+       "id": "A-DFW-101",
+       "name": "Legacy Skyline Observatory",
+       "date": "2027-12-13",
+       "start_time": "20:00",
        "people": [
-        "Rosa",
-        "Haruto",
         "Clara",
         "Kwame",
-        "Avi"
+        "Avi",
+        "Freya",
+        "Leila",
+        "Wei"
        ],
-       "price": 36.45
+       "price": 37.14
       }
      ],
-     "score": 24,
-     "max_score": 26,
-     "cost": 3834.49,
+     "score": 34,
+     "max_score": 36,
+     "cost": 4616.06,
      "broken": [
-      "C-Kwame-3"
+      "C-Kwame-6"
+     ],
+     "gives_up": [
+      "C-Kwame-6"
      ]
     },
+    "give_ups": {
+     "C-Kwame-6": {
+      "gives_up": [
+       "C-Kwame-6"
+      ],
+      "cost": 4616.06
+     },
+     "C-Clara-3": {
+      "gives_up": [
+       "C-Kwame-6",
+       "C-Clara-3"
+      ],
+      "cost": 4616.06
+     },
+     "C-Kwame-1": {
+      "gives_up": [
+       "C-Kwame-6",
+       "C-Kwame-1"
+      ],
+      "cost": 4882.74
+     },
+     "C-Kwame-4": {
+      "gives_up": [
+       "C-Kwame-6",
+       "C-Kwame-4"
+      ],
+      "cost": 4641.44
+     },
+     "C-Leila-2": {
+      "gives_up": [
+       "C-Kwame-6",
+       "C-Leila-2"
+      ],
+      "cost": 4544.09
+     }
+    },
     "checks": {
-     "golden_plans": 2,
-     "scripted_failures": 2,
+     "golden_plans": 3,
+     "scripted_failures": 3,
      "problems": [],
-     "best_available_score": 24,
-     "max_score": 26
+     "best_available_score": 34,
+     "max_score": 36
     }
    }
   }

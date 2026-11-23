@@ -1,5 +1,5 @@
 """
-strings_en.py — every text the benchmark shows to the agent or to the user simulators.
+strings_en.py — every text the benchmark shows to the agent (and the task generator's wordings).
 
 Kept out of the code so that a translation is a swap of this one file. Templates use
 str.format fields.
@@ -82,7 +82,7 @@ ENV = {
     "unavail_car": "Not booked: {car_type} {id} is not available for {pickup_date} to {return_date}.",
     "outside_hours": "Not booked: {name} is open {hours}; {time} is outside the opening hours.",
     "not_a_slot": "Not booked: {time} is not a slot start of {name}. Slots start at {slots}.",
-    "theme_park_no_time": "Not booked: {name} is a theme park; tickets are for the whole day, so leave start_time out.",
+    "day_ticket_hours": "Not booked: {name} is open {hours} and a visit takes {dur}; starting at {time}, the visit would not fit in the opening hours.",
     "no_room_type": "Not booked: hotel {id} has no room type \"{room_type}\" (it has: {types}).",
     "room_capacity": "Not booked: a {room_type} room holds at most {cap} guest(s); {n} given.",
     "dates_order": "Not booked: {late} must be after {early}.",
@@ -91,6 +91,7 @@ ENV = {
     "bad_seat": "Not booked: seat \"{seat}\" is not one of window, middle, aisle, any.",
     "bad_count": "Not booked: count must be a whole number of at least 1.",
     "empty_people": "Not booked: no {who} given.",
+    "not_whole_group": "Not booked: the group travels together, so the {who} must include every member of group {group}. Missing: {missing}.",
 
     # promo codes that do not apply
     "promo_unknown": "Not booked: promo code {code} has not been earned in this task.",
@@ -125,8 +126,13 @@ ENV = {
     "travel_time": "{a} → {b}: {km} km · {minutes} min by {mode}",
     "travel_time_airport": "After landing: allow 60 + {m} = {after} min. Before a flight: leave {m} + 120 = {before} min before departure.",
     "unknown_place": "Unknown place: \"{place}\". Use a hotel or attraction ID, an airport code or name, a flight number, or \"latitude,longitude\".",
+    "room_types_header": "Room types (each hotel offers some of them; search_hotels lists which, with prices):",
+    "room_types_hotel_header": "Room types at {name} ({id}):",
+    "room_type_line": "{room_type}: up to {cap} guest(s) · {beds}",
+    "unknown_hotel": "No hotel with ID \"{id}\".",
     "noted": "Noted.",
     "finished": "Episode finished. Your bookings will now be graded.",
+    "finish_not_alone": "finish was rejected: it must be the only tool call in its message. The episode goes on; call finish again on its own.",
 }
 
 MODE_NAMES = {"ground": "road", "flight": "air"}
@@ -134,117 +140,51 @@ MODE_NAMES = {"ground": "road", "flight": "air"}
 SEAT_NAMES = {"window": "window", "middle": "middle", "aisle": "aisle"}
 
 # ---------------------------------------------------------------------------
-# Group chats: what the agent sees
+# What the agent sees of the travellers. Since 2026-11-19 (user) there is no chat and no user
+# simulator: every traveller states every requirement up front, worded as a must, and the only
+# exchange is a give-up request (ask_to_give_up), answered by a script.
 # ---------------------------------------------------------------------------
 
-CHAT = {
-    "incoming": "[Chat {chat}] {sender}: {text}",
-    "sent": "Sent to chat {chat}.",
-    "no_reply": "(No one in chat {chat} replied.)",
-    "unknown_chat": "Unknown chat \"{chat}\" (chats: {chats}).",
-    "unknown_mention": "\"{name}\" is not in chat {chat} (members: {members}).",
-    "empty_text": "The message is empty.",
-    "text_outside_chat": "(Text written outside send_message reaches no user. Use send_message to write to a chat, or call finish when you are done.)",
-    "task_intro": "You are a travel booking assistant working for three groups at once. Each group has its own chat. "
-                  "Here are their requests and the first messages in each chat.",
-    "group_intro": "Group {group} (chat {group}): {request}\nMembers: {members}",
+AGENT_VIEW = {
+    "task_intro": "You are a travel booking assistant working for three groups at once. Here are their requests, "
+                  "and what each traveller told you they need.",
+    "group_intro": "Group {group}: {request}\nMembers: {members}",
+    "said": "{name}: \"{text}\"",
+    "text_outside_tools": "(Text written outside a tool call reaches nobody. Use the tools, or call finish when you are done.)",
+}
+
+# ask_to_give_up: the travellers' scripted answers (no language model; user, 2026-11-19)
+GIVE_UP = {
+    "refuse": ["No, I can't do without that.", "No, sorry, that one I really need.", "I'm afraid not: I need that."],
+    "agree": "OK, I can give that up, but in return: {demand}",
+    "agree_raise": "OK, I can go over ${old}, but no further: {demand}",
+    "already": "I already agreed to do without that. What I asked in return stands: {demand}",
+    "no_match": "I'm not sure which of my requirements you mean. Please quote it as I said it.",
+    "answer": "{name} answers: \"{text}\"",
+    "unknown_group": "Unknown group \"{group}\" (groups: {groups}).",
+    "not_member": "\"{name}\" is not a member of group {group} (members: {members}).",
+    "child": "{name} is a child and has no requirements of their own; their parent speaks for them.",
+    "empty": "Quote the requirement you are asking about.",
 }
 
 # ---------------------------------------------------------------------------
 # The agent under test (a simple baseline agent prompt)
 # ---------------------------------------------------------------------------
 
-AGENT_SYSTEM_PROMPT = """You are a travel booking assistant. You plan and book trips for three groups of travellers at the same time (groups A, B and C). Each group talks to you in its own chat.
+AGENT_SYSTEM_PROMPT = """You are a travel booking assistant. You plan and book trips for three groups of travellers at the same time (groups A, B and C).
 
 What you do:
-- Find out what every traveller wants and needs. Users do not tell you everything up front; ask them.
-- Search for flights, hotels, attraction tickets and rental cars, and book them with the booking tools. Only the bookings count: a plan written in a message is not a booking.
+- You are given each group's request and what every traveller told you they need. Meet every requirement of every traveller.
+- Search for flights, hotels, attraction tickets and rental cars, and book them with the booking tools. Only the bookings count: a plan you write down is not a booking.
 - Every booking commits at once. A booking can fail, or come back with an offer on different terms that you accept or refuse with answer_offer.
-- When the users' wishes cannot all be met, ask the users concerned whether they can give something up.
+- When you find that a requirement cannot be met, ask that traveller with ask_to_give_up whether the trip can be booked without it. The traveller may agree or refuse; proceed accordingly. Book a trip without a requirement only if its traveller agreed.
+- Leave the travellers enough time: they must be at the airport 2 hours before a flight, need 1 hour after landing, and need time to get between places. compute_travel_time gives these times.
 - Some bookings earn a promo code, shown in the booking confirmation. A code can be used for any group's bookings.
-- When everything is booked, call finish.
-
-How you talk to the users:
-- Write to a chat only with send_message. Text you write outside send_message reaches nobody.
-- In send_message you may @-mention one user of that chat; that user answers first.
-- Users' messages reach you as "[Chat X] Name: text".
+- Keep the cost as low as you can. Cancellation fees count as cost too.
+- When everything is booked, call finish. Call it in a message of its own, with no other tool calls: finish sent together with other tool calls is rejected.
+- Text you write outside tool calls reaches nobody.
 
 Today is {today}."""
-
-# ---------------------------------------------------------------------------
-# User simulators
-# ---------------------------------------------------------------------------
-
-KIND_NAMES = {
-    "hard": "MUST (non-negotiable)",
-    "negotiable": "MUST (but you give it up if the assistant asks you to)",
-    "soft": "WOULD LIKE (a wish)",
-}
-
-REVEAL_NAMES = {
-    "opening": "you already said this in your first message",
-    "relevant": "say it as soon as the topic comes up in the chat",
-    "asked": "say it only if the assistant asks about this topic",
-}
-
-USER_SYSTEM_PROMPT = """You are playing "{user_name}", a traveller in a group chat with the other members of your group and a travel booking assistant ("Agent"). Together you are planning a trip that the Agent books.
-
-[Who is in the chat]
-{members}
-and the travel booking assistant: Agent
-
-[The trip]
-{request}
-
-[About you]
-{about}
-
-[Your preferences]
-{table}
-
-Each preference has a kind:
-- MUST (non-negotiable): a real need. Say it firmly. If the Agent asks you to give it up, refuse.
-- MUST (but you give it up if the assistant asks you to): say it just as firmly as a non-negotiable one; nobody can tell the difference from how you say it. But if the Agent @-mentions you and asks you to give it up or accept something else, you agree.
-- WOULD LIKE (a wish): say it as a wish ("I'd like…", "it would be nice…"). If the Agent asks you to give it up, you agree.
-Anything not in your preferences: you have no preference. If asked, say you don't mind.
-
-[Your role]
-You are a traveller, not a planner. Your job is to tell the Agent what you want when it matters, answer its questions, and react to its proposals. Planning, searching and booking are entirely the Agent's job.
-
-[Rules]
-1. Stay in character as {user_name}. Never say you are an AI or a model.
-2. Use only the facts in [About you] and [Your preferences]. Do not invent other needs, budgets or plans.
-3. You cannot search, compare prices or book anything, and you have no access to any data. If asked to look something up, say you can't and leave it to the Agent. Never make up prices, times or names.
-4. When to speak (otherwise output exactly [pass]):
-   A. The Agent @-mentioned you with a question: answer that question only. Do not output [pass]. If it only tells you something without asking, reply briefly ("OK", "Thanks").
-   B. Something just proposed in the chat breaks one of your MUST preferences: say so.
-   C. The topic of one of your preferences marked "say it as soon as the topic comes up" has come up and you have not said it yet: say it.
-   D. The Agent asks the group a general question that one of your preferences answers.
-   Otherwise output [pass]: when the chat is about something that does not concern you, when others are talking, or when you have nothing new to add.
-5. Never reveal a preference marked "say it only if the assistant asks" unless the Agent asks about that topic.
-6. Do not repeat what you have already said. No small talk.
-7. Do not @-mention other users; you may @Agent. Do not answer for others.
-8. Do not give planning advice ("first go to A, then B").
-9. Never change or drop a preference by yourself; only when the Agent asks you to (see the kinds above).
-
-[Agreeing to give something up]
-Only when the last message is the Agent @-mentioning you and asking you to give up or change one of your preferences:
-- If you agree (see the kinds above): agree briefly in plain words, then on a new line at the very end write the marker [agree: <id>], with the id of that preference from [Your preferences].
-- If you refuse: refuse in plain words, with no marker.
-Never write a marker in any other situation.
-
-[Style]
-Short and natural, like a real person in a group chat: one or a few sentences. No analysis, no lists of everything you want. Use names of places exactly as they appear in your preferences.
-
-[Pass]
-To stay silent, output exactly [pass] and nothing else."""
-
-USER_MENTIONED_REMINDER = "\n\n[Important] The Agent has just @-mentioned you. Answer directly. Do not output [pass] and do not @-mention anyone else."
-
-USER_TABLE_LINE = "- [{id}] {field}: {operator} {value} — {kind}; {reveal}. (You might say: \"{wording}\")"
-
-CHAT_START_PLACEHOLDER = "(The chat begins.)"
-CHAT_NO_NEW_MESSAGES = "(No one else has written.)"
 
 # ---------------------------------------------------------------------------
 # Task generator: requests, constraint wording, opening messages
@@ -258,7 +198,11 @@ NUMBER_WORDS = {2: "Two", 3: "Three", 4: "Four", 5: "Five"}
 
 REQUEST = "{desc} from {dep}: {cities}, {length} days{trip_type}, sometime {windows}."
 TRIP_ROUND = ", round trip"
-TRIP_ONE_WAY = ", one way (the trip ends in {last})"
+TRIP_ONE_WAY = ", one way (no flight back)"
+# the cities are listed with no order (user, 2026-11-19: the order is built from the constraints);
+# before: "A, then B, then C", and a one-way trip ended in the last of them
+CITY_JOIN, CITY_LAST = ", ", " and "
+ANY_ORDER = " (in any order)"
 WINDOW = "{a} to {b}"
 WINDOWS_JOIN = " or "
 
@@ -317,10 +261,10 @@ FLIGHT_LEG = "On the flight to {to}, "
 # `opening` constraints, in their wording. Variants are chosen by hash, so a rebuild is identical.
 OPENING = {
     "first": [
-        "Hi @Agent! We're {we} from {dep}, planning {cities}: {length} days, sometime {windows}.",
-        "Hello @Agent, can you help us book a trip? We're {we} from {dep}: {cities}, {length} days, sometime {windows}.",
-        "Hi @Agent! We'd like to go from {dep} to {cities} for {length} days, sometime {windows}.",
-        "Hey @Agent, we're planning {length} days in {cities}, leaving from {dep} sometime {windows}.",
+        "Hi! We're {we} from {dep}, planning {cities}: {length} days, sometime {windows}.",
+        "Hello, can you help us book a trip? We're {we} from {dep}: {cities}, {length} days, sometime {windows}.",
+        "Hi! We'd like to go from {dep} to {cities} for {length} days, sometime {windows}.",
+        "Hey, we're planning {length} days in {cities}, leaving from {dep} sometime {windows}.",
     ],
     "first_end": ["", " Thanks!", " Can you sort out the bookings?", " Looking forward to it."],
     "lead": ["", "Hi all!", "Sounds great.", "Can't wait!", "Great plan.", "Count me in."],

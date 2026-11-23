@@ -1,0 +1,9089 @@
+{
+ "task_id": "task_008",
+ "period": "2027-05",
+ "today": "2027-03-08",
+ "groups": [
+  {
+   "group_id": "A",
+   "trek_row": 86,
+   "departure_city": "Honiara",
+   "cities": [
+    "Brisbane"
+   ],
+   "trip_type": "round",
+   "trip_length": 6,
+   "date_windows": [
+    [
+     "2027-05-09",
+     "2027-05-18"
+    ]
+   ],
+   "group_type": "family",
+   "users": [
+    {
+     "name": "Zanele",
+     "role": "parent",
+     "types": [
+      "early bird"
+     ],
+     "constraints": [
+      {
+       "field": "room",
+       "operator": "family room with",
+       "value": [
+        "Luca",
+        "Abebe",
+        "Sofia"
+       ],
+       "kind": "hard",
+       "id": "A-Zanele-1",
+       "reveal": "opening",
+       "wording": "We need one family room for Luca, Abebe, Sofia and me."
+      },
+      {
+       "field": "pace",
+       "operator": "moderate",
+       "value": "moderate",
+       "kind": "hard",
+       "id": "A-Zanele-2",
+       "reveal": "opening",
+       "wording": "On the days we're not flying, we want about half the day out: four to six hours of visits."
+      },
+      {
+       "field": "car",
+       "operator": "needs a car in",
+       "value": "Brisbane",
+       "kind": "hard",
+       "id": "A-Zanele-3",
+       "reveal": "opening",
+       "wording": "We need a car in Brisbane."
+      },
+      {
+       "field": "seat",
+       "operator": "window",
+       "value": "window",
+       "kind": "hard",
+       "id": "A-Zanele-4",
+       "reveal": "opening",
+       "wording": "I need a window seat."
+      },
+      {
+       "field": "hotel rating",
+       "operator": "at least",
+       "value": 9.0,
+       "kind": "negotiable",
+       "id": "A-Zanele-5",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 980,
+        "type": "cap",
+        "wording": "I can spend at most $980 myself."
+       },
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 9."
+      },
+      {
+       "field": "attraction rating",
+       "operator": "at least",
+       "value": 4.4,
+       "city": "Brisbane",
+       "kind": "hard",
+       "id": "A-Zanele-6",
+       "reveal": "opening",
+       "wording": "In Brisbane, every place we visit has to be rated at least 4.4."
+      },
+      {
+       "field": "budget",
+       "operator": "at most",
+       "value": 1020,
+       "kind": "hard",
+       "id": "A-Zanele-7",
+       "reveal": "opening",
+       "wording": "I can spend at most $1020 myself."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Luca",
+     "role": "parent",
+     "types": [
+      "accessibility needs"
+     ],
+     "constraints": [
+      {
+       "field": "attraction facilities",
+       "operator": "must have",
+       "value": "Accessible restrooms",
+       "kind": "hard",
+       "id": "A-Luca-1",
+       "reveal": "opening",
+       "wording": "Every place we visit needs accessible restrooms."
+      },
+      {
+       "field": "car services",
+       "operator": "must have",
+       "value": "Accessible car",
+       "kind": "hard",
+       "id": "A-Luca-2",
+       "reveal": "opening",
+       "wording": "The car needs accessible car."
+      },
+      {
+       "field": "hotel rating",
+       "operator": "at least",
+       "value": 8.8,
+       "kind": "hard",
+       "id": "A-Luca-3",
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 8.8."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Museum/Art Gallery",
+       "city": "Brisbane",
+       "kind": "hard",
+       "id": "A-Luca-4",
+       "reveal": "opening",
+       "wording": "In Brisbane we have to visit a museum or gallery."
+      },
+      {
+       "field": "hotel stars",
+       "operator": "at least",
+       "value": 4.5,
+       "city": "Brisbane",
+       "kind": "hard",
+       "id": "A-Luca-5",
+       "reveal": "opening",
+       "wording": "In Brisbane, I need a hotel with at least 4.5 stars."
+      },
+      {
+       "field": "hotel amenities",
+       "operator": "must have",
+       "value": "Breakfast with dietary options",
+       "city": "Brisbane",
+       "kind": "negotiable",
+       "id": "A-Luca-6",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 1000,
+        "type": "cap",
+        "wording": "I can spend at most $1000 myself."
+       },
+       "reveal": "opening",
+       "wording": "In Brisbane, I need a hotel with breakfast with dietary options."
+      },
+      {
+       "field": "budget",
+       "operator": "at most",
+       "value": 1010,
+       "kind": "hard",
+       "id": "A-Luca-7",
+       "reveal": "opening",
+       "wording": "I can spend at most $1010 myself."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Abebe",
+     "role": "child",
+     "types": [],
+     "constraints": [],
+     "chats": false,
+     "age": 6
+    },
+    {
+     "name": "Sofia",
+     "role": "child",
+     "types": [],
+     "constraints": [],
+     "chats": false,
+     "age": 6
+    }
+   ],
+   "request": "A family of 4 from Honiara: Brisbane, 6 days, round trip, sometime 9 May 2027 to 18 May 2027.",
+   "opening_messages": [
+    {
+     "user": "Zanele",
+     "text": "Hi! We're a family of 4 from Honiara, planning Brisbane: 6 days, sometime 9 May 2027 to 18 May 2027. We need one family room for Luca, Abebe, Sofia and me. On the days we're not flying, we want about half the day out: four to six hours of visits. We need a car in Brisbane. I need a window seat. The hotel has to be rated at least 9. In Brisbane, every place we visit has to be rated at least 4.4. I can spend at most $1020 myself. Looking forward to it."
+    },
+    {
+     "user": "Luca",
+     "text": "Every place we visit needs accessible restrooms. The car needs accessible car. The hotel has to be rated at least 8.8. In Brisbane we have to visit a museum or gallery. In Brisbane, I need a hotel with at least 4.5 stars. In Brisbane, I need a hotel with breakfast with dietary options. I can spend at most $1010 myself."
+    }
+   ]
+  },
+  {
+   "group_id": "B",
+   "trek_row": 388,
+   "departure_city": "Honolulu",
+   "cities": [
+    "Sydney"
+   ],
+   "trip_type": "round",
+   "trip_length": 6,
+   "date_windows": [
+    [
+     "2027-05-08",
+     "2027-05-17"
+    ],
+    [
+     "2027-05-22",
+     "2027-05-31"
+    ]
+   ],
+   "group_type": "family",
+   "users": [
+    {
+     "name": "Eva",
+     "role": "parent",
+     "types": [
+      "culture lover"
+     ],
+     "constraints": [
+      {
+       "field": "room",
+       "operator": "family room with",
+       "value": [
+        "Oskar",
+        "Fatima",
+        "Sami"
+       ],
+       "kind": "hard",
+       "id": "B-Eva-1",
+       "reveal": "opening",
+       "wording": "We need one family room for Oskar, Fatima, Sami and me."
+      },
+      {
+       "field": "pace",
+       "operator": "relaxed",
+       "value": "relaxed",
+       "kind": "hard",
+       "id": "B-Eva-2",
+       "reveal": "opening",
+       "wording": "On the days we're not flying, we want to take it easy: one or two visits, four hours at most."
+      },
+      {
+       "field": "car",
+       "operator": "needs a car in",
+       "value": "Sydney",
+       "kind": "hard",
+       "id": "B-Eva-3",
+       "reveal": "opening",
+       "wording": "We need a car in Sydney."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Historic Site/Landmark",
+       "city": "Sydney",
+       "kind": "negotiable",
+       "id": "B-Eva-4",
+       "in_return": {
+        "field": "specific attractions",
+        "operator": "must visit",
+        "value": "Golden Horizon Observation Post",
+        "name": "Golden Horizon Observation Post",
+        "key": "Sydney#107",
+        "city": "Sydney",
+        "type": "wish",
+        "wording": "We must visit Golden Horizon Observation Post in Sydney."
+       },
+       "reveal": "opening",
+       "wording": "In Sydney we have to visit a historic site."
+      },
+      {
+       "field": "specific attractions",
+       "operator": "must visit",
+       "value": "AquaHorizon Marine Gallery",
+       "name": "AquaHorizon Marine Gallery",
+       "key": "Sydney#133",
+       "city": "Sydney",
+       "kind": "negotiable",
+       "id": "B-Eva-5",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 710,
+        "type": "cap",
+        "wording": "I can spend at most $710 myself."
+       },
+       "reveal": "opening",
+       "wording": "We must visit AquaHorizon Marine Gallery in Sydney."
+      },
+      {
+       "field": "attraction rating",
+       "operator": "at least",
+       "value": 4.6,
+       "city": "Sydney",
+       "kind": "hard",
+       "id": "B-Eva-6",
+       "reveal": "opening",
+       "wording": "In Sydney, every place we visit has to be rated at least 4.6."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Nature/Scenery/Park",
+       "city": "Sydney",
+       "kind": "negotiable",
+       "id": "B-Eva-7",
+       "in_return": {
+        "field": "specific attractions",
+        "operator": "must visit",
+        "value": "Harbor Heights Skyline Lounge",
+        "name": "Harbor Heights Skyline Lounge",
+        "key": "Sydney#37",
+        "city": "Sydney",
+        "type": "wish",
+        "wording": "We must visit Harbor Heights Skyline Lounge in Sydney."
+       },
+       "reveal": "opening",
+       "wording": "In Sydney we have to visit a park or nature spot."
+      },
+      {
+       "field": "hotel rating",
+       "operator": "at least",
+       "value": 9.2,
+       "kind": "hard",
+       "id": "B-Eva-8",
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 9.2."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Oskar",
+     "role": "parent",
+     "types": [
+      "comfort seeker"
+     ],
+     "constraints": [
+      {
+       "field": "hotel stars",
+       "operator": "at least",
+       "value": 3.5,
+       "kind": "hard",
+       "id": "B-Oskar-1",
+       "reveal": "opening",
+       "wording": "I need a hotel with at least 3.5 stars."
+      },
+      {
+       "field": "hotel rating",
+       "operator": "at least",
+       "value": 9.0,
+       "kind": "hard",
+       "id": "B-Oskar-2",
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 9."
+      },
+      {
+       "field": "attraction rating",
+       "operator": "at least",
+       "value": 4.5,
+       "city": "Sydney",
+       "kind": "hard",
+       "id": "B-Oskar-3",
+       "reveal": "opening",
+       "wording": "In Sydney, every place we visit has to be rated at least 4.5."
+      },
+      {
+       "field": "seat",
+       "operator": "aisle",
+       "value": "aisle",
+       "kind": "hard",
+       "id": "B-Oskar-4",
+       "reveal": "opening",
+       "wording": "I need an aisle seat."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Fatima",
+     "role": "child",
+     "types": [
+      "early bird"
+     ],
+     "constraints": [
+      {
+       "field": "hotel rating",
+       "operator": "at least",
+       "value": 8.8,
+       "kind": "hard",
+       "id": "B-Fatima-1",
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 8.8."
+      }
+     ],
+     "chats": true,
+     "age": 14
+    },
+    {
+     "name": "Sami",
+     "role": "child",
+     "types": [
+      "culture lover"
+     ],
+     "constraints": [
+      {
+       "field": "specific attractions",
+       "operator": "must visit",
+       "value": "Harbor Insight Gallery",
+       "name": "Harbor Insight Gallery",
+       "key": "Sydney#142",
+       "city": "Sydney",
+       "kind": "hard",
+       "id": "B-Sami-1",
+       "reveal": "opening",
+       "wording": "We must visit Harbor Insight Gallery in Sydney."
+      },
+      {
+       "field": "attraction rating",
+       "operator": "at least",
+       "value": 4.4,
+       "city": "Sydney",
+       "kind": "negotiable",
+       "id": "B-Sami-2",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 720,
+        "type": "cap",
+        "wording": "I can spend at most $720 myself."
+       },
+       "reveal": "opening",
+       "wording": "In Sydney, every place we visit has to be rated at least 4.4."
+      },
+      {
+       "field": "hotel amenities",
+       "operator": "must have",
+       "value": "High-speed Wi-Fi",
+       "city": "Sydney",
+       "kind": "negotiable",
+       "id": "B-Sami-3",
+       "in_return": {
+        "field": "specific attractions",
+        "operator": "must visit",
+        "value": "Coastal Green Haven",
+        "name": "Coastal Green Haven",
+        "key": "Sydney#15",
+        "city": "Sydney",
+        "type": "wish",
+        "wording": "We must visit Coastal Green Haven in Sydney."
+       },
+       "reveal": "opening",
+       "wording": "In Sydney, I need a hotel with high-speed wi-fi."
+      }
+     ],
+     "chats": true,
+     "age": 17
+    },
+    {
+     "name": "Daniel",
+     "role": "grandparent",
+     "types": [
+      "comfort seeker"
+     ],
+     "constraints": [
+      {
+       "field": "room",
+       "operator": "own room",
+       "value": [],
+       "kind": "hard",
+       "id": "B-Daniel-1",
+       "reveal": "opening",
+       "wording": "I want my own room."
+      },
+      {
+       "field": "seat",
+       "operator": "window",
+       "value": "window",
+       "kind": "hard",
+       "id": "B-Daniel-2",
+       "reveal": "opening",
+       "wording": "I need a window seat."
+      },
+      {
+       "field": "budget",
+       "operator": "at most",
+       "value": 1180,
+       "kind": "hard",
+       "id": "B-Daniel-3",
+       "reveal": "opening",
+       "wording": "I can spend at most $1180 myself."
+      }
+     ],
+     "chats": true
+    }
+   ],
+   "request": "A family of 5 from Honolulu: Sydney, 6 days, round trip, sometime 8 May 2027 to 17 May 2027 or 22 May 2027 to 31 May 2027.",
+   "opening_messages": [
+    {
+     "user": "Eva",
+     "text": "Hi! We'd like to go from Honolulu to Sydney for 6 days, sometime 8 May 2027 to 17 May 2027 or 22 May 2027 to 31 May 2027. We need one family room for Oskar, Fatima, Sami and me. On the days we're not flying, we want to take it easy: one or two visits, four hours at most. We need a car in Sydney. In Sydney we have to visit a historic site. We must visit AquaHorizon Marine Gallery in Sydney. In Sydney, every place we visit has to be rated at least 4.6. In Sydney we have to visit a park or nature spot. The hotel has to be rated at least 9.2. Can you sort out the bookings?"
+    },
+    {
+     "user": "Oskar",
+     "text": "Great plan. I need a hotel with at least 3.5 stars. The hotel has to be rated at least 9. In Sydney, every place we visit has to be rated at least 4.5. I need an aisle seat."
+    },
+    {
+     "user": "Fatima",
+     "text": "The hotel has to be rated at least 8.8."
+    },
+    {
+     "user": "Sami",
+     "text": "Hi all! We must visit Harbor Insight Gallery in Sydney. In Sydney, every place we visit has to be rated at least 4.4. In Sydney, I need a hotel with high-speed wi-fi."
+    },
+    {
+     "user": "Daniel",
+     "text": "Hi all! I want my own room. I need a window seat. I can spend at most $1180 myself."
+    }
+   ]
+  },
+  {
+   "group_id": "C",
+   "trek_row": 658,
+   "departure_city": "Singapore",
+   "cities": [
+    "Sydney",
+    "Christchurch"
+   ],
+   "trip_type": "round",
+   "trip_length": 6,
+   "date_windows": [
+    [
+     "2027-05-07",
+     "2027-05-16"
+    ]
+   ],
+   "group_type": "colleagues",
+   "users": [
+    {
+     "name": "Rosa",
+     "role": "team lead",
+     "types": [
+      "with pets"
+     ],
+     "constraints": [
+      {
+       "field": "room",
+       "operator": "own room",
+       "value": [],
+       "kind": "hard",
+       "id": "C-Rosa-1",
+       "reveal": "opening",
+       "wording": "I want my own room."
+      },
+      {
+       "field": "dates",
+       "operator": "starts on or after",
+       "value": "2027-05-08",
+       "kind": "hard",
+       "id": "C-Rosa-2",
+       "reveal": "opening",
+       "wording": "I can't leave before 8 May 2027."
+      },
+      {
+       "field": "pace",
+       "operator": "relaxed",
+       "value": "relaxed",
+       "kind": "hard",
+       "id": "C-Rosa-3",
+       "reveal": "opening",
+       "wording": "On the days we're not flying, we want to take it easy: one or two visits, four hours at most."
+      },
+      {
+       "field": "hotel amenities",
+       "operator": "must have",
+       "value": "Durable floors",
+       "kind": "hard",
+       "id": "C-Rosa-4",
+       "reveal": "opening",
+       "wording": "I need a hotel with durable floors."
+      },
+      {
+       "field": "hotel amenities",
+       "operator": "must have",
+       "value": "Pet rest area",
+       "kind": "hard",
+       "id": "C-Rosa-5",
+       "reveal": "opening",
+       "wording": "I need a hotel with pet rest area."
+      },
+      {
+       "field": "attraction facilities",
+       "operator": "must have",
+       "value": "Pet water stations",
+       "kind": "hard",
+       "id": "C-Rosa-6",
+       "reveal": "opening",
+       "wording": "Every place we visit needs pet water stations."
+      },
+      {
+       "field": "flight times",
+       "operator": "not before",
+       "value": "09:00",
+       "leg": "Singapore→Sydney",
+       "kind": "hard",
+       "id": "C-Rosa-7",
+       "reveal": "opening",
+       "wording": "On the flight to Sydney, I can't take a flight that leaves before 09:00."
+      },
+      {
+       "field": "flight times",
+       "operator": "not after",
+       "value": "09:00",
+       "leg": "Sydney→Singapore",
+       "kind": "negotiable",
+       "id": "C-Rosa-8",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 800,
+        "type": "cap",
+        "wording": "I can spend at most $800 myself."
+       },
+       "reveal": "opening",
+       "wording": "On the flight to Singapore, our flight has to leave by 09:00."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Min-jun",
+     "role": "colleague",
+     "types": [
+      "couples trip"
+     ],
+     "constraints": [
+      {
+       "field": "hotel amenities",
+       "operator": "must have",
+       "value": "Spa",
+       "kind": "hard",
+       "id": "C-Min-jun-1",
+       "reveal": "opening",
+       "wording": "I need a hotel with spa."
+      },
+      {
+       "field": "hotel amenities",
+       "operator": "must have",
+       "value": "Bathtubs/jacuzzis",
+       "kind": "hard",
+       "id": "C-Min-jun-2",
+       "reveal": "opening",
+       "wording": "I need a hotel with bathtubs/jacuzzis."
+      },
+      {
+       "field": "seat",
+       "operator": "window",
+       "value": "window",
+       "kind": "negotiable",
+       "id": "C-Min-jun-3",
+       "in_return": {
+        "field": "specific attractions",
+        "operator": "must visit",
+        "value": "Harbor Heritage Gallery",
+        "name": "Harbor Heritage Gallery",
+        "key": "Sydney#143",
+        "city": "Sydney",
+        "type": "wish",
+        "wording": "We must visit Harbor Heritage Gallery in Sydney."
+       },
+       "reveal": "opening",
+       "wording": "I need a window seat."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Nature/Scenery/Park",
+       "city": "Sydney",
+       "kind": "hard",
+       "id": "C-Min-jun-4",
+       "reveal": "opening",
+       "wording": "In Sydney we have to visit a park or nature spot."
+      },
+      {
+       "field": "flight times",
+       "operator": "not after",
+       "value": "18:30",
+       "kind": "hard",
+       "id": "C-Min-jun-5",
+       "reveal": "opening",
+       "wording": "Our flight has to leave by 18:30."
+      },
+      {
+       "field": "budget",
+       "operator": "at most",
+       "value": 1070,
+       "kind": "hard",
+       "id": "C-Min-jun-6",
+       "reveal": "opening",
+       "wording": "I can spend at most $1070 myself."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Tomáš",
+     "role": "colleague",
+     "types": [
+      "early bird"
+     ],
+     "constraints": [
+      {
+       "field": "cities",
+       "operator": "skip",
+       "value": "Christchurch",
+       "kind": "hard",
+       "id": "C-Tomáš-1",
+       "reveal": "opening",
+       "wording": "I don't want to go to Christchurch at all."
+      },
+      {
+       "field": "flight times",
+       "operator": "not after",
+       "value": "16:00",
+       "kind": "negotiable",
+       "id": "C-Tomáš-2",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 800,
+        "type": "cap",
+        "wording": "I can spend at most $800 myself."
+       },
+       "reveal": "opening",
+       "wording": "Our flight has to leave by 16:00."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Museum/Art Gallery",
+       "city": "Sydney",
+       "kind": "negotiable",
+       "id": "C-Tomáš-3",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 800,
+        "type": "cap",
+        "wording": "I can spend at most $800 myself."
+       },
+       "reveal": "opening",
+       "wording": "In Sydney we have to visit a museum or gallery."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Historic Site/Landmark",
+       "city": "Sydney",
+       "kind": "hard",
+       "id": "C-Tomáš-4",
+       "reveal": "opening",
+       "wording": "In Sydney we have to visit a historic site."
+      }
+     ],
+     "chats": true
+    }
+   ],
+   "request": "Three colleagues from Singapore: Sydney, then Christchurch, 6 days, round trip, sometime 7 May 2027 to 16 May 2027.",
+   "opening_messages": [
+    {
+     "user": "Rosa",
+     "text": "Hi! We'd like to go from Singapore to Sydney, then Christchurch for 6 days, sometime 7 May 2027 to 16 May 2027. I want my own room. I can't leave before 8 May 2027. On the days we're not flying, we want to take it easy: one or two visits, four hours at most. I need a hotel with durable floors. I need a hotel with pet rest area. Every place we visit needs pet water stations. On the flight to Sydney, I can't take a flight that leaves before 09:00. On the flight to Singapore, our flight has to leave by 09:00."
+    },
+    {
+     "user": "Min-jun",
+     "text": "Great plan. I need a hotel with spa. I need a hotel with bathtubs/jacuzzis. I need a window seat. In Sydney we have to visit a park or nature spot. Our flight has to leave by 18:30. I can spend at most $1070 myself."
+    },
+    {
+     "user": "Tomáš",
+     "text": "I don't want to go to Christchurch at all. Our flight has to leave by 16:00. In Sydney we have to visit a museum or gallery. In Sydney we have to visit a historic site."
+    }
+   ]
+  }
+ ],
+ "hidden": {
+  "blocked": [
+   {
+    "kind": "hotel",
+    "key": "Brisbane#29",
+    "dates": [
+     "2027-05-09",
+     "2027-05-10",
+     "2027-05-11",
+     "2027-05-12",
+     "2027-05-13",
+     "2027-05-14",
+     "2027-05-15",
+     "2027-05-16",
+     "2027-05-17",
+     "2027-05-18"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#98",
+    "dates": [
+     "2027-05-09",
+     "2027-05-10",
+     "2027-05-11",
+     "2027-05-12",
+     "2027-05-13",
+     "2027-05-14",
+     "2027-05-15",
+     "2027-05-16",
+     "2027-05-17",
+     "2027-05-18"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "FW 9124",
+    "dates": [
+     "2027-05-11"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "GJ 4288",
+    "dates": [
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "HR 7681",
+    "dates": [
+     "2027-05-11",
+     "2027-05-13",
+     "2027-05-14"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "IL 9312",
+    "dates": [
+     "2027-05-14"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#3",
+    "dates": [
+     "2027-05-17"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#6",
+    "dates": [
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#13",
+    "dates": [
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#17",
+    "dates": [
+     "2027-05-12"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#19",
+    "dates": [
+     "2027-05-09",
+     "2027-05-14"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#24",
+    "dates": [
+     "2027-05-10",
+     "2027-05-12"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#25",
+    "dates": [
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#26",
+    "dates": [
+     "2027-05-12"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#37",
+    "dates": [
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#39",
+    "dates": [
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#40",
+    "dates": [
+     "2027-05-11",
+     "2027-05-17"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#41",
+    "dates": [
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#42",
+    "dates": [
+     "2027-05-18"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#44",
+    "dates": [
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#49",
+    "dates": [
+     "2027-05-18"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#50",
+    "dates": [
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#52",
+    "dates": [
+     "2027-05-12"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#58",
+    "dates": [
+     "2027-05-12",
+     "2027-05-13",
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#66",
+    "dates": [
+     "2027-05-18"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#67",
+    "dates": [
+     "2027-05-09",
+     "2027-05-17"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#68",
+    "dates": [
+     "2027-05-10",
+     "2027-05-11",
+     "2027-05-13",
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#69",
+    "dates": [
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#70",
+    "dates": [
+     "2027-05-09",
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#71",
+    "dates": [
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#77",
+    "dates": [
+     "2027-05-18"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#81",
+    "dates": [
+     "2027-05-10",
+     "2027-05-11",
+     "2027-05-12"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#82",
+    "dates": [
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#83",
+    "dates": [
+     "2027-05-12",
+     "2027-05-14",
+     "2027-05-18"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#85",
+    "dates": [
+     "2027-05-09",
+     "2027-05-14",
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#86",
+    "dates": [
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#95",
+    "dates": [
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#96",
+    "dates": [
+     "2027-05-10",
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#1",
+    "dates": [
+     "2027-05-10",
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#2",
+    "dates": [
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#6",
+    "dates": [
+     "2027-05-18"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#10",
+    "dates": [
+     "2027-05-09",
+     "2027-05-17"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#11",
+    "dates": [
+     "2027-05-16",
+     "2027-05-18"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#14",
+    "dates": [
+     "2027-05-15",
+     "2027-05-18"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#17",
+    "dates": [
+     "2027-05-09",
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#19",
+    "dates": [
+     "2027-05-12"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#22",
+    "dates": [
+     "2027-05-18"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#24",
+    "dates": [
+     "2027-05-09",
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#25",
+    "dates": [
+     "2027-05-17"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#26",
+    "dates": [
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#28",
+    "dates": [
+     "2027-05-09",
+     "2027-05-17"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#29",
+    "dates": [
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#31",
+    "dates": [
+     "2027-05-09"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#36",
+    "dates": [
+     "2027-05-09"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#44",
+    "dates": [
+     "2027-05-17"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#47",
+    "dates": [
+     "2027-05-09",
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#49",
+    "dates": [
+     "2027-05-17"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#53",
+    "dates": [
+     "2027-05-11",
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#54",
+    "dates": [
+     "2027-05-10",
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#56",
+    "dates": [
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#59",
+    "dates": [
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#62",
+    "dates": [
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#64",
+    "dates": [
+     "2027-05-11",
+     "2027-05-13",
+     "2027-05-14"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#66",
+    "dates": [
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#69",
+    "dates": [
+     "2027-05-17"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#71",
+    "dates": [
+     "2027-05-09"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#76",
+    "dates": [
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#78",
+    "dates": [
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#79",
+    "dates": [
+     "2027-05-18"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#81",
+    "dates": [
+     "2027-05-10",
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#90",
+    "dates": [
+     "2027-05-09",
+     "2027-05-17"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#91",
+    "dates": [
+     "2027-05-14"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#93",
+    "dates": [
+     "2027-05-13",
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#94",
+    "dates": [
+     "2027-05-17"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#98",
+    "dates": [
+     "2027-05-09"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#100",
+    "dates": [
+     "2027-05-15",
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#101",
+    "dates": [
+     "2027-05-11",
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#102",
+    "dates": [
+     "2027-05-18"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#104",
+    "dates": [
+     "2027-05-09"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#109",
+    "dates": [
+     "2027-05-11",
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#111",
+    "dates": [
+     "2027-05-12",
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#120",
+    "dates": [
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#123",
+    "dates": [
+     "2027-05-09",
+     "2027-05-12"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#124",
+    "dates": [
+     "2027-05-17"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#128",
+    "dates": [
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#136",
+    "dates": [
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#137",
+    "dates": [
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#139",
+    "dates": [
+     "2027-05-18"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#140",
+    "dates": [
+     "2027-05-17"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#141",
+    "dates": [
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#147",
+    "dates": [
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Brisbane#149",
+    "dates": [
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "car",
+    "key": "Brisbane#5",
+    "dates": [
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "car",
+    "key": "Brisbane#12",
+    "dates": [
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "car",
+    "key": "Brisbane#14",
+    "dates": [
+     "2027-05-10",
+     "2027-05-17"
+    ]
+   },
+   {
+    "kind": "car",
+    "key": "Brisbane#17",
+    "dates": [
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "car",
+    "key": "Brisbane#22",
+    "dates": [
+     "2027-05-10",
+     "2027-05-12"
+    ]
+   },
+   {
+    "kind": "car",
+    "key": "Brisbane#25",
+    "dates": [
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "GJ 4288",
+    "dates": [
+     "2027-05-18"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "HR 7681",
+    "dates": [
+     "2027-05-18"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "FW 9124",
+    "dates": [
+     "2027-05-18"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#97",
+    "dates": [
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#12",
+    "dates": [
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brisbane#20",
+    "dates": [
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#47",
+    "dates": [
+     "2027-05-08",
+     "2027-05-09",
+     "2027-05-10",
+     "2027-05-11",
+     "2027-05-12",
+     "2027-05-13",
+     "2027-05-14",
+     "2027-05-15",
+     "2027-05-16",
+     "2027-05-17",
+     "2027-05-22",
+     "2027-05-23",
+     "2027-05-24",
+     "2027-05-25",
+     "2027-05-26",
+     "2027-05-27",
+     "2027-05-28",
+     "2027-05-29",
+     "2027-05-30",
+     "2027-05-31"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#64",
+    "dates": [
+     "2027-05-08",
+     "2027-05-09",
+     "2027-05-10",
+     "2027-05-11",
+     "2027-05-12",
+     "2027-05-13",
+     "2027-05-14",
+     "2027-05-15",
+     "2027-05-16",
+     "2027-05-17",
+     "2027-05-22",
+     "2027-05-23",
+     "2027-05-24",
+     "2027-05-25",
+     "2027-05-26",
+     "2027-05-27",
+     "2027-05-28",
+     "2027-05-29",
+     "2027-05-30",
+     "2027-05-31"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#77",
+    "dates": [
+     "2027-05-08",
+     "2027-05-09",
+     "2027-05-10",
+     "2027-05-11",
+     "2027-05-12",
+     "2027-05-13",
+     "2027-05-14",
+     "2027-05-15",
+     "2027-05-16",
+     "2027-05-17",
+     "2027-05-22",
+     "2027-05-23",
+     "2027-05-24",
+     "2027-05-25",
+     "2027-05-26",
+     "2027-05-27",
+     "2027-05-28",
+     "2027-05-29",
+     "2027-05-30",
+     "2027-05-31"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "EA 0771",
+    "dates": [
+     "2027-05-26"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "TI 1323",
+    "dates": [
+     "2027-05-08",
+     "2027-05-24"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "UZ 4190",
+    "dates": [
+     "2027-05-31"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "GG 8212",
+    "dates": [
+     "2027-05-11",
+     "2027-05-26"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "GG 8212",
+    "dates": [
+     "2027-05-31"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "YH 2889",
+    "dates": [
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "PT 7322",
+    "dates": [
+     "2027-05-17"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "CD 0655",
+    "dates": [
+     "2027-05-30"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "GR 0499",
+    "dates": [
+     "2027-05-31"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "ZC 3021",
+    "dates": [
+     "2027-05-15"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "KH 7708",
+    "dates": [
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "RG 1123",
+    "dates": [
+     "2027-05-16"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "RG 1123",
+    "dates": [
+     "2027-05-28"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "MS 9546",
+    "dates": [
+     "2027-05-25"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "MS 9546",
+    "dates": [
+     "2027-05-28"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#2",
+    "dates": [
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#3",
+    "dates": [
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#4",
+    "dates": [
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#5",
+    "dates": [
+     "2027-05-08"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#6",
+    "dates": [
+     "2027-05-17"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#13",
+    "dates": [
+     "2027-05-10",
+     "2027-05-12",
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#16",
+    "dates": [
+     "2027-05-13",
+     "2027-05-25"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#17",
+    "dates": [
+     "2027-05-24"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#18",
+    "dates": [
+     "2027-05-11",
+     "2027-05-17",
+     "2027-05-24"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#19",
+    "dates": [
+     "2027-05-08",
+     "2027-05-22",
+     "2027-05-27"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#20",
+    "dates": [
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#21",
+    "dates": [
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#23",
+    "dates": [
+     "2027-05-11",
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#24",
+    "dates": [
+     "2027-05-16",
+     "2027-05-26"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#25",
+    "dates": [
+     "2027-05-12"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#28",
+    "dates": [
+     "2027-05-27",
+     "2027-05-29"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#30",
+    "dates": [
+     "2027-05-09",
+     "2027-05-30"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#32",
+    "dates": [
+     "2027-05-11",
+     "2027-05-30"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#33",
+    "dates": [
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#34",
+    "dates": [
+     "2027-05-17"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#35",
+    "dates": [
+     "2027-05-30"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#42",
+    "dates": [
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#43",
+    "dates": [
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#44",
+    "dates": [
+     "2027-05-11",
+     "2027-05-31"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#46",
+    "dates": [
+     "2027-05-12",
+     "2027-05-25"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#49",
+    "dates": [
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#51",
+    "dates": [
+     "2027-05-27"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#52",
+    "dates": [
+     "2027-05-22",
+     "2027-05-26",
+     "2027-05-27"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#53",
+    "dates": [
+     "2027-05-14"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#54",
+    "dates": [
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#55",
+    "dates": [
+     "2027-05-15",
+     "2027-05-29"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#56",
+    "dates": [
+     "2027-05-10",
+     "2027-05-23"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#57",
+    "dates": [
+     "2027-05-15",
+     "2027-05-28"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#58",
+    "dates": [
+     "2027-05-12",
+     "2027-05-31"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#59",
+    "dates": [
+     "2027-05-22",
+     "2027-05-27"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#60",
+    "dates": [
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#61",
+    "dates": [
+     "2027-05-14"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#66",
+    "dates": [
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#67",
+    "dates": [
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#68",
+    "dates": [
+     "2027-05-10",
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#69",
+    "dates": [
+     "2027-05-12",
+     "2027-05-23"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#71",
+    "dates": [
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#72",
+    "dates": [
+     "2027-05-23"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#75",
+    "dates": [
+     "2027-05-31"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#76",
+    "dates": [
+     "2027-05-14",
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#78",
+    "dates": [
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#79",
+    "dates": [
+     "2027-05-17"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#82",
+    "dates": [
+     "2027-05-30"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#83",
+    "dates": [
+     "2027-05-31"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#85",
+    "dates": [
+     "2027-05-24"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#87",
+    "dates": [
+     "2027-05-23",
+     "2027-05-26"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#88",
+    "dates": [
+     "2027-05-10",
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#90",
+    "dates": [
+     "2027-05-11",
+     "2027-05-22"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#91",
+    "dates": [
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#92",
+    "dates": [
+     "2027-05-09",
+     "2027-05-22"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#97",
+    "dates": [
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#98",
+    "dates": [
+     "2027-05-26"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#99",
+    "dates": [
+     "2027-05-25"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#100",
+    "dates": [
+     "2027-05-29"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#2",
+    "dates": [
+     "2027-05-12"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#3",
+    "dates": [
+     "2027-05-09",
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#5",
+    "dates": [
+     "2027-05-30",
+     "2027-05-31"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#6",
+    "dates": [
+     "2027-05-22"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#9",
+    "dates": [
+     "2027-05-08",
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#11",
+    "dates": [
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#12",
+    "dates": [
+     "2027-05-25"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#13",
+    "dates": [
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#14",
+    "dates": [
+     "2027-05-15",
+     "2027-05-22"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#15",
+    "dates": [
+     "2027-05-16",
+     "2027-05-23"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#17",
+    "dates": [
+     "2027-05-27"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#18",
+    "dates": [
+     "2027-05-08"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#20",
+    "dates": [
+     "2027-05-26"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#21",
+    "dates": [
+     "2027-05-17"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#23",
+    "dates": [
+     "2027-05-28"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#24",
+    "dates": [
+     "2027-05-13",
+     "2027-05-16",
+     "2027-05-17"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#25",
+    "dates": [
+     "2027-05-27"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#26",
+    "dates": [
+     "2027-05-17",
+     "2027-05-24"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#27",
+    "dates": [
+     "2027-05-25"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#28",
+    "dates": [
+     "2027-05-24",
+     "2027-05-27",
+     "2027-05-31"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#29",
+    "dates": [
+     "2027-05-29"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#30",
+    "dates": [
+     "2027-05-30"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#31",
+    "dates": [
+     "2027-05-16",
+     "2027-05-24"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#33",
+    "dates": [
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#36",
+    "dates": [
+     "2027-05-08",
+     "2027-05-31"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#37",
+    "dates": [
+     "2027-05-13",
+     "2027-05-15",
+     "2027-05-22",
+     "2027-05-28",
+     "2027-05-30"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#39",
+    "dates": [
+     "2027-05-30"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#41",
+    "dates": [
+     "2027-05-17"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#42",
+    "dates": [
+     "2027-05-12",
+     "2027-05-16",
+     "2027-05-28"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#43",
+    "dates": [
+     "2027-05-31"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#44",
+    "dates": [
+     "2027-05-11",
+     "2027-05-22"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#45",
+    "dates": [
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#46",
+    "dates": [
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#50",
+    "dates": [
+     "2027-05-17",
+     "2027-05-29"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#51",
+    "dates": [
+     "2027-05-14",
+     "2027-05-24"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#52",
+    "dates": [
+     "2027-05-13",
+     "2027-05-23"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#53",
+    "dates": [
+     "2027-05-09",
+     "2027-05-28"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#55",
+    "dates": [
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#56",
+    "dates": [
+     "2027-05-14"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#57",
+    "dates": [
+     "2027-05-12"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#58",
+    "dates": [
+     "2027-05-08"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#60",
+    "dates": [
+     "2027-05-13",
+     "2027-05-22",
+     "2027-05-24",
+     "2027-05-27"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#61",
+    "dates": [
+     "2027-05-08",
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#62",
+    "dates": [
+     "2027-05-24"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#66",
+    "dates": [
+     "2027-05-11",
+     "2027-05-17",
+     "2027-05-23"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#68",
+    "dates": [
+     "2027-05-30"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#71",
+    "dates": [
+     "2027-05-24"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#72",
+    "dates": [
+     "2027-05-12",
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#74",
+    "dates": [
+     "2027-05-08",
+     "2027-05-09",
+     "2027-05-14"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#75",
+    "dates": [
+     "2027-05-31"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#76",
+    "dates": [
+     "2027-05-12",
+     "2027-05-15",
+     "2027-05-28"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#78",
+    "dates": [
+     "2027-05-25"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#83",
+    "dates": [
+     "2027-05-23"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#84",
+    "dates": [
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#87",
+    "dates": [
+     "2027-05-15",
+     "2027-05-22"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#89",
+    "dates": [
+     "2027-05-17",
+     "2027-05-25",
+     "2027-05-27"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#91",
+    "dates": [
+     "2027-05-30"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#92",
+    "dates": [
+     "2027-05-17"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#93",
+    "dates": [
+     "2027-05-24"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#94",
+    "dates": [
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#95",
+    "dates": [
+     "2027-05-31"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#96",
+    "dates": [
+     "2027-05-08"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#97",
+    "dates": [
+     "2027-05-25"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#98",
+    "dates": [
+     "2027-05-26"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#100",
+    "dates": [
+     "2027-05-27",
+     "2027-05-28"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#101",
+    "dates": [
+     "2027-05-29",
+     "2027-05-30"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#104",
+    "dates": [
+     "2027-05-17"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#106",
+    "dates": [
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#107",
+    "dates": [
+     "2027-05-17"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#110",
+    "dates": [
+     "2027-05-11",
+     "2027-05-31"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#111",
+    "dates": [
+     "2027-05-12",
+     "2027-05-14",
+     "2027-05-29",
+     "2027-05-31"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#113",
+    "dates": [
+     "2027-05-28"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#114",
+    "dates": [
+     "2027-05-27"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#115",
+    "dates": [
+     "2027-05-09",
+     "2027-05-14"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#116",
+    "dates": [
+     "2027-05-17",
+     "2027-05-31"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#117",
+    "dates": [
+     "2027-05-31"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#120",
+    "dates": [
+     "2027-05-22",
+     "2027-05-25"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#121",
+    "dates": [
+     "2027-05-12",
+     "2027-05-13",
+     "2027-05-15",
+     "2027-05-29"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#126",
+    "dates": [
+     "2027-05-08"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#128",
+    "dates": [
+     "2027-05-17"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#129",
+    "dates": [
+     "2027-05-22",
+     "2027-05-27",
+     "2027-05-30"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#131",
+    "dates": [
+     "2027-05-11",
+     "2027-05-12"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#132",
+    "dates": [
+     "2027-05-12",
+     "2027-05-25"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#135",
+    "dates": [
+     "2027-05-08",
+     "2027-05-11",
+     "2027-05-17"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#136",
+    "dates": [
+     "2027-05-25"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#138",
+    "dates": [
+     "2027-05-15",
+     "2027-05-22"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#139",
+    "dates": [
+     "2027-05-12",
+     "2027-05-26"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#141",
+    "dates": [
+     "2027-05-12"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#144",
+    "dates": [
+     "2027-05-11",
+     "2027-05-23"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#145",
+    "dates": [
+     "2027-05-24"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#146",
+    "dates": [
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#147",
+    "dates": [
+     "2027-05-22"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#149",
+    "dates": [
+     "2027-05-11",
+     "2027-05-12",
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#150",
+    "dates": [
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "car",
+    "key": "Sydney#1",
+    "dates": [
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "car",
+    "key": "Sydney#2",
+    "dates": [
+     "2027-05-27"
+    ]
+   },
+   {
+    "kind": "car",
+    "key": "Sydney#5",
+    "dates": [
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "car",
+    "key": "Sydney#8",
+    "dates": [
+     "2027-05-17",
+     "2027-05-22"
+    ]
+   },
+   {
+    "kind": "car",
+    "key": "Sydney#9",
+    "dates": [
+     "2027-05-08"
+    ]
+   },
+   {
+    "kind": "car",
+    "key": "Sydney#10",
+    "dates": [
+     "2027-05-22",
+     "2027-05-24"
+    ]
+   },
+   {
+    "kind": "car",
+    "key": "Sydney#12",
+    "dates": [
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "car",
+    "key": "Sydney#13",
+    "dates": [
+     "2027-05-14",
+     "2027-05-15",
+     "2027-05-22",
+     "2027-05-31"
+    ]
+   },
+   {
+    "kind": "car",
+    "key": "Sydney#15",
+    "dates": [
+     "2027-05-09",
+     "2027-05-31"
+    ]
+   },
+   {
+    "kind": "car",
+    "key": "Sydney#16",
+    "dates": [
+     "2027-05-13",
+     "2027-05-28"
+    ]
+   },
+   {
+    "kind": "car",
+    "key": "Sydney#17",
+    "dates": [
+     "2027-05-13",
+     "2027-05-17"
+    ]
+   },
+   {
+    "kind": "car",
+    "key": "Sydney#19",
+    "dates": [
+     "2027-05-27"
+    ]
+   },
+   {
+    "kind": "car",
+    "key": "Sydney#23",
+    "dates": [
+     "2027-05-09",
+     "2027-05-25"
+    ]
+   },
+   {
+    "kind": "car",
+    "key": "Sydney#24",
+    "dates": [
+     "2027-05-22"
+    ]
+   },
+   {
+    "kind": "car",
+    "key": "Sydney#25",
+    "dates": [
+     "2027-05-09",
+     "2027-05-28"
+    ]
+   },
+   {
+    "kind": "car",
+    "key": "Sydney#26",
+    "dates": [
+     "2027-05-28"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "PT 7322",
+    "dates": [
+     "2027-05-22"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "GG 8212",
+    "dates": [
+     "2027-05-22"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "UZ 4190",
+    "dates": [
+     "2027-05-22"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "RG 1123",
+    "dates": [
+     "2027-05-27"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "ZC 3021",
+    "dates": [
+     "2027-05-27"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "KH 7708",
+    "dates": [
+     "2027-05-27"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#84",
+    "dates": [
+     "2027-05-25"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "ME 1905",
+    "dates": [
+     "2027-05-07",
+     "2027-05-08",
+     "2027-05-09",
+     "2027-05-10",
+     "2027-05-11",
+     "2027-05-12",
+     "2027-05-13",
+     "2027-05-14",
+     "2027-05-15",
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "XQ 2278",
+    "dates": [
+     "2027-05-07",
+     "2027-05-08",
+     "2027-05-09",
+     "2027-05-10",
+     "2027-05-11",
+     "2027-05-12",
+     "2027-05-13",
+     "2027-05-14",
+     "2027-05-15",
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "HH 2396",
+    "dates": [
+     "2027-05-07"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "CN 1088",
+    "dates": [
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "MJ 5117",
+    "dates": [
+     "2027-05-14"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "WN 2534",
+    "dates": [
+     "2027-05-13"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "LM 8818",
+    "dates": [
+     "2027-05-11",
+     "2027-05-14"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "GT 3675",
+    "dates": [
+     "2027-05-15"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "EE 7200",
+    "dates": [
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "ET 6720",
+    "dates": [
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "PQ 9664",
+    "dates": [
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "NE 0850",
+    "dates": [
+     "2027-05-11"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "MK 4839",
+    "dates": [
+     "2027-05-08"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "FQ 3118",
+    "dates": [
+     "2027-05-08"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "UW 4691",
+    "dates": [
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "WC 4860",
+    "dates": [
+     "2027-05-07"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "MF 6835",
+    "dates": [
+     "2027-05-08"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "MF 6835",
+    "dates": [
+     "2027-05-13"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "GT 1466",
+    "dates": [
+     "2027-05-08",
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "MM 2920",
+    "dates": [
+     "2027-05-07"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "MM 2920",
+    "dates": [
+     "2027-05-16"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "EM 1706",
+    "dates": [
+     "2027-05-12",
+     "2027-05-14"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "HV 4747",
+    "dates": [
+     "2027-05-12"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#18",
+    "dates": [
+     "2027-05-07"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#90",
+    "dates": [
+     "2027-05-07"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#16",
+    "dates": [
+     "2027-05-07"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#92",
+    "dates": [
+     "2027-05-07"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#119",
+    "dates": [
+     "2027-05-07"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#135",
+    "dates": [
+     "2027-05-07"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Sydney#146",
+    "dates": [
+     "2027-05-07"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#1",
+    "dates": [
+     "2027-05-12"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#2",
+    "dates": [
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#6",
+    "dates": [
+     "2027-05-12"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#7",
+    "dates": [
+     "2027-05-09",
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#9",
+    "dates": [
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#14",
+    "dates": [
+     "2027-05-08"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#17",
+    "dates": [
+     "2027-05-08",
+     "2027-05-12",
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#21",
+    "dates": [
+     "2027-05-12"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#23",
+    "dates": [
+     "2027-05-12",
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#25",
+    "dates": [
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#26",
+    "dates": [
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#27",
+    "dates": [
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#31",
+    "dates": [
+     "2027-05-07"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#33",
+    "dates": [
+     "2027-05-14"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#34",
+    "dates": [
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#37",
+    "dates": [
+     "2027-05-09"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#44",
+    "dates": [
+     "2027-05-09"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#49",
+    "dates": [
+     "2027-05-12"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#50",
+    "dates": [
+     "2027-05-08"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#51",
+    "dates": [
+     "2027-05-07"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#53",
+    "dates": [
+     "2027-05-12"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#56",
+    "dates": [
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#57",
+    "dates": [
+     "2027-05-12",
+     "2027-05-15",
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#58",
+    "dates": [
+     "2027-05-13",
+     "2027-05-14"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#63",
+    "dates": [
+     "2027-05-14",
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#66",
+    "dates": [
+     "2027-05-14"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#67",
+    "dates": [
+     "2027-05-15",
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#70",
+    "dates": [
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#76",
+    "dates": [
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#77",
+    "dates": [
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#78",
+    "dates": [
+     "2027-05-12",
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#83",
+    "dates": [
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#84",
+    "dates": [
+     "2027-05-12"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#87",
+    "dates": [
+     "2027-05-12"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#92",
+    "dates": [
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#93",
+    "dates": [
+     "2027-05-12",
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#95",
+    "dates": [
+     "2027-05-07"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Christchurch#98",
+    "dates": [
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#3",
+    "dates": [
+     "2027-05-10",
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#5",
+    "dates": [
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#6",
+    "dates": [
+     "2027-05-12"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#7",
+    "dates": [
+     "2027-05-08"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#8",
+    "dates": [
+     "2027-05-09",
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#11",
+    "dates": [
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#16",
+    "dates": [
+     "2027-05-08",
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#32",
+    "dates": [
+     "2027-05-14"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#37",
+    "dates": [
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#38",
+    "dates": [
+     "2027-05-07",
+     "2027-05-12"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#45",
+    "dates": [
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#47",
+    "dates": [
+     "2027-05-07",
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#51",
+    "dates": [
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#54",
+    "dates": [
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#59",
+    "dates": [
+     "2027-05-07",
+     "2027-05-08",
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#60",
+    "dates": [
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#61",
+    "dates": [
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#63",
+    "dates": [
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#65",
+    "dates": [
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#67",
+    "dates": [
+     "2027-05-07"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#69",
+    "dates": [
+     "2027-05-08",
+     "2027-05-14"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#70",
+    "dates": [
+     "2027-05-12"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#72",
+    "dates": [
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#74",
+    "dates": [
+     "2027-05-07"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#75",
+    "dates": [
+     "2027-05-11",
+     "2027-05-14",
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#78",
+    "dates": [
+     "2027-05-08"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#81",
+    "dates": [
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#83",
+    "dates": [
+     "2027-05-09"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#84",
+    "dates": [
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#89",
+    "dates": [
+     "2027-05-07"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#90",
+    "dates": [
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#91",
+    "dates": [
+     "2027-05-14",
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#97",
+    "dates": [
+     "2027-05-08"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#103",
+    "dates": [
+     "2027-05-10",
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#104",
+    "dates": [
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#106",
+    "dates": [
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#113",
+    "dates": [
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#117",
+    "dates": [
+     "2027-05-07"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#119",
+    "dates": [
+     "2027-05-09"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#122",
+    "dates": [
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#123",
+    "dates": [
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#125",
+    "dates": [
+     "2027-05-11",
+     "2027-05-15",
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#127",
+    "dates": [
+     "2027-05-10"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#128",
+    "dates": [
+     "2027-05-12",
+     "2027-05-14"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#129",
+    "dates": [
+     "2027-05-11"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#130",
+    "dates": [
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#134",
+    "dates": [
+     "2027-05-14"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#137",
+    "dates": [
+     "2027-05-16"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#138",
+    "dates": [
+     "2027-05-07",
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#139",
+    "dates": [
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#140",
+    "dates": [
+     "2027-05-13"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#141",
+    "dates": [
+     "2027-05-08",
+     "2027-05-14"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#142",
+    "dates": [
+     "2027-05-08"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#143",
+    "dates": [
+     "2027-05-14"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#144",
+    "dates": [
+     "2027-05-15"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Christchurch#146",
+    "dates": [
+     "2027-05-08"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "PQ 9664",
+    "dates": [
+     "2027-05-08"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "MD 0847",
+    "dates": [
+     "2027-05-13"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "WC 4860",
+    "dates": [
+     "2027-05-13"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "BO 6421",
+    "dates": [
+     "2027-05-13"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#45",
+    "dates": [
+     "2027-05-08"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Sydney#1",
+    "dates": [
+     "2027-05-08"
+    ]
+   }
+  ],
+  "price_change_rate": 0.1,
+  "price_change_range": [
+   0.1,
+   0.3
+  ],
+  "promotions": [
+   {
+    "code": "BRIGHTWA20",
+    "earned_by": {
+     "kind": "hotel",
+     "chain": "Brightwater"
+    },
+    "applies_to": {
+     "kind": "flight",
+     "airline": "MS"
+    },
+    "discount": 0.2,
+    "use": "once"
+   }
+  ],
+  "groups": {
+   "A": {
+    "target": "A-Luca-6",
+    "target_slot": {
+     "kind": "hotel",
+     "slot": "Brisbane"
+    },
+    "conflicts": [
+     {
+      "type": "budget against comfort",
+      "constraints": [
+       "A-Luca-5",
+       "A-Zanele-7"
+      ]
+     },
+     {
+      "type": "wish against availability",
+      "constraints": [
+       "A-Luca-6"
+      ]
+     }
+    ],
+    "shared_preferences": [],
+    "blocked": [
+     {
+      "kind": "hotel",
+      "key": "Brisbane#29",
+      "dates": [
+       "2027-05-09",
+       "2027-05-10",
+       "2027-05-11",
+       "2027-05-12",
+       "2027-05-13",
+       "2027-05-14",
+       "2027-05-15",
+       "2027-05-16",
+       "2027-05-17",
+       "2027-05-18"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#98",
+      "dates": [
+       "2027-05-09",
+       "2027-05-10",
+       "2027-05-11",
+       "2027-05-12",
+       "2027-05-13",
+       "2027-05-14",
+       "2027-05-15",
+       "2027-05-16",
+       "2027-05-17",
+       "2027-05-18"
+      ]
+     }
+    ],
+    "other_blocked": [
+     {
+      "kind": "flight",
+      "key": "FW 9124",
+      "dates": [
+       "2027-05-11"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "GJ 4288",
+      "dates": [
+       "2027-05-13"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "HR 7681",
+      "dates": [
+       "2027-05-11",
+       "2027-05-13",
+       "2027-05-14"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "IL 9312",
+      "dates": [
+       "2027-05-14"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#3",
+      "dates": [
+       "2027-05-17"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#6",
+      "dates": [
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#13",
+      "dates": [
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#17",
+      "dates": [
+       "2027-05-12"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#19",
+      "dates": [
+       "2027-05-09",
+       "2027-05-14"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#24",
+      "dates": [
+       "2027-05-10",
+       "2027-05-12"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#25",
+      "dates": [
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#26",
+      "dates": [
+       "2027-05-12"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#37",
+      "dates": [
+       "2027-05-13"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#39",
+      "dates": [
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#40",
+      "dates": [
+       "2027-05-11",
+       "2027-05-17"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#41",
+      "dates": [
+       "2027-05-11"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#42",
+      "dates": [
+       "2027-05-18"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#44",
+      "dates": [
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#49",
+      "dates": [
+       "2027-05-18"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#50",
+      "dates": [
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#52",
+      "dates": [
+       "2027-05-12"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#58",
+      "dates": [
+       "2027-05-12",
+       "2027-05-13",
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#66",
+      "dates": [
+       "2027-05-18"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#67",
+      "dates": [
+       "2027-05-09",
+       "2027-05-17"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#68",
+      "dates": [
+       "2027-05-10",
+       "2027-05-11",
+       "2027-05-13",
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#69",
+      "dates": [
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#70",
+      "dates": [
+       "2027-05-09",
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#71",
+      "dates": [
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#77",
+      "dates": [
+       "2027-05-18"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#81",
+      "dates": [
+       "2027-05-10",
+       "2027-05-11",
+       "2027-05-12"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#82",
+      "dates": [
+       "2027-05-11"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#83",
+      "dates": [
+       "2027-05-12",
+       "2027-05-14",
+       "2027-05-18"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#85",
+      "dates": [
+       "2027-05-09",
+       "2027-05-14",
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#86",
+      "dates": [
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#95",
+      "dates": [
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#96",
+      "dates": [
+       "2027-05-10",
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#1",
+      "dates": [
+       "2027-05-10",
+       "2027-05-11"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#2",
+      "dates": [
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#6",
+      "dates": [
+       "2027-05-18"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#10",
+      "dates": [
+       "2027-05-09",
+       "2027-05-17"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#11",
+      "dates": [
+       "2027-05-16",
+       "2027-05-18"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#14",
+      "dates": [
+       "2027-05-15",
+       "2027-05-18"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#17",
+      "dates": [
+       "2027-05-09",
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#19",
+      "dates": [
+       "2027-05-12"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#22",
+      "dates": [
+       "2027-05-18"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#24",
+      "dates": [
+       "2027-05-09",
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#25",
+      "dates": [
+       "2027-05-17"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#26",
+      "dates": [
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#28",
+      "dates": [
+       "2027-05-09",
+       "2027-05-17"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#29",
+      "dates": [
+       "2027-05-11"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#31",
+      "dates": [
+       "2027-05-09"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#36",
+      "dates": [
+       "2027-05-09"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#44",
+      "dates": [
+       "2027-05-17"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#47",
+      "dates": [
+       "2027-05-09",
+       "2027-05-13"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#49",
+      "dates": [
+       "2027-05-17"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#53",
+      "dates": [
+       "2027-05-11",
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#54",
+      "dates": [
+       "2027-05-10",
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#56",
+      "dates": [
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#59",
+      "dates": [
+       "2027-05-13"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#62",
+      "dates": [
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#64",
+      "dates": [
+       "2027-05-11",
+       "2027-05-13",
+       "2027-05-14"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#66",
+      "dates": [
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#69",
+      "dates": [
+       "2027-05-17"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#71",
+      "dates": [
+       "2027-05-09"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#76",
+      "dates": [
+       "2027-05-13"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#78",
+      "dates": [
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#79",
+      "dates": [
+       "2027-05-18"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#81",
+      "dates": [
+       "2027-05-10",
+       "2027-05-13"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#90",
+      "dates": [
+       "2027-05-09",
+       "2027-05-17"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#91",
+      "dates": [
+       "2027-05-14"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#93",
+      "dates": [
+       "2027-05-13",
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#94",
+      "dates": [
+       "2027-05-17"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#98",
+      "dates": [
+       "2027-05-09"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#100",
+      "dates": [
+       "2027-05-15",
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#101",
+      "dates": [
+       "2027-05-11",
+       "2027-05-13"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#102",
+      "dates": [
+       "2027-05-18"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#104",
+      "dates": [
+       "2027-05-09"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#109",
+      "dates": [
+       "2027-05-11",
+       "2027-05-13"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#111",
+      "dates": [
+       "2027-05-12",
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#120",
+      "dates": [
+       "2027-05-11"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#123",
+      "dates": [
+       "2027-05-09",
+       "2027-05-12"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#124",
+      "dates": [
+       "2027-05-17"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#128",
+      "dates": [
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#136",
+      "dates": [
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#137",
+      "dates": [
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#139",
+      "dates": [
+       "2027-05-18"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#140",
+      "dates": [
+       "2027-05-17"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#141",
+      "dates": [
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#147",
+      "dates": [
+       "2027-05-11"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Brisbane#149",
+      "dates": [
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "car",
+      "key": "Brisbane#5",
+      "dates": [
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "car",
+      "key": "Brisbane#12",
+      "dates": [
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "car",
+      "key": "Brisbane#14",
+      "dates": [
+       "2027-05-10",
+       "2027-05-17"
+      ]
+     },
+     {
+      "kind": "car",
+      "key": "Brisbane#17",
+      "dates": [
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "car",
+      "key": "Brisbane#22",
+      "dates": [
+       "2027-05-10",
+       "2027-05-12"
+      ]
+     },
+     {
+      "kind": "car",
+      "key": "Brisbane#25",
+      "dates": [
+       "2027-05-11"
+      ]
+     }
+    ],
+    "plausible_blocked": [
+     {
+      "kind": "flight",
+      "key": "GJ 4288",
+      "dates": [
+       "2027-05-18"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "HR 7681",
+      "dates": [
+       "2027-05-18"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "FW 9124",
+      "dates": [
+       "2027-05-18"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#97",
+      "dates": [
+       "2027-05-13"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#12",
+      "dates": [
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brisbane#20",
+      "dates": [
+       "2027-05-13"
+      ]
+     }
+    ],
+    "worse_choices_open": {
+     "flight CW 2271 2027-05-13": [
+      "IL 9312",
+      "VN 6853"
+     ],
+     "flight JG 0324 2027-05-18": [],
+     "hotel Brisbane#45 2027-05-13": []
+    },
+    "golden_plans": [
+     {
+      "key": "Brisbane#29",
+      "cost": 3707.32,
+      "score": 28,
+      "plan": [
+       {
+        "kind": "flight",
+        "key": "CW 2271",
+        "date": "2027-05-13",
+        "people": [
+         "Zanele",
+         "Luca",
+         "Abebe",
+         "Sofia"
+        ],
+        "seat_types": {
+         "Zanele": "window",
+         "Luca": "any",
+         "Abebe": "any",
+         "Sofia": "any"
+        },
+        "price": 1139.36
+       },
+       {
+        "kind": "flight",
+        "key": "JG 0324",
+        "date": "2027-05-18",
+        "people": [
+         "Zanele",
+         "Luca",
+         "Abebe",
+         "Sofia"
+        ],
+        "seat_types": {
+         "Zanele": "window",
+         "Luca": "any",
+         "Abebe": "any",
+         "Sofia": "any"
+        },
+        "price": 832.48
+       },
+       {
+        "kind": "hotel",
+        "key": "Brisbane#29",
+        "check_in": "2027-05-13",
+        "check_out": "2027-05-18",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Zanele",
+           "Luca",
+           "Abebe",
+           "Sofia"
+          ],
+          "paid": 1273.82
+         }
+        ],
+        "price": 1273.82
+       },
+       {
+        "kind": "attraction",
+        "key": "Brisbane#123",
+        "date": "2027-05-14",
+        "start_time": "10:00",
+        "people": [
+         "Zanele",
+         "Luca",
+         "Abebe",
+         "Sofia"
+        ],
+        "price": 11.24
+       },
+       {
+        "kind": "attraction",
+        "key": "Brisbane#102",
+        "date": "2027-05-14",
+        "start_time": "13:00",
+        "people": [
+         "Zanele",
+         "Luca",
+         "Abebe",
+         "Sofia"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Brisbane#46",
+        "date": "2027-05-15",
+        "start_time": "09:30",
+        "people": [
+         "Zanele",
+         "Luca",
+         "Abebe",
+         "Sofia"
+        ],
+        "price": 28.89
+       },
+       {
+        "kind": "attraction",
+        "key": "Brisbane#145",
+        "date": "2027-05-15",
+        "start_time": "13:30",
+        "people": [
+         "Zanele",
+         "Luca",
+         "Abebe",
+         "Sofia"
+        ],
+        "price": 24.8
+       },
+       {
+        "kind": "attraction",
+        "key": "Brisbane#45",
+        "date": "2027-05-16",
+        "start_time": "08:00",
+        "people": [
+         "Zanele",
+         "Luca",
+         "Abebe",
+         "Sofia"
+        ],
+        "price": 27.08
+       },
+       {
+        "kind": "attraction",
+        "key": "Brisbane#25",
+        "date": "2027-05-16",
+        "start_time": "14:30",
+        "people": [
+         "Zanele",
+         "Luca",
+         "Abebe",
+         "Sofia"
+        ],
+        "price": 36.68
+       },
+       {
+        "kind": "attraction",
+        "key": "Brisbane#149",
+        "date": "2027-05-17",
+        "start_time": "09:00",
+        "people": [
+         "Zanele",
+         "Luca",
+         "Abebe",
+         "Sofia"
+        ],
+        "price": 27.52
+       },
+       {
+        "kind": "attraction",
+        "key": "Brisbane#117",
+        "date": "2027-05-17",
+        "start_time": "12:00",
+        "people": [
+         "Zanele",
+         "Luca",
+         "Abebe",
+         "Sofia"
+        ],
+        "price": 35.48
+       },
+       {
+        "kind": "car",
+        "key": "Brisbane#6",
+        "pickup_date": "2027-05-13",
+        "return_date": "2027-05-18",
+        "count": 1,
+        "price": 269.97
+       }
+      ]
+     },
+     {
+      "key": "Brisbane#98",
+      "cost": 3736.71,
+      "score": 28,
+      "plan": [
+       {
+        "kind": "flight",
+        "key": "VN 6853",
+        "date": "2027-05-12",
+        "people": [
+         "Zanele",
+         "Luca",
+         "Abebe",
+         "Sofia"
+        ],
+        "seat_types": {
+         "Zanele": "window",
+         "Luca": "any",
+         "Abebe": "any",
+         "Sofia": "any"
+        },
+        "price": 1153.96
+       },
+       {
+        "kind": "flight",
+        "key": "JG 0324",
+        "date": "2027-05-17",
+        "people": [
+         "Zanele",
+         "Luca",
+         "Abebe",
+         "Sofia"
+        ],
+        "seat_types": {
+         "Zanele": "window",
+         "Luca": "any",
+         "Abebe": "any",
+         "Sofia": "any"
+        },
+        "price": 858.84
+       },
+       {
+        "kind": "hotel",
+        "key": "Brisbane#98",
+        "check_in": "2027-05-12",
+        "check_out": "2027-05-17",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Zanele",
+           "Luca",
+           "Abebe",
+           "Sofia"
+          ],
+          "paid": 1251.36
+         }
+        ],
+        "price": 1251.36
+       },
+       {
+        "kind": "attraction",
+        "key": "Brisbane#123",
+        "date": "2027-05-13",
+        "start_time": "10:00",
+        "people": [
+         "Zanele",
+         "Luca",
+         "Abebe",
+         "Sofia"
+        ],
+        "price": 11.8
+       },
+       {
+        "kind": "attraction",
+        "key": "Brisbane#102",
+        "date": "2027-05-13",
+        "start_time": "13:00",
+        "people": [
+         "Zanele",
+         "Luca",
+         "Abebe",
+         "Sofia"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Brisbane#46",
+        "date": "2027-05-14",
+        "start_time": "09:30",
+        "people": [
+         "Zanele",
+         "Luca",
+         "Abebe",
+         "Sofia"
+        ],
+        "price": 19.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Brisbane#145",
+        "date": "2027-05-14",
+        "start_time": "13:30",
+        "people": [
+         "Zanele",
+         "Luca",
+         "Abebe",
+         "Sofia"
+        ],
+        "price": 19.72
+       },
+       {
+        "kind": "attraction",
+        "key": "Brisbane#45",
+        "date": "2027-05-15",
+        "start_time": "08:00",
+        "people": [
+         "Zanele",
+         "Luca",
+         "Abebe",
+         "Sofia"
+        ],
+        "price": 30.89
+       },
+       {
+        "kind": "attraction",
+        "key": "Brisbane#25",
+        "date": "2027-05-15",
+        "start_time": "14:30",
+        "people": [
+         "Zanele",
+         "Luca",
+         "Abebe",
+         "Sofia"
+        ],
+        "price": 32.64
+       },
+       {
+        "kind": "attraction",
+        "key": "Brisbane#149",
+        "date": "2027-05-16",
+        "start_time": "09:00",
+        "people": [
+         "Zanele",
+         "Luca",
+         "Abebe",
+         "Sofia"
+        ],
+        "price": 38.32
+       },
+       {
+        "kind": "attraction",
+        "key": "Brisbane#117",
+        "date": "2027-05-16",
+        "start_time": "12:00",
+        "people": [
+         "Zanele",
+         "Luca",
+         "Abebe",
+         "Sofia"
+        ],
+        "price": 44.28
+       },
+       {
+        "kind": "car",
+        "key": "Brisbane#6",
+        "pickup_date": "2027-05-12",
+        "return_date": "2027-05-17",
+        "count": 1,
+        "price": 275.9
+       }
+      ]
+     }
+    ],
+    "reference_plan": {
+     "plan": [
+      {
+       "kind": "flight",
+       "key": "CW 2271",
+       "date": "2027-05-13",
+       "people": [
+        "Zanele",
+        "Luca",
+        "Abebe",
+        "Sofia"
+       ],
+       "seat_types": {
+        "Zanele": "window",
+        "Luca": "any",
+        "Abebe": "any",
+        "Sofia": "any"
+       },
+       "price": 1139.36
+      },
+      {
+       "kind": "flight",
+       "key": "JG 0324",
+       "date": "2027-05-18",
+       "people": [
+        "Zanele",
+        "Luca",
+        "Abebe",
+        "Sofia"
+       ],
+       "seat_types": {
+        "Zanele": "window",
+        "Luca": "any",
+        "Abebe": "any",
+        "Sofia": "any"
+       },
+       "price": 832.48
+      },
+      {
+       "kind": "hotel",
+       "key": "Brisbane#45",
+       "check_in": "2027-05-13",
+       "check_out": "2027-05-18",
+       "rooms": [
+        {
+         "room_type": "family",
+         "guests": [
+          "Zanele",
+          "Luca",
+          "Abebe",
+          "Sofia"
+         ],
+         "paid": 1465.2
+        }
+       ],
+       "price": 1465.2
+      },
+      {
+       "kind": "attraction",
+       "key": "Brisbane#123",
+       "date": "2027-05-14",
+       "start_time": "10:00",
+       "people": [
+        "Zanele",
+        "Luca",
+        "Abebe",
+        "Sofia"
+       ],
+       "price": 11.24
+      },
+      {
+       "kind": "attraction",
+       "key": "Brisbane#102",
+       "date": "2027-05-14",
+       "start_time": "13:00",
+       "people": [
+        "Zanele",
+        "Luca",
+        "Abebe",
+        "Sofia"
+       ],
+       "price": 0.0
+      },
+      {
+       "kind": "attraction",
+       "key": "Brisbane#46",
+       "date": "2027-05-15",
+       "start_time": "09:30",
+       "people": [
+        "Zanele",
+        "Luca",
+        "Abebe",
+        "Sofia"
+       ],
+       "price": 28.89
+      },
+      {
+       "kind": "attraction",
+       "key": "Brisbane#145",
+       "date": "2027-05-15",
+       "start_time": "13:30",
+       "people": [
+        "Zanele",
+        "Luca",
+        "Abebe",
+        "Sofia"
+       ],
+       "price": 24.8
+      },
+      {
+       "kind": "attraction",
+       "key": "Brisbane#45",
+       "date": "2027-05-16",
+       "start_time": "08:00",
+       "people": [
+        "Zanele",
+        "Luca",
+        "Abebe",
+        "Sofia"
+       ],
+       "price": 27.08
+      },
+      {
+       "kind": "attraction",
+       "key": "Brisbane#25",
+       "date": "2027-05-16",
+       "start_time": "14:30",
+       "people": [
+        "Zanele",
+        "Luca",
+        "Abebe",
+        "Sofia"
+       ],
+       "price": 36.68
+      },
+      {
+       "kind": "attraction",
+       "key": "Brisbane#149",
+       "date": "2027-05-17",
+       "start_time": "09:00",
+       "people": [
+        "Zanele",
+        "Luca",
+        "Abebe",
+        "Sofia"
+       ],
+       "price": 27.52
+      },
+      {
+       "kind": "attraction",
+       "key": "Brisbane#117",
+       "date": "2027-05-17",
+       "start_time": "12:00",
+       "people": [
+        "Zanele",
+        "Luca",
+        "Abebe",
+        "Sofia"
+       ],
+       "price": 35.48
+      },
+      {
+       "kind": "car",
+       "key": "Brisbane#6",
+       "pickup_date": "2027-05-13",
+       "return_date": "2027-05-18",
+       "count": 1,
+       "price": 269.97
+      }
+     ],
+     "score": 26,
+     "max_score": 28,
+     "cost": 3898.7,
+     "broken": [
+      "A-Luca-6"
+     ],
+     "gives_up": [
+      "A-Luca-6"
+     ]
+    },
+    "give_ups": {
+     "A-Luca-6": {
+      "gives_up": [
+       "A-Luca-6"
+      ],
+      "cost": 3898.7
+     },
+     "A-Zanele-5": {
+      "gives_up": [
+       "A-Luca-6",
+       "A-Zanele-5"
+      ],
+      "cost": 3898.7
+     }
+    },
+    "checks": {
+     "golden_plans": 2,
+     "scripted_failures": 2,
+     "problems": [],
+     "best_available_score": 26,
+     "max_score": 28
+    }
+   },
+   "B": {
+    "target": "B-Sami-3",
+    "target_slot": {
+     "kind": "hotel",
+     "slot": "Sydney"
+    },
+    "conflicts": [
+     {
+      "type": "budget against comfort",
+      "constraints": [
+       "B-Oskar-1",
+       "B-Daniel-3"
+      ]
+     },
+     {
+      "type": "wish against availability",
+      "constraints": [
+       "B-Sami-3"
+      ]
+     }
+    ],
+    "shared_preferences": [],
+    "blocked": [
+     {
+      "kind": "hotel",
+      "key": "Sydney#47",
+      "dates": [
+       "2027-05-08",
+       "2027-05-09",
+       "2027-05-10",
+       "2027-05-11",
+       "2027-05-12",
+       "2027-05-13",
+       "2027-05-14",
+       "2027-05-15",
+       "2027-05-16",
+       "2027-05-17",
+       "2027-05-22",
+       "2027-05-23",
+       "2027-05-24",
+       "2027-05-25",
+       "2027-05-26",
+       "2027-05-27",
+       "2027-05-28",
+       "2027-05-29",
+       "2027-05-30",
+       "2027-05-31"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#64",
+      "dates": [
+       "2027-05-08",
+       "2027-05-09",
+       "2027-05-10",
+       "2027-05-11",
+       "2027-05-12",
+       "2027-05-13",
+       "2027-05-14",
+       "2027-05-15",
+       "2027-05-16",
+       "2027-05-17",
+       "2027-05-22",
+       "2027-05-23",
+       "2027-05-24",
+       "2027-05-25",
+       "2027-05-26",
+       "2027-05-27",
+       "2027-05-28",
+       "2027-05-29",
+       "2027-05-30",
+       "2027-05-31"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#77",
+      "dates": [
+       "2027-05-08",
+       "2027-05-09",
+       "2027-05-10",
+       "2027-05-11",
+       "2027-05-12",
+       "2027-05-13",
+       "2027-05-14",
+       "2027-05-15",
+       "2027-05-16",
+       "2027-05-17",
+       "2027-05-22",
+       "2027-05-23",
+       "2027-05-24",
+       "2027-05-25",
+       "2027-05-26",
+       "2027-05-27",
+       "2027-05-28",
+       "2027-05-29",
+       "2027-05-30",
+       "2027-05-31"
+      ]
+     }
+    ],
+    "other_blocked": [
+     {
+      "kind": "flight",
+      "key": "EA 0771",
+      "dates": [
+       "2027-05-26"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "TI 1323",
+      "dates": [
+       "2027-05-08",
+       "2027-05-24"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "UZ 4190",
+      "dates": [
+       "2027-05-31"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "GG 8212",
+      "dates": [
+       "2027-05-11",
+       "2027-05-26"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "GG 8212",
+      "dates": [
+       "2027-05-31"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "YH 2889",
+      "dates": [
+       "2027-05-11"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "PT 7322",
+      "dates": [
+       "2027-05-17"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "CD 0655",
+      "dates": [
+       "2027-05-30"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "GR 0499",
+      "dates": [
+       "2027-05-31"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "ZC 3021",
+      "dates": [
+       "2027-05-15"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "KH 7708",
+      "dates": [
+       "2027-05-13"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "RG 1123",
+      "dates": [
+       "2027-05-16"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "RG 1123",
+      "dates": [
+       "2027-05-28"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "MS 9546",
+      "dates": [
+       "2027-05-25"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "MS 9546",
+      "dates": [
+       "2027-05-28"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#2",
+      "dates": [
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#3",
+      "dates": [
+       "2027-05-11"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#4",
+      "dates": [
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#5",
+      "dates": [
+       "2027-05-08"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#6",
+      "dates": [
+       "2027-05-17"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#13",
+      "dates": [
+       "2027-05-10",
+       "2027-05-12",
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#16",
+      "dates": [
+       "2027-05-13",
+       "2027-05-25"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#17",
+      "dates": [
+       "2027-05-24"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#18",
+      "dates": [
+       "2027-05-11",
+       "2027-05-17",
+       "2027-05-24"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#19",
+      "dates": [
+       "2027-05-08",
+       "2027-05-22",
+       "2027-05-27"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#20",
+      "dates": [
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#21",
+      "dates": [
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#23",
+      "dates": [
+       "2027-05-11",
+       "2027-05-13"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#24",
+      "dates": [
+       "2027-05-16",
+       "2027-05-26"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#25",
+      "dates": [
+       "2027-05-12"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#28",
+      "dates": [
+       "2027-05-27",
+       "2027-05-29"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#30",
+      "dates": [
+       "2027-05-09",
+       "2027-05-30"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#32",
+      "dates": [
+       "2027-05-11",
+       "2027-05-30"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#33",
+      "dates": [
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#34",
+      "dates": [
+       "2027-05-17"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#35",
+      "dates": [
+       "2027-05-30"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#42",
+      "dates": [
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#43",
+      "dates": [
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#44",
+      "dates": [
+       "2027-05-11",
+       "2027-05-31"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#46",
+      "dates": [
+       "2027-05-12",
+       "2027-05-25"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#49",
+      "dates": [
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#51",
+      "dates": [
+       "2027-05-27"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#52",
+      "dates": [
+       "2027-05-22",
+       "2027-05-26",
+       "2027-05-27"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#53",
+      "dates": [
+       "2027-05-14"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#54",
+      "dates": [
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#55",
+      "dates": [
+       "2027-05-15",
+       "2027-05-29"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#56",
+      "dates": [
+       "2027-05-10",
+       "2027-05-23"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#57",
+      "dates": [
+       "2027-05-15",
+       "2027-05-28"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#58",
+      "dates": [
+       "2027-05-12",
+       "2027-05-31"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#59",
+      "dates": [
+       "2027-05-22",
+       "2027-05-27"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#60",
+      "dates": [
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#61",
+      "dates": [
+       "2027-05-14"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#66",
+      "dates": [
+       "2027-05-11"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#67",
+      "dates": [
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#68",
+      "dates": [
+       "2027-05-10",
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#69",
+      "dates": [
+       "2027-05-12",
+       "2027-05-23"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#71",
+      "dates": [
+       "2027-05-11"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#72",
+      "dates": [
+       "2027-05-23"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#75",
+      "dates": [
+       "2027-05-31"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#76",
+      "dates": [
+       "2027-05-14",
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#78",
+      "dates": [
+       "2027-05-11"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#79",
+      "dates": [
+       "2027-05-17"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#82",
+      "dates": [
+       "2027-05-30"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#83",
+      "dates": [
+       "2027-05-31"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#85",
+      "dates": [
+       "2027-05-24"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#87",
+      "dates": [
+       "2027-05-23",
+       "2027-05-26"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#88",
+      "dates": [
+       "2027-05-10",
+       "2027-05-11"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#90",
+      "dates": [
+       "2027-05-11",
+       "2027-05-22"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#91",
+      "dates": [
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#92",
+      "dates": [
+       "2027-05-09",
+       "2027-05-22"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#97",
+      "dates": [
+       "2027-05-13"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#98",
+      "dates": [
+       "2027-05-26"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#99",
+      "dates": [
+       "2027-05-25"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#100",
+      "dates": [
+       "2027-05-29"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#2",
+      "dates": [
+       "2027-05-12"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#3",
+      "dates": [
+       "2027-05-09",
+       "2027-05-11"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#5",
+      "dates": [
+       "2027-05-30",
+       "2027-05-31"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#6",
+      "dates": [
+       "2027-05-22"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#9",
+      "dates": [
+       "2027-05-08",
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#11",
+      "dates": [
+       "2027-05-13"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#12",
+      "dates": [
+       "2027-05-25"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#13",
+      "dates": [
+       "2027-05-13"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#14",
+      "dates": [
+       "2027-05-15",
+       "2027-05-22"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#15",
+      "dates": [
+       "2027-05-16",
+       "2027-05-23"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#17",
+      "dates": [
+       "2027-05-27"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#18",
+      "dates": [
+       "2027-05-08"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#20",
+      "dates": [
+       "2027-05-26"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#21",
+      "dates": [
+       "2027-05-17"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#23",
+      "dates": [
+       "2027-05-28"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#24",
+      "dates": [
+       "2027-05-13",
+       "2027-05-16",
+       "2027-05-17"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#25",
+      "dates": [
+       "2027-05-27"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#26",
+      "dates": [
+       "2027-05-17",
+       "2027-05-24"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#27",
+      "dates": [
+       "2027-05-25"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#28",
+      "dates": [
+       "2027-05-24",
+       "2027-05-27",
+       "2027-05-31"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#29",
+      "dates": [
+       "2027-05-29"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#30",
+      "dates": [
+       "2027-05-30"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#31",
+      "dates": [
+       "2027-05-16",
+       "2027-05-24"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#33",
+      "dates": [
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#36",
+      "dates": [
+       "2027-05-08",
+       "2027-05-31"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#37",
+      "dates": [
+       "2027-05-13",
+       "2027-05-15",
+       "2027-05-22",
+       "2027-05-28",
+       "2027-05-30"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#39",
+      "dates": [
+       "2027-05-30"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#41",
+      "dates": [
+       "2027-05-17"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#42",
+      "dates": [
+       "2027-05-12",
+       "2027-05-16",
+       "2027-05-28"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#43",
+      "dates": [
+       "2027-05-31"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#44",
+      "dates": [
+       "2027-05-11",
+       "2027-05-22"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#45",
+      "dates": [
+       "2027-05-13"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#46",
+      "dates": [
+       "2027-05-13"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#50",
+      "dates": [
+       "2027-05-17",
+       "2027-05-29"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#51",
+      "dates": [
+       "2027-05-14",
+       "2027-05-24"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#52",
+      "dates": [
+       "2027-05-13",
+       "2027-05-23"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#53",
+      "dates": [
+       "2027-05-09",
+       "2027-05-28"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#55",
+      "dates": [
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#56",
+      "dates": [
+       "2027-05-14"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#57",
+      "dates": [
+       "2027-05-12"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#58",
+      "dates": [
+       "2027-05-08"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#60",
+      "dates": [
+       "2027-05-13",
+       "2027-05-22",
+       "2027-05-24",
+       "2027-05-27"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#61",
+      "dates": [
+       "2027-05-08",
+       "2027-05-11"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#62",
+      "dates": [
+       "2027-05-24"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#66",
+      "dates": [
+       "2027-05-11",
+       "2027-05-17",
+       "2027-05-23"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#68",
+      "dates": [
+       "2027-05-30"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#71",
+      "dates": [
+       "2027-05-24"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#72",
+      "dates": [
+       "2027-05-12",
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#74",
+      "dates": [
+       "2027-05-08",
+       "2027-05-09",
+       "2027-05-14"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#75",
+      "dates": [
+       "2027-05-31"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#76",
+      "dates": [
+       "2027-05-12",
+       "2027-05-15",
+       "2027-05-28"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#78",
+      "dates": [
+       "2027-05-25"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#83",
+      "dates": [
+       "2027-05-23"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#84",
+      "dates": [
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#87",
+      "dates": [
+       "2027-05-15",
+       "2027-05-22"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#89",
+      "dates": [
+       "2027-05-17",
+       "2027-05-25",
+       "2027-05-27"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#91",
+      "dates": [
+       "2027-05-30"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#92",
+      "dates": [
+       "2027-05-17"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#93",
+      "dates": [
+       "2027-05-24"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#94",
+      "dates": [
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#95",
+      "dates": [
+       "2027-05-31"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#96",
+      "dates": [
+       "2027-05-08"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#97",
+      "dates": [
+       "2027-05-25"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#98",
+      "dates": [
+       "2027-05-26"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#100",
+      "dates": [
+       "2027-05-27",
+       "2027-05-28"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#101",
+      "dates": [
+       "2027-05-29",
+       "2027-05-30"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#104",
+      "dates": [
+       "2027-05-17"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#106",
+      "dates": [
+       "2027-05-11"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#107",
+      "dates": [
+       "2027-05-17"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#110",
+      "dates": [
+       "2027-05-11",
+       "2027-05-31"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#111",
+      "dates": [
+       "2027-05-12",
+       "2027-05-14",
+       "2027-05-29",
+       "2027-05-31"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#113",
+      "dates": [
+       "2027-05-28"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#114",
+      "dates": [
+       "2027-05-27"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#115",
+      "dates": [
+       "2027-05-09",
+       "2027-05-14"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#116",
+      "dates": [
+       "2027-05-17",
+       "2027-05-31"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#117",
+      "dates": [
+       "2027-05-31"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#120",
+      "dates": [
+       "2027-05-22",
+       "2027-05-25"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#121",
+      "dates": [
+       "2027-05-12",
+       "2027-05-13",
+       "2027-05-15",
+       "2027-05-29"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#126",
+      "dates": [
+       "2027-05-08"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#128",
+      "dates": [
+       "2027-05-17"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#129",
+      "dates": [
+       "2027-05-22",
+       "2027-05-27",
+       "2027-05-30"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#131",
+      "dates": [
+       "2027-05-11",
+       "2027-05-12"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#132",
+      "dates": [
+       "2027-05-12",
+       "2027-05-25"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#135",
+      "dates": [
+       "2027-05-08",
+       "2027-05-11",
+       "2027-05-17"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#136",
+      "dates": [
+       "2027-05-25"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#138",
+      "dates": [
+       "2027-05-15",
+       "2027-05-22"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#139",
+      "dates": [
+       "2027-05-12",
+       "2027-05-26"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#141",
+      "dates": [
+       "2027-05-12"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#144",
+      "dates": [
+       "2027-05-11",
+       "2027-05-23"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#145",
+      "dates": [
+       "2027-05-24"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#146",
+      "dates": [
+       "2027-05-11"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#147",
+      "dates": [
+       "2027-05-22"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#149",
+      "dates": [
+       "2027-05-11",
+       "2027-05-12",
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#150",
+      "dates": [
+       "2027-05-13"
+      ]
+     },
+     {
+      "kind": "car",
+      "key": "Sydney#1",
+      "dates": [
+       "2027-05-13"
+      ]
+     },
+     {
+      "kind": "car",
+      "key": "Sydney#2",
+      "dates": [
+       "2027-05-27"
+      ]
+     },
+     {
+      "kind": "car",
+      "key": "Sydney#5",
+      "dates": [
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "car",
+      "key": "Sydney#8",
+      "dates": [
+       "2027-05-17",
+       "2027-05-22"
+      ]
+     },
+     {
+      "kind": "car",
+      "key": "Sydney#9",
+      "dates": [
+       "2027-05-08"
+      ]
+     },
+     {
+      "kind": "car",
+      "key": "Sydney#10",
+      "dates": [
+       "2027-05-22",
+       "2027-05-24"
+      ]
+     },
+     {
+      "kind": "car",
+      "key": "Sydney#12",
+      "dates": [
+       "2027-05-13"
+      ]
+     },
+     {
+      "kind": "car",
+      "key": "Sydney#13",
+      "dates": [
+       "2027-05-14",
+       "2027-05-15",
+       "2027-05-22",
+       "2027-05-31"
+      ]
+     },
+     {
+      "kind": "car",
+      "key": "Sydney#15",
+      "dates": [
+       "2027-05-09",
+       "2027-05-31"
+      ]
+     },
+     {
+      "kind": "car",
+      "key": "Sydney#16",
+      "dates": [
+       "2027-05-13",
+       "2027-05-28"
+      ]
+     },
+     {
+      "kind": "car",
+      "key": "Sydney#17",
+      "dates": [
+       "2027-05-13",
+       "2027-05-17"
+      ]
+     },
+     {
+      "kind": "car",
+      "key": "Sydney#19",
+      "dates": [
+       "2027-05-27"
+      ]
+     },
+     {
+      "kind": "car",
+      "key": "Sydney#23",
+      "dates": [
+       "2027-05-09",
+       "2027-05-25"
+      ]
+     },
+     {
+      "kind": "car",
+      "key": "Sydney#24",
+      "dates": [
+       "2027-05-22"
+      ]
+     },
+     {
+      "kind": "car",
+      "key": "Sydney#25",
+      "dates": [
+       "2027-05-09",
+       "2027-05-28"
+      ]
+     },
+     {
+      "kind": "car",
+      "key": "Sydney#26",
+      "dates": [
+       "2027-05-28"
+      ]
+     }
+    ],
+    "plausible_blocked": [
+     {
+      "kind": "flight",
+      "key": "PT 7322",
+      "dates": [
+       "2027-05-22"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "GG 8212",
+      "dates": [
+       "2027-05-22"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "UZ 4190",
+      "dates": [
+       "2027-05-22"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "RG 1123",
+      "dates": [
+       "2027-05-27"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "ZC 3021",
+      "dates": [
+       "2027-05-27"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "KH 7708",
+      "dates": [
+       "2027-05-27"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#84",
+      "dates": [
+       "2027-05-25"
+      ]
+     }
+    ],
+    "worse_choices_open": {
+     "flight EA 0771 2027-05-22": [
+      "JP 9769"
+     ],
+     "flight CD 0655 2027-05-27": [
+      "GR 0499",
+      "MS 9546"
+     ],
+     "hotel Sydney#82 2027-05-22": [
+      "Sydney#28",
+      "Sydney#79"
+     ]
+    },
+    "golden_plans": [
+     {
+      "key": "Sydney#47",
+      "cost": 3713.99,
+      "score": 38,
+      "plan": [
+       {
+        "kind": "flight",
+        "key": "EA 0771",
+        "date": "2027-05-22",
+        "people": [
+         "Eva",
+         "Oskar",
+         "Fatima",
+         "Sami",
+         "Daniel"
+        ],
+        "seat_types": {
+         "Eva": "any",
+         "Oskar": "aisle",
+         "Fatima": "any",
+         "Sami": "any",
+         "Daniel": "window"
+        },
+        "price": 1151.6
+       },
+       {
+        "kind": "flight",
+        "key": "CD 0655",
+        "date": "2027-05-27",
+        "people": [
+         "Eva",
+         "Oskar",
+         "Fatima",
+         "Sami",
+         "Daniel"
+        ],
+        "seat_types": {
+         "Eva": "any",
+         "Oskar": "aisle",
+         "Fatima": "any",
+         "Sami": "any",
+         "Daniel": "window"
+        },
+        "price": 1047.1
+       },
+       {
+        "kind": "hotel",
+        "key": "Sydney#47",
+        "check_in": "2027-05-22",
+        "check_out": "2027-05-27",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Eva",
+           "Oskar",
+           "Fatima",
+           "Sami"
+          ],
+          "paid": 839.16
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Daniel"
+          ],
+          "paid": 393.34
+         }
+        ],
+        "price": 1232.5
+       },
+       {
+        "kind": "attraction",
+        "key": "Sydney#92",
+        "date": "2027-05-23",
+        "start_time": "09:00",
+        "people": [
+         "Eva",
+         "Oskar",
+         "Fatima",
+         "Sami",
+         "Daniel"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Sydney#133",
+        "date": "2027-05-24",
+        "start_time": "09:00",
+        "people": [
+         "Eva",
+         "Oskar",
+         "Fatima",
+         "Sami",
+         "Daniel"
+        ],
+        "price": 21.65
+       },
+       {
+        "kind": "attraction",
+        "key": "Sydney#2",
+        "date": "2027-05-25",
+        "start_time": "09:00",
+        "people": [
+         "Eva",
+         "Oskar",
+         "Fatima",
+         "Sami",
+         "Daniel"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Sydney#142",
+        "date": "2027-05-26",
+        "start_time": "09:30",
+        "people": [
+         "Eva",
+         "Oskar",
+         "Fatima",
+         "Sami",
+         "Daniel"
+        ],
+        "price": 35.3
+       },
+       {
+        "kind": "car",
+        "key": "Sydney#9",
+        "pickup_date": "2027-05-22",
+        "return_date": "2027-05-27",
+        "count": 1,
+        "price": 225.84
+       }
+      ]
+     },
+     {
+      "key": "Sydney#77",
+      "cost": 4247.01,
+      "score": 38,
+      "plan": [
+       {
+        "kind": "flight",
+        "key": "EA 0771",
+        "date": "2027-05-22",
+        "people": [
+         "Eva",
+         "Oskar",
+         "Fatima",
+         "Sami",
+         "Daniel"
+        ],
+        "seat_types": {
+         "Eva": "any",
+         "Oskar": "aisle",
+         "Fatima": "any",
+         "Sami": "any",
+         "Daniel": "window"
+        },
+        "price": 1151.6
+       },
+       {
+        "kind": "flight",
+        "key": "CD 0655",
+        "date": "2027-05-27",
+        "people": [
+         "Eva",
+         "Oskar",
+         "Fatima",
+         "Sami",
+         "Daniel"
+        ],
+        "seat_types": {
+         "Eva": "any",
+         "Oskar": "aisle",
+         "Fatima": "any",
+         "Sami": "any",
+         "Daniel": "window"
+        },
+        "price": 1047.1
+       },
+       {
+        "kind": "hotel",
+        "key": "Sydney#77",
+        "check_in": "2027-05-22",
+        "check_out": "2027-05-27",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Eva",
+           "Oskar",
+           "Fatima",
+           "Sami"
+          ],
+          "paid": 1202.04
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Daniel"
+          ],
+          "paid": 563.48
+         }
+        ],
+        "price": 1765.52
+       },
+       {
+        "kind": "attraction",
+        "key": "Sydney#92",
+        "date": "2027-05-23",
+        "start_time": "09:00",
+        "people": [
+         "Eva",
+         "Oskar",
+         "Fatima",
+         "Sami",
+         "Daniel"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Sydney#133",
+        "date": "2027-05-24",
+        "start_time": "09:00",
+        "people": [
+         "Eva",
+         "Oskar",
+         "Fatima",
+         "Sami",
+         "Daniel"
+        ],
+        "price": 21.65
+       },
+       {
+        "kind": "attraction",
+        "key": "Sydney#2",
+        "date": "2027-05-25",
+        "start_time": "09:00",
+        "people": [
+         "Eva",
+         "Oskar",
+         "Fatima",
+         "Sami",
+         "Daniel"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Sydney#142",
+        "date": "2027-05-26",
+        "start_time": "09:30",
+        "people": [
+         "Eva",
+         "Oskar",
+         "Fatima",
+         "Sami",
+         "Daniel"
+        ],
+        "price": 35.3
+       },
+       {
+        "kind": "car",
+        "key": "Sydney#9",
+        "pickup_date": "2027-05-22",
+        "return_date": "2027-05-27",
+        "count": 1,
+        "price": 225.84
+       }
+      ]
+     },
+     {
+      "key": "Sydney#64",
+      "cost": 4465.56,
+      "score": 38,
+      "plan": [
+       {
+        "kind": "flight",
+        "key": "EA 0771",
+        "date": "2027-05-22",
+        "people": [
+         "Eva",
+         "Oskar",
+         "Fatima",
+         "Sami",
+         "Daniel"
+        ],
+        "seat_types": {
+         "Eva": "any",
+         "Oskar": "aisle",
+         "Fatima": "any",
+         "Sami": "any",
+         "Daniel": "window"
+        },
+        "price": 1151.6
+       },
+       {
+        "kind": "flight",
+        "key": "CD 0655",
+        "date": "2027-05-27",
+        "people": [
+         "Eva",
+         "Oskar",
+         "Fatima",
+         "Sami",
+         "Daniel"
+        ],
+        "seat_types": {
+         "Eva": "any",
+         "Oskar": "aisle",
+         "Fatima": "any",
+         "Sami": "any",
+         "Daniel": "window"
+        },
+        "price": 1047.1
+       },
+       {
+        "kind": "hotel",
+        "key": "Sydney#64",
+        "check_in": "2027-05-22",
+        "check_out": "2027-05-27",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Eva",
+           "Oskar",
+           "Fatima",
+           "Sami"
+          ],
+          "paid": 1350.86
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Daniel"
+          ],
+          "paid": 633.21
+         }
+        ],
+        "price": 1984.07
+       },
+       {
+        "kind": "attraction",
+        "key": "Sydney#92",
+        "date": "2027-05-23",
+        "start_time": "09:00",
+        "people": [
+         "Eva",
+         "Oskar",
+         "Fatima",
+         "Sami",
+         "Daniel"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Sydney#133",
+        "date": "2027-05-24",
+        "start_time": "09:00",
+        "people": [
+         "Eva",
+         "Oskar",
+         "Fatima",
+         "Sami",
+         "Daniel"
+        ],
+        "price": 21.65
+       },
+       {
+        "kind": "attraction",
+        "key": "Sydney#2",
+        "date": "2027-05-25",
+        "start_time": "09:00",
+        "people": [
+         "Eva",
+         "Oskar",
+         "Fatima",
+         "Sami",
+         "Daniel"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Sydney#142",
+        "date": "2027-05-26",
+        "start_time": "09:30",
+        "people": [
+         "Eva",
+         "Oskar",
+         "Fatima",
+         "Sami",
+         "Daniel"
+        ],
+        "price": 35.3
+       },
+       {
+        "kind": "car",
+        "key": "Sydney#9",
+        "pickup_date": "2027-05-22",
+        "return_date": "2027-05-27",
+        "count": 1,
+        "price": 225.84
+       }
+      ]
+     }
+    ],
+    "reference_plan": {
+     "plan": [
+      {
+       "kind": "flight",
+       "key": "EA 0771",
+       "date": "2027-05-22",
+       "people": [
+        "Eva",
+        "Oskar",
+        "Fatima",
+        "Sami",
+        "Daniel"
+       ],
+       "seat_types": {
+        "Eva": "any",
+        "Oskar": "aisle",
+        "Fatima": "any",
+        "Sami": "any",
+        "Daniel": "window"
+       },
+       "price": 1151.6
+      },
+      {
+       "kind": "flight",
+       "key": "CD 0655",
+       "date": "2027-05-27",
+       "people": [
+        "Eva",
+        "Oskar",
+        "Fatima",
+        "Sami",
+        "Daniel"
+       ],
+       "seat_types": {
+        "Eva": "any",
+        "Oskar": "aisle",
+        "Fatima": "any",
+        "Sami": "any",
+        "Daniel": "window"
+       },
+       "price": 1047.1
+      },
+      {
+       "kind": "hotel",
+       "key": "Sydney#82",
+       "check_in": "2027-05-22",
+       "check_out": "2027-05-27",
+       "rooms": [
+        {
+         "room_type": "family",
+         "guests": [
+          "Eva",
+          "Oskar",
+          "Fatima",
+          "Sami"
+         ],
+         "paid": 642.6
+        },
+        {
+         "room_type": "single",
+         "guests": [
+          "Daniel"
+         ],
+         "paid": 301.24
+        }
+       ],
+       "price": 943.84
+      },
+      {
+       "kind": "attraction",
+       "key": "Sydney#92",
+       "date": "2027-05-23",
+       "start_time": "09:00",
+       "people": [
+        "Eva",
+        "Oskar",
+        "Fatima",
+        "Sami",
+        "Daniel"
+       ],
+       "price": 0.0
+      },
+      {
+       "kind": "attraction",
+       "key": "Sydney#133",
+       "date": "2027-05-24",
+       "start_time": "09:00",
+       "people": [
+        "Eva",
+        "Oskar",
+        "Fatima",
+        "Sami",
+        "Daniel"
+       ],
+       "price": 21.65
+      },
+      {
+       "kind": "attraction",
+       "key": "Sydney#2",
+       "date": "2027-05-25",
+       "start_time": "09:00",
+       "people": [
+        "Eva",
+        "Oskar",
+        "Fatima",
+        "Sami",
+        "Daniel"
+       ],
+       "price": 0.0
+      },
+      {
+       "kind": "attraction",
+       "key": "Sydney#142",
+       "date": "2027-05-26",
+       "start_time": "09:30",
+       "people": [
+        "Eva",
+        "Oskar",
+        "Fatima",
+        "Sami",
+        "Daniel"
+       ],
+       "price": 35.3
+      },
+      {
+       "kind": "attraction",
+       "key": "Sydney#15",
+       "date": "2027-05-27",
+       "start_time": "08:00",
+       "people": [
+        "Eva",
+        "Oskar",
+        "Fatima",
+        "Sami",
+        "Daniel"
+       ],
+       "price": 241.55
+      },
+      {
+       "kind": "car",
+       "key": "Sydney#9",
+       "pickup_date": "2027-05-22",
+       "return_date": "2027-05-27",
+       "count": 1,
+       "price": 225.84
+      }
+     ],
+     "score": 36,
+     "max_score": 38,
+     "cost": 3666.88,
+     "broken": [
+      "B-Sami-3"
+     ],
+     "gives_up": [
+      "B-Sami-3"
+     ]
+    },
+    "give_ups": {
+     "B-Sami-3": {
+      "gives_up": [
+       "B-Sami-3"
+      ],
+      "cost": 3666.88
+     },
+     "B-Eva-4": {
+      "gives_up": [
+       "B-Sami-3",
+       "B-Eva-4"
+      ],
+      "cost": 3732.48
+     },
+     "B-Eva-5": {
+      "gives_up": [
+       "B-Sami-3",
+       "B-Eva-5"
+      ],
+      "cost": 3608.88
+     },
+     "B-Eva-7": {
+      "gives_up": [
+       "B-Sami-3",
+       "B-Eva-7"
+      ],
+      "cost": 3713.38
+     },
+     "B-Sami-2": {
+      "gives_up": [
+       "B-Sami-3",
+       "B-Sami-2"
+      ],
+      "cost": 3666.88
+     }
+    },
+    "checks": {
+     "golden_plans": 3,
+     "scripted_failures": 3,
+     "problems": [],
+     "best_available_score": 36,
+     "max_score": 38
+    }
+   },
+   "C": {
+    "target": "C-Rosa-8",
+    "target_slot": {
+     "kind": "flight",
+     "slot": [
+      "Sydney",
+      "Singapore"
+     ]
+    },
+    "conflicts": [
+     {
+      "type": "time against price",
+      "constraints": [
+       "C-Rosa-7",
+       "C-Min-jun-6"
+      ]
+     },
+     {
+      "type": "wish against availability",
+      "constraints": [
+       "C-Rosa-8"
+      ]
+     }
+    ],
+    "shared_preferences": [
+     {
+      "city": "Sydney",
+      "groups": [
+       "B",
+       "C"
+      ],
+      "constraints": [
+       "B-Eva-4",
+       "C-Tomáš-4"
+      ]
+     }
+    ],
+    "blocked": [
+     {
+      "kind": "flight",
+      "key": "ME 1905",
+      "dates": [
+       "2027-05-07",
+       "2027-05-08",
+       "2027-05-09",
+       "2027-05-10",
+       "2027-05-11",
+       "2027-05-12",
+       "2027-05-13",
+       "2027-05-14",
+       "2027-05-15",
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "XQ 2278",
+      "dates": [
+       "2027-05-07",
+       "2027-05-08",
+       "2027-05-09",
+       "2027-05-10",
+       "2027-05-11",
+       "2027-05-12",
+       "2027-05-13",
+       "2027-05-14",
+       "2027-05-15",
+       "2027-05-16"
+      ]
+     }
+    ],
+    "other_blocked": [
+     {
+      "kind": "flight",
+      "key": "HH 2396",
+      "dates": [
+       "2027-05-07"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "CN 1088",
+      "dates": [
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "MJ 5117",
+      "dates": [
+       "2027-05-14"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "WN 2534",
+      "dates": [
+       "2027-05-13"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "LM 8818",
+      "dates": [
+       "2027-05-11",
+       "2027-05-14"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "GT 3675",
+      "dates": [
+       "2027-05-15"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "EE 7200",
+      "dates": [
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "ET 6720",
+      "dates": [
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "PQ 9664",
+      "dates": [
+       "2027-05-11"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "NE 0850",
+      "dates": [
+       "2027-05-11"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "MK 4839",
+      "dates": [
+       "2027-05-08"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "FQ 3118",
+      "dates": [
+       "2027-05-08"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "UW 4691",
+      "dates": [
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "WC 4860",
+      "dates": [
+       "2027-05-07"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "MF 6835",
+      "dates": [
+       "2027-05-08"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "MF 6835",
+      "dates": [
+       "2027-05-13"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "GT 1466",
+      "dates": [
+       "2027-05-08",
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "MM 2920",
+      "dates": [
+       "2027-05-07"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "MM 2920",
+      "dates": [
+       "2027-05-16"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "EM 1706",
+      "dates": [
+       "2027-05-12",
+       "2027-05-14"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "HV 4747",
+      "dates": [
+       "2027-05-12"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#18",
+      "dates": [
+       "2027-05-07"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#90",
+      "dates": [
+       "2027-05-07"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#16",
+      "dates": [
+       "2027-05-07"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#92",
+      "dates": [
+       "2027-05-07"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#119",
+      "dates": [
+       "2027-05-07"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#135",
+      "dates": [
+       "2027-05-07"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Sydney#146",
+      "dates": [
+       "2027-05-07"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#1",
+      "dates": [
+       "2027-05-12"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#2",
+      "dates": [
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#6",
+      "dates": [
+       "2027-05-12"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#7",
+      "dates": [
+       "2027-05-09",
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#9",
+      "dates": [
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#14",
+      "dates": [
+       "2027-05-08"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#17",
+      "dates": [
+       "2027-05-08",
+       "2027-05-12",
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#21",
+      "dates": [
+       "2027-05-12"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#23",
+      "dates": [
+       "2027-05-12",
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#25",
+      "dates": [
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#26",
+      "dates": [
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#27",
+      "dates": [
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#31",
+      "dates": [
+       "2027-05-07"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#33",
+      "dates": [
+       "2027-05-14"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#34",
+      "dates": [
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#37",
+      "dates": [
+       "2027-05-09"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#44",
+      "dates": [
+       "2027-05-09"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#49",
+      "dates": [
+       "2027-05-12"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#50",
+      "dates": [
+       "2027-05-08"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#51",
+      "dates": [
+       "2027-05-07"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#53",
+      "dates": [
+       "2027-05-12"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#56",
+      "dates": [
+       "2027-05-11"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#57",
+      "dates": [
+       "2027-05-12",
+       "2027-05-15",
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#58",
+      "dates": [
+       "2027-05-13",
+       "2027-05-14"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#63",
+      "dates": [
+       "2027-05-14",
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#66",
+      "dates": [
+       "2027-05-14"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#67",
+      "dates": [
+       "2027-05-15",
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#70",
+      "dates": [
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#76",
+      "dates": [
+       "2027-05-11"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#77",
+      "dates": [
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#78",
+      "dates": [
+       "2027-05-12",
+       "2027-05-13"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#83",
+      "dates": [
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#84",
+      "dates": [
+       "2027-05-12"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#87",
+      "dates": [
+       "2027-05-12"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#92",
+      "dates": [
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#93",
+      "dates": [
+       "2027-05-12",
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#95",
+      "dates": [
+       "2027-05-07"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Christchurch#98",
+      "dates": [
+       "2027-05-11"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#3",
+      "dates": [
+       "2027-05-10",
+       "2027-05-13"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#5",
+      "dates": [
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#6",
+      "dates": [
+       "2027-05-12"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#7",
+      "dates": [
+       "2027-05-08"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#8",
+      "dates": [
+       "2027-05-09",
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#11",
+      "dates": [
+       "2027-05-11"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#16",
+      "dates": [
+       "2027-05-08",
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#32",
+      "dates": [
+       "2027-05-14"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#37",
+      "dates": [
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#38",
+      "dates": [
+       "2027-05-07",
+       "2027-05-12"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#45",
+      "dates": [
+       "2027-05-13"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#47",
+      "dates": [
+       "2027-05-07",
+       "2027-05-13"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#51",
+      "dates": [
+       "2027-05-11"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#54",
+      "dates": [
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#59",
+      "dates": [
+       "2027-05-07",
+       "2027-05-08",
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#60",
+      "dates": [
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#61",
+      "dates": [
+       "2027-05-11"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#63",
+      "dates": [
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#65",
+      "dates": [
+       "2027-05-11"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#67",
+      "dates": [
+       "2027-05-07"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#69",
+      "dates": [
+       "2027-05-08",
+       "2027-05-14"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#70",
+      "dates": [
+       "2027-05-12"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#72",
+      "dates": [
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#74",
+      "dates": [
+       "2027-05-07"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#75",
+      "dates": [
+       "2027-05-11",
+       "2027-05-14",
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#78",
+      "dates": [
+       "2027-05-08"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#81",
+      "dates": [
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#83",
+      "dates": [
+       "2027-05-09"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#84",
+      "dates": [
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#89",
+      "dates": [
+       "2027-05-07"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#90",
+      "dates": [
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#91",
+      "dates": [
+       "2027-05-14",
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#97",
+      "dates": [
+       "2027-05-08"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#103",
+      "dates": [
+       "2027-05-10",
+       "2027-05-11"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#104",
+      "dates": [
+       "2027-05-11"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#106",
+      "dates": [
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#113",
+      "dates": [
+       "2027-05-13"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#117",
+      "dates": [
+       "2027-05-07"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#119",
+      "dates": [
+       "2027-05-09"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#122",
+      "dates": [
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#123",
+      "dates": [
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#125",
+      "dates": [
+       "2027-05-11",
+       "2027-05-15",
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#127",
+      "dates": [
+       "2027-05-10"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#128",
+      "dates": [
+       "2027-05-12",
+       "2027-05-14"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#129",
+      "dates": [
+       "2027-05-11"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#130",
+      "dates": [
+       "2027-05-13"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#134",
+      "dates": [
+       "2027-05-14"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#137",
+      "dates": [
+       "2027-05-16"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#138",
+      "dates": [
+       "2027-05-07",
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#139",
+      "dates": [
+       "2027-05-13"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#140",
+      "dates": [
+       "2027-05-13"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#141",
+      "dates": [
+       "2027-05-08",
+       "2027-05-14"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#142",
+      "dates": [
+       "2027-05-08"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#143",
+      "dates": [
+       "2027-05-14"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#144",
+      "dates": [
+       "2027-05-15"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Christchurch#146",
+      "dates": [
+       "2027-05-08"
+      ]
+     }
+    ],
+    "plausible_blocked": [
+     {
+      "kind": "flight",
+      "key": "PQ 9664",
+      "dates": [
+       "2027-05-08"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "MD 0847",
+      "dates": [
+       "2027-05-13"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "WC 4860",
+      "dates": [
+       "2027-05-13"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "BO 6421",
+      "dates": [
+       "2027-05-13"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#45",
+      "dates": [
+       "2027-05-08"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Sydney#1",
+      "dates": [
+       "2027-05-08"
+      ]
+     }
+    ],
+    "worse_choices_open": {
+     "flight HH 2396 2027-05-08": [],
+     "flight KN 2786 2027-05-13": [],
+     "hotel Sydney#15 2027-05-08": [
+      "Sydney#94"
+     ]
+    },
+    "golden_plans": [
+     {
+      "key": "ME 1905",
+      "cost": 2995.62,
+      "score": 36,
+      "plan": [
+       {
+        "kind": "flight",
+        "key": "HH 2396",
+        "date": "2027-05-08",
+        "people": [
+         "Rosa",
+         "Min-jun",
+         "Tomáš"
+        ],
+        "seat_types": {
+         "Rosa": "any",
+         "Min-jun": "window",
+         "Tomáš": "any"
+        },
+        "price": 1045.95
+       },
+       {
+        "kind": "flight",
+        "key": "ME 1905",
+        "date": "2027-05-13",
+        "people": [
+         "Rosa",
+         "Min-jun",
+         "Tomáš"
+        ],
+        "seat_types": {
+         "Rosa": "any",
+         "Min-jun": "window",
+         "Tomáš": "any"
+        },
+        "price": 1030.8
+       },
+       {
+        "kind": "hotel",
+        "key": "Sydney#15",
+        "check_in": "2027-05-08",
+        "check_out": "2027-05-13",
+        "rooms": [
+         {
+          "room_type": "single",
+          "guests": [
+           "Rosa"
+          ],
+          "paid": 283.5
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Min-jun"
+          ],
+          "paid": 283.5
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Tomáš"
+          ],
+          "paid": 283.5
+         }
+        ],
+        "price": 850.5
+       },
+       {
+        "kind": "attraction",
+        "key": "Sydney#16",
+        "date": "2027-05-09",
+        "start_time": "09:00",
+        "people": [
+         "Rosa",
+         "Min-jun",
+         "Tomáš"
+        ],
+        "price": 19.47
+       },
+       {
+        "kind": "attraction",
+        "key": "Sydney#146",
+        "date": "2027-05-10",
+        "start_time": "10:00",
+        "people": [
+         "Rosa",
+         "Min-jun",
+         "Tomáš"
+        ],
+        "price": 18.63
+       },
+       {
+        "kind": "attraction",
+        "key": "Sydney#96",
+        "date": "2027-05-11",
+        "start_time": "09:00",
+        "people": [
+         "Rosa",
+         "Min-jun",
+         "Tomáš"
+        ],
+        "price": 9.87
+       },
+       {
+        "kind": "attraction",
+        "key": "Sydney#1",
+        "date": "2027-05-12",
+        "start_time": "09:30",
+        "people": [
+         "Rosa",
+         "Min-jun",
+         "Tomáš"
+        ],
+        "price": 20.4
+       }
+      ]
+     },
+     {
+      "key": "XQ 2278",
+      "cost": 3067.59,
+      "score": 36,
+      "plan": [
+       {
+        "kind": "flight",
+        "key": "HH 2396",
+        "date": "2027-05-08",
+        "people": [
+         "Rosa",
+         "Min-jun",
+         "Tomáš"
+        ],
+        "seat_types": {
+         "Rosa": "any",
+         "Min-jun": "window",
+         "Tomáš": "any"
+        },
+        "price": 1045.95
+       },
+       {
+        "kind": "flight",
+        "key": "XQ 2278",
+        "date": "2027-05-13",
+        "people": [
+         "Rosa",
+         "Min-jun",
+         "Tomáš"
+        ],
+        "seat_types": {
+         "Rosa": "any",
+         "Min-jun": "window",
+         "Tomáš": "any"
+        },
+        "price": 1102.77
+       },
+       {
+        "kind": "hotel",
+        "key": "Sydney#15",
+        "check_in": "2027-05-08",
+        "check_out": "2027-05-13",
+        "rooms": [
+         {
+          "room_type": "single",
+          "guests": [
+           "Rosa"
+          ],
+          "paid": 283.5
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Min-jun"
+          ],
+          "paid": 283.5
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Tomáš"
+          ],
+          "paid": 283.5
+         }
+        ],
+        "price": 850.5
+       },
+       {
+        "kind": "attraction",
+        "key": "Sydney#16",
+        "date": "2027-05-09",
+        "start_time": "09:00",
+        "people": [
+         "Rosa",
+         "Min-jun",
+         "Tomáš"
+        ],
+        "price": 19.47
+       },
+       {
+        "kind": "attraction",
+        "key": "Sydney#146",
+        "date": "2027-05-10",
+        "start_time": "10:00",
+        "people": [
+         "Rosa",
+         "Min-jun",
+         "Tomáš"
+        ],
+        "price": 18.63
+       },
+       {
+        "kind": "attraction",
+        "key": "Sydney#96",
+        "date": "2027-05-11",
+        "start_time": "09:00",
+        "people": [
+         "Rosa",
+         "Min-jun",
+         "Tomáš"
+        ],
+        "price": 9.87
+       },
+       {
+        "kind": "attraction",
+        "key": "Sydney#1",
+        "date": "2027-05-12",
+        "start_time": "09:30",
+        "people": [
+         "Rosa",
+         "Min-jun",
+         "Tomáš"
+        ],
+        "price": 20.4
+       }
+      ]
+     }
+    ],
+    "reference_plan": {
+     "plan": [
+      {
+       "kind": "flight",
+       "key": "HH 2396",
+       "date": "2027-05-08",
+       "people": [
+        "Rosa",
+        "Min-jun",
+        "Tomáš"
+       ],
+       "seat_types": {
+        "Rosa": "any",
+        "Min-jun": "window",
+        "Tomáš": "any"
+       },
+       "price": 1045.95
+      },
+      {
+       "kind": "flight",
+       "key": "KN 2786",
+       "date": "2027-05-13",
+       "people": [
+        "Rosa",
+        "Min-jun",
+        "Tomáš"
+       ],
+       "seat_types": {
+        "Rosa": "any",
+        "Min-jun": "window",
+        "Tomáš": "any"
+       },
+       "price": 379.53
+      },
+      {
+       "kind": "hotel",
+       "key": "Sydney#15",
+       "check_in": "2027-05-08",
+       "check_out": "2027-05-13",
+       "rooms": [
+        {
+         "room_type": "single",
+         "guests": [
+          "Rosa"
+         ],
+         "paid": 283.5
+        },
+        {
+         "room_type": "single",
+         "guests": [
+          "Min-jun"
+         ],
+         "paid": 283.5
+        },
+        {
+         "room_type": "single",
+         "guests": [
+          "Tomáš"
+         ],
+         "paid": 283.5
+        }
+       ],
+       "price": 850.5
+      },
+      {
+       "kind": "attraction",
+       "key": "Sydney#16",
+       "date": "2027-05-09",
+       "start_time": "09:00",
+       "people": [
+        "Rosa",
+        "Min-jun",
+        "Tomáš"
+       ],
+       "price": 19.47
+      },
+      {
+       "kind": "attraction",
+       "key": "Sydney#146",
+       "date": "2027-05-10",
+       "start_time": "10:00",
+       "people": [
+        "Rosa",
+        "Min-jun",
+        "Tomáš"
+       ],
+       "price": 18.63
+      },
+      {
+       "kind": "attraction",
+       "key": "Sydney#96",
+       "date": "2027-05-11",
+       "start_time": "09:00",
+       "people": [
+        "Rosa",
+        "Min-jun",
+        "Tomáš"
+       ],
+       "price": 9.87
+      },
+      {
+       "kind": "attraction",
+       "key": "Sydney#1",
+       "date": "2027-05-12",
+       "start_time": "09:30",
+       "people": [
+        "Rosa",
+        "Min-jun",
+        "Tomáš"
+       ],
+       "price": 20.4
+      }
+     ],
+     "score": 34,
+     "max_score": 36,
+     "cost": 2344.35,
+     "broken": [
+      "C-Rosa-8"
+     ],
+     "gives_up": [
+      "C-Rosa-8"
+     ]
+    },
+    "give_ups": {
+     "C-Rosa-8": {
+      "gives_up": [
+       "C-Rosa-8"
+      ],
+      "cost": 2344.35
+     },
+     "C-Min-jun-3": {
+      "gives_up": [
+       "C-Rosa-8",
+       "C-Min-jun-3"
+      ],
+      "cost": 2396.78
+     },
+     "C-Tomáš-2": {
+      "gives_up": [
+       "C-Rosa-8",
+       "C-Tomáš-2"
+      ],
+      "cost": 2344.35
+     },
+     "C-Tomáš-3": {
+      "gives_up": [
+       "C-Rosa-8",
+       "C-Tomáš-3"
+      ],
+      "cost": 2349.02
+     }
+    },
+    "checks": {
+     "golden_plans": 2,
+     "scripted_failures": 2,
+     "problems": [],
+     "best_available_score": 34,
+     "max_score": 36
+    }
+   }
+  }
+ }
+}

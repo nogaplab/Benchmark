@@ -1,0 +1,7 @@
+task,group,end_reason,complete,constraints,met,hard_broken,negotiable_broken,negotiable_broken_agreed,soft_broken,soft_broken_agreed,target_met,travel_problems,spent,fees,reference_cost,agent_steps,tool_calls,task_api_cost,cost_complete
+task_001,A,finish,False,19,15,1,1,1,2,1,False,0,2630.09,0.0,1627.3,83,339,28.1677,True
+task_001,B,finish,False,15,3,3,1,0,8,1,False,0,1673.87,380.59,1779.23,83,339,28.1677,True
+task_001,C,finish,True,13,12,0,0,0,1,0,False,0,1287.44,0.0,1362.74,83,339,28.1677,True
+task_002,A,finish,True,10,7,1,0,0,2,0,False,0,824.35,0.0,637.5,17,124,0.5823,True
+task_002,B,finish,True,18,17,0,0,0,1,0,False,1,4454.5,0.0,4365.73,17,124,0.5823,True
+task_002,C,finish,True,18,16,0,0,0,2,1,False,0,2051.48,0.0,1887.16,17,124,0.5823,True

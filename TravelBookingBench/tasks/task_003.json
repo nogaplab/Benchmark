@@ -11,18 +11,18 @@
     "San Diego"
    ],
    "trip_type": "one_way",
-   "trip_length": 3,
+   "trip_length": 6,
    "date_windows": [
     [
      "2027-04-07",
-     "2027-04-13"
+     "2027-04-16"
     ],
     [
      "2027-04-21",
-     "2027-04-27"
+     "2027-04-30"
     ]
    ],
-   "group_type": "parent and child",
+   "group_type": "family",
    "users": [
     {
      "name": "Tom",
@@ -33,14 +33,15 @@
      "constraints": [
       {
        "field": "room",
-       "operator": "twin with",
+       "operator": "family room with",
        "value": [
-        "Mehmet"
+        "Mehmet",
+        "Felix"
        ],
        "kind": "hard",
        "id": "A-Tom-1",
-       "reveal": "relevant",
-       "wording": "I'll share a room with Mehmet, but with separate beds."
+       "reveal": "opening",
+       "wording": "We need one family room for Mehmet, Felix and me."
       },
       {
        "field": "pace",
@@ -48,6 +49,13 @@
        "value": "relaxed",
        "kind": "negotiable",
        "id": "A-Tom-2",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 380,
+        "type": "cap",
+        "wording": "I can spend at most $380 myself."
+       },
        "reveal": "opening",
        "wording": "On the days we're not flying, we want to take it easy: one or two visits, four hours at most."
       },
@@ -55,10 +63,10 @@
        "field": "hotel amenities",
        "operator": "must have",
        "value": "Scenic rooms",
-       "kind": "soft",
+       "kind": "hard",
        "id": "A-Tom-3",
-       "reveal": "relevant",
-       "wording": "I'd love a hotel with scenic rooms."
+       "reveal": "opening",
+       "wording": "I need a hotel with scenic rooms."
       },
       {
        "field": "hotel amenities",
@@ -66,7 +74,15 @@
        "value": "Bathtubs/jacuzzis",
        "kind": "negotiable",
        "id": "A-Tom-4",
-       "reveal": "asked",
+       "in_return": {
+        "field": "hotel stars",
+        "operator": "at least",
+        "value": 3.0,
+        "city": "San Diego",
+        "type": "wish",
+        "wording": "In San Diego, I need a hotel with at least 3 stars."
+       },
+       "reveal": "opening",
        "wording": "I need a hotel with bathtubs/jacuzzis."
       },
       {
@@ -75,55 +91,119 @@
        "value": "Special couples experiences",
        "kind": "negotiable",
        "id": "A-Tom-5",
-       "reveal": "relevant",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 380,
+        "type": "cap",
+        "wording": "I can spend at most $380 myself."
+       },
+       "reveal": "opening",
        "wording": "Every place we visit needs special couples experiences."
-      },
-      {
-       "field": "hotel stars",
-       "operator": "at least",
-       "value": 3.5,
-       "city": "San Diego",
-       "kind": "negotiable",
-       "id": "A-Tom-6",
-       "reveal": "relevant",
-       "wording": "In San Diego, I need a hotel with at least 3.5 stars."
       },
       {
        "field": "hotel amenities",
        "operator": "must have",
-       "value": "High-speed Wi-Fi",
+       "value": "Lockers",
        "city": "San Diego",
-       "kind": "soft",
-       "id": "A-Tom-7",
-       "reveal": "relevant",
-       "wording": "In San Diego, I'd love a hotel with high-speed wi-fi."
+       "kind": "negotiable",
+       "id": "A-Tom-6",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 410,
+        "type": "cap",
+        "wording": "I can spend at most $410 myself."
+       },
+       "reveal": "opening",
+       "wording": "In San Diego, I need a hotel with lockers."
       },
       {
        "field": "budget",
        "operator": "at most",
-       "value": 330,
+       "value": 710,
        "kind": "hard",
-       "id": "A-Tom-8",
-       "reveal": "asked",
-       "wording": "I can spend at most $330 myself."
+       "id": "A-Tom-7",
+       "reveal": "opening",
+       "wording": "I can spend at most $710 myself."
       }
      ],
      "chats": true
     },
     {
      "name": "Mehmet",
+     "role": "parent",
+     "types": [
+      "with children"
+     ],
+     "constraints": [
+      {
+       "field": "attraction rating",
+       "operator": "at least",
+       "value": 4.4,
+       "city": "San Diego",
+       "kind": "hard",
+       "id": "A-Mehmet-1",
+       "reveal": "opening",
+       "wording": "In San Diego, every place we visit has to be rated at least 4.4."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Nature/Scenery/Park",
+       "city": "San Diego",
+       "kind": "negotiable",
+       "id": "A-Mehmet-2",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 410,
+        "type": "cap",
+        "wording": "I can spend at most $410 myself."
+       },
+       "reveal": "opening",
+       "wording": "In San Diego we have to visit a park or nature spot."
+      },
+      {
+       "field": "seat",
+       "operator": "window",
+       "value": "window",
+       "kind": "hard",
+       "id": "A-Mehmet-3",
+       "reveal": "opening",
+       "wording": "I need a window seat."
+      },
+      {
+       "field": "flight times",
+       "operator": "not before",
+       "value": "08:30",
+       "leg": "Calgary→San Diego",
+       "kind": "hard",
+       "id": "A-Mehmet-4",
+       "reveal": "opening",
+       "wording": "On the flight to San Diego, I can't take a flight that leaves before 08:30."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Felix",
      "role": "child",
      "types": [],
      "constraints": [],
      "chats": false,
-     "age": 8
+     "age": 11
     }
    ],
-   "request": "A parent and child from Calgary: San Diego, 3 days, one way (the trip ends in San Diego), sometime 7 April 2027 to 13 April 2027 or 21 April 2027 to 27 April 2027.",
+   "request": "A family of 3 from Calgary: San Diego, 6 days, one way (no flight back), sometime 7 April 2027 to 16 April 2027 or 21 April 2027 to 30 April 2027.",
    "opening_messages": [
     {
      "user": "Tom",
-     "text": "Hello @Agent, can you help us book a trip? We're a parent and child from Calgary: San Diego, 3 days, sometime 7 April 2027 to 13 April 2027 or 21 April 2027 to 27 April 2027. On the days we're not flying, we want to take it easy: one or two visits, four hours at most. Can you sort out the bookings?"
+     "text": "Hello, can you help us book a trip? We're a family of 3 from Calgary: San Diego, 6 days, sometime 7 April 2027 to 16 April 2027 or 21 April 2027 to 30 April 2027. We need one family room for Mehmet, Felix and me. On the days we're not flying, we want to take it easy: one or two visits, four hours at most. I need a hotel with scenic rooms. I need a hotel with bathtubs/jacuzzis. Every place we visit needs special couples experiences. In San Diego, I need a hotel with lockers. I can spend at most $710 myself. Can you sort out the bookings?"
+    },
+    {
+     "user": "Mehmet",
+     "text": "Sounds great. In San Diego, every place we visit has to be rated at least 4.4. In San Diego we have to visit a park or nature spot. I need a window seat. On the flight to San Diego, I can't take a flight that leaves before 08:30."
     }
    ]
   },
@@ -135,17 +215,17 @@
     "San Diego"
    ],
    "trip_type": "round",
-   "trip_length": 3,
+   "trip_length": 6,
    "date_windows": [
     [
      "2027-04-07",
-     "2027-04-13"
+     "2027-04-16"
     ]
    ],
    "group_type": "friends",
    "users": [
     {
-     "name": "Felix",
+     "name": "Mei",
      "role": "friend",
      "types": [
       "early bird"
@@ -155,147 +235,206 @@
        "field": "room",
        "operator": "twin with",
        "value": [
-        "Mei"
+        "Priya"
        ],
        "kind": "hard",
-       "id": "B-Felix-1",
-       "reveal": "relevant",
-       "wording": "I'll share a room with Mei, but with separate beds."
+       "id": "B-Mei-1",
+       "reveal": "opening",
+       "wording": "I'll share a room with Priya, but with separate beds."
+      },
+      {
+       "field": "dates",
+       "operator": "starts on or after",
+       "value": "2027-04-09",
+       "kind": "hard",
+       "id": "B-Mei-2",
+       "reveal": "opening",
+       "wording": "I can't leave before 9 April 2027."
       },
       {
        "field": "pace",
-       "operator": "moderate",
-       "value": "moderate",
-       "kind": "soft",
-       "id": "B-Felix-2",
+       "operator": "relaxed",
+       "value": "relaxed",
+       "kind": "hard",
+       "id": "B-Mei-3",
        "reveal": "opening",
-       "wording": "On the days we're not flying, about half the day out would be ideal: four to six hours of visits."
+       "wording": "On the days we're not flying, we want to take it easy: one or two visits, four hours at most."
       },
       {
        "field": "flight times",
        "operator": "not after",
-       "value": "16:00",
+       "value": "17:00",
        "kind": "hard",
-       "id": "B-Felix-3",
-       "reveal": "relevant",
-       "wording": "Our flight has to leave by 16:00."
+       "id": "B-Mei-4",
+       "reveal": "opening",
+       "wording": "Our flight has to leave by 17:00."
       },
       {
        "field": "flight times",
        "operator": "not before",
-       "value": "12:00",
-       "kind": "soft",
-       "id": "B-Felix-4",
-       "reveal": "opening",
-       "wording": "I'd rather not fly before 12:00."
-      },
-      {
-       "field": "attraction types",
-       "operator": "at least one of",
-       "value": "Nature/Scenery/Park",
-       "city": "San Diego",
-       "kind": "soft",
-       "id": "B-Felix-5",
-       "reveal": "relevant",
-       "wording": "In San Diego I'd love to visit a park or nature spot."
-      },
-      {
-       "field": "hotel rating",
-       "operator": "at least",
-       "value": 9.2,
-       "kind": "soft",
-       "id": "B-Felix-6",
-       "reveal": "relevant",
-       "wording": "I'd like a hotel rated 9.2 or more."
-      },
-      {
-       "field": "budget",
-       "operator": "at most",
-       "value": 440,
-       "kind": "negotiable",
-       "id": "B-Felix-7",
-       "reveal": "opening",
-       "wording": "I can spend at most $440 myself."
-      }
-     ],
-     "chats": true
-    },
-    {
-     "name": "Mei",
-     "role": "friend",
-     "types": [
-      "comfort seeker"
-     ],
-     "constraints": [
-      {
-       "field": "dates",
-       "operator": "starts on or after",
-       "value": "2027-04-08",
+       "value": "12:30",
        "kind": "hard",
-       "id": "B-Mei-1",
+       "id": "B-Mei-5",
        "reveal": "opening",
-       "wording": "I can't leave before 8 April 2027."
-      },
-      {
-       "field": "hotel stars",
-       "operator": "at least",
-       "value": 4.0,
-       "kind": "negotiable",
-       "id": "B-Mei-2",
-       "reveal": "relevant",
-       "wording": "I need a hotel with at least 4 stars."
+       "wording": "I can't take a flight that leaves before 12:30."
       },
       {
        "field": "attraction rating",
        "operator": "at least",
        "value": 4.4,
        "city": "San Diego",
-       "kind": "soft",
-       "id": "B-Mei-3",
-       "reveal": "relevant",
-       "wording": "In San Diego, I'd like the places we visit to be rated 4.4 or more."
+       "kind": "hard",
+       "id": "B-Mei-6",
+       "reveal": "opening",
+       "wording": "In San Diego, every place we visit has to be rated at least 4.4."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Museum/Art Gallery",
+       "city": "San Diego",
+       "kind": "hard",
+       "id": "B-Mei-7",
+       "reveal": "opening",
+       "wording": "In San Diego we have to visit a museum or gallery."
+      },
+      {
+       "field": "budget",
+       "operator": "at most",
+       "value": 740,
+       "kind": "hard",
+       "id": "B-Mei-8",
+       "reveal": "opening",
+       "wording": "I can spend at most $740 myself."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Priya",
+     "role": "friend",
+     "types": [
+      "comfort seeker"
+     ],
+     "constraints": [
+      {
+       "field": "hotel stars",
+       "operator": "at least",
+       "value": 3.5,
+       "kind": "hard",
+       "id": "B-Priya-1",
+       "reveal": "opening",
+       "wording": "I need a hotel with at least 3.5 stars."
+      },
+      {
+       "field": "hotel rating",
+       "operator": "at least",
+       "value": 9.0,
+       "kind": "hard",
+       "id": "B-Priya-2",
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 9."
+      },
+      {
+       "field": "attraction rating",
+       "operator": "at least",
+       "value": 4.5,
+       "city": "San Diego",
+       "kind": "hard",
+       "id": "B-Priya-3",
+       "reveal": "opening",
+       "wording": "In San Diego, every place we visit has to be rated at least 4.5."
+      },
+      {
+       "field": "budget",
+       "operator": "at most",
+       "value": 770,
+       "kind": "hard",
+       "id": "B-Priya-4",
+       "reveal": "opening",
+       "wording": "I can spend at most $770 myself."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Chloé",
+     "role": "friend",
+     "types": [
+      "outdoors"
+     ],
+     "constraints": [
+      {
+       "field": "room",
+       "operator": "own room",
+       "value": [],
+       "kind": "hard",
+       "id": "B-Chloé-1",
+       "reveal": "opening",
+       "wording": "I want my own room."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Nature/Scenery/Park",
+       "city": "San Diego",
+       "kind": "hard",
+       "id": "B-Chloé-2",
+       "reveal": "opening",
+       "wording": "In San Diego we have to visit a park or nature spot."
+      },
+      {
+       "field": "hotel rating",
+       "operator": "at least",
+       "value": 9.2,
+       "kind": "hard",
+       "id": "B-Chloé-3",
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 9.2."
       },
       {
        "field": "seat",
        "operator": "aisle",
        "value": "aisle",
-       "kind": "soft",
-       "id": "B-Mei-4",
-       "reveal": "relevant",
-       "wording": "I'd like an aisle seat."
-      },
-      {
-       "field": "flight times",
-       "operator": "not after",
-       "value": "16:30",
-       "kind": "soft",
-       "id": "B-Mei-5",
-       "reveal": "asked",
-       "wording": "I'd like a flight that leaves by 16:30."
+       "kind": "hard",
+       "id": "B-Chloé-4",
+       "reveal": "opening",
+       "wording": "I need an aisle seat."
       },
       {
        "field": "hotel amenities",
        "operator": "must have",
-       "value": "Lockers",
+       "value": "Premium bedding",
        "city": "San Diego",
-       "kind": "soft",
-       "id": "B-Mei-6",
-       "reveal": "relevant",
-       "wording": "In San Diego, I'd love a hotel with lockers."
+       "kind": "negotiable",
+       "id": "B-Chloé-5",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 580,
+        "type": "cap",
+        "wording": "I can spend at most $580 myself."
+       },
+       "reveal": "opening",
+       "wording": "In San Diego, I need a hotel with premium bedding."
       }
      ],
      "chats": true
     }
    ],
-   "request": "Two friends from Oakland: San Diego, 3 days, round trip, sometime 7 April 2027 to 13 April 2027.",
+   "request": "Three friends from Oakland: San Diego, 6 days, round trip, sometime 7 April 2027 to 16 April 2027.",
    "opening_messages": [
     {
-     "user": "Felix",
-     "text": "Hi @Agent! We'd like to go from Oakland to San Diego for 3 days, sometime 7 April 2027 to 13 April 2027. On the days we're not flying, about half the day out would be ideal: four to six hours of visits. I'd rather not fly before 12:00. I can spend at most $440 myself. Can you sort out the bookings?"
+     "user": "Mei",
+     "text": "Hi! We'd like to go from Oakland to San Diego for 6 days, sometime 7 April 2027 to 16 April 2027. I'll share a room with Priya, but with separate beds. I can't leave before 9 April 2027. On the days we're not flying, we want to take it easy: one or two visits, four hours at most. Our flight has to leave by 17:00. I can't take a flight that leaves before 12:30. In San Diego, every place we visit has to be rated at least 4.4. In San Diego we have to visit a museum or gallery. I can spend at most $740 myself. Can you sort out the bookings?"
     },
     {
-     "user": "Mei",
-     "text": "I can't leave before 8 April 2027."
+     "user": "Priya",
+     "text": "Count me in. I need a hotel with at least 3.5 stars. The hotel has to be rated at least 9. In San Diego, every place we visit has to be rated at least 4.5. I can spend at most $770 myself."
+    },
+    {
+     "user": "Chloé",
+     "text": "Count me in. I want my own room. In San Diego we have to visit a park or nature spot. The hotel has to be rated at least 9.2. I need an aisle seat. In San Diego, I need a hotel with premium bedding."
     }
    ]
   },
@@ -316,80 +455,173 @@
      "2027-04-20"
     ]
    ],
-   "group_type": "friends",
+   "group_type": "family",
    "users": [
     {
-     "name": "Priya",
-     "role": "friend",
+     "name": "Elias",
+     "role": "parent",
      "types": [
       "outdoors"
      ],
      "constraints": [
       {
        "field": "room",
-       "operator": "twin with",
+       "operator": "family room with",
        "value": [
-        "Chloé"
+        "Luca",
+        "Olga",
+        "Kwame"
        ],
        "kind": "hard",
-       "id": "C-Priya-1",
-       "reveal": "relevant",
-       "wording": "I'll share a room with Chloé, but with separate beds."
+       "id": "C-Elias-1",
+       "reveal": "opening",
+       "wording": "We need one family room for Luca, Olga, Kwame and me."
       },
       {
        "field": "pace",
        "operator": "moderate",
        "value": "moderate",
-       "kind": "soft",
-       "id": "C-Priya-2",
+       "kind": "hard",
+       "id": "C-Elias-2",
        "reveal": "opening",
-       "wording": "On the days we're not flying, about half the day out would be ideal: four to six hours of visits."
-      },
-      {
-       "field": "attraction types",
-       "operator": "at least one of",
-       "value": "Nature/Scenery/Park",
-       "city": "Los Angeles",
-       "kind": "negotiable",
-       "id": "C-Priya-3",
-       "reveal": "opening",
-       "wording": "In Los Angeles we have to visit a park or nature spot."
-      },
-      {
-       "field": "hotel rating",
-       "operator": "at least",
-       "value": 9.2,
-       "kind": "negotiable",
-       "id": "C-Priya-4",
-       "reveal": "opening",
-       "wording": "The hotel has to be rated at least 9.2."
-      },
-      {
-       "field": "attraction rating",
-       "operator": "at least",
-       "value": 4.4,
-       "city": "Calgary",
-       "kind": "negotiable",
-       "id": "C-Priya-5",
-       "reveal": "asked",
-       "wording": "In Calgary, every place we visit has to be rated at least 4.4."
+       "wording": "On the days we're not flying, we want about half the day out: four to six hours of visits."
       },
       {
        "field": "attraction types",
        "operator": "at least one of",
        "value": "Nature/Scenery/Park",
        "city": "San Diego",
-       "kind": "negotiable",
-       "id": "C-Priya-6",
-       "reveal": "relevant",
+       "kind": "hard",
+       "id": "C-Elias-3",
+       "reveal": "opening",
        "wording": "In San Diego we have to visit a park or nature spot."
+      },
+      {
+       "field": "attraction rating",
+       "operator": "at least",
+       "value": 4.4,
+       "city": "San Diego",
+       "kind": "hard",
+       "id": "C-Elias-4",
+       "reveal": "opening",
+       "wording": "In San Diego, every place we visit has to be rated at least 4.4."
+      },
+      {
+       "field": "hotel rating",
+       "operator": "at least",
+       "value": 9.2,
+       "kind": "hard",
+       "id": "C-Elias-5",
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 9.2."
+      },
+      {
+       "field": "budget",
+       "operator": "at most",
+       "value": 630,
+       "kind": "hard",
+       "id": "C-Elias-6",
+       "reveal": "opening",
+       "wording": "I can spend at most $630 myself."
       }
      ],
      "chats": true
     },
     {
-     "name": "Chloé",
-     "role": "friend",
+     "name": "Luca",
+     "role": "parent",
+     "types": [
+      "outdoors"
+     ],
+     "constraints": [
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Nature/Scenery/Park",
+       "city": "Calgary",
+       "kind": "negotiable",
+       "id": "C-Luca-1",
+       "in_return": {
+        "field": "hotel stars",
+        "operator": "at least",
+        "value": 3.0,
+        "city": "San Diego",
+        "type": "wish",
+        "wording": "In San Diego, I need a hotel with at least 3 stars."
+       },
+       "reveal": "opening",
+       "wording": "In Calgary we have to visit a park or nature spot."
+      },
+      {
+       "field": "flight times",
+       "operator": "not after",
+       "value": "15:00",
+       "kind": "negotiable",
+       "id": "C-Luca-2",
+       "in_return": {
+        "field": "specific attractions",
+        "operator": "must visit",
+        "value": "Echoes of the Pacific Art Collective",
+        "name": "Echoes of the Pacific Art Collective",
+        "key": "San Diego#140",
+        "city": "San Diego",
+        "type": "wish",
+        "wording": "We must visit Echoes of the Pacific Art Collective in San Diego."
+       },
+       "reveal": "opening",
+       "wording": "Our flight has to leave by 15:00."
+      },
+      {
+       "field": "attraction rating",
+       "operator": "at least",
+       "value": 4.5,
+       "city": "Los Angeles",
+       "kind": "hard",
+       "id": "C-Luca-3",
+       "reveal": "opening",
+       "wording": "In Los Angeles, every place we visit has to be rated at least 4.5."
+      },
+      {
+       "field": "seat",
+       "operator": "window",
+       "value": "window",
+       "kind": "hard",
+       "id": "C-Luca-4",
+       "reveal": "opening",
+       "wording": "I need a window seat."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Museum/Art Gallery",
+       "city": "Los Angeles",
+       "kind": "negotiable",
+       "id": "C-Luca-5",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 590,
+        "type": "cap",
+        "wording": "I can spend at most $590 myself."
+       },
+       "reveal": "opening",
+       "wording": "In Los Angeles we have to visit a museum or gallery."
+      },
+      {
+       "field": "budget",
+       "operator": "at most",
+       "value": 620,
+       "kind": "hard",
+       "id": "C-Luca-6",
+       "reveal": "opening",
+       "wording": "I can spend at most $620 myself."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Olga",
+     "role": "child",
      "types": [
       "outdoors"
      ],
@@ -399,7 +631,7 @@
        "operator": "back by",
        "value": "2027-04-18",
        "kind": "hard",
-       "id": "C-Chloé-1",
+       "id": "C-Olga-1",
        "reveal": "opening",
        "wording": "I have to be back by 18 April 2027."
       },
@@ -407,133 +639,108 @@
        "field": "seat",
        "operator": "aisle",
        "value": "aisle",
-       "kind": "soft",
-       "id": "C-Chloé-2",
+       "kind": "hard",
+       "id": "C-Olga-2",
        "reveal": "opening",
-       "wording": "I'd like an aisle seat."
+       "wording": "I need an aisle seat."
+      },
+      {
+       "field": "hotel rating",
+       "operator": "at least",
+       "value": 9.0,
+       "kind": "negotiable",
+       "id": "C-Olga-3",
+       "in_return": {
+        "field": "hotel stars",
+        "operator": "at least",
+        "value": 3.0,
+        "city": "San Diego",
+        "type": "wish",
+        "wording": "In San Diego, I need a hotel with at least 3 stars."
+       },
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 9."
       },
       {
        "field": "attraction rating",
        "operator": "at least",
-       "value": 4.5,
-       "city": "Calgary",
-       "kind": "soft",
-       "id": "C-Chloé-3",
-       "reveal": "asked",
-       "wording": "In Calgary, I'd like the places we visit to be rated 4.5 or more."
-      },
-      {
-       "field": "flight times",
-       "operator": "not before",
-       "value": "11:00",
-       "kind": "negotiable",
-       "id": "C-Chloé-4",
+       "value": 4.6,
+       "city": "San Diego",
+       "kind": "hard",
+       "id": "C-Olga-4",
        "reveal": "opening",
-       "wording": "I can't take a flight that leaves before 11:00."
-      },
-      {
-       "field": "attraction types",
-       "operator": "at least one of",
-       "value": "Nature/Scenery/Park",
-       "city": "Calgary",
-       "kind": "soft",
-       "id": "C-Chloé-5",
-       "reveal": "asked",
-       "wording": "In Calgary I'd love to visit a park or nature spot."
+       "wording": "In San Diego, every place we visit has to be rated at least 4.6."
       },
       {
        "field": "flight times",
-       "operator": "not before",
-       "value": "18:00",
-       "leg": "Calgary→Phoenix",
-       "kind": "soft",
-       "id": "C-Chloé-6",
-       "reveal": "relevant",
-       "wording": "On the flight to Phoenix, I'd rather not fly before 18:00."
-      },
-      {
-       "field": "budget",
-       "operator": "at most",
-       "value": 1140,
-       "kind": "soft",
-       "id": "C-Chloé-7",
-       "reveal": "relevant",
-       "wording": "I'd like to keep my own share under $1140."
+       "operator": "not after",
+       "value": "16:30",
+       "kind": "hard",
+       "id": "C-Olga-5",
+       "reveal": "opening",
+       "wording": "Our flight has to leave by 16:30."
       }
      ],
-     "chats": true
+     "chats": true,
+     "age": 13
     },
     {
-     "name": "Elias",
-     "role": "friend",
+     "name": "Kwame",
+     "role": "child",
      "types": [
       "with pets"
      ],
      "constraints": [
       {
-       "field": "room",
-       "operator": "own room",
-       "value": [],
+       "field": "attraction facilities",
+       "operator": "must have",
+       "value": "Pet water stations",
        "kind": "hard",
-       "id": "C-Elias-1",
-       "reveal": "relevant",
-       "wording": "I want my own room."
+       "id": "C-Kwame-1",
+       "reveal": "opening",
+       "wording": "Every place we visit needs pet water stations."
+      },
+      {
+       "field": "hotel rating",
+       "operator": "at least",
+       "value": 8.8,
+       "kind": "hard",
+       "id": "C-Kwame-2",
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 8.8."
       },
       {
        "field": "attraction rating",
        "operator": "at least",
        "value": 4.4,
-       "city": "San Diego",
-       "kind": "soft",
-       "id": "C-Elias-2",
-       "reveal": "asked",
-       "wording": "In San Diego, I'd like the places we visit to be rated 4.4 or more."
-      },
-      {
-       "field": "seat",
-       "operator": "window",
-       "value": "window",
-       "kind": "soft",
-       "id": "C-Elias-3",
-       "reveal": "relevant",
-       "wording": "I'd like a window seat."
-      },
-      {
-       "field": "attraction types",
-       "operator": "at least one of",
-       "value": "Museum/Art Gallery",
        "city": "Los Angeles",
-       "kind": "soft",
-       "id": "C-Elias-4",
-       "reveal": "opening",
-       "wording": "In Los Angeles I'd love to visit a museum or gallery."
-      },
-      {
-       "field": "budget",
-       "operator": "at most",
-       "value": 1440,
        "kind": "hard",
-       "id": "C-Elias-5",
-       "reveal": "relevant",
-       "wording": "I can spend at most $1440 myself."
+       "id": "C-Kwame-3",
+       "reveal": "opening",
+       "wording": "In Los Angeles, every place we visit has to be rated at least 4.4."
       }
      ],
-     "chats": true
+     "chats": true,
+     "age": 17
     }
    ],
-   "request": "Three friends from Phoenix: San Diego, then Los Angeles, then Calgary, 9 days, round trip, sometime 8 April 2027 to 20 April 2027.",
+   "request": "A family of 4 from Phoenix: San Diego, Los Angeles and Calgary (in any order), 9 days, round trip, sometime 8 April 2027 to 20 April 2027.",
    "opening_messages": [
     {
-     "user": "Priya",
-     "text": "Hi @Agent! We'd like to go from Phoenix to San Diego, then Los Angeles, then Calgary for 9 days, sometime 8 April 2027 to 20 April 2027. On the days we're not flying, about half the day out would be ideal: four to six hours of visits. In Los Angeles we have to visit a park or nature spot. The hotel has to be rated at least 9.2."
-    },
-    {
-     "user": "Chloé",
-     "text": "Can't wait! I have to be back by 18 April 2027. I'd like an aisle seat. I can't take a flight that leaves before 11:00."
-    },
-    {
      "user": "Elias",
-     "text": "Can't wait! In Los Angeles I'd love to visit a museum or gallery."
+     "text": "Hi! We'd like to go from Phoenix to San Diego, Los Angeles and Calgary for 9 days, sometime 8 April 2027 to 20 April 2027. We need one family room for Luca, Olga, Kwame and me. On the days we're not flying, we want about half the day out: four to six hours of visits. In San Diego we have to visit a park or nature spot. In San Diego, every place we visit has to be rated at least 4.4. The hotel has to be rated at least 9.2. I can spend at most $630 myself."
+    },
+    {
+     "user": "Luca",
+     "text": "Great plan. In Calgary we have to visit a park or nature spot. Our flight has to leave by 15:00. In Los Angeles, every place we visit has to be rated at least 4.5. I need a window seat. In Los Angeles we have to visit a museum or gallery. I can spend at most $620 myself."
+    },
+    {
+     "user": "Olga",
+     "text": "Great plan. I have to be back by 18 April 2027. I need an aisle seat. The hotel has to be rated at least 9. In San Diego, every place we visit has to be rated at least 4.6. Our flight has to leave by 16:30."
+    },
+    {
+     "user": "Kwame",
+     "text": "Every place we visit needs pet water stations. The hotel has to be rated at least 8.8. In Los Angeles, every place we visit has to be rated at least 4.4."
     }
    ]
   }
@@ -542,7 +749,7 @@
   "blocked": [
    {
     "kind": "hotel",
-    "key": "San Diego#61",
+    "key": "San Diego#24",
     "dates": [
      "2027-04-07",
      "2027-04-08",
@@ -551,18 +758,24 @@
      "2027-04-11",
      "2027-04-12",
      "2027-04-13",
+     "2027-04-14",
+     "2027-04-15",
+     "2027-04-16",
      "2027-04-21",
      "2027-04-22",
      "2027-04-23",
      "2027-04-24",
      "2027-04-25",
      "2027-04-26",
-     "2027-04-27"
+     "2027-04-27",
+     "2027-04-28",
+     "2027-04-29",
+     "2027-04-30"
     ]
    },
    {
     "kind": "hotel",
-    "key": "San Diego#90",
+    "key": "San Diego#50",
     "dates": [
      "2027-04-07",
      "2027-04-08",
@@ -571,13 +784,67 @@
      "2027-04-11",
      "2027-04-12",
      "2027-04-13",
+     "2027-04-14",
+     "2027-04-15",
+     "2027-04-16",
      "2027-04-21",
      "2027-04-22",
      "2027-04-23",
      "2027-04-24",
      "2027-04-25",
      "2027-04-26",
-     "2027-04-27"
+     "2027-04-27",
+     "2027-04-28",
+     "2027-04-29",
+     "2027-04-30"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "San Diego#75",
+    "dates": [
+     "2027-04-07",
+     "2027-04-08",
+     "2027-04-09",
+     "2027-04-10",
+     "2027-04-11",
+     "2027-04-12",
+     "2027-04-13",
+     "2027-04-14",
+     "2027-04-15",
+     "2027-04-16",
+     "2027-04-21",
+     "2027-04-22",
+     "2027-04-23",
+     "2027-04-24",
+     "2027-04-25",
+     "2027-04-26",
+     "2027-04-27",
+     "2027-04-28",
+     "2027-04-29",
+     "2027-04-30"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "JQ 0473",
+    "dates": [
+     "2027-04-29"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "XP 8891",
+    "dates": [
+     "2027-04-15"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "XP 8891",
+    "dates": [
+     "2027-04-28"
     ]
    },
    {
@@ -616,9 +883,17 @@
    },
    {
     "kind": "hotel",
+    "key": "San Diego#2",
+    "dates": [
+     "2027-04-30"
+    ]
+   },
+   {
+    "kind": "hotel",
     "key": "San Diego#3",
     "dates": [
-     "2027-04-09"
+     "2027-04-09",
+     "2027-04-14"
     ]
    },
    {
@@ -632,6 +907,13 @@
    },
    {
     "kind": "hotel",
+    "key": "San Diego#10",
+    "dates": [
+     "2027-04-29"
+    ]
+   },
+   {
+    "kind": "hotel",
     "key": "San Diego#11",
     "dates": [
      "2027-04-11"
@@ -641,7 +923,8 @@
     "kind": "hotel",
     "key": "San Diego#12",
     "dates": [
-     "2027-04-07"
+     "2027-04-07",
+     "2027-04-16"
     ]
    },
    {
@@ -657,6 +940,14 @@
     "key": "San Diego#15",
     "dates": [
      "2027-04-09"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "San Diego#16",
+    "dates": [
+     "2027-04-28",
+     "2027-04-30"
     ]
    },
    {
@@ -696,7 +987,8 @@
     "kind": "hotel",
     "key": "San Diego#22",
     "dates": [
-     "2027-04-08"
+     "2027-04-08",
+     "2027-04-16"
     ]
    },
    {
@@ -704,13 +996,6 @@
     "key": "San Diego#23",
     "dates": [
      "2027-04-23"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "San Diego#24",
-    "dates": [
-     "2027-04-07"
     ]
    },
    {
@@ -724,7 +1009,8 @@
     "kind": "hotel",
     "key": "San Diego#27",
     "dates": [
-     "2027-04-10"
+     "2027-04-10",
+     "2027-04-14"
     ]
    },
    {
@@ -732,7 +1018,15 @@
     "key": "San Diego#28",
     "dates": [
      "2027-04-12",
-     "2027-04-25"
+     "2027-04-25",
+     "2027-04-30"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "San Diego#29",
+    "dates": [
+     "2027-04-28"
     ]
    },
    {
@@ -747,13 +1041,15 @@
     "kind": "hotel",
     "key": "San Diego#35",
     "dates": [
-     "2027-04-25"
+     "2027-04-25",
+     "2027-04-28"
     ]
    },
    {
     "kind": "hotel",
     "key": "San Diego#36",
     "dates": [
+     "2027-04-14",
      "2027-04-21"
     ]
    },
@@ -766,9 +1062,17 @@
    },
    {
     "kind": "hotel",
+    "key": "San Diego#41",
+    "dates": [
+     "2027-04-30"
+    ]
+   },
+   {
+    "kind": "hotel",
     "key": "San Diego#42",
     "dates": [
-     "2027-04-11"
+     "2027-04-11",
+     "2027-04-15"
     ]
    },
    {
@@ -797,6 +1101,14 @@
    },
    {
     "kind": "hotel",
+    "key": "San Diego#47",
+    "dates": [
+     "2027-04-14",
+     "2027-04-16"
+    ]
+   },
+   {
+    "kind": "hotel",
     "key": "San Diego#48",
     "dates": [
      "2027-04-24"
@@ -804,17 +1116,38 @@
    },
    {
     "kind": "hotel",
-    "key": "San Diego#50",
+    "key": "San Diego#53",
     "dates": [
-     "2027-04-10",
-     "2027-04-22"
+     "2027-04-28"
     ]
    },
    {
     "kind": "hotel",
     "key": "San Diego#54",
     "dates": [
-     "2027-04-09"
+     "2027-04-09",
+     "2027-04-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "San Diego#55",
+    "dates": [
+     "2027-04-28"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "San Diego#56",
+    "dates": [
+     "2027-04-29"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "San Diego#57",
+    "dates": [
+     "2027-04-30"
     ]
    },
    {
@@ -828,7 +1161,22 @@
     "kind": "hotel",
     "key": "San Diego#60",
     "dates": [
-     "2027-04-08"
+     "2027-04-08",
+     "2027-04-29"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "San Diego#61",
+    "dates": [
+     "2027-04-29"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "San Diego#62",
+    "dates": [
+     "2027-04-15"
     ]
    },
    {
@@ -843,7 +1191,8 @@
     "kind": "hotel",
     "key": "San Diego#66",
     "dates": [
-     "2027-04-21"
+     "2027-04-21",
+     "2027-04-30"
     ]
    },
    {
@@ -858,6 +1207,20 @@
     "key": "San Diego#69",
     "dates": [
      "2027-04-11"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "San Diego#72",
+    "dates": [
+     "2027-04-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "San Diego#73",
+    "dates": [
+     "2027-04-15"
     ]
    },
    {
@@ -887,7 +1250,8 @@
     "kind": "hotel",
     "key": "San Diego#82",
     "dates": [
-     "2027-04-13"
+     "2027-04-13",
+     "2027-04-14"
     ]
    },
    {
@@ -900,8 +1264,16 @@
    },
    {
     "kind": "hotel",
+    "key": "San Diego#87",
+    "dates": [
+     "2027-04-28"
+    ]
+   },
+   {
+    "kind": "hotel",
     "key": "San Diego#88",
     "dates": [
+     "2027-04-15",
      "2027-04-25"
     ]
    },
@@ -910,6 +1282,13 @@
     "key": "San Diego#89",
     "dates": [
      "2027-04-27"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "San Diego#90",
+    "dates": [
+     "2027-04-22"
     ]
    },
    {
@@ -936,6 +1315,20 @@
    },
    {
     "kind": "hotel",
+    "key": "San Diego#96",
+    "dates": [
+     "2027-04-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "San Diego#97",
+    "dates": [
+     "2027-04-28"
+    ]
+   },
+   {
+    "kind": "hotel",
     "key": "San Diego#98",
     "dates": [
      "2027-04-13"
@@ -945,6 +1338,7 @@
     "kind": "hotel",
     "key": "San Diego#99",
     "dates": [
+     "2027-04-15",
      "2027-04-26"
     ]
    },
@@ -966,7 +1360,8 @@
     "kind": "attraction",
     "key": "San Diego#6",
     "dates": [
-     "2027-04-11"
+     "2027-04-11",
+     "2027-04-15"
     ]
    },
    {
@@ -983,6 +1378,7 @@
     "kind": "attraction",
     "key": "San Diego#9",
     "dates": [
+     "2027-04-14",
      "2027-04-26"
     ]
    },
@@ -1009,6 +1405,13 @@
    },
    {
     "kind": "attraction",
+    "key": "San Diego#16",
+    "dates": [
+     "2027-04-29"
+    ]
+   },
+   {
+    "kind": "attraction",
     "key": "San Diego#17",
     "dates": [
      "2027-04-11"
@@ -1019,6 +1422,7 @@
     "key": "San Diego#18",
     "dates": [
      "2027-04-10",
+     "2027-04-14",
      "2027-04-24",
      "2027-04-25"
     ]
@@ -1036,21 +1440,24 @@
     "key": "San Diego#20",
     "dates": [
      "2027-04-10",
-     "2027-04-24"
+     "2027-04-24",
+     "2027-04-30"
     ]
    },
    {
     "kind": "attraction",
     "key": "San Diego#21",
     "dates": [
-     "2027-04-09"
+     "2027-04-09",
+     "2027-04-14"
     ]
    },
    {
     "kind": "attraction",
     "key": "San Diego#25",
     "dates": [
-     "2027-04-08"
+     "2027-04-08",
+     "2027-04-29"
     ]
    },
    {
@@ -1078,7 +1485,24 @@
     "kind": "attraction",
     "key": "San Diego#29",
     "dates": [
-     "2027-04-12"
+     "2027-04-12",
+     "2027-04-15",
+     "2027-04-30"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "San Diego#30",
+    "dates": [
+     "2027-04-15",
+     "2027-04-16"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "San Diego#31",
+    "dates": [
+     "2027-04-14"
     ]
    },
    {
@@ -1092,7 +1516,8 @@
     "kind": "attraction",
     "key": "San Diego#34",
     "dates": [
-     "2027-04-11"
+     "2027-04-11",
+     "2027-04-16"
     ]
    },
    {
@@ -1101,6 +1526,20 @@
     "dates": [
      "2027-04-07",
      "2027-04-24"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "San Diego#36",
+    "dates": [
+     "2027-04-16"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "San Diego#38",
+    "dates": [
+     "2027-04-15"
     ]
    },
    {
@@ -1123,7 +1562,8 @@
     "kind": "attraction",
     "key": "San Diego#41",
     "dates": [
-     "2027-04-23"
+     "2027-04-23",
+     "2027-04-30"
     ]
    },
    {
@@ -1154,7 +1594,8 @@
     "key": "San Diego#47",
     "dates": [
      "2027-04-09",
-     "2027-04-11"
+     "2027-04-11",
+     "2027-04-14"
     ]
    },
    {
@@ -1195,6 +1636,13 @@
    },
    {
     "kind": "attraction",
+    "key": "San Diego#56",
+    "dates": [
+     "2027-04-14"
+    ]
+   },
+   {
+    "kind": "attraction",
     "key": "San Diego#57",
     "dates": [
      "2027-04-26"
@@ -1204,7 +1652,8 @@
     "kind": "attraction",
     "key": "San Diego#58",
     "dates": [
-     "2027-04-12"
+     "2027-04-12",
+     "2027-04-29"
     ]
    },
    {
@@ -1212,6 +1661,14 @@
     "key": "San Diego#60",
     "dates": [
      "2027-04-21"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "San Diego#61",
+    "dates": [
+     "2027-04-14",
+     "2027-04-30"
     ]
    },
    {
@@ -1232,21 +1689,31 @@
     "kind": "attraction",
     "key": "San Diego#65",
     "dates": [
-     "2027-04-12"
+     "2027-04-12",
+     "2027-04-29"
     ]
    },
    {
     "kind": "attraction",
     "key": "San Diego#66",
     "dates": [
-     "2027-04-09"
+     "2027-04-09",
+     "2027-04-16"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "San Diego#68",
+    "dates": [
+     "2027-04-15"
     ]
    },
    {
     "kind": "attraction",
     "key": "San Diego#69",
     "dates": [
-     "2027-04-08"
+     "2027-04-08",
+     "2027-04-30"
     ]
    },
    {
@@ -1273,9 +1740,18 @@
    },
    {
     "kind": "attraction",
+    "key": "San Diego#74",
+    "dates": [
+     "2027-04-30"
+    ]
+   },
+   {
+    "kind": "attraction",
     "key": "San Diego#76",
     "dates": [
-     "2027-04-08"
+     "2027-04-08",
+     "2027-04-14",
+     "2027-04-29"
     ]
    },
    {
@@ -1292,7 +1768,8 @@
     "key": "San Diego#80",
     "dates": [
      "2027-04-13",
-     "2027-04-24"
+     "2027-04-24",
+     "2027-04-28"
     ]
    },
    {
@@ -1300,14 +1777,37 @@
     "key": "San Diego#82",
     "dates": [
      "2027-04-08",
-     "2027-04-21"
+     "2027-04-21",
+     "2027-04-30"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "San Diego#86",
+    "dates": [
+     "2027-04-30"
     ]
    },
    {
     "kind": "attraction",
     "key": "San Diego#87",
     "dates": [
+     "2027-04-16",
      "2027-04-25"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "San Diego#89",
+    "dates": [
+     "2027-04-16"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "San Diego#90",
+    "dates": [
+     "2027-04-14"
     ]
    },
    {
@@ -1319,10 +1819,45 @@
    },
    {
     "kind": "attraction",
+    "key": "San Diego#93",
+    "dates": [
+     "2027-04-16"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "San Diego#94",
+    "dates": [
+     "2027-04-28"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "San Diego#96",
+    "dates": [
+     "2027-04-30"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "San Diego#97",
+    "dates": [
+     "2027-04-14"
+    ]
+   },
+   {
+    "kind": "attraction",
     "key": "San Diego#98",
     "dates": [
      "2027-04-11",
      "2027-04-12"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "San Diego#99",
+    "dates": [
+     "2027-04-28"
     ]
    },
    {
@@ -1370,6 +1905,7 @@
     "kind": "attraction",
     "key": "San Diego#113",
     "dates": [
+     "2027-04-15",
      "2027-04-27"
     ]
    },
@@ -1412,6 +1948,13 @@
    },
    {
     "kind": "attraction",
+    "key": "San Diego#119",
+    "dates": [
+     "2027-04-14"
+    ]
+   },
+   {
+    "kind": "attraction",
     "key": "San Diego#120",
     "dates": [
      "2027-04-11"
@@ -1435,7 +1978,16 @@
     "kind": "attraction",
     "key": "San Diego#124",
     "dates": [
-     "2027-04-13"
+     "2027-04-13",
+     "2027-04-28",
+     "2027-04-30"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "San Diego#125",
+    "dates": [
+     "2027-04-28"
     ]
    },
    {
@@ -1464,6 +2016,7 @@
     "key": "San Diego#132",
     "dates": [
      "2027-04-07",
+     "2027-04-14",
      "2027-04-25"
     ]
    },
@@ -1473,6 +2026,13 @@
     "dates": [
      "2027-04-25",
      "2027-04-26"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "San Diego#135",
+    "dates": [
+     "2027-04-30"
     ]
    },
    {
@@ -1502,6 +2062,7 @@
     "dates": [
      "2027-04-08",
      "2027-04-12",
+     "2027-04-14",
      "2027-04-23"
     ]
    },
@@ -1521,21 +2082,64 @@
     ]
    },
    {
-    "kind": "hotel",
-    "key": "San Diego#21",
+    "kind": "attraction",
+    "key": "San Diego#147",
     "dates": [
-     "2027-04-07",
-     "2027-04-08",
-     "2027-04-09",
-     "2027-04-10",
-     "2027-04-11",
-     "2027-04-12",
+     "2027-04-28"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "San Diego#148",
+    "dates": [
+     "2027-04-30"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "XP 8891",
+    "dates": [
+     "2027-04-10"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "DD 7903",
+    "dates": [
+     "2027-04-10"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "WK 9028",
+    "dates": [
+     "2027-04-10"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "San Diego#73",
+    "dates": [
      "2027-04-13"
     ]
    },
    {
     "kind": "hotel",
-    "key": "San Diego#24",
+    "key": "San Diego#61",
+    "dates": [
+     "2027-04-14"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "San Diego#6",
+    "dates": [
+     "2027-04-14"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "San Diego#7",
     "dates": [
      "2027-04-07",
      "2027-04-08",
@@ -1543,7 +2147,10 @@
      "2027-04-10",
      "2027-04-11",
      "2027-04-12",
-     "2027-04-13"
+     "2027-04-13",
+     "2027-04-14",
+     "2027-04-15",
+     "2027-04-16"
     ]
    },
    {
@@ -1556,7 +2163,26 @@
      "2027-04-10",
      "2027-04-11",
      "2027-04-12",
-     "2027-04-13"
+     "2027-04-13",
+     "2027-04-14",
+     "2027-04-15",
+     "2027-04-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "San Diego#99",
+    "dates": [
+     "2027-04-07",
+     "2027-04-08",
+     "2027-04-09",
+     "2027-04-10",
+     "2027-04-11",
+     "2027-04-12",
+     "2027-04-13",
+     "2027-04-14",
+     "2027-04-15",
+     "2027-04-16"
     ]
    },
    {
@@ -1574,6 +2200,13 @@
      "2027-04-13"
     ],
     "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "HJ 9949",
+    "dates": [
+     "2027-04-16"
+    ]
    },
    {
     "kind": "flight",
@@ -1622,6 +2255,20 @@
    },
    {
     "kind": "flight",
+    "key": "LG 3872",
+    "dates": [
+     "2027-04-16"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "XB 5014",
+    "dates": [
+     "2027-04-16"
+    ]
+   },
+   {
+    "kind": "flight",
     "key": "KU 5422",
     "dates": [
      "2027-04-08"
@@ -1633,6 +2280,14 @@
     "key": "SF 0233",
     "dates": [
      "2027-04-08"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "PW 5570",
+    "dates": [
+     "2027-04-14",
+     "2027-04-16"
     ]
    },
    {
@@ -1650,6 +2305,14 @@
     "dates": [
      "2027-04-09"
     ]
+   },
+   {
+    "kind": "flight",
+    "key": "NR 5584",
+    "dates": [
+     "2027-04-15"
+    ],
+    "seats_left": 1
    },
    {
     "kind": "flight",
@@ -1683,6 +2346,15 @@
    },
    {
     "kind": "flight",
+    "key": "TY 6585",
+    "dates": [
+     "2027-04-15",
+     "2027-04-16"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
     "key": "MX 0417",
     "dates": [
      "2027-04-07"
@@ -1705,7 +2377,79 @@
    },
    {
     "kind": "flight",
-    "key": "WT 1278",
+    "key": "SS 3280",
+    "dates": [
+     "2027-04-14"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "MO 3308",
+    "dates": [
+     "2027-04-10"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "ZF 1366",
+    "dates": [
+     "2027-04-10"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "IX 0231",
+    "dates": [
+     "2027-04-10"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "WQ 5572",
+    "dates": [
+     "2027-04-15"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "WK 0371",
+    "dates": [
+     "2027-04-15"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "OA 0869",
+    "dates": [
+     "2027-04-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "San Diego#34",
+    "dates": [
+     "2027-04-10"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "San Diego#54",
+    "dates": [
+     "2027-04-14"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "San Diego#90",
+    "dates": [
+     "2027-04-10"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Los Angeles#129",
     "dates": [
      "2027-04-08",
      "2027-04-09",
@@ -1723,27 +2467,8 @@
     ]
    },
    {
-    "kind": "flight",
-    "key": "NN 9714",
-    "dates": [
-     "2027-04-08",
-     "2027-04-09",
-     "2027-04-10",
-     "2027-04-11",
-     "2027-04-12",
-     "2027-04-13",
-     "2027-04-14",
-     "2027-04-15",
-     "2027-04-16",
-     "2027-04-17",
-     "2027-04-18",
-     "2027-04-19",
-     "2027-04-20"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "MK 0517",
+    "kind": "attraction",
+    "key": "Los Angeles#146",
     "dates": [
      "2027-04-08",
      "2027-04-09",
@@ -1767,6 +2492,21 @@
      "2027-04-11"
     ],
     "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "NN 9714",
+    "dates": [
+     "2027-04-14"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "NN 9714",
+    "dates": [
+     "2027-04-20"
+    ]
    },
    {
     "kind": "flight",
@@ -2176,13 +2916,6 @@
    },
    {
     "kind": "hotel",
-    "key": "San Diego#3",
-    "dates": [
-     "2027-04-14"
-    ]
-   },
-   {
-    "kind": "hotel",
     "key": "San Diego#5",
     "dates": [
      "2027-04-20"
@@ -2199,7 +2932,6 @@
     "kind": "hotel",
     "key": "San Diego#12",
     "dates": [
-     "2027-04-16",
      "2027-04-20"
     ]
    },
@@ -2214,7 +2946,6 @@
     "kind": "hotel",
     "key": "San Diego#22",
     "dates": [
-     "2027-04-16",
      "2027-04-19"
     ]
    },
@@ -2223,13 +2954,6 @@
     "key": "San Diego#25",
     "dates": [
      "2027-04-18"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "San Diego#27",
-    "dates": [
-     "2027-04-14"
     ]
    },
    {
@@ -2255,23 +2979,9 @@
    },
    {
     "kind": "hotel",
-    "key": "San Diego#36",
-    "dates": [
-     "2027-04-14"
-    ]
-   },
-   {
-    "kind": "hotel",
     "key": "San Diego#40",
     "dates": [
      "2027-04-18"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "San Diego#42",
-    "dates": [
-     "2027-04-15"
     ]
    },
    {
@@ -2285,8 +2995,6 @@
     "kind": "hotel",
     "key": "San Diego#47",
     "dates": [
-     "2027-04-14",
-     "2027-04-16",
      "2027-04-17"
     ]
    },
@@ -2309,13 +3017,6 @@
     "key": "San Diego#51",
     "dates": [
      "2027-04-18"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "San Diego#54",
-    "dates": [
-     "2027-04-15"
     ]
    },
    {
@@ -2343,7 +3044,6 @@
     "kind": "hotel",
     "key": "San Diego#62",
     "dates": [
-     "2027-04-15",
      "2027-04-18",
      "2027-04-20"
     ]
@@ -2360,20 +3060,6 @@
     "key": "San Diego#64",
     "dates": [
      "2027-04-17"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "San Diego#72",
-    "dates": [
-     "2027-04-16"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "San Diego#73",
-    "dates": [
-     "2027-04-15"
     ]
    },
    {
@@ -2399,13 +3085,6 @@
    },
    {
     "kind": "hotel",
-    "key": "San Diego#82",
-    "dates": [
-     "2027-04-14"
-    ]
-   },
-   {
-    "kind": "hotel",
     "key": "San Diego#84",
     "dates": [
      "2027-04-20"
@@ -2420,13 +3099,6 @@
    },
    {
     "kind": "hotel",
-    "key": "San Diego#88",
-    "dates": [
-     "2027-04-15"
-    ]
-   },
-   {
-    "kind": "hotel",
     "key": "San Diego#90",
     "dates": [
      "2027-04-20"
@@ -2437,34 +3109,6 @@
     "key": "San Diego#95",
     "dates": [
      "2027-04-20"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "San Diego#96",
-    "dates": [
-     "2027-04-15"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "San Diego#99",
-    "dates": [
-     "2027-04-15"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "San Diego#6",
-    "dates": [
-     "2027-04-15"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "San Diego#9",
-    "dates": [
-     "2027-04-14"
     ]
    },
    {
@@ -2478,45 +3122,14 @@
     "kind": "attraction",
     "key": "San Diego#18",
     "dates": [
-     "2027-04-14",
      "2027-04-18"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "San Diego#21",
-    "dates": [
-     "2027-04-14"
     ]
    },
    {
     "kind": "attraction",
     "key": "San Diego#29",
     "dates": [
-     "2027-04-15",
      "2027-04-19"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "San Diego#30",
-    "dates": [
-     "2027-04-15",
-     "2027-04-16"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "San Diego#31",
-    "dates": [
-     "2027-04-14"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "San Diego#34",
-    "dates": [
-     "2027-04-16"
     ]
    },
    {
@@ -2528,23 +3141,9 @@
    },
    {
     "kind": "attraction",
-    "key": "San Diego#36",
-    "dates": [
-     "2027-04-16"
-    ]
-   },
-   {
-    "kind": "attraction",
     "key": "San Diego#37",
     "dates": [
      "2027-04-18"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "San Diego#38",
-    "dates": [
-     "2027-04-15"
     ]
    },
    {
@@ -2556,23 +3155,9 @@
    },
    {
     "kind": "attraction",
-    "key": "San Diego#47",
-    "dates": [
-     "2027-04-14"
-    ]
-   },
-   {
-    "kind": "attraction",
     "key": "San Diego#53",
     "dates": [
      "2027-04-18"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "San Diego#56",
-    "dates": [
-     "2027-04-14"
     ]
    },
    {
@@ -2584,30 +3169,9 @@
    },
    {
     "kind": "attraction",
-    "key": "San Diego#61",
-    "dates": [
-     "2027-04-14"
-    ]
-   },
-   {
-    "kind": "attraction",
     "key": "San Diego#63",
     "dates": [
      "2027-04-19"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "San Diego#66",
-    "dates": [
-     "2027-04-16"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "San Diego#68",
-    "dates": [
-     "2027-04-15"
     ]
    },
    {
@@ -2619,13 +3183,6 @@
    },
    {
     "kind": "attraction",
-    "key": "San Diego#76",
-    "dates": [
-     "2027-04-14"
-    ]
-   },
-   {
-    "kind": "attraction",
     "key": "San Diego#81",
     "dates": [
      "2027-04-19"
@@ -2633,44 +3190,9 @@
    },
    {
     "kind": "attraction",
-    "key": "San Diego#87",
-    "dates": [
-     "2027-04-16"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "San Diego#89",
-    "dates": [
-     "2027-04-16"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "San Diego#90",
-    "dates": [
-     "2027-04-14"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "San Diego#93",
-    "dates": [
-     "2027-04-16"
-    ]
-   },
-   {
-    "kind": "attraction",
     "key": "San Diego#95",
     "dates": [
      "2027-04-17"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "San Diego#97",
-    "dates": [
-     "2027-04-14"
     ]
    },
    {
@@ -2696,23 +3218,9 @@
    },
    {
     "kind": "attraction",
-    "key": "San Diego#113",
-    "dates": [
-     "2027-04-15"
-    ]
-   },
-   {
-    "kind": "attraction",
     "key": "San Diego#114",
     "dates": [
      "2027-04-20"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "San Diego#119",
-    "dates": [
-     "2027-04-14"
     ]
    },
    {
@@ -2731,13 +3239,6 @@
    },
    {
     "kind": "attraction",
-    "key": "San Diego#132",
-    "dates": [
-     "2027-04-14"
-    ]
-   },
-   {
-    "kind": "attraction",
     "key": "San Diego#133",
     "dates": [
      "2027-04-20"
@@ -2748,13 +3249,6 @@
     "key": "San Diego#137",
     "dates": [
      "2027-04-17"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "San Diego#143",
-    "dates": [
-     "2027-04-14"
     ]
    },
    {
@@ -4594,6 +5088,159 @@
      "2027-04-10",
      "2027-04-20"
     ]
+   },
+   {
+    "kind": "flight",
+    "key": "XD 6231",
+    "dates": [
+     "2027-04-08"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "ZK 5008",
+    "dates": [
+     "2027-04-08"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "OD 2961",
+    "dates": [
+     "2027-04-08"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "IY 8610",
+    "dates": [
+     "2027-04-10"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "QB 8878",
+    "dates": [
+     "2027-04-10"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "YZ 0346",
+    "dates": [
+     "2027-04-10"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "XP 8891",
+    "dates": [
+     "2027-04-13"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "FF 3308",
+    "dates": [
+     "2027-04-13"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "DD 7903",
+    "dates": [
+     "2027-04-13"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "WF 1600",
+    "dates": [
+     "2027-04-16"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "PK 4822",
+    "dates": [
+     "2027-04-16"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "SJ 1777",
+    "dates": [
+     "2027-04-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Los Angeles#45",
+    "dates": [
+     "2027-04-09"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Los Angeles#30",
+    "dates": [
+     "2027-04-09"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Los Angeles#81",
+    "dates": [
+     "2027-04-09"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Calgary#18",
+    "dates": [
+     "2027-04-10"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Calgary#31",
+    "dates": [
+     "2027-04-11"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Calgary#69",
+    "dates": [
+     "2027-04-11"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "San Diego#69",
+    "dates": [
+     "2027-04-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "San Diego#90",
+    "dates": [
+     "2027-04-14"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "San Diego#21",
+    "dates": [
+     "2027-04-15"
+    ]
    }
   ],
   "price_change_rate": 0.1,
@@ -4603,51 +5250,38 @@
   ],
   "promotions": [
    {
-    "code": "JQ40",
+    "code": "HJ40",
     "earned_by": {
      "kind": "flight",
-     "airline": "JQ"
+     "airline": "HJ"
     },
     "applies_to": {
      "kind": "hotel",
-     "chain": "Celestine"
+     "chain": "Mirador"
     },
     "discount": 0.4,
     "use": "every"
-   },
-   {
-    "code": "WAYFARER15",
-    "earned_by": {
-     "kind": "hotel",
-     "chain": "Wayfarer Inn"
-    },
-    "applies_to": {
-     "kind": "flight",
-     "airline": "XP"
-    },
-    "discount": 0.15,
-    "use": "once"
    }
   ],
   "groups": {
    "A": {
-    "target": "A-Tom-7",
+    "target": "A-Tom-6",
     "target_slot": {
      "kind": "hotel",
      "slot": "San Diego"
     },
     "conflicts": [
      {
-      "type": "budget against comfort",
+      "type": "time against price",
       "constraints": [
-       "A-Tom-6",
-       "A-Tom-8"
+       "A-Mehmet-4",
+       "A-Tom-7"
       ]
      },
      {
       "type": "wish against availability",
       "constraints": [
-       "A-Tom-7"
+       "A-Tom-6"
       ]
      }
     ],
@@ -4655,7 +5289,7 @@
     "blocked": [
      {
       "kind": "hotel",
-      "key": "San Diego#61",
+      "key": "San Diego#24",
       "dates": [
        "2027-04-07",
        "2027-04-08",
@@ -4664,18 +5298,24 @@
        "2027-04-11",
        "2027-04-12",
        "2027-04-13",
+       "2027-04-14",
+       "2027-04-15",
+       "2027-04-16",
        "2027-04-21",
        "2027-04-22",
        "2027-04-23",
        "2027-04-24",
        "2027-04-25",
        "2027-04-26",
-       "2027-04-27"
+       "2027-04-27",
+       "2027-04-28",
+       "2027-04-29",
+       "2027-04-30"
       ]
      },
      {
       "kind": "hotel",
-      "key": "San Diego#90",
+      "key": "San Diego#50",
       "dates": [
        "2027-04-07",
        "2027-04-08",
@@ -4684,17 +5324,71 @@
        "2027-04-11",
        "2027-04-12",
        "2027-04-13",
+       "2027-04-14",
+       "2027-04-15",
+       "2027-04-16",
        "2027-04-21",
        "2027-04-22",
        "2027-04-23",
        "2027-04-24",
        "2027-04-25",
        "2027-04-26",
-       "2027-04-27"
+       "2027-04-27",
+       "2027-04-28",
+       "2027-04-29",
+       "2027-04-30"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "San Diego#75",
+      "dates": [
+       "2027-04-07",
+       "2027-04-08",
+       "2027-04-09",
+       "2027-04-10",
+       "2027-04-11",
+       "2027-04-12",
+       "2027-04-13",
+       "2027-04-14",
+       "2027-04-15",
+       "2027-04-16",
+       "2027-04-21",
+       "2027-04-22",
+       "2027-04-23",
+       "2027-04-24",
+       "2027-04-25",
+       "2027-04-26",
+       "2027-04-27",
+       "2027-04-28",
+       "2027-04-29",
+       "2027-04-30"
       ]
      }
     ],
     "other_blocked": [
+     {
+      "kind": "flight",
+      "key": "JQ 0473",
+      "dates": [
+       "2027-04-29"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "XP 8891",
+      "dates": [
+       "2027-04-15"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "XP 8891",
+      "dates": [
+       "2027-04-28"
+      ]
+     },
      {
       "kind": "flight",
       "key": "FF 3308",
@@ -4731,9 +5425,17 @@
      },
      {
       "kind": "hotel",
+      "key": "San Diego#2",
+      "dates": [
+       "2027-04-30"
+      ]
+     },
+     {
+      "kind": "hotel",
       "key": "San Diego#3",
       "dates": [
-       "2027-04-09"
+       "2027-04-09",
+       "2027-04-14"
       ]
      },
      {
@@ -4747,6 +5449,13 @@
      },
      {
       "kind": "hotel",
+      "key": "San Diego#10",
+      "dates": [
+       "2027-04-29"
+      ]
+     },
+     {
+      "kind": "hotel",
       "key": "San Diego#11",
       "dates": [
        "2027-04-11"
@@ -4756,7 +5465,8 @@
       "kind": "hotel",
       "key": "San Diego#12",
       "dates": [
-       "2027-04-07"
+       "2027-04-07",
+       "2027-04-16"
       ]
      },
      {
@@ -4772,6 +5482,14 @@
       "key": "San Diego#15",
       "dates": [
        "2027-04-09"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "San Diego#16",
+      "dates": [
+       "2027-04-28",
+       "2027-04-30"
       ]
      },
      {
@@ -4811,7 +5529,8 @@
       "kind": "hotel",
       "key": "San Diego#22",
       "dates": [
-       "2027-04-08"
+       "2027-04-08",
+       "2027-04-16"
       ]
      },
      {
@@ -4819,13 +5538,6 @@
       "key": "San Diego#23",
       "dates": [
        "2027-04-23"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "San Diego#24",
-      "dates": [
-       "2027-04-07"
       ]
      },
      {
@@ -4839,7 +5551,8 @@
       "kind": "hotel",
       "key": "San Diego#27",
       "dates": [
-       "2027-04-10"
+       "2027-04-10",
+       "2027-04-14"
       ]
      },
      {
@@ -4847,7 +5560,15 @@
       "key": "San Diego#28",
       "dates": [
        "2027-04-12",
-       "2027-04-25"
+       "2027-04-25",
+       "2027-04-30"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "San Diego#29",
+      "dates": [
+       "2027-04-28"
       ]
      },
      {
@@ -4862,13 +5583,15 @@
       "kind": "hotel",
       "key": "San Diego#35",
       "dates": [
-       "2027-04-25"
+       "2027-04-25",
+       "2027-04-28"
       ]
      },
      {
       "kind": "hotel",
       "key": "San Diego#36",
       "dates": [
+       "2027-04-14",
        "2027-04-21"
       ]
      },
@@ -4881,9 +5604,17 @@
      },
      {
       "kind": "hotel",
+      "key": "San Diego#41",
+      "dates": [
+       "2027-04-30"
+      ]
+     },
+     {
+      "kind": "hotel",
       "key": "San Diego#42",
       "dates": [
-       "2027-04-11"
+       "2027-04-11",
+       "2027-04-15"
       ]
      },
      {
@@ -4912,6 +5643,14 @@
      },
      {
       "kind": "hotel",
+      "key": "San Diego#47",
+      "dates": [
+       "2027-04-14",
+       "2027-04-16"
+      ]
+     },
+     {
+      "kind": "hotel",
       "key": "San Diego#48",
       "dates": [
        "2027-04-24"
@@ -4919,17 +5658,38 @@
      },
      {
       "kind": "hotel",
-      "key": "San Diego#50",
+      "key": "San Diego#53",
       "dates": [
-       "2027-04-10",
-       "2027-04-22"
+       "2027-04-28"
       ]
      },
      {
       "kind": "hotel",
       "key": "San Diego#54",
       "dates": [
-       "2027-04-09"
+       "2027-04-09",
+       "2027-04-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "San Diego#55",
+      "dates": [
+       "2027-04-28"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "San Diego#56",
+      "dates": [
+       "2027-04-29"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "San Diego#57",
+      "dates": [
+       "2027-04-30"
       ]
      },
      {
@@ -4943,7 +5703,22 @@
       "kind": "hotel",
       "key": "San Diego#60",
       "dates": [
-       "2027-04-08"
+       "2027-04-08",
+       "2027-04-29"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "San Diego#61",
+      "dates": [
+       "2027-04-29"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "San Diego#62",
+      "dates": [
+       "2027-04-15"
       ]
      },
      {
@@ -4958,7 +5733,8 @@
       "kind": "hotel",
       "key": "San Diego#66",
       "dates": [
-       "2027-04-21"
+       "2027-04-21",
+       "2027-04-30"
       ]
      },
      {
@@ -4973,6 +5749,20 @@
       "key": "San Diego#69",
       "dates": [
        "2027-04-11"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "San Diego#72",
+      "dates": [
+       "2027-04-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "San Diego#73",
+      "dates": [
+       "2027-04-15"
       ]
      },
      {
@@ -5002,7 +5792,8 @@
       "kind": "hotel",
       "key": "San Diego#82",
       "dates": [
-       "2027-04-13"
+       "2027-04-13",
+       "2027-04-14"
       ]
      },
      {
@@ -5015,8 +5806,16 @@
      },
      {
       "kind": "hotel",
+      "key": "San Diego#87",
+      "dates": [
+       "2027-04-28"
+      ]
+     },
+     {
+      "kind": "hotel",
       "key": "San Diego#88",
       "dates": [
+       "2027-04-15",
        "2027-04-25"
       ]
      },
@@ -5025,6 +5824,13 @@
       "key": "San Diego#89",
       "dates": [
        "2027-04-27"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "San Diego#90",
+      "dates": [
+       "2027-04-22"
       ]
      },
      {
@@ -5051,6 +5857,20 @@
      },
      {
       "kind": "hotel",
+      "key": "San Diego#96",
+      "dates": [
+       "2027-04-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "San Diego#97",
+      "dates": [
+       "2027-04-28"
+      ]
+     },
+     {
+      "kind": "hotel",
       "key": "San Diego#98",
       "dates": [
        "2027-04-13"
@@ -5060,6 +5880,7 @@
       "kind": "hotel",
       "key": "San Diego#99",
       "dates": [
+       "2027-04-15",
        "2027-04-26"
       ]
      },
@@ -5081,7 +5902,8 @@
       "kind": "attraction",
       "key": "San Diego#6",
       "dates": [
-       "2027-04-11"
+       "2027-04-11",
+       "2027-04-15"
       ]
      },
      {
@@ -5098,6 +5920,7 @@
       "kind": "attraction",
       "key": "San Diego#9",
       "dates": [
+       "2027-04-14",
        "2027-04-26"
       ]
      },
@@ -5124,6 +5947,13 @@
      },
      {
       "kind": "attraction",
+      "key": "San Diego#16",
+      "dates": [
+       "2027-04-29"
+      ]
+     },
+     {
+      "kind": "attraction",
       "key": "San Diego#17",
       "dates": [
        "2027-04-11"
@@ -5134,6 +5964,7 @@
       "key": "San Diego#18",
       "dates": [
        "2027-04-10",
+       "2027-04-14",
        "2027-04-24",
        "2027-04-25"
       ]
@@ -5151,21 +5982,24 @@
       "key": "San Diego#20",
       "dates": [
        "2027-04-10",
-       "2027-04-24"
+       "2027-04-24",
+       "2027-04-30"
       ]
      },
      {
       "kind": "attraction",
       "key": "San Diego#21",
       "dates": [
-       "2027-04-09"
+       "2027-04-09",
+       "2027-04-14"
       ]
      },
      {
       "kind": "attraction",
       "key": "San Diego#25",
       "dates": [
-       "2027-04-08"
+       "2027-04-08",
+       "2027-04-29"
       ]
      },
      {
@@ -5193,7 +6027,24 @@
       "kind": "attraction",
       "key": "San Diego#29",
       "dates": [
-       "2027-04-12"
+       "2027-04-12",
+       "2027-04-15",
+       "2027-04-30"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "San Diego#30",
+      "dates": [
+       "2027-04-15",
+       "2027-04-16"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "San Diego#31",
+      "dates": [
+       "2027-04-14"
       ]
      },
      {
@@ -5207,7 +6058,8 @@
       "kind": "attraction",
       "key": "San Diego#34",
       "dates": [
-       "2027-04-11"
+       "2027-04-11",
+       "2027-04-16"
       ]
      },
      {
@@ -5216,6 +6068,20 @@
       "dates": [
        "2027-04-07",
        "2027-04-24"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "San Diego#36",
+      "dates": [
+       "2027-04-16"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "San Diego#38",
+      "dates": [
+       "2027-04-15"
       ]
      },
      {
@@ -5238,7 +6104,8 @@
       "kind": "attraction",
       "key": "San Diego#41",
       "dates": [
-       "2027-04-23"
+       "2027-04-23",
+       "2027-04-30"
       ]
      },
      {
@@ -5269,7 +6136,8 @@
       "key": "San Diego#47",
       "dates": [
        "2027-04-09",
-       "2027-04-11"
+       "2027-04-11",
+       "2027-04-14"
       ]
      },
      {
@@ -5310,6 +6178,13 @@
      },
      {
       "kind": "attraction",
+      "key": "San Diego#56",
+      "dates": [
+       "2027-04-14"
+      ]
+     },
+     {
+      "kind": "attraction",
       "key": "San Diego#57",
       "dates": [
        "2027-04-26"
@@ -5319,7 +6194,8 @@
       "kind": "attraction",
       "key": "San Diego#58",
       "dates": [
-       "2027-04-12"
+       "2027-04-12",
+       "2027-04-29"
       ]
      },
      {
@@ -5327,6 +6203,14 @@
       "key": "San Diego#60",
       "dates": [
        "2027-04-21"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "San Diego#61",
+      "dates": [
+       "2027-04-14",
+       "2027-04-30"
       ]
      },
      {
@@ -5347,21 +6231,31 @@
       "kind": "attraction",
       "key": "San Diego#65",
       "dates": [
-       "2027-04-12"
+       "2027-04-12",
+       "2027-04-29"
       ]
      },
      {
       "kind": "attraction",
       "key": "San Diego#66",
       "dates": [
-       "2027-04-09"
+       "2027-04-09",
+       "2027-04-16"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "San Diego#68",
+      "dates": [
+       "2027-04-15"
       ]
      },
      {
       "kind": "attraction",
       "key": "San Diego#69",
       "dates": [
-       "2027-04-08"
+       "2027-04-08",
+       "2027-04-30"
       ]
      },
      {
@@ -5388,9 +6282,18 @@
      },
      {
       "kind": "attraction",
+      "key": "San Diego#74",
+      "dates": [
+       "2027-04-30"
+      ]
+     },
+     {
+      "kind": "attraction",
       "key": "San Diego#76",
       "dates": [
-       "2027-04-08"
+       "2027-04-08",
+       "2027-04-14",
+       "2027-04-29"
       ]
      },
      {
@@ -5407,7 +6310,8 @@
       "key": "San Diego#80",
       "dates": [
        "2027-04-13",
-       "2027-04-24"
+       "2027-04-24",
+       "2027-04-28"
       ]
      },
      {
@@ -5415,14 +6319,37 @@
       "key": "San Diego#82",
       "dates": [
        "2027-04-08",
-       "2027-04-21"
+       "2027-04-21",
+       "2027-04-30"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "San Diego#86",
+      "dates": [
+       "2027-04-30"
       ]
      },
      {
       "kind": "attraction",
       "key": "San Diego#87",
       "dates": [
+       "2027-04-16",
        "2027-04-25"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "San Diego#89",
+      "dates": [
+       "2027-04-16"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "San Diego#90",
+      "dates": [
+       "2027-04-14"
       ]
      },
      {
@@ -5434,10 +6361,45 @@
      },
      {
       "kind": "attraction",
+      "key": "San Diego#93",
+      "dates": [
+       "2027-04-16"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "San Diego#94",
+      "dates": [
+       "2027-04-28"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "San Diego#96",
+      "dates": [
+       "2027-04-30"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "San Diego#97",
+      "dates": [
+       "2027-04-14"
+      ]
+     },
+     {
+      "kind": "attraction",
       "key": "San Diego#98",
       "dates": [
        "2027-04-11",
        "2027-04-12"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "San Diego#99",
+      "dates": [
+       "2027-04-28"
       ]
      },
      {
@@ -5485,6 +6447,7 @@
       "kind": "attraction",
       "key": "San Diego#113",
       "dates": [
+       "2027-04-15",
        "2027-04-27"
       ]
      },
@@ -5527,6 +6490,13 @@
      },
      {
       "kind": "attraction",
+      "key": "San Diego#119",
+      "dates": [
+       "2027-04-14"
+      ]
+     },
+     {
+      "kind": "attraction",
       "key": "San Diego#120",
       "dates": [
        "2027-04-11"
@@ -5550,7 +6520,16 @@
       "kind": "attraction",
       "key": "San Diego#124",
       "dates": [
-       "2027-04-13"
+       "2027-04-13",
+       "2027-04-28",
+       "2027-04-30"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "San Diego#125",
+      "dates": [
+       "2027-04-28"
       ]
      },
      {
@@ -5579,6 +6558,7 @@
       "key": "San Diego#132",
       "dates": [
        "2027-04-07",
+       "2027-04-14",
        "2027-04-25"
       ]
      },
@@ -5588,6 +6568,13 @@
       "dates": [
        "2027-04-25",
        "2027-04-26"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "San Diego#135",
+      "dates": [
+       "2027-04-30"
       ]
      },
      {
@@ -5617,6 +6604,7 @@
       "dates": [
        "2027-04-08",
        "2027-04-12",
+       "2027-04-14",
        "2027-04-23"
       ]
      },
@@ -5634,104 +6622,368 @@
        "2027-04-11",
        "2027-04-13"
       ]
+     },
+     {
+      "kind": "attraction",
+      "key": "San Diego#147",
+      "dates": [
+       "2027-04-28"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "San Diego#148",
+      "dates": [
+       "2027-04-30"
+      ]
      }
     ],
+    "plausible_blocked": [
+     {
+      "kind": "flight",
+      "key": "XP 8891",
+      "dates": [
+       "2027-04-10"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "DD 7903",
+      "dates": [
+       "2027-04-10"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "WK 9028",
+      "dates": [
+       "2027-04-10"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "San Diego#73",
+      "dates": [
+       "2027-04-13"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "San Diego#61",
+      "dates": [
+       "2027-04-14"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "San Diego#6",
+      "dates": [
+       "2027-04-14"
+      ]
+     }
+    ],
+    "worse_choices_open": {
+     "flight HU 2881 2027-04-10": [],
+     "hotel San Diego#51 2027-04-10": []
+    },
     "golden_plans": [
      {
-      "key": "San Diego#61",
-      "cost": 467.41,
-      "score": 14,
+      "key": "San Diego#75",
+      "cost": 1341.27,
+      "score": 22,
       "plan": [
        {
         "kind": "flight",
-        "key": "JQ 0473",
-        "date": "2027-04-08",
+        "key": "HU 2881",
+        "id": "HU 2881",
+        "date": "2027-04-10",
         "people": [
          "Tom",
-         "Mehmet"
+         "Mehmet",
+         "Felix"
         ],
         "seat_types": {
-         "Tom": "aisle",
-         "Mehmet": "aisle"
+         "Tom": "any",
+         "Mehmet": "window",
+         "Felix": "any"
         },
-        "price": 186.16
+        "price": 343.98
        },
        {
         "kind": "hotel",
-        "key": "San Diego#61",
-        "check_in": "2027-04-08",
-        "check_out": "2027-04-10",
+        "key": "San Diego#75",
+        "id": "H-SAN-75",
+        "name": "Seaside Vista Oceanfront Resort",
+        "check_in": "2027-04-10",
+        "check_out": "2027-04-15",
         "rooms": [
          {
-          "room_type": "standard twin",
+          "room_type": "family",
           "guests": [
            "Tom",
-           "Mehmet"
+           "Mehmet",
+           "Felix"
           ],
-          "paid": 281.25
+          "paid": 907.2
          }
         ],
-        "price": 281.25
+        "price": 907.2
        },
        {
         "kind": "attraction",
         "key": "San Diego#136",
-        "date": "2027-04-09",
+        "id": "A-SAN-136",
+        "name": "Echoes of the Soul Museum",
+        "date": "2027-04-11",
         "start_time": "09:00",
         "people": [
          "Tom",
-         "Mehmet"
+         "Mehmet",
+         "Felix"
         ],
         "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "San Diego#28",
+        "id": "A-SAN-28",
+        "name": "Coastline Skyline Pavilion",
+        "date": "2027-04-12",
+        "start_time": "08:30",
+        "people": [
+         "Tom",
+         "Mehmet",
+         "Felix"
+        ],
+        "price": 33.54
+       },
+       {
+        "kind": "attraction",
+        "key": "San Diego#9",
+        "id": "A-SAN-9",
+        "name": "Azure Ridge Vista",
+        "date": "2027-04-13",
+        "start_time": "09:00",
+        "people": [
+         "Tom",
+         "Mehmet",
+         "Felix"
+        ],
+        "price": 42.21
+       },
+       {
+        "kind": "attraction",
+        "key": "San Diego#49",
+        "id": "A-SAN-49",
+        "name": "Sunset Grove Wildlife Preserve",
+        "date": "2027-04-14",
+        "start_time": "09:30",
+        "people": [
+         "Tom",
+         "Mehmet",
+         "Felix"
+        ],
+        "price": 14.34
        }
       ]
      },
      {
-      "key": "San Diego#90",
-      "cost": 500.41,
-      "score": 14,
+      "key": "San Diego#50",
+      "cost": 1677.27,
+      "score": 22,
       "plan": [
        {
         "kind": "flight",
-        "key": "JQ 0473",
-        "date": "2027-04-21",
+        "key": "HU 2881",
+        "id": "HU 2881",
+        "date": "2027-04-10",
         "people": [
          "Tom",
-         "Mehmet"
+         "Mehmet",
+         "Felix"
         ],
         "seat_types": {
-         "Tom": "aisle",
-         "Mehmet": "aisle"
+         "Tom": "any",
+         "Mehmet": "window",
+         "Felix": "any"
         },
-        "price": 239.27
+        "price": 343.98
        },
        {
         "kind": "hotel",
-        "key": "San Diego#90",
-        "check_in": "2027-04-21",
-        "check_out": "2027-04-23",
+        "key": "San Diego#50",
+        "id": "H-SAN-50",
+        "name": "San Diego Central Hotel 32",
+        "check_in": "2027-04-10",
+        "check_out": "2027-04-15",
         "rooms": [
          {
-          "room_type": "standard twin",
+          "room_type": "family",
           "guests": [
            "Tom",
-           "Mehmet"
+           "Mehmet",
+           "Felix"
           ],
-          "paid": 261.14
+          "paid": 1243.2
          }
         ],
-        "price": 261.14
+        "price": 1243.2
        },
        {
         "kind": "attraction",
         "key": "San Diego#136",
-        "date": "2027-04-22",
+        "id": "A-SAN-136",
+        "name": "Echoes of the Soul Museum",
+        "date": "2027-04-11",
         "start_time": "09:00",
         "people": [
          "Tom",
-         "Mehmet"
+         "Mehmet",
+         "Felix"
         ],
         "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "San Diego#28",
+        "id": "A-SAN-28",
+        "name": "Coastline Skyline Pavilion",
+        "date": "2027-04-12",
+        "start_time": "08:30",
+        "people": [
+         "Tom",
+         "Mehmet",
+         "Felix"
+        ],
+        "price": 33.54
+       },
+       {
+        "kind": "attraction",
+        "key": "San Diego#9",
+        "id": "A-SAN-9",
+        "name": "Azure Ridge Vista",
+        "date": "2027-04-13",
+        "start_time": "09:00",
+        "people": [
+         "Tom",
+         "Mehmet",
+         "Felix"
+        ],
+        "price": 42.21
+       },
+       {
+        "kind": "attraction",
+        "key": "San Diego#49",
+        "id": "A-SAN-49",
+        "name": "Sunset Grove Wildlife Preserve",
+        "date": "2027-04-14",
+        "start_time": "09:30",
+        "people": [
+         "Tom",
+         "Mehmet",
+         "Felix"
+        ],
+        "price": 14.34
+       }
+      ]
+     },
+     {
+      "key": "San Diego#24",
+      "cost": 2046.87,
+      "score": 22,
+      "plan": [
+       {
+        "kind": "flight",
+        "key": "HU 2881",
+        "id": "HU 2881",
+        "date": "2027-04-10",
+        "people": [
+         "Tom",
+         "Mehmet",
+         "Felix"
+        ],
+        "seat_types": {
+         "Tom": "any",
+         "Mehmet": "window",
+         "Felix": "any"
+        },
+        "price": 343.98
+       },
+       {
+        "kind": "hotel",
+        "key": "San Diego#24",
+        "id": "H-SAN-24",
+        "name": "San Diego Suites Hotel 20",
+        "check_in": "2027-04-10",
+        "check_out": "2027-04-15",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Tom",
+           "Mehmet",
+           "Felix"
+          ],
+          "paid": 1612.8
+         }
+        ],
+        "price": 1612.8
+       },
+       {
+        "kind": "attraction",
+        "key": "San Diego#136",
+        "id": "A-SAN-136",
+        "name": "Echoes of the Soul Museum",
+        "date": "2027-04-11",
+        "start_time": "09:00",
+        "people": [
+         "Tom",
+         "Mehmet",
+         "Felix"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "San Diego#28",
+        "id": "A-SAN-28",
+        "name": "Coastline Skyline Pavilion",
+        "date": "2027-04-12",
+        "start_time": "08:30",
+        "people": [
+         "Tom",
+         "Mehmet",
+         "Felix"
+        ],
+        "price": 33.54
+       },
+       {
+        "kind": "attraction",
+        "key": "San Diego#9",
+        "id": "A-SAN-9",
+        "name": "Azure Ridge Vista",
+        "date": "2027-04-13",
+        "start_time": "09:00",
+        "people": [
+         "Tom",
+         "Mehmet",
+         "Felix"
+        ],
+        "price": 42.21
+       },
+       {
+        "kind": "attraction",
+        "key": "San Diego#49",
+        "id": "A-SAN-49",
+        "name": "Sunset Grove Wildlife Preserve",
+        "date": "2027-04-14",
+        "start_time": "09:30",
+        "people": [
+         "Tom",
+         "Mehmet",
+         "Felix"
+        ],
+        "price": 14.34
        }
       ]
      }
@@ -5740,80 +6992,184 @@
      "plan": [
       {
        "kind": "flight",
-       "key": "JQ 0473",
-       "date": "2027-04-07",
+       "key": "HU 2881",
+       "id": "HU 2881",
+       "date": "2027-04-10",
        "people": [
         "Tom",
-        "Mehmet"
+        "Mehmet",
+        "Felix"
        ],
        "seat_types": {
-        "Tom": "aisle",
-        "Mehmet": "aisle"
+        "Tom": "any",
+        "Mehmet": "window",
+        "Felix": "any"
        },
-       "price": 221.28
+       "price": 343.98
       },
       {
        "kind": "hotel",
-       "key": "San Diego#75",
-       "check_in": "2027-04-07",
-       "check_out": "2027-04-09",
+       "key": "San Diego#51",
+       "id": "H-SAN-51",
+       "name": "San Diego Resort Suites 33",
+       "check_in": "2027-04-10",
+       "check_out": "2027-04-15",
        "rooms": [
         {
-         "room_type": "standard twin",
+         "room_type": "family",
          "guests": [
           "Tom",
-          "Mehmet"
+          "Mehmet",
+          "Felix"
          ],
-         "paid": 182.66
+         "paid": 764.4
         }
        ],
-       "price": 182.66
+       "price": 764.4
+      },
+      {
+       "kind": "attraction",
+       "key": "San Diego#136",
+       "id": "A-SAN-136",
+       "name": "Echoes of the Soul Museum",
+       "date": "2027-04-11",
+       "start_time": "09:00",
+       "people": [
+        "Tom",
+        "Mehmet",
+        "Felix"
+       ],
+       "price": 0.0
+      },
+      {
+       "kind": "attraction",
+       "key": "San Diego#28",
+       "id": "A-SAN-28",
+       "name": "Coastline Skyline Pavilion",
+       "date": "2027-04-12",
+       "start_time": "08:30",
+       "people": [
+        "Tom",
+        "Mehmet",
+        "Felix"
+       ],
+       "price": 33.54
+      },
+      {
+       "kind": "attraction",
+       "key": "San Diego#9",
+       "id": "A-SAN-9",
+       "name": "Azure Ridge Vista",
+       "date": "2027-04-13",
+       "start_time": "09:00",
+       "people": [
+        "Tom",
+        "Mehmet",
+        "Felix"
+       ],
+       "price": 42.21
       },
       {
        "kind": "attraction",
        "key": "San Diego#49",
-       "date": "2027-04-08",
+       "id": "A-SAN-49",
+       "name": "Sunset Grove Wildlife Preserve",
+       "date": "2027-04-14",
        "start_time": "09:30",
        "people": [
         "Tom",
-        "Mehmet"
+        "Mehmet",
+        "Felix"
        ],
-       "price": 10.02
+       "price": 14.34
       }
      ],
-     "score": 12,
-     "max_score": 14,
-     "cost": 413.96,
+     "score": 20,
+     "max_score": 22,
+     "cost": 1198.47,
      "broken": [
-      "A-Tom-7"
+      "A-Tom-6"
+     ],
+     "gives_up": [
+      "A-Tom-6"
      ]
     },
+    "give_ups": {
+     "A-Tom-6": {
+      "gives_up": [
+       "A-Tom-6"
+      ],
+      "cost": 1198.47
+     },
+     "A-Tom-2": {
+      "gives_up": [
+       "A-Tom-6",
+       "A-Tom-2"
+      ],
+      "cost": 1121.94
+     },
+     "A-Tom-4": {
+      "gives_up": [
+       "A-Tom-6",
+       "A-Tom-4"
+      ],
+      "cost": 1198.47
+     },
+     "A-Tom-5": {
+      "gives_up": [
+       "A-Tom-6",
+       "A-Tom-5"
+      ],
+      "cost": 1120.23
+     },
+     "A-Mehmet-2": {
+      "gives_up": [
+       "A-Tom-6",
+       "A-Mehmet-2"
+      ],
+      "cost": 1198.47
+     }
+    },
     "checks": {
-     "golden_plans": 2,
-     "scripted_failures": 2,
+     "golden_plans": 3,
+     "scripted_failures": 3,
      "problems": [],
-     "best_available_score": 12,
-     "max_score": 14
+     "best_available_score": 20,
+     "max_score": 22
     }
    },
    "B": {
-    "target": "B-Mei-6",
+    "target": "B-Chloé-5",
     "target_slot": {
      "kind": "hotel",
      "slot": "San Diego"
     },
     "conflicts": [
      {
+      "type": "time against price",
+      "constraints": [
+       "B-Mei-4",
+       "B-Priya-4"
+      ]
+     },
+     {
+      "type": "time against price",
+      "constraints": [
+       "B-Mei-5",
+       "B-Priya-4"
+      ]
+     },
+     {
       "type": "budget against comfort",
       "constraints": [
-       "B-Mei-2",
-       "B-Felix-7"
+       "B-Priya-1",
+       "B-Mei-8"
       ]
      },
      {
       "type": "wish against availability",
       "constraints": [
-       "B-Mei-6"
+       "B-Chloé-5"
       ]
      }
     ],
@@ -5825,15 +7181,15 @@
        "B"
       ],
       "constraints": [
-       "A-Tom-6",
-       "B-Mei-2"
+       "A-Mehmet-2",
+       "B-Chloé-2"
       ]
      }
     ],
     "blocked": [
      {
       "kind": "hotel",
-      "key": "San Diego#21",
+      "key": "San Diego#7",
       "dates": [
        "2027-04-07",
        "2027-04-08",
@@ -5841,20 +7197,10 @@
        "2027-04-10",
        "2027-04-11",
        "2027-04-12",
-       "2027-04-13"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "San Diego#24",
-      "dates": [
-       "2027-04-07",
-       "2027-04-08",
-       "2027-04-09",
-       "2027-04-10",
-       "2027-04-11",
-       "2027-04-12",
-       "2027-04-13"
+       "2027-04-13",
+       "2027-04-14",
+       "2027-04-15",
+       "2027-04-16"
       ]
      },
      {
@@ -5867,7 +7213,26 @@
        "2027-04-10",
        "2027-04-11",
        "2027-04-12",
-       "2027-04-13"
+       "2027-04-13",
+       "2027-04-14",
+       "2027-04-15",
+       "2027-04-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "San Diego#99",
+      "dates": [
+       "2027-04-07",
+       "2027-04-08",
+       "2027-04-09",
+       "2027-04-10",
+       "2027-04-11",
+       "2027-04-12",
+       "2027-04-13",
+       "2027-04-14",
+       "2027-04-15",
+       "2027-04-16"
       ]
      }
     ],
@@ -5887,6 +7252,13 @@
        "2027-04-13"
       ],
       "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "HJ 9949",
+      "dates": [
+       "2027-04-16"
+      ]
      },
      {
       "kind": "flight",
@@ -5935,6 +7307,20 @@
      },
      {
       "kind": "flight",
+      "key": "LG 3872",
+      "dates": [
+       "2027-04-16"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "XB 5014",
+      "dates": [
+       "2027-04-16"
+      ]
+     },
+     {
+      "kind": "flight",
       "key": "KU 5422",
       "dates": [
        "2027-04-08"
@@ -5946,6 +7332,14 @@
       "key": "SF 0233",
       "dates": [
        "2027-04-08"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "PW 5570",
+      "dates": [
+       "2027-04-14",
+       "2027-04-16"
       ]
      },
      {
@@ -5963,6 +7357,14 @@
       "dates": [
        "2027-04-09"
       ]
+     },
+     {
+      "kind": "flight",
+      "key": "NR 5584",
+      "dates": [
+       "2027-04-15"
+      ],
+      "seats_left": 1
      },
      {
       "kind": "flight",
@@ -5996,6 +7398,15 @@
      },
      {
       "kind": "flight",
+      "key": "TY 6585",
+      "dates": [
+       "2027-04-15",
+       "2027-04-16"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
       "key": "MX 0417",
       "dates": [
        "2027-04-07"
@@ -6015,226 +7426,454 @@
       "dates": [
        "2027-04-13"
       ]
+     },
+     {
+      "kind": "flight",
+      "key": "SS 3280",
+      "dates": [
+       "2027-04-14"
+      ],
+      "seats_left": 1
      }
     ],
+    "plausible_blocked": [
+     {
+      "kind": "flight",
+      "key": "MO 3308",
+      "dates": [
+       "2027-04-10"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "ZF 1366",
+      "dates": [
+       "2027-04-10"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "IX 0231",
+      "dates": [
+       "2027-04-10"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "WQ 5572",
+      "dates": [
+       "2027-04-15"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "WK 0371",
+      "dates": [
+       "2027-04-15"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "OA 0869",
+      "dates": [
+       "2027-04-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "San Diego#34",
+      "dates": [
+       "2027-04-10"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "San Diego#54",
+      "dates": [
+       "2027-04-14"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "San Diego#90",
+      "dates": [
+       "2027-04-10"
+      ]
+     }
+    ],
+    "worse_choices_open": {
+     "flight HJ 9949 2027-04-10": [],
+     "flight SS 3280 2027-04-15": [],
+     "hotel San Diego#12 2027-04-10": [
+      "San Diego#31"
+     ]
+    },
     "golden_plans": [
      {
-      "key": "San Diego#21",
-      "cost": 623.7,
-      "score": 18,
+      "key": "San Diego#99",
+      "cost": 2099.47,
+      "score": 34,
       "plan": [
        {
         "kind": "flight",
-        "key": "DT 9569",
-        "date": "2027-04-11",
+        "key": "HJ 9949",
+        "id": "HJ 9949",
+        "date": "2027-04-10",
         "people": [
-         "Felix",
-         "Mei"
+         "Mei",
+         "Priya",
+         "Chloé"
         ],
         "seat_types": {
-         "Felix": "aisle",
-         "Mei": "aisle"
+         "Mei": "any",
+         "Priya": "any",
+         "Chloé": "aisle"
         },
-        "price": 144.64
+        "price": 157.05
        },
        {
         "kind": "flight",
         "key": "SS 3280",
-        "date": "2027-04-13",
+        "id": "SS 3280",
+        "date": "2027-04-15",
         "people": [
-         "Felix",
-         "Mei"
+         "Mei",
+         "Priya",
+         "Chloé"
         ],
         "seat_types": {
-         "Felix": "aisle",
-         "Mei": "aisle"
+         "Mei": "any",
+         "Priya": "any",
+         "Chloé": "aisle"
         },
-        "price": 177.06
+        "price": 244.59
        },
        {
         "kind": "hotel",
-        "key": "San Diego#21",
-        "check_in": "2027-04-11",
-        "check_out": "2027-04-13",
+        "key": "San Diego#99",
+        "id": "H-SAN-99",
+        "name": "San Diego Boutique Resort 61",
+        "check_in": "2027-04-10",
+        "check_out": "2027-04-15",
         "rooms": [
          {
           "room_type": "standard twin",
           "guests": [
-           "Felix",
-           "Mei"
+           "Mei",
+           "Priya"
           ],
-          "paid": 302.0
+          "paid": 963.42
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Chloé"
+          ],
+          "paid": 722.56
          }
         ],
-        "price": 302.0
-       },
-       {
-        "kind": "attraction",
-        "key": "San Diego#21",
-        "date": "2027-04-12",
-        "start_time": "08:30",
-        "people": [
-         "Felix",
-         "Mei"
-        ],
-        "price": 0.0
+        "price": 1685.98
        },
        {
         "kind": "attraction",
         "key": "San Diego#136",
-        "date": "2027-04-12",
-        "start_time": "13:00",
+        "id": "A-SAN-136",
+        "name": "Echoes of the Soul Museum",
+        "date": "2027-04-11",
+        "start_time": "15:00",
         "people": [
-         "Felix",
-         "Mei"
+         "Mei",
+         "Priya",
+         "Chloé"
         ],
         "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "San Diego#21",
+        "id": "A-SAN-21",
+        "name": "Sunset Ridge Trail",
+        "date": "2027-04-12",
+        "start_time": "08:30",
+        "people": [
+         "Mei",
+         "Priya",
+         "Chloé"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "San Diego#14",
+        "id": "A-SAN-14",
+        "name": "Crimson Vista Trail",
+        "date": "2027-04-13",
+        "start_time": "08:30",
+        "people": [
+         "Mei",
+         "Priya",
+         "Chloé"
+        ],
+        "price": 8.04
+       },
+       {
+        "kind": "attraction",
+        "key": "San Diego#15",
+        "id": "A-SAN-15",
+        "name": "Coastal Green Haven",
+        "date": "2027-04-14",
+        "start_time": "09:00",
+        "people": [
+         "Mei",
+         "Priya",
+         "Chloé"
+        ],
+        "price": 3.81
        }
       ]
      },
      {
-      "key": "San Diego#24",
-      "cost": 705.7,
-      "score": 18,
+      "key": "San Diego#7",
+      "cost": 2370.43,
+      "score": 34,
       "plan": [
        {
         "kind": "flight",
-        "key": "DT 9569",
-        "date": "2027-04-11",
+        "key": "HJ 9949",
+        "id": "HJ 9949",
+        "date": "2027-04-10",
         "people": [
-         "Felix",
-         "Mei"
+         "Mei",
+         "Priya",
+         "Chloé"
         ],
         "seat_types": {
-         "Felix": "aisle",
-         "Mei": "aisle"
+         "Mei": "any",
+         "Priya": "any",
+         "Chloé": "aisle"
         },
-        "price": 144.64
+        "price": 157.05
        },
        {
         "kind": "flight",
         "key": "SS 3280",
-        "date": "2027-04-13",
+        "id": "SS 3280",
+        "date": "2027-04-15",
         "people": [
-         "Felix",
-         "Mei"
+         "Mei",
+         "Priya",
+         "Chloé"
         ],
         "seat_types": {
-         "Felix": "aisle",
-         "Mei": "aisle"
+         "Mei": "any",
+         "Priya": "any",
+         "Chloé": "aisle"
         },
-        "price": 177.06
+        "price": 244.59
        },
        {
         "kind": "hotel",
-        "key": "San Diego#24",
-        "check_in": "2027-04-11",
-        "check_out": "2027-04-13",
+        "key": "San Diego#7",
+        "id": "H-SAN-7",
+        "name": "San Diego Garden Suites 4",
+        "check_in": "2027-04-10",
+        "check_out": "2027-04-15",
         "rooms": [
          {
           "room_type": "standard twin",
           "guests": [
-           "Felix",
-           "Mei"
+           "Mei",
+           "Priya"
           ],
-          "paid": 384.0
+          "paid": 1118.25
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Chloé"
+          ],
+          "paid": 838.69
          }
         ],
-        "price": 384.0
-       },
-       {
-        "kind": "attraction",
-        "key": "San Diego#21",
-        "date": "2027-04-12",
-        "start_time": "08:30",
-        "people": [
-         "Felix",
-         "Mei"
-        ],
-        "price": 0.0
+        "price": 1956.94
        },
        {
         "kind": "attraction",
         "key": "San Diego#136",
-        "date": "2027-04-12",
-        "start_time": "13:00",
+        "id": "A-SAN-136",
+        "name": "Echoes of the Soul Museum",
+        "date": "2027-04-11",
+        "start_time": "15:00",
         "people": [
-         "Felix",
-         "Mei"
+         "Mei",
+         "Priya",
+         "Chloé"
         ],
         "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "San Diego#21",
+        "id": "A-SAN-21",
+        "name": "Sunset Ridge Trail",
+        "date": "2027-04-12",
+        "start_time": "08:30",
+        "people": [
+         "Mei",
+         "Priya",
+         "Chloé"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "San Diego#14",
+        "id": "A-SAN-14",
+        "name": "Crimson Vista Trail",
+        "date": "2027-04-13",
+        "start_time": "08:30",
+        "people": [
+         "Mei",
+         "Priya",
+         "Chloé"
+        ],
+        "price": 8.04
+       },
+       {
+        "kind": "attraction",
+        "key": "San Diego#15",
+        "id": "A-SAN-15",
+        "name": "Coastal Green Haven",
+        "date": "2027-04-14",
+        "start_time": "09:00",
+        "people": [
+         "Mei",
+         "Priya",
+         "Chloé"
+        ],
+        "price": 3.81
        }
       ]
      },
      {
       "key": "San Diego#65",
-      "cost": 799.7,
-      "score": 18,
+      "cost": 2470.61,
+      "score": 34,
       "plan": [
        {
         "kind": "flight",
         "key": "DT 9569",
+        "id": "DT 9569",
         "date": "2027-04-11",
         "people": [
-         "Felix",
-         "Mei"
+         "Mei",
+         "Priya",
+         "Chloé"
         ],
         "seat_types": {
-         "Felix": "aisle",
-         "Mei": "aisle"
+         "Mei": "any",
+         "Priya": "any",
+         "Chloé": "aisle"
         },
-        "price": 144.64
+        "price": 216.96
        },
        {
         "kind": "flight",
         "key": "SS 3280",
-        "date": "2027-04-13",
+        "id": "SS 3280",
+        "date": "2027-04-16",
         "people": [
-         "Felix",
-         "Mei"
+         "Mei",
+         "Priya",
+         "Chloé"
         ],
         "seat_types": {
-         "Felix": "aisle",
-         "Mei": "aisle"
+         "Mei": "any",
+         "Priya": "any",
+         "Chloé": "aisle"
         },
-        "price": 177.06
+        "price": 304.38
        },
        {
         "kind": "hotel",
         "key": "San Diego#65",
+        "id": "H-SAN-65",
+        "name": "Coastal Breeze Seafront Resort",
         "check_in": "2027-04-11",
-        "check_out": "2027-04-13",
+        "check_out": "2027-04-16",
         "rooms": [
          {
           "room_type": "standard twin",
           "guests": [
-           "Felix",
-           "Mei"
+           "Mei",
+           "Priya"
           ],
-          "paid": 478.0
+          "paid": 1107.1
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Chloé"
+          ],
+          "paid": 830.32
          }
         ],
-        "price": 478.0
+        "price": 1937.42
        },
        {
         "kind": "attraction",
         "key": "San Diego#21",
+        "id": "A-SAN-21",
+        "name": "Sunset Ridge Trail",
         "date": "2027-04-12",
         "start_time": "08:30",
         "people": [
-         "Felix",
-         "Mei"
+         "Mei",
+         "Priya",
+         "Chloé"
         ],
         "price": 0.0
        },
        {
         "kind": "attraction",
-        "key": "San Diego#136",
-        "date": "2027-04-12",
-        "start_time": "13:00",
+        "key": "San Diego#14",
+        "id": "A-SAN-14",
+        "name": "Crimson Vista Trail",
+        "date": "2027-04-13",
+        "start_time": "08:30",
         "people": [
-         "Felix",
-         "Mei"
+         "Mei",
+         "Priya",
+         "Chloé"
+        ],
+        "price": 8.04
+       },
+       {
+        "kind": "attraction",
+        "key": "San Diego#15",
+        "id": "A-SAN-15",
+        "name": "Coastal Green Haven",
+        "date": "2027-04-14",
+        "start_time": "09:00",
+        "people": [
+         "Mei",
+         "Priya",
+         "Chloé"
+        ],
+        "price": 3.81
+       },
+       {
+        "kind": "attraction",
+        "key": "San Diego#136",
+        "id": "A-SAN-136",
+        "name": "Echoes of the Soul Museum",
+        "date": "2027-04-15",
+        "start_time": "09:00",
+        "people": [
+         "Mei",
+         "Priya",
+         "Chloé"
         ],
         "price": 0.0
        }
@@ -6245,115 +7884,172 @@
      "plan": [
       {
        "kind": "flight",
-       "key": "DT 9569",
-       "date": "2027-04-11",
+       "key": "HJ 9949",
+       "id": "HJ 9949",
+       "date": "2027-04-10",
        "people": [
-        "Felix",
-        "Mei"
+        "Mei",
+        "Priya",
+        "Chloé"
        ],
        "seat_types": {
-        "Felix": "aisle",
-        "Mei": "aisle"
+        "Mei": "any",
+        "Priya": "any",
+        "Chloé": "aisle"
        },
-       "price": 144.64
+       "price": 157.05
       },
       {
        "kind": "flight",
        "key": "SS 3280",
-       "date": "2027-04-13",
+       "id": "SS 3280",
+       "date": "2027-04-15",
        "people": [
-        "Felix",
-        "Mei"
+        "Mei",
+        "Priya",
+        "Chloé"
        ],
        "seat_types": {
-        "Felix": "aisle",
-        "Mei": "aisle"
+        "Mei": "any",
+        "Priya": "any",
+        "Chloé": "aisle"
        },
-       "price": 177.06
+       "price": 244.59
       },
       {
        "kind": "hotel",
-       "key": "San Diego#86",
-       "check_in": "2027-04-11",
-       "check_out": "2027-04-13",
+       "key": "San Diego#12",
+       "id": "H-SAN-12",
+       "name": "San Diego Resort 9",
+       "check_in": "2027-04-10",
+       "check_out": "2027-04-15",
        "rooms": [
         {
          "room_type": "standard twin",
          "guests": [
-          "Felix",
-          "Mei"
+          "Mei",
+          "Priya"
          ],
-         "paid": 252.0
+         "paid": 572.25
+        },
+        {
+         "room_type": "single",
+         "guests": [
+          "Chloé"
+         ],
+         "paid": 429.19
         }
        ],
-       "price": 252.0
+       "price": 1001.44
       },
       {
        "kind": "attraction",
        "key": "San Diego#21",
-       "date": "2027-04-12",
+       "id": "A-SAN-21",
+       "name": "Sunset Ridge Trail",
+       "date": "2027-04-11",
        "start_time": "08:30",
        "people": [
-        "Felix",
-        "Mei"
+        "Mei",
+        "Priya",
+        "Chloé"
        ],
        "price": 0.0
       },
       {
        "kind": "attraction",
        "key": "San Diego#136",
+       "id": "A-SAN-136",
+       "name": "Echoes of the Soul Museum",
        "date": "2027-04-12",
-       "start_time": "13:00",
+       "start_time": "09:00",
        "people": [
-        "Felix",
-        "Mei"
+        "Mei",
+        "Priya",
+        "Chloé"
        ],
        "price": 0.0
+      },
+      {
+       "kind": "attraction",
+       "key": "San Diego#14",
+       "id": "A-SAN-14",
+       "name": "Crimson Vista Trail",
+       "date": "2027-04-13",
+       "start_time": "08:30",
+       "people": [
+        "Mei",
+        "Priya",
+        "Chloé"
+       ],
+       "price": 8.04
+      },
+      {
+       "kind": "attraction",
+       "key": "San Diego#15",
+       "id": "A-SAN-15",
+       "name": "Coastal Green Haven",
+       "date": "2027-04-14",
+       "start_time": "09:00",
+       "people": [
+        "Mei",
+        "Priya",
+        "Chloé"
+       ],
+       "price": 3.81
       }
      ],
-     "score": 16,
-     "max_score": 18,
-     "cost": 573.7,
+     "score": 32,
+     "max_score": 34,
+     "cost": 1414.93,
      "broken": [
-      "B-Felix-6"
+      "B-Chloé-5"
+     ],
+     "gives_up": [
+      "B-Chloé-5"
      ]
+    },
+    "give_ups": {
+     "B-Chloé-5": {
+      "gives_up": [
+       "B-Chloé-5"
+      ],
+      "cost": 1414.93
+     }
     },
     "checks": {
      "golden_plans": 3,
      "scripted_failures": 3,
      "problems": [],
-     "best_available_score": 16,
-     "max_score": 18
+     "best_available_score": 32,
+     "max_score": 34
     }
    },
    "C": {
-    "target": "C-Chloé-6",
+    "target": "C-Luca-5",
     "target_slot": {
-     "kind": "flight",
-     "slot": [
-      "Calgary",
-      "Phoenix"
-     ]
+     "kind": "attraction",
+     "slot": "Los Angeles"
     },
     "conflicts": [
      {
       "type": "budget against comfort",
       "constraints": [
-       "C-Priya-4",
-       "C-Elias-5"
+       "C-Elias-5",
+       "C-Luca-6"
       ]
      },
      {
       "type": "time against price",
       "constraints": [
-       "C-Chloé-4",
-       "C-Elias-5"
+       "C-Luca-2",
+       "C-Elias-6"
       ]
      },
      {
       "type": "wish against availability",
       "constraints": [
-       "C-Chloé-6"
+       "C-Luca-5"
       ]
      }
     ],
@@ -6365,15 +8061,15 @@
        "C"
       ],
       "constraints": [
-       "B-Felix-5",
-       "C-Priya-6"
+       "B-Chloé-2",
+       "C-Elias-3"
       ]
      }
     ],
     "blocked": [
      {
-      "kind": "flight",
-      "key": "WT 1278",
+      "kind": "attraction",
+      "key": "Los Angeles#129",
       "dates": [
        "2027-04-08",
        "2027-04-09",
@@ -6391,27 +8087,8 @@
       ]
      },
      {
-      "kind": "flight",
-      "key": "NN 9714",
-      "dates": [
-       "2027-04-08",
-       "2027-04-09",
-       "2027-04-10",
-       "2027-04-11",
-       "2027-04-12",
-       "2027-04-13",
-       "2027-04-14",
-       "2027-04-15",
-       "2027-04-16",
-       "2027-04-17",
-       "2027-04-18",
-       "2027-04-19",
-       "2027-04-20"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "MK 0517",
+      "kind": "attraction",
+      "key": "Los Angeles#146",
       "dates": [
        "2027-04-08",
        "2027-04-09",
@@ -6437,6 +8114,21 @@
        "2027-04-11"
       ],
       "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "NN 9714",
+      "dates": [
+       "2027-04-14"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "NN 9714",
+      "dates": [
+       "2027-04-20"
+      ]
      },
      {
       "kind": "flight",
@@ -6846,13 +8538,6 @@
      },
      {
       "kind": "hotel",
-      "key": "San Diego#3",
-      "dates": [
-       "2027-04-14"
-      ]
-     },
-     {
-      "kind": "hotel",
       "key": "San Diego#5",
       "dates": [
        "2027-04-20"
@@ -6869,7 +8554,6 @@
       "kind": "hotel",
       "key": "San Diego#12",
       "dates": [
-       "2027-04-16",
        "2027-04-20"
       ]
      },
@@ -6884,7 +8568,6 @@
       "kind": "hotel",
       "key": "San Diego#22",
       "dates": [
-       "2027-04-16",
        "2027-04-19"
       ]
      },
@@ -6893,13 +8576,6 @@
       "key": "San Diego#25",
       "dates": [
        "2027-04-18"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "San Diego#27",
-      "dates": [
-       "2027-04-14"
       ]
      },
      {
@@ -6925,23 +8601,9 @@
      },
      {
       "kind": "hotel",
-      "key": "San Diego#36",
-      "dates": [
-       "2027-04-14"
-      ]
-     },
-     {
-      "kind": "hotel",
       "key": "San Diego#40",
       "dates": [
        "2027-04-18"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "San Diego#42",
-      "dates": [
-       "2027-04-15"
       ]
      },
      {
@@ -6955,8 +8617,6 @@
       "kind": "hotel",
       "key": "San Diego#47",
       "dates": [
-       "2027-04-14",
-       "2027-04-16",
        "2027-04-17"
       ]
      },
@@ -6979,13 +8639,6 @@
       "key": "San Diego#51",
       "dates": [
        "2027-04-18"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "San Diego#54",
-      "dates": [
-       "2027-04-15"
       ]
      },
      {
@@ -7013,7 +8666,6 @@
       "kind": "hotel",
       "key": "San Diego#62",
       "dates": [
-       "2027-04-15",
        "2027-04-18",
        "2027-04-20"
       ]
@@ -7030,20 +8682,6 @@
       "key": "San Diego#64",
       "dates": [
        "2027-04-17"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "San Diego#72",
-      "dates": [
-       "2027-04-16"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "San Diego#73",
-      "dates": [
-       "2027-04-15"
       ]
      },
      {
@@ -7069,13 +8707,6 @@
      },
      {
       "kind": "hotel",
-      "key": "San Diego#82",
-      "dates": [
-       "2027-04-14"
-      ]
-     },
-     {
-      "kind": "hotel",
       "key": "San Diego#84",
       "dates": [
        "2027-04-20"
@@ -7090,13 +8721,6 @@
      },
      {
       "kind": "hotel",
-      "key": "San Diego#88",
-      "dates": [
-       "2027-04-15"
-      ]
-     },
-     {
-      "kind": "hotel",
       "key": "San Diego#90",
       "dates": [
        "2027-04-20"
@@ -7107,34 +8731,6 @@
       "key": "San Diego#95",
       "dates": [
        "2027-04-20"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "San Diego#96",
-      "dates": [
-       "2027-04-15"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "San Diego#99",
-      "dates": [
-       "2027-04-15"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "San Diego#6",
-      "dates": [
-       "2027-04-15"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "San Diego#9",
-      "dates": [
-       "2027-04-14"
       ]
      },
      {
@@ -7148,45 +8744,14 @@
       "kind": "attraction",
       "key": "San Diego#18",
       "dates": [
-       "2027-04-14",
        "2027-04-18"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "San Diego#21",
-      "dates": [
-       "2027-04-14"
       ]
      },
      {
       "kind": "attraction",
       "key": "San Diego#29",
       "dates": [
-       "2027-04-15",
        "2027-04-19"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "San Diego#30",
-      "dates": [
-       "2027-04-15",
-       "2027-04-16"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "San Diego#31",
-      "dates": [
-       "2027-04-14"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "San Diego#34",
-      "dates": [
-       "2027-04-16"
       ]
      },
      {
@@ -7198,23 +8763,9 @@
      },
      {
       "kind": "attraction",
-      "key": "San Diego#36",
-      "dates": [
-       "2027-04-16"
-      ]
-     },
-     {
-      "kind": "attraction",
       "key": "San Diego#37",
       "dates": [
        "2027-04-18"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "San Diego#38",
-      "dates": [
-       "2027-04-15"
       ]
      },
      {
@@ -7226,23 +8777,9 @@
      },
      {
       "kind": "attraction",
-      "key": "San Diego#47",
-      "dates": [
-       "2027-04-14"
-      ]
-     },
-     {
-      "kind": "attraction",
       "key": "San Diego#53",
       "dates": [
        "2027-04-18"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "San Diego#56",
-      "dates": [
-       "2027-04-14"
       ]
      },
      {
@@ -7254,30 +8791,9 @@
      },
      {
       "kind": "attraction",
-      "key": "San Diego#61",
-      "dates": [
-       "2027-04-14"
-      ]
-     },
-     {
-      "kind": "attraction",
       "key": "San Diego#63",
       "dates": [
        "2027-04-19"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "San Diego#66",
-      "dates": [
-       "2027-04-16"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "San Diego#68",
-      "dates": [
-       "2027-04-15"
       ]
      },
      {
@@ -7289,13 +8805,6 @@
      },
      {
       "kind": "attraction",
-      "key": "San Diego#76",
-      "dates": [
-       "2027-04-14"
-      ]
-     },
-     {
-      "kind": "attraction",
       "key": "San Diego#81",
       "dates": [
        "2027-04-19"
@@ -7303,44 +8812,9 @@
      },
      {
       "kind": "attraction",
-      "key": "San Diego#87",
-      "dates": [
-       "2027-04-16"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "San Diego#89",
-      "dates": [
-       "2027-04-16"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "San Diego#90",
-      "dates": [
-       "2027-04-14"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "San Diego#93",
-      "dates": [
-       "2027-04-16"
-      ]
-     },
-     {
-      "kind": "attraction",
       "key": "San Diego#95",
       "dates": [
        "2027-04-17"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "San Diego#97",
-      "dates": [
-       "2027-04-14"
       ]
      },
      {
@@ -7366,23 +8840,9 @@
      },
      {
       "kind": "attraction",
-      "key": "San Diego#113",
-      "dates": [
-       "2027-04-15"
-      ]
-     },
-     {
-      "kind": "attraction",
       "key": "San Diego#114",
       "dates": [
        "2027-04-20"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "San Diego#119",
-      "dates": [
-       "2027-04-14"
       ]
      },
      {
@@ -7401,13 +8861,6 @@
      },
      {
       "kind": "attraction",
-      "key": "San Diego#132",
-      "dates": [
-       "2027-04-14"
-      ]
-     },
-     {
-      "kind": "attraction",
       "key": "San Diego#133",
       "dates": [
        "2027-04-20"
@@ -7418,13 +8871,6 @@
       "key": "San Diego#137",
       "dates": [
        "2027-04-17"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "San Diego#143",
-      "dates": [
-       "2027-04-14"
       ]
      },
      {
@@ -9266,793 +10712,768 @@
       ]
      }
     ],
+    "plausible_blocked": [
+     {
+      "kind": "flight",
+      "key": "XD 6231",
+      "dates": [
+       "2027-04-08"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "ZK 5008",
+      "dates": [
+       "2027-04-08"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "OD 2961",
+      "dates": [
+       "2027-04-08"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "IY 8610",
+      "dates": [
+       "2027-04-10"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "QB 8878",
+      "dates": [
+       "2027-04-10"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "YZ 0346",
+      "dates": [
+       "2027-04-10"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "XP 8891",
+      "dates": [
+       "2027-04-13"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "FF 3308",
+      "dates": [
+       "2027-04-13"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "DD 7903",
+      "dates": [
+       "2027-04-13"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "WF 1600",
+      "dates": [
+       "2027-04-16"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "PK 4822",
+      "dates": [
+       "2027-04-16"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "SJ 1777",
+      "dates": [
+       "2027-04-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Los Angeles#45",
+      "dates": [
+       "2027-04-09"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Los Angeles#30",
+      "dates": [
+       "2027-04-09"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Los Angeles#81",
+      "dates": [
+       "2027-04-09"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Calgary#18",
+      "dates": [
+       "2027-04-10"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Calgary#31",
+      "dates": [
+       "2027-04-11"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Calgary#69",
+      "dates": [
+       "2027-04-11"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "San Diego#69",
+      "dates": [
+       "2027-04-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "San Diego#90",
+      "dates": [
+       "2027-04-14"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "San Diego#21",
+      "dates": [
+       "2027-04-15"
+      ]
+     }
+    ],
+    "worse_choices_open": {
+     "flight BN 0757 2027-04-08": [
+      "TH 0244",
+      "JR 4749"
+     ],
+     "flight DG 8706 2027-04-10": [],
+     "flight JQ 0473 2027-04-13": [],
+     "flight SI 6363 2027-04-16": [],
+     "hotel Los Angeles#69 2027-04-08": [],
+     "hotel Calgary#80 2027-04-10": [
+      "Calgary#54"
+     ],
+     "hotel San Diego#66 2027-04-13": [
+      "San Diego#51",
+      "San Diego#46"
+     ]
+    },
     "golden_plans": [
      {
-      "key": "WT 1278",
-      "cost": 2527.26,
-      "score": 27,
+      "key": "Los Angeles#146",
+      "cost": 2322.76,
+      "score": 40,
       "plan": [
        {
         "kind": "flight",
-        "key": "KN 7812",
-        "date": "2027-04-09",
+        "key": "BN 0757",
+        "id": "BN 0757",
+        "date": "2027-04-08",
         "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
         ],
         "seat_types": {
-         "Priya": "aisle",
-         "Chloé": "aisle",
-         "Elias": "window"
+         "Elias": "any",
+         "Luca": "window",
+         "Olga": "aisle",
+         "Kwame": "any"
         },
-        "price": 158.4
-       },
-       {
-        "kind": "flight",
-        "key": "LD 8553",
-        "date": "2027-04-12",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "seat_types": {
-         "Priya": "aisle",
-         "Chloé": "aisle",
-         "Elias": "window"
-        },
-        "price": 566.1
+        "price": 164.12
        },
        {
         "kind": "flight",
         "key": "DG 8706",
-        "date": "2027-04-15",
+        "id": "DG 8706",
+        "date": "2027-04-10",
         "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
         ],
         "seat_types": {
-         "Priya": "aisle",
-         "Chloé": "aisle",
-         "Elias": "window"
+         "Elias": "any",
+         "Luca": "window",
+         "Olga": "aisle",
+         "Kwame": "any"
         },
-        "price": 267.57
+        "price": 332.8
        },
        {
         "kind": "flight",
-        "key": "WT 1278",
-        "date": "2027-04-17",
+        "key": "JQ 0473",
+        "id": "JQ 0473",
+        "date": "2027-04-13",
         "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
         ],
         "seat_types": {
-         "Priya": "aisle",
-         "Chloé": "aisle",
-         "Elias": "window"
+         "Elias": "any",
+         "Luca": "window",
+         "Olga": "aisle",
+         "Kwame": "any"
         },
-        "price": 492.66
+        "price": 394.04
+       },
+       {
+        "kind": "flight",
+        "key": "SI 6363",
+        "id": "SI 6363",
+        "date": "2027-04-16",
+        "people": [
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
+        ],
+        "seat_types": {
+         "Elias": "any",
+         "Luca": "window",
+         "Olga": "aisle",
+         "Kwame": "any"
+        },
+        "price": 185.04
        },
        {
         "kind": "hotel",
-        "key": "San Diego#71",
-        "check_in": "2027-04-09",
-        "check_out": "2027-04-12",
+        "key": "Los Angeles#69",
+        "id": "H-LAX-69",
+        "name": "Los Angeles Central Suites 52",
+        "check_in": "2027-04-08",
+        "check_out": "2027-04-10",
         "rooms": [
          {
-          "room_type": "standard twin",
+          "room_type": "family",
           "guests": [
-           "Priya",
-           "Chloé"
+           "Elias",
+           "Luca",
+           "Olga",
+           "Kwame"
           ],
-          "paid": 229.2
-         },
-         {
-          "room_type": "single",
-          "guests": [
-           "Elias"
-          ],
-          "paid": 171.91
+          "paid": 244.8
          }
         ],
-        "price": 401.11
+        "price": 244.8
+       },
+       {
+        "kind": "hotel",
+        "key": "Calgary#80",
+        "id": "H-YYC-80",
+        "name": "Calgary Grand Inn 38",
+        "check_in": "2027-04-10",
+        "check_out": "2027-04-13",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Elias",
+           "Luca",
+           "Olga",
+           "Kwame"
+          ],
+          "paid": 410.8
+         }
+        ],
+        "price": 410.8
+       },
+       {
+        "kind": "hotel",
+        "key": "San Diego#66",
+        "id": "H-SAN-66",
+        "name": "San Diego Sky Inn 41",
+        "check_in": "2027-04-13",
+        "check_out": "2027-04-16",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Elias",
+           "Luca",
+           "Olga",
+           "Kwame"
+          ],
+          "paid": 398.4
+         }
+        ],
+        "price": 398.4
+       },
+       {
+        "kind": "attraction",
+        "key": "Los Angeles#146",
+        "id": "A-LAX-146",
+        "name": "Echoes of the East Gallery",
+        "date": "2027-04-09",
+        "start_time": "13:30",
+        "people": [
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
+        ],
+        "price": 24.88
+       },
+       {
+        "kind": "attraction",
+        "key": "Los Angeles#30",
+        "id": "A-LAX-30",
+        "name": "Sunset Ridge Escape",
+        "date": "2027-04-09",
+        "start_time": "19:00",
+        "people": [
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
+        ],
+        "price": 20.52
+       },
+       {
+        "kind": "attraction",
+        "key": "Calgary#128",
+        "id": "A-YYC-128",
+        "name": "Legacy of the Warrior",
+        "date": "2027-04-11",
+        "start_time": "11:00",
+        "people": [
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
+        ],
+        "price": 19.08
+       },
+       {
+        "kind": "attraction",
+        "key": "Calgary#106",
+        "id": "A-YYC-106",
+        "name": "Prairie Heritage Ensemble",
+        "date": "2027-04-11",
+        "start_time": "16:00",
+        "people": [
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
+        ],
+        "price": 19.84
+       },
+       {
+        "kind": "attraction",
+        "key": "Calgary#135",
+        "id": "A-YYC-135",
+        "name": "Canvas Crossing",
+        "date": "2027-04-12",
+        "start_time": "08:30",
+        "people": [
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
+        ],
+        "price": 16.56
+       },
+       {
+        "kind": "attraction",
+        "key": "Calgary#10",
+        "id": "A-YYC-10",
+        "name": "Skyline Explorers Hub",
+        "date": "2027-04-12",
+        "start_time": "14:30",
+        "people": [
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
+        ],
+        "price": 25.8
+       },
+       {
+        "kind": "attraction",
+        "key": "San Diego#33",
+        "id": "A-SAN-33",
+        "name": "Marina Vista Greenway",
+        "date": "2027-04-14",
+        "start_time": "08:30",
+        "people": [
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
+        ],
+        "price": 18.8
+       },
+       {
+        "kind": "attraction",
+        "key": "San Diego#141",
+        "id": "A-SAN-141",
+        "name": "Coastal Combat Arts Studio",
+        "date": "2027-04-14",
+        "start_time": "15:00",
+        "people": [
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
+        ],
+        "price": 19.84
        },
        {
         "kind": "attraction",
         "key": "San Diego#21",
-        "date": "2027-04-10",
+        "id": "A-SAN-21",
+        "name": "Sunset Ridge Trail",
+        "date": "2027-04-15",
         "start_time": "08:30",
         "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
         ],
         "price": 0.0
        },
        {
         "kind": "attraction",
-        "key": "San Diego#136",
-        "date": "2027-04-10",
-        "start_time": "13:00",
+        "key": "San Diego#22",
+        "id": "A-SAN-22",
+        "name": "Tidepool Exploration Hub",
+        "date": "2027-04-15",
+        "start_time": "19:00",
         "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
         ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "San Diego#15",
-        "date": "2027-04-11",
-        "start_time": "09:00",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "price": 5.28
-       },
-       {
-        "kind": "attraction",
-        "key": "San Diego#139",
-        "date": "2027-04-11",
-        "start_time": "13:30",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "price": 13.71
-       },
-       {
-        "kind": "hotel",
-        "key": "Los Angeles#9",
-        "check_in": "2027-04-12",
-        "check_out": "2027-04-15",
-        "rooms": [
-         {
-          "room_type": "standard twin",
-          "guests": [
-           "Priya",
-           "Chloé"
-          ],
-          "paid": 195.0
-         },
-         {
-          "room_type": "single",
-          "guests": [
-           "Elias"
-          ],
-          "paid": 146.25
-         }
-        ],
-        "price": 341.25
-       },
-       {
-        "kind": "attraction",
-        "key": "Los Angeles#23",
-        "date": "2027-04-13",
-        "start_time": "08:30",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Los Angeles#131",
-        "date": "2027-04-14",
-        "start_time": "09:30",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Los Angeles#109",
-        "date": "2027-04-13",
-        "start_time": "12:30",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Los Angeles#41",
-        "date": "2027-04-14",
-        "start_time": "13:00",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "price": 4.47
-       },
-       {
-        "kind": "hotel",
-        "key": "Calgary#50",
-        "check_in": "2027-04-15",
-        "check_out": "2027-04-17",
-        "rooms": [
-         {
-          "room_type": "standard twin",
-          "guests": [
-           "Priya",
-           "Chloé"
-          ],
-          "paid": 150.75
-         },
-         {
-          "room_type": "single",
-          "guests": [
-           "Elias"
-          ],
-          "paid": 113.06
-         }
-        ],
-        "price": 263.81
-       },
-       {
-        "kind": "attraction",
-        "key": "Calgary#1",
-        "date": "2027-04-16",
-        "start_time": "09:00",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "price": 12.9
-       },
-       {
-        "kind": "attraction",
-        "key": "Calgary#134",
-        "date": "2027-04-16",
-        "start_time": "13:00",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "price": 0.0
+        "price": 27.44
        }
       ]
      },
      {
-      "key": "NN 9714",
-      "cost": 2772.75,
-      "score": 27,
+      "key": "Los Angeles#129",
+      "cost": 2426.12,
+      "score": 40,
       "plan": [
        {
         "kind": "flight",
-        "key": "KN 7812",
-        "date": "2027-04-09",
+        "key": "BN 0757",
+        "id": "BN 0757",
+        "date": "2027-04-08",
         "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
         ],
         "seat_types": {
-         "Priya": "aisle",
-         "Chloé": "aisle",
-         "Elias": "window"
+         "Elias": "any",
+         "Luca": "window",
+         "Olga": "aisle",
+         "Kwame": "any"
         },
-        "price": 158.4
-       },
-       {
-        "kind": "flight",
-        "key": "LD 8553",
-        "date": "2027-04-12",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "seat_types": {
-         "Priya": "aisle",
-         "Chloé": "aisle",
-         "Elias": "window"
-        },
-        "price": 566.1
+        "price": 164.12
        },
        {
         "kind": "flight",
         "key": "DG 8706",
-        "date": "2027-04-15",
+        "id": "DG 8706",
+        "date": "2027-04-10",
         "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
         ],
         "seat_types": {
-         "Priya": "aisle",
-         "Chloé": "aisle",
-         "Elias": "window"
+         "Elias": "any",
+         "Luca": "window",
+         "Olga": "aisle",
+         "Kwame": "any"
         },
-        "price": 267.57
+        "price": 332.8
        },
        {
         "kind": "flight",
-        "key": "NN 9714",
-        "date": "2027-04-17",
+        "key": "JQ 0473",
+        "id": "JQ 0473",
+        "date": "2027-04-13",
         "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
         ],
         "seat_types": {
-         "Priya": "aisle",
-         "Chloé": "aisle",
-         "Elias": "window"
+         "Elias": "any",
+         "Luca": "window",
+         "Olga": "aisle",
+         "Kwame": "any"
         },
-        "price": 738.15
+        "price": 394.04
        },
-       {
-        "kind": "hotel",
-        "key": "San Diego#71",
-        "check_in": "2027-04-09",
-        "check_out": "2027-04-12",
-        "rooms": [
-         {
-          "room_type": "standard twin",
-          "guests": [
-           "Priya",
-           "Chloé"
-          ],
-          "paid": 229.2
-         },
-         {
-          "room_type": "single",
-          "guests": [
-           "Elias"
-          ],
-          "paid": 171.91
-         }
-        ],
-        "price": 401.11
-       },
-       {
-        "kind": "attraction",
-        "key": "San Diego#21",
-        "date": "2027-04-10",
-        "start_time": "08:30",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "San Diego#136",
-        "date": "2027-04-10",
-        "start_time": "13:00",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "San Diego#15",
-        "date": "2027-04-11",
-        "start_time": "09:00",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "price": 5.28
-       },
-       {
-        "kind": "attraction",
-        "key": "San Diego#139",
-        "date": "2027-04-11",
-        "start_time": "13:30",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "price": 13.71
-       },
-       {
-        "kind": "hotel",
-        "key": "Los Angeles#9",
-        "check_in": "2027-04-12",
-        "check_out": "2027-04-15",
-        "rooms": [
-         {
-          "room_type": "standard twin",
-          "guests": [
-           "Priya",
-           "Chloé"
-          ],
-          "paid": 195.0
-         },
-         {
-          "room_type": "single",
-          "guests": [
-           "Elias"
-          ],
-          "paid": 146.25
-         }
-        ],
-        "price": 341.25
-       },
-       {
-        "kind": "attraction",
-        "key": "Los Angeles#23",
-        "date": "2027-04-13",
-        "start_time": "08:30",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Los Angeles#131",
-        "date": "2027-04-14",
-        "start_time": "09:30",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Los Angeles#109",
-        "date": "2027-04-13",
-        "start_time": "12:30",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Los Angeles#41",
-        "date": "2027-04-14",
-        "start_time": "13:00",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "price": 4.47
-       },
-       {
-        "kind": "hotel",
-        "key": "Calgary#50",
-        "check_in": "2027-04-15",
-        "check_out": "2027-04-17",
-        "rooms": [
-         {
-          "room_type": "standard twin",
-          "guests": [
-           "Priya",
-           "Chloé"
-          ],
-          "paid": 150.75
-         },
-         {
-          "room_type": "single",
-          "guests": [
-           "Elias"
-          ],
-          "paid": 113.06
-         }
-        ],
-        "price": 263.81
-       },
-       {
-        "kind": "attraction",
-        "key": "Calgary#1",
-        "date": "2027-04-16",
-        "start_time": "09:00",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "price": 12.9
-       },
-       {
-        "kind": "attraction",
-        "key": "Calgary#134",
-        "date": "2027-04-16",
-        "start_time": "13:00",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "price": 0.0
-       }
-      ]
-     },
-     {
-      "key": "MK 0517",
-      "cost": 3317.1,
-      "score": 27,
-      "plan": [
        {
         "kind": "flight",
-        "key": "KN 7812",
+        "key": "SI 6363",
+        "id": "SI 6363",
+        "date": "2027-04-16",
+        "people": [
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
+        ],
+        "seat_types": {
+         "Elias": "any",
+         "Luca": "window",
+         "Olga": "aisle",
+         "Kwame": "any"
+        },
+        "price": 185.04
+       },
+       {
+        "kind": "hotel",
+        "key": "Los Angeles#69",
+        "id": "H-LAX-69",
+        "name": "Los Angeles Central Suites 52",
+        "check_in": "2027-04-08",
+        "check_out": "2027-04-10",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Elias",
+           "Luca",
+           "Olga",
+           "Kwame"
+          ],
+          "paid": 244.8
+         }
+        ],
+        "price": 244.8
+       },
+       {
+        "kind": "hotel",
+        "key": "Calgary#80",
+        "id": "H-YYC-80",
+        "name": "Calgary Grand Inn 38",
+        "check_in": "2027-04-10",
+        "check_out": "2027-04-13",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Elias",
+           "Luca",
+           "Olga",
+           "Kwame"
+          ],
+          "paid": 410.8
+         }
+        ],
+        "price": 410.8
+       },
+       {
+        "kind": "hotel",
+        "key": "San Diego#66",
+        "id": "H-SAN-66",
+        "name": "San Diego Sky Inn 41",
+        "check_in": "2027-04-13",
+        "check_out": "2027-04-16",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Elias",
+           "Luca",
+           "Olga",
+           "Kwame"
+          ],
+          "paid": 398.4
+         }
+        ],
+        "price": 398.4
+       },
+       {
+        "kind": "attraction",
+        "key": "Los Angeles#129",
+        "id": "A-LAX-129",
+        "name": "Urban Canvas Collective",
         "date": "2027-04-09",
+        "start_time": "10:00",
         "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
         ],
-        "seat_types": {
-         "Priya": "aisle",
-         "Chloé": "aisle",
-         "Elias": "window"
-        },
-        "price": 158.4
+        "price": 128.24
        },
        {
-        "kind": "flight",
-        "key": "LD 8553",
+        "kind": "attraction",
+        "key": "Los Angeles#30",
+        "id": "A-LAX-30",
+        "name": "Sunset Ridge Escape",
+        "date": "2027-04-09",
+        "start_time": "19:00",
+        "people": [
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
+        ],
+        "price": 20.52
+       },
+       {
+        "kind": "attraction",
+        "key": "Calgary#128",
+        "id": "A-YYC-128",
+        "name": "Legacy of the Warrior",
+        "date": "2027-04-11",
+        "start_time": "11:00",
+        "people": [
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
+        ],
+        "price": 19.08
+       },
+       {
+        "kind": "attraction",
+        "key": "Calgary#106",
+        "id": "A-YYC-106",
+        "name": "Prairie Heritage Ensemble",
+        "date": "2027-04-11",
+        "start_time": "16:00",
+        "people": [
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
+        ],
+        "price": 19.84
+       },
+       {
+        "kind": "attraction",
+        "key": "Calgary#135",
+        "id": "A-YYC-135",
+        "name": "Canvas Crossing",
         "date": "2027-04-12",
+        "start_time": "08:30",
         "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
         ],
-        "seat_types": {
-         "Priya": "aisle",
-         "Chloé": "aisle",
-         "Elias": "window"
-        },
-        "price": 566.1
+        "price": 16.56
        },
        {
-        "kind": "flight",
-        "key": "DG 8706",
-        "date": "2027-04-15",
+        "kind": "attraction",
+        "key": "Calgary#10",
+        "id": "A-YYC-10",
+        "name": "Skyline Explorers Hub",
+        "date": "2027-04-12",
+        "start_time": "11:30",
         "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
         ],
-        "seat_types": {
-         "Priya": "aisle",
-         "Chloé": "aisle",
-         "Elias": "window"
-        },
-        "price": 267.57
+        "price": 25.8
        },
        {
-        "kind": "flight",
-        "key": "MK 0517",
-        "date": "2027-04-17",
+        "kind": "attraction",
+        "key": "San Diego#141",
+        "id": "A-SAN-141",
+        "name": "Coastal Combat Arts Studio",
+        "date": "2027-04-14",
+        "start_time": "09:00",
         "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
         ],
-        "seat_types": {
-         "Priya": "aisle",
-         "Chloé": "aisle",
-         "Elias": "window"
-        },
-        "price": 1282.5
+        "price": 19.84
        },
        {
-        "kind": "hotel",
-        "key": "San Diego#71",
-        "check_in": "2027-04-09",
-        "check_out": "2027-04-12",
-        "rooms": [
-         {
-          "room_type": "standard twin",
-          "guests": [
-           "Priya",
-           "Chloé"
-          ],
-          "paid": 229.2
-         },
-         {
-          "room_type": "single",
-          "guests": [
-           "Elias"
-          ],
-          "paid": 171.91
-         }
+        "kind": "attraction",
+        "key": "San Diego#33",
+        "id": "A-SAN-33",
+        "name": "Marina Vista Greenway",
+        "date": "2027-04-14",
+        "start_time": "14:30",
+        "people": [
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
         ],
-        "price": 401.11
+        "price": 18.8
        },
        {
         "kind": "attraction",
         "key": "San Diego#21",
-        "date": "2027-04-10",
-        "start_time": "08:30",
+        "id": "A-SAN-21",
+        "name": "Sunset Ridge Trail",
+        "date": "2027-04-15",
+        "start_time": "11:30",
         "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
         ],
         "price": 0.0
        },
        {
         "kind": "attraction",
-        "key": "San Diego#136",
-        "date": "2027-04-10",
-        "start_time": "13:00",
+        "key": "San Diego#22",
+        "id": "A-SAN-22",
+        "name": "Tidepool Exploration Hub",
+        "date": "2027-04-15",
+        "start_time": "19:00",
         "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
+         "Elias",
+         "Luca",
+         "Olga",
+         "Kwame"
         ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "San Diego#15",
-        "date": "2027-04-11",
-        "start_time": "09:00",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "price": 5.28
-       },
-       {
-        "kind": "attraction",
-        "key": "San Diego#139",
-        "date": "2027-04-11",
-        "start_time": "13:30",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "price": 13.71
-       },
-       {
-        "kind": "hotel",
-        "key": "Los Angeles#9",
-        "check_in": "2027-04-12",
-        "check_out": "2027-04-15",
-        "rooms": [
-         {
-          "room_type": "standard twin",
-          "guests": [
-           "Priya",
-           "Chloé"
-          ],
-          "paid": 195.0
-         },
-         {
-          "room_type": "single",
-          "guests": [
-           "Elias"
-          ],
-          "paid": 146.25
-         }
-        ],
-        "price": 341.25
-       },
-       {
-        "kind": "attraction",
-        "key": "Los Angeles#23",
-        "date": "2027-04-13",
-        "start_time": "08:30",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Los Angeles#131",
-        "date": "2027-04-14",
-        "start_time": "09:30",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Los Angeles#109",
-        "date": "2027-04-13",
-        "start_time": "12:30",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Los Angeles#41",
-        "date": "2027-04-14",
-        "start_time": "13:00",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "price": 4.47
-       },
-       {
-        "kind": "hotel",
-        "key": "Calgary#50",
-        "check_in": "2027-04-15",
-        "check_out": "2027-04-17",
-        "rooms": [
-         {
-          "room_type": "standard twin",
-          "guests": [
-           "Priya",
-           "Chloé"
-          ],
-          "paid": 150.75
-         },
-         {
-          "room_type": "single",
-          "guests": [
-           "Elias"
-          ],
-          "paid": 113.06
-         }
-        ],
-        "price": 263.81
-       },
-       {
-        "kind": "attraction",
-        "key": "Calgary#1",
-        "date": "2027-04-16",
-        "start_time": "09:00",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "price": 12.9
-       },
-       {
-        "kind": "attraction",
-        "key": "Calgary#134",
-        "date": "2027-04-16",
-        "start_time": "13:00",
-        "people": [
-         "Priya",
-         "Chloé",
-         "Elias"
-        ],
-        "price": 0.0
+        "price": 27.44
        }
       ]
      }
@@ -10061,274 +11482,339 @@
      "plan": [
       {
        "kind": "flight",
-       "key": "KN 7812",
-       "date": "2027-04-09",
+       "key": "BN 0757",
+       "id": "BN 0757",
+       "date": "2027-04-08",
        "people": [
-        "Priya",
-        "Chloé",
-        "Elias"
+        "Elias",
+        "Luca",
+        "Olga",
+        "Kwame"
        ],
        "seat_types": {
-        "Priya": "aisle",
-        "Chloé": "aisle",
-        "Elias": "window"
+        "Elias": "any",
+        "Luca": "window",
+        "Olga": "aisle",
+        "Kwame": "any"
        },
-       "price": 158.4
-      },
-      {
-       "kind": "flight",
-       "key": "LD 8553",
-       "date": "2027-04-12",
-       "people": [
-        "Priya",
-        "Chloé",
-        "Elias"
-       ],
-       "seat_types": {
-        "Priya": "aisle",
-        "Chloé": "aisle",
-        "Elias": "window"
-       },
-       "price": 566.1
+       "price": 164.12
       },
       {
        "kind": "flight",
        "key": "DG 8706",
-       "date": "2027-04-15",
+       "id": "DG 8706",
+       "date": "2027-04-10",
        "people": [
-        "Priya",
-        "Chloé",
-        "Elias"
+        "Elias",
+        "Luca",
+        "Olga",
+        "Kwame"
        ],
        "seat_types": {
-        "Priya": "aisle",
-        "Chloé": "aisle",
-        "Elias": "window"
+        "Elias": "any",
+        "Luca": "window",
+        "Olga": "aisle",
+        "Kwame": "any"
        },
-       "price": 267.57
+       "price": 332.8
       },
       {
        "kind": "flight",
-       "key": "KD 1386",
-       "date": "2027-04-17",
+       "key": "JQ 0473",
+       "id": "JQ 0473",
+       "date": "2027-04-13",
        "people": [
-        "Priya",
-        "Chloé",
-        "Elias"
+        "Elias",
+        "Luca",
+        "Olga",
+        "Kwame"
        ],
        "seat_types": {
-        "Priya": "aisle",
-        "Chloé": "aisle",
-        "Elias": "window"
+        "Elias": "any",
+        "Luca": "window",
+        "Olga": "aisle",
+        "Kwame": "any"
        },
-       "price": 480.81
+       "price": 394.04
+      },
+      {
+       "kind": "flight",
+       "key": "SI 6363",
+       "id": "SI 6363",
+       "date": "2027-04-16",
+       "people": [
+        "Elias",
+        "Luca",
+        "Olga",
+        "Kwame"
+       ],
+       "seat_types": {
+        "Elias": "any",
+        "Luca": "window",
+        "Olga": "aisle",
+        "Kwame": "any"
+       },
+       "price": 185.04
       },
       {
        "kind": "hotel",
-       "key": "San Diego#71",
-       "check_in": "2027-04-09",
-       "check_out": "2027-04-12",
+       "key": "Los Angeles#69",
+       "id": "H-LAX-69",
+       "name": "Los Angeles Central Suites 52",
+       "check_in": "2027-04-08",
+       "check_out": "2027-04-10",
        "rooms": [
         {
-         "room_type": "standard twin",
+         "room_type": "family",
          "guests": [
-          "Priya",
-          "Chloé"
+          "Elias",
+          "Luca",
+          "Olga",
+          "Kwame"
          ],
-         "paid": 229.2
-        },
-        {
-         "room_type": "single",
-         "guests": [
-          "Elias"
-         ],
-         "paid": 171.91
+         "paid": 244.8
         }
        ],
-       "price": 401.11
+       "price": 244.8
+      },
+      {
+       "kind": "hotel",
+       "key": "Calgary#80",
+       "id": "H-YYC-80",
+       "name": "Calgary Grand Inn 38",
+       "check_in": "2027-04-10",
+       "check_out": "2027-04-13",
+       "rooms": [
+        {
+         "room_type": "family",
+         "guests": [
+          "Elias",
+          "Luca",
+          "Olga",
+          "Kwame"
+         ],
+         "paid": 410.8
+        }
+       ],
+       "price": 410.8
+      },
+      {
+       "kind": "hotel",
+       "key": "San Diego#66",
+       "id": "H-SAN-66",
+       "name": "San Diego Sky Inn 41",
+       "check_in": "2027-04-13",
+       "check_out": "2027-04-16",
+       "rooms": [
+        {
+         "room_type": "family",
+         "guests": [
+          "Elias",
+          "Luca",
+          "Olga",
+          "Kwame"
+         ],
+         "paid": 398.4
+        }
+       ],
+       "price": 398.4
+      },
+      {
+       "kind": "attraction",
+       "key": "Los Angeles#44",
+       "id": "A-LAX-44",
+       "name": "Verdant Hollow Exploration Trail",
+       "date": "2027-04-09",
+       "start_time": "12:00",
+       "people": [
+        "Elias",
+        "Luca",
+        "Olga",
+        "Kwame"
+       ],
+       "price": 27.08
+      },
+      {
+       "kind": "attraction",
+       "key": "Los Angeles#30",
+       "id": "A-LAX-30",
+       "name": "Sunset Ridge Escape",
+       "date": "2027-04-09",
+       "start_time": "19:00",
+       "people": [
+        "Elias",
+        "Luca",
+        "Olga",
+        "Kwame"
+       ],
+       "price": 20.52
+      },
+      {
+       "kind": "attraction",
+       "key": "Calgary#106",
+       "id": "A-YYC-106",
+       "name": "Prairie Heritage Ensemble",
+       "date": "2027-04-11",
+       "start_time": "12:00",
+       "people": [
+        "Elias",
+        "Luca",
+        "Olga",
+        "Kwame"
+       ],
+       "price": 19.84
+      },
+      {
+       "kind": "attraction",
+       "key": "Calgary#128",
+       "id": "A-YYC-128",
+       "name": "Legacy of the Warrior",
+       "date": "2027-04-11",
+       "start_time": "15:00",
+       "people": [
+        "Elias",
+        "Luca",
+        "Olga",
+        "Kwame"
+       ],
+       "price": 19.08
+      },
+      {
+       "kind": "attraction",
+       "key": "Calgary#10",
+       "id": "A-YYC-10",
+       "name": "Skyline Explorers Hub",
+       "date": "2027-04-12",
+       "start_time": "08:30",
+       "people": [
+        "Elias",
+        "Luca",
+        "Olga",
+        "Kwame"
+       ],
+       "price": 25.8
+      },
+      {
+       "kind": "attraction",
+       "key": "Calgary#135",
+       "id": "A-YYC-135",
+       "name": "Canvas Crossing",
+       "date": "2027-04-12",
+       "start_time": "12:30",
+       "people": [
+        "Elias",
+        "Luca",
+        "Olga",
+        "Kwame"
+       ],
+       "price": 16.56
+      },
+      {
+       "kind": "attraction",
+       "key": "San Diego#141",
+       "id": "A-SAN-141",
+       "name": "Coastal Combat Arts Studio",
+       "date": "2027-04-14",
+       "start_time": "09:00",
+       "people": [
+        "Elias",
+        "Luca",
+        "Olga",
+        "Kwame"
+       ],
+       "price": 19.84
+      },
+      {
+       "kind": "attraction",
+       "key": "San Diego#33",
+       "id": "A-SAN-33",
+       "name": "Marina Vista Greenway",
+       "date": "2027-04-14",
+       "start_time": "14:30",
+       "people": [
+        "Elias",
+        "Luca",
+        "Olga",
+        "Kwame"
+       ],
+       "price": 18.8
       },
       {
        "kind": "attraction",
        "key": "San Diego#21",
-       "date": "2027-04-10",
-       "start_time": "08:30",
+       "id": "A-SAN-21",
+       "name": "Sunset Ridge Trail",
+       "date": "2027-04-15",
+       "start_time": "11:30",
        "people": [
-        "Priya",
-        "Chloé",
-        "Elias"
+        "Elias",
+        "Luca",
+        "Olga",
+        "Kwame"
        ],
        "price": 0.0
       },
       {
        "kind": "attraction",
-       "key": "San Diego#136",
-       "date": "2027-04-10",
-       "start_time": "13:00",
+       "key": "San Diego#22",
+       "id": "A-SAN-22",
+       "name": "Tidepool Exploration Hub",
+       "date": "2027-04-15",
+       "start_time": "19:00",
        "people": [
-        "Priya",
-        "Chloé",
-        "Elias"
+        "Elias",
+        "Luca",
+        "Olga",
+        "Kwame"
        ],
-       "price": 0.0
-      },
-      {
-       "kind": "attraction",
-       "key": "San Diego#15",
-       "date": "2027-04-11",
-       "start_time": "09:00",
-       "people": [
-        "Priya",
-        "Chloé",
-        "Elias"
-       ],
-       "price": 5.28
-      },
-      {
-       "kind": "attraction",
-       "key": "San Diego#139",
-       "date": "2027-04-11",
-       "start_time": "13:30",
-       "people": [
-        "Priya",
-        "Chloé",
-        "Elias"
-       ],
-       "price": 13.71
-      },
-      {
-       "kind": "hotel",
-       "key": "Los Angeles#9",
-       "check_in": "2027-04-12",
-       "check_out": "2027-04-15",
-       "rooms": [
-        {
-         "room_type": "standard twin",
-         "guests": [
-          "Priya",
-          "Chloé"
-         ],
-         "paid": 195.0
-        },
-        {
-         "room_type": "single",
-         "guests": [
-          "Elias"
-         ],
-         "paid": 146.25
-        }
-       ],
-       "price": 341.25
-      },
-      {
-       "kind": "attraction",
-       "key": "Los Angeles#23",
-       "date": "2027-04-13",
-       "start_time": "08:30",
-       "people": [
-        "Priya",
-        "Chloé",
-        "Elias"
-       ],
-       "price": 0.0
-      },
-      {
-       "kind": "attraction",
-       "key": "Los Angeles#131",
-       "date": "2027-04-14",
-       "start_time": "09:30",
-       "people": [
-        "Priya",
-        "Chloé",
-        "Elias"
-       ],
-       "price": 0.0
-      },
-      {
-       "kind": "attraction",
-       "key": "Los Angeles#109",
-       "date": "2027-04-13",
-       "start_time": "12:30",
-       "people": [
-        "Priya",
-        "Chloé",
-        "Elias"
-       ],
-       "price": 0.0
-      },
-      {
-       "kind": "attraction",
-       "key": "Los Angeles#41",
-       "date": "2027-04-14",
-       "start_time": "13:00",
-       "people": [
-        "Priya",
-        "Chloé",
-        "Elias"
-       ],
-       "price": 4.47
-      },
-      {
-       "kind": "hotel",
-       "key": "Calgary#50",
-       "check_in": "2027-04-15",
-       "check_out": "2027-04-17",
-       "rooms": [
-        {
-         "room_type": "standard twin",
-         "guests": [
-          "Priya",
-          "Chloé"
-         ],
-         "paid": 150.75
-        },
-        {
-         "room_type": "single",
-         "guests": [
-          "Elias"
-         ],
-         "paid": 113.06
-        }
-       ],
-       "price": 263.81
-      },
-      {
-       "kind": "attraction",
-       "key": "Calgary#1",
-       "date": "2027-04-16",
-       "start_time": "09:00",
-       "people": [
-        "Priya",
-        "Chloé",
-        "Elias"
-       ],
-       "price": 12.9
-      },
-      {
-       "kind": "attraction",
-       "key": "Calgary#134",
-       "date": "2027-04-16",
-       "start_time": "13:00",
-       "people": [
-        "Priya",
-        "Chloé",
-        "Elias"
-       ],
-       "price": 0.0
+       "price": 27.44
       }
      ],
-     "score": 25,
-     "max_score": 27,
-     "cost": 2515.41,
+     "score": 38,
+     "max_score": 40,
+     "cost": 2324.96,
      "broken": [
-      "C-Chloé-6"
+      "C-Luca-5"
+     ],
+     "gives_up": [
+      "C-Luca-5"
      ]
     },
+    "give_ups": {
+     "C-Luca-5": {
+      "gives_up": [
+       "C-Luca-5"
+      ],
+      "cost": 2324.96
+     },
+     "C-Luca-1": {
+      "gives_up": [
+       "C-Luca-5",
+       "C-Luca-1"
+      ],
+      "cost": 2328.75
+     },
+     "C-Luca-2": {
+      "gives_up": [
+       "C-Luca-5",
+       "C-Luca-2"
+      ],
+      "cost": 2344.4
+     },
+     "C-Olga-3": {
+      "gives_up": [
+       "C-Luca-5",
+       "C-Olga-3"
+      ],
+      "cost": 2328.75
+     }
+    },
     "checks": {
-     "golden_plans": 3,
-     "scripted_failures": 3,
+     "golden_plans": 2,
+     "scripted_failures": 2,
      "problems": [],
-     "best_available_score": 25,
-     "max_score": 27
+     "best_available_score": 38,
+     "max_score": 40
     }
    }
   }

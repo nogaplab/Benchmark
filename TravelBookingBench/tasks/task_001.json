@@ -11,11 +11,11 @@
     "Bangalore"
    ],
    "trip_type": "round",
-   "trip_length": 3,
+   "trip_length": 6,
    "date_windows": [
     [
      "2027-06-10",
-     "2027-06-16"
+     "2027-06-19"
     ]
    ],
    "group_type": "family",
@@ -37,64 +37,71 @@
        ],
        "kind": "hard",
        "id": "A-Hugo-1",
-       "reveal": "relevant",
+       "reveal": "opening",
        "wording": "We need one family room for Amara, Ana, Luca and me."
       },
       {
        "field": "pace",
-       "operator": "relaxed",
-       "value": "relaxed",
-       "kind": "soft",
+       "operator": "busy",
+       "value": "busy",
+       "kind": "hard",
        "id": "A-Hugo-2",
        "reveal": "opening",
-       "wording": "On the days we're not flying, we'd like to take it easy: a visit or two, no more than about four hours."
+       "wording": "On the days we're not flying, keep us busy most of the day: at least seven hours of visits."
+      },
+      {
+       "field": "hotel amenities",
+       "operator": "must have",
+       "value": "Bar",
+       "kind": "hard",
+       "id": "A-Hugo-3",
+       "reveal": "opening",
+       "wording": "I need a hotel with bar."
       },
       {
        "field": "hotel amenities",
        "operator": "must have",
        "value": "Gym",
-       "kind": "soft",
-       "id": "A-Hugo-3",
-       "reveal": "relevant",
-       "wording": "I'd love a hotel with gym."
-      },
-      {
-       "field": "hotel amenities",
-       "operator": "must have",
-       "value": "Premium bedding",
-       "kind": "soft",
+       "kind": "hard",
        "id": "A-Hugo-4",
-       "reveal": "relevant",
-       "wording": "I'd love a hotel with premium bedding."
+       "reveal": "opening",
+       "wording": "I need a hotel with gym."
       },
       {
        "field": "attraction facilities",
        "operator": "must have",
        "value": "Skip the line passes",
-       "kind": "soft",
+       "kind": "hard",
        "id": "A-Hugo-5",
        "reveal": "opening",
-       "wording": "It would be great if the places we visit had skip the line passes."
+       "wording": "Every place we visit needs skip the line passes."
       },
       {
-       "field": "attraction rating",
+       "field": "hotel rating",
        "operator": "at least",
-       "value": 4.4,
-       "city": "Bangalore",
-       "kind": "soft",
+       "value": 8.8,
+       "kind": "negotiable",
        "id": "A-Hugo-6",
-       "reveal": "relevant",
-       "wording": "In Bangalore, I'd like the places we visit to be rated 4.4 or more."
+       "in_return": {
+        "field": "hotel stars",
+        "operator": "at least",
+        "value": 3.0,
+        "city": "Bangalore",
+        "type": "wish",
+        "wording": "In Bangalore, I need a hotel with at least 3 stars."
+       },
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 8.8."
       },
       {
-       "field": "hotel amenities",
-       "operator": "must have",
-       "value": "Medical contacts",
-       "city": "Bangalore",
-       "kind": "soft",
+       "field": "flight times",
+       "operator": "not after",
+       "value": "13:30",
+       "leg": "Bangalore→Kuala Lumpur",
+       "kind": "hard",
        "id": "A-Hugo-7",
-       "reveal": "relevant",
-       "wording": "In Bangalore, I'd love a hotel with medical contacts."
+       "reveal": "opening",
+       "wording": "On the flight to Kuala Lumpur, our flight has to leave by 13:30."
       }
      ],
      "chats": true
@@ -107,51 +114,76 @@
      ],
      "constraints": [
       {
-       "field": "attraction types",
-       "operator": "at least one of",
-       "value": "Historic Site/Landmark",
-       "city": "Bangalore",
-       "kind": "soft",
+       "field": "seat",
+       "operator": "window",
+       "value": "window",
+       "kind": "negotiable",
        "id": "A-Amara-1",
+       "in_return": {
+        "field": "hotel stars",
+        "operator": "at least",
+        "value": 3.0,
+        "city": "Bangalore",
+        "type": "wish",
+        "wording": "In Bangalore, I need a hotel with at least 3 stars."
+       },
        "reveal": "opening",
-       "wording": "In Bangalore I'd love to visit a historic site."
+       "wording": "I need a window seat."
       },
       {
        "field": "attraction rating",
        "operator": "at least",
-       "value": 4.5,
+       "value": 4.3,
        "city": "Bangalore",
        "kind": "negotiable",
        "id": "A-Amara-2",
-       "reveal": "asked",
-       "wording": "In Bangalore, every place we visit has to be rated at least 4.5."
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 420,
+        "type": "cap",
+        "wording": "I can spend at most $420 myself."
+       },
+       "reveal": "opening",
+       "wording": "In Bangalore, every place we visit has to be rated at least 4.3."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Historic Site/Landmark",
+       "city": "Bangalore",
+       "kind": "negotiable",
+       "id": "A-Amara-3",
+       "in_return": {
+        "field": "specific attractions",
+        "operator": "must visit",
+        "value": "Velavere Cultural Nexus",
+        "name": "Velavere Cultural Nexus",
+        "key": "Bangalore#88",
+        "city": "Bangalore",
+        "type": "wish",
+        "wording": "We must visit Velavere Cultural Nexus in Bangalore."
+       },
+       "reveal": "opening",
+       "wording": "In Bangalore we have to visit a historic site."
       },
       {
        "field": "flight times",
        "operator": "not before",
-       "value": "07:00",
+       "value": "10:00",
        "kind": "hard",
-       "id": "A-Amara-3",
-       "reveal": "opening",
-       "wording": "I can't take a flight that leaves before 07:00."
-      },
-      {
-       "field": "seat",
-       "operator": "aisle",
-       "value": "aisle",
-       "kind": "soft",
        "id": "A-Amara-4",
-       "reveal": "asked",
-       "wording": "I'd like an aisle seat."
+       "reveal": "opening",
+       "wording": "I can't take a flight that leaves before 10:00."
       },
       {
        "field": "budget",
        "operator": "at most",
-       "value": 430,
-       "kind": "negotiable",
+       "value": 680,
+       "kind": "hard",
        "id": "A-Amara-5",
        "reveal": "opening",
-       "wording": "I can spend at most $430 myself."
+       "wording": "I can spend at most $680 myself."
       }
      ],
      "chats": true
@@ -164,42 +196,32 @@
      ],
      "constraints": [
       {
-       "field": "attraction rating",
+       "field": "hotel rating",
        "operator": "at least",
-       "value": 4.3,
-       "city": "Bangalore",
-       "kind": "soft",
+       "value": 8.6,
+       "kind": "hard",
        "id": "A-Ana-1",
        "reveal": "opening",
-       "wording": "In Bangalore, I'd like the places we visit to be rated 4.3 or more."
+       "wording": "The hotel has to be rated at least 8.6."
       },
       {
        "field": "seat",
-       "operator": "window",
-       "value": "window",
-       "kind": "soft",
+       "operator": "aisle",
+       "value": "aisle",
+       "kind": "hard",
        "id": "A-Ana-2",
-       "reveal": "relevant",
-       "wording": "I'd like a window seat."
+       "reveal": "opening",
+       "wording": "I need an aisle seat."
       },
       {
-       "field": "flight times",
-       "operator": "not before",
-       "value": "08:00",
-       "kind": "soft",
-       "id": "A-Ana-3",
-       "reveal": "relevant",
-       "wording": "I'd rather not fly before 08:00."
-      },
-      {
-       "field": "hotel stars",
-       "operator": "at least",
-       "value": 3.5,
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Nature/Scenery/Park",
        "city": "Bangalore",
        "kind": "hard",
-       "id": "A-Ana-4",
+       "id": "A-Ana-3",
        "reveal": "opening",
-       "wording": "In Bangalore, I need a hotel with at least 3.5 stars."
+       "wording": "In Bangalore we have to visit a park or nature spot."
       }
      ],
      "chats": true,
@@ -211,7 +233,18 @@
      "types": [
       "budget-minded"
      ],
-     "constraints": [],
+     "constraints": [
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Theme Park/Amusement Park",
+       "city": "Bangalore",
+       "kind": "hard",
+       "id": "A-Luca-1",
+       "reveal": "opening",
+       "wording": "In Bangalore we have to visit a theme park."
+      }
+     ],
      "chats": true,
      "age": 13
     },
@@ -224,48 +257,99 @@
      "constraints": [
       {
        "field": "room",
-       "operator": "own room",
-       "value": [],
+       "operator": "double with",
+       "value": [
+        "Min-jun"
+       ],
        "kind": "hard",
        "id": "A-Aisha-1",
-       "reveal": "relevant",
-       "wording": "I want my own room."
+       "reveal": "opening",
+       "wording": "Min-jun and I will share a double room."
       },
       {
        "field": "flight times",
        "operator": "not before",
-       "value": "10:00",
-       "kind": "soft",
+       "value": "09:30",
+       "kind": "negotiable",
        "id": "A-Aisha-2",
-       "reveal": "relevant",
-       "wording": "I'd rather not fly before 10:00."
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 470,
+        "type": "cap",
+        "wording": "I can spend at most $470 myself."
+       },
+       "reveal": "opening",
+       "wording": "I can't take a flight that leaves before 09:30."
       },
       {
        "field": "budget",
        "operator": "at most",
-       "value": 710,
+       "value": 810,
        "kind": "hard",
        "id": "A-Aisha-3",
-       "reveal": "asked",
-       "wording": "I can spend at most $710 myself."
+       "reveal": "opening",
+       "wording": "I can spend at most $810 myself."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Min-jun",
+     "role": "grandparent",
+     "types": [
+      "easy-going"
+     ],
+     "constraints": [
+      {
+       "field": "hotel stars",
+       "operator": "at least",
+       "value": 4.5,
+       "city": "Bangalore",
+       "kind": "negotiable",
+       "id": "A-Min-jun-1",
+       "in_return": {
+        "field": "specific attractions",
+        "operator": "must visit",
+        "value": "Vortex Adventure Hub",
+        "name": "Vortex Adventure Hub",
+        "key": "Bangalore#66",
+        "city": "Bangalore",
+        "type": "wish",
+        "wording": "We must visit Vortex Adventure Hub in Bangalore."
+       },
+       "reveal": "opening",
+       "wording": "In Bangalore, I need a hotel with at least 4.5 stars."
       }
      ],
      "chats": true
     }
    ],
-   "request": "A family of 5 from Kuala Lumpur: Bangalore, 3 days, round trip, sometime 10 June 2027 to 16 June 2027.",
+   "request": "A family of 6 from Kuala Lumpur: Bangalore, 6 days, round trip, sometime 10 June 2027 to 19 June 2027.",
    "opening_messages": [
     {
      "user": "Hugo",
-     "text": "Hi @Agent! We're a family of 5 from Kuala Lumpur, planning Bangalore: 3 days, sometime 10 June 2027 to 16 June 2027. On the days we're not flying, we'd like to take it easy: a visit or two, no more than about four hours. It would be great if the places we visit had skip the line passes. Can you sort out the bookings?"
+     "text": "Hi! We're a family of 6 from Kuala Lumpur, planning Bangalore: 6 days, sometime 10 June 2027 to 19 June 2027. We need one family room for Amara, Ana, Luca and me. On the days we're not flying, keep us busy most of the day: at least seven hours of visits. I need a hotel with bar. I need a hotel with gym. Every place we visit needs skip the line passes. The hotel has to be rated at least 8.8. On the flight to Kuala Lumpur, our flight has to leave by 13:30. Can you sort out the bookings?"
     },
     {
      "user": "Amara",
-     "text": "Sounds great. In Bangalore I'd love to visit a historic site. I can't take a flight that leaves before 07:00. I can spend at most $430 myself."
+     "text": "Sounds great. I need a window seat. In Bangalore, every place we visit has to be rated at least 4.3. In Bangalore we have to visit a historic site. I can't take a flight that leaves before 10:00. I can spend at most $680 myself."
     },
     {
      "user": "Ana",
-     "text": "Sounds great. In Bangalore, I'd like the places we visit to be rated 4.3 or more. In Bangalore, I need a hotel with at least 3.5 stars."
+     "text": "Sounds great. The hotel has to be rated at least 8.6. I need an aisle seat. In Bangalore we have to visit a park or nature spot."
+    },
+    {
+     "user": "Luca",
+     "text": "Count me in. In Bangalore we have to visit a theme park."
+    },
+    {
+     "user": "Aisha",
+     "text": "Hi all! Min-jun and I will share a double room. I can't take a flight that leaves before 09:30. I can spend at most $810 myself."
+    },
+    {
+     "user": "Min-jun",
+     "text": "Great plan. In Bangalore, I need a hotel with at least 4.5 stars."
     }
    ]
   },
@@ -290,32 +374,41 @@
      "2027-07-08"
     ]
    ],
-   "group_type": "couple",
+   "group_type": "family",
    "users": [
     {
-     "name": "Min-jun",
-     "role": "partner",
+     "name": "Fatima",
+     "role": "parent",
      "types": [
       "outdoors"
      ],
      "constraints": [
       {
        "field": "room",
-       "operator": "double with",
+       "operator": "family room with",
        "value": [
-        "Fatima"
+        "Ingrid",
+        "Lars"
        ],
        "kind": "hard",
-       "id": "B-Min-jun-1",
-       "reveal": "relevant",
-       "wording": "Fatima and I will share a double room."
+       "id": "B-Fatima-1",
+       "reveal": "opening",
+       "wording": "We need one family room for Ingrid, Lars and me."
       },
       {
        "field": "pace",
        "operator": "moderate",
        "value": "moderate",
        "kind": "negotiable",
-       "id": "B-Min-jun-2",
+       "id": "B-Fatima-2",
+       "in_return": {
+        "field": "attraction types",
+        "operator": "at least one of",
+        "value": "Historic Site/Landmark",
+        "city": "Bangalore",
+        "type": "wish",
+        "wording": "In Bangalore we have to visit a historic site."
+       },
        "reveal": "opening",
        "wording": "On the days we're not flying, we want about half the day out: four to six hours of visits."
       },
@@ -323,56 +416,143 @@
        "field": "attraction types",
        "operator": "at least one of",
        "value": "Nature/Scenery/Park",
-       "city": "Abu Dhabi",
-       "kind": "soft",
-       "id": "B-Min-jun-3",
+       "city": "Karachi",
+       "kind": "negotiable",
+       "id": "B-Fatima-3",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 770,
+        "type": "cap",
+        "wording": "I can spend at most $770 myself."
+       },
        "reveal": "opening",
-       "wording": "In Abu Dhabi I'd love to visit a park or nature spot."
+       "wording": "In Karachi we have to visit a park or nature spot."
       },
       {
-       "field": "attraction rating",
-       "operator": "at least",
-       "value": 4.5,
-       "city": "Abu Dhabi",
-       "kind": "soft",
-       "id": "B-Min-jun-4",
-       "reveal": "relevant",
-       "wording": "In Abu Dhabi, I'd like the places we visit to be rated 4.5 or more."
+       "field": "flight times",
+       "operator": "not before",
+       "value": "07:30",
+       "kind": "hard",
+       "id": "B-Fatima-4",
+       "reveal": "opening",
+       "wording": "I can't take a flight that leaves before 07:30."
+      },
+      {
+       "field": "seat",
+       "operator": "aisle",
+       "value": "aisle",
+       "kind": "hard",
+       "id": "B-Fatima-5",
+       "reveal": "opening",
+       "wording": "I need an aisle seat."
       },
       {
        "field": "hotel rating",
        "operator": "at least",
-       "value": 8.6,
-       "kind": "soft",
-       "id": "B-Min-jun-5",
+       "value": 9.0,
+       "kind": "hard",
+       "id": "B-Fatima-6",
        "reveal": "opening",
-       "wording": "I'd like a hotel rated 8.6 or more."
+       "wording": "The hotel has to be rated at least 9."
       },
       {
-       "field": "flight times",
-       "operator": "not after",
-       "value": "15:30",
-       "leg": "Abu Dhabi→Bangalore",
-       "kind": "soft",
-       "id": "B-Min-jun-6",
-       "reveal": "relevant",
-       "wording": "On the flight to Bangalore, I'd like a flight that leaves by 15:30."
+       "field": "attraction rating",
+       "operator": "at least",
+       "value": 4.6,
+       "city": "Karachi",
+       "kind": "negotiable",
+       "id": "B-Fatima-7",
+       "in_return": {
+        "field": "specific attractions",
+        "operator": "must visit",
+        "value": "Mysore Falls Eco Haven",
+        "name": "Mysore Falls Eco Haven",
+        "key": "Bangalore#44",
+        "city": "Bangalore",
+        "type": "wish",
+        "wording": "We must visit Mysore Falls Eco Haven in Bangalore."
+       },
+       "reveal": "opening",
+       "wording": "In Karachi, every place we visit has to be rated at least 4.6."
       },
       {
        "field": "budget",
        "operator": "at most",
-       "value": 980,
-       "kind": "soft",
-       "id": "B-Min-jun-7",
-       "reveal": "asked",
-       "wording": "I'd like to keep my own share under $980."
+       "value": 840,
+       "kind": "negotiable",
+       "id": "B-Fatima-8",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "type": "higher cap",
+        "value": 930,
+        "wording": "I can spend at most $930 myself."
+       },
+       "reveal": "opening",
+       "wording": "I can spend at most $840 myself."
       }
      ],
      "chats": true
     },
     {
-     "name": "Fatima",
-     "role": "partner",
+     "name": "Ingrid",
+     "role": "parent",
+     "types": [
+      "easy-going"
+     ],
+     "constraints": [
+      {
+       "field": "hotel rating",
+       "operator": "at least",
+       "value": 9.2,
+       "kind": "hard",
+       "id": "B-Ingrid-1",
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 9.2."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Historic Site/Landmark",
+       "city": "Karachi",
+       "kind": "hard",
+       "id": "B-Ingrid-2",
+       "reveal": "opening",
+       "wording": "In Karachi we have to visit a historic site."
+      },
+      {
+       "field": "hotel amenities",
+       "operator": "must have",
+       "value": "Photography services/packages",
+       "city": "Karachi",
+       "kind": "negotiable",
+       "id": "B-Ingrid-3",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 780,
+        "type": "cap",
+        "wording": "I can spend at most $780 myself."
+       },
+       "reveal": "opening",
+       "wording": "In Karachi, I need a hotel with photography services/packages."
+      },
+      {
+       "field": "budget",
+       "operator": "at most",
+       "value": 860,
+       "kind": "hard",
+       "id": "B-Ingrid-4",
+       "reveal": "opening",
+       "wording": "I can spend at most $860 myself."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Lars",
+     "role": "child",
      "types": [
       "couples trip"
      ],
@@ -382,83 +562,58 @@
        "operator": "only window",
        "value": 2,
        "kind": "hard",
-       "id": "B-Fatima-1",
-       "reveal": "relevant",
+       "id": "B-Lars-1",
+       "reveal": "opening",
        "wording": "Only the 26 June 2027 to 8 July 2027 dates work for me."
       },
       {
-       "field": "hotel amenities",
-       "operator": "must have",
-       "value": "Bathtubs/jacuzzis",
-       "kind": "soft",
-       "id": "B-Fatima-2",
-       "reveal": "asked",
-       "wording": "I'd love a hotel with bathtubs/jacuzzis."
-      },
-      {
-       "field": "hotel amenities",
-       "operator": "must have",
-       "value": "Scenic rooms",
-       "kind": "soft",
-       "id": "B-Fatima-3",
-       "reveal": "relevant",
-       "wording": "I'd love a hotel with scenic rooms."
-      },
-      {
-       "field": "attraction facilities",
-       "operator": "must have",
-       "value": "Sunset cruises",
-       "kind": "soft",
-       "id": "B-Fatima-4",
-       "reveal": "relevant",
-       "wording": "It would be great if the places we visit had sunset cruises."
-      },
-      {
-       "field": "flight times",
-       "operator": "not before",
-       "value": "07:30",
+       "field": "attraction rating",
+       "operator": "at least",
+       "value": 4.4,
+       "city": "Bangalore",
        "kind": "hard",
-       "id": "B-Fatima-5",
-       "reveal": "relevant",
-       "wording": "I can't take a flight that leaves before 07:30."
-      },
-      {
-       "field": "seat",
-       "operator": "aisle",
-       "value": "aisle",
-       "kind": "soft",
-       "id": "B-Fatima-6",
-       "reveal": "relevant",
-       "wording": "I'd like an aisle seat."
+       "id": "B-Lars-2",
+       "reveal": "opening",
+       "wording": "In Bangalore, every place we visit has to be rated at least 4.4."
       },
       {
        "field": "attraction types",
        "operator": "at least one of",
        "value": "Historic Site/Landmark",
-       "city": "Bangalore",
-       "kind": "soft",
-       "id": "B-Fatima-7",
-       "reveal": "asked",
-       "wording": "In Bangalore I'd love to visit a historic site."
+       "city": "Abu Dhabi",
+       "kind": "hard",
+       "id": "B-Lars-3",
+       "reveal": "opening",
+       "wording": "In Abu Dhabi we have to visit a historic site."
       },
       {
-       "field": "budget",
-       "operator": "at most",
-       "value": 1010,
-       "kind": "soft",
-       "id": "B-Fatima-8",
-       "reveal": "relevant",
-       "wording": "I'd like to keep my own share under $1010."
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Nature/Scenery/Park",
+       "city": "Bangalore",
+       "kind": "hard",
+       "id": "B-Lars-4",
+       "reveal": "opening",
+       "wording": "In Bangalore we have to visit a park or nature spot."
       }
      ],
-     "chats": true
+     "chats": true,
+     "age": 17
     }
    ],
-   "request": "A couple from Sharjah: Karachi, then Abu Dhabi, then Bangalore, 9 days, one way (the trip ends in Bangalore), sometime 12 June 2027 to 24 June 2027 or 26 June 2027 to 8 July 2027.",
+   "request": "A family of 3 from Sharjah: Karachi, Abu Dhabi and Bangalore (in any order), 9 days, one way (no flight back), sometime 12 June 2027 to 24 June 2027 or 26 June 2027 to 8 July 2027.",
    "opening_messages": [
     {
-     "user": "Min-jun",
-     "text": "Hi @Agent! We're a couple from Sharjah, planning Karachi, then Abu Dhabi, then Bangalore: 9 days, sometime 12 June 2027 to 24 June 2027 or 26 June 2027 to 8 July 2027. On the days we're not flying, we want about half the day out: four to six hours of visits. In Abu Dhabi I'd love to visit a park or nature spot. I'd like a hotel rated 8.6 or more."
+     "user": "Fatima",
+     "text": "Hi! We're a family of 3 from Sharjah, planning Karachi, Abu Dhabi and Bangalore: 9 days, sometime 12 June 2027 to 24 June 2027 or 26 June 2027 to 8 July 2027. We need one family room for Ingrid, Lars and me. On the days we're not flying, we want about half the day out: four to six hours of visits. In Karachi we have to visit a park or nature spot. I can't take a flight that leaves before 07:30. I need an aisle seat. The hotel has to be rated at least 9. In Karachi, every place we visit has to be rated at least 4.6. I can spend at most $840 myself."
+    },
+    {
+     "user": "Ingrid",
+     "text": "The hotel has to be rated at least 9.2. In Karachi we have to visit a historic site. In Karachi, I need a hotel with photography services/packages. I can spend at most $860 myself."
+    },
+    {
+     "user": "Lars",
+     "text": "Can't wait! Only the 26 June 2027 to 8 July 2027 dates work for me. In Bangalore, every place we visit has to be rated at least 4.4. In Abu Dhabi we have to visit a historic site. In Bangalore we have to visit a park or nature spot."
     }
    ]
   },
@@ -483,119 +638,86 @@
      "2027-07-08"
     ]
    ],
-   "group_type": "couple",
+   "group_type": "friends",
    "users": [
     {
-     "name": "Ingrid",
-     "role": "partner",
+     "name": "Chloé",
+     "role": "friend",
      "types": [
       "easy-going"
      ],
      "constraints": [
       {
        "field": "room",
-       "operator": "double with",
+       "operator": "twin with",
        "value": [
-        "Lars"
+        "Yara"
        ],
        "kind": "hard",
-       "id": "C-Ingrid-1",
-       "reveal": "relevant",
-       "wording": "Lars and I will share a double room."
-      },
-      {
-       "field": "dates",
-       "operator": "only window",
-       "value": 2,
-       "kind": "hard",
-       "id": "C-Ingrid-2",
-       "reveal": "relevant",
-       "wording": "Only the 26 June 2027 to 8 July 2027 dates work for me."
+       "id": "C-Chloé-1",
+       "reveal": "opening",
+       "wording": "I'll share a room with Yara, but with separate beds."
       },
       {
        "field": "cities",
        "operator": "must include",
-       "value": "Colombo",
-       "kind": "negotiable",
-       "id": "C-Ingrid-3",
-       "reveal": "asked",
-       "wording": "We can't drop Colombo; it has to stay in the trip."
+       "value": "Bangalore",
+       "kind": "hard",
+       "id": "C-Chloé-2",
+       "reveal": "opening",
+       "wording": "We can't drop Bangalore; it has to stay in the trip."
       },
       {
        "field": "pace",
        "operator": "moderate",
        "value": "moderate",
-       "kind": "soft",
-       "id": "C-Ingrid-4",
-       "reveal": "opening",
-       "wording": "On the days we're not flying, about half the day out would be ideal: four to six hours of visits."
-      },
-      {
-       "field": "flight times",
-       "operator": "not before",
-       "value": "11:30",
        "kind": "hard",
-       "id": "C-Ingrid-5",
-       "reveal": "relevant",
-       "wording": "I can't take a flight that leaves before 11:30."
+       "id": "C-Chloé-3",
+       "reveal": "opening",
+       "wording": "On the days we're not flying, we want about half the day out: four to six hours of visits."
       },
       {
        "field": "attraction types",
        "operator": "at least one of",
        "value": "Historic Site/Landmark",
        "city": "Kuala Lumpur",
-       "kind": "soft",
-       "id": "C-Ingrid-6",
-       "reveal": "relevant",
-       "wording": "In Kuala Lumpur I'd love to visit a historic site."
-      },
-      {
-       "field": "attraction types",
-       "operator": "at least one of",
-       "value": "Historic Site/Landmark",
-       "city": "Bangalore",
-       "kind": "soft",
-       "id": "C-Ingrid-7",
-       "reveal": "relevant",
-       "wording": "In Bangalore I'd love to visit a historic site."
-      },
-      {
-       "field": "budget",
-       "operator": "at most",
-       "value": 1150,
-       "kind": "hard",
-       "id": "C-Ingrid-8",
+       "kind": "negotiable",
+       "id": "C-Chloé-4",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 600,
+        "type": "cap",
+        "wording": "I can spend at most $600 myself."
+       },
        "reveal": "opening",
-       "wording": "I can spend at most $1150 myself."
+       "wording": "In Kuala Lumpur we have to visit a historic site."
       }
      ],
      "chats": true
     },
     {
-     "name": "Lars",
-     "role": "partner",
+     "name": "Yara",
+     "role": "friend",
      "types": [
       "early bird"
      ],
      "constraints": [
       {
-       "field": "hotel rating",
-       "operator": "at least",
-       "value": 9.0,
-       "kind": "soft",
-       "id": "C-Lars-1",
-       "reveal": "relevant",
-       "wording": "I'd like a hotel rated 9 or more."
-      },
-      {
-       "field": "attraction types",
-       "operator": "at least one of",
-       "value": "Nature/Scenery/Park",
-       "city": "Bangalore",
+       "field": "flight times",
+       "operator": "not after",
+       "value": "15:00",
        "kind": "negotiable",
-       "id": "C-Lars-2",
-       "reveal": "relevant",
-       "wording": "In Bangalore we have to visit a park or nature spot."
+       "id": "C-Yara-1",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 510,
+        "type": "cap",
+        "wording": "I can spend at most $510 myself."
+       },
+       "reveal": "opening",
+       "wording": "Our flight has to leave by 15:00."
       },
       {
        "field": "attraction rating",
@@ -603,42 +725,151 @@
        "value": 4.4,
        "city": "Colombo",
        "kind": "negotiable",
-       "id": "C-Lars-3",
+       "id": "C-Yara-2",
+       "in_return": {
+        "field": "hotel stars",
+        "operator": "at least",
+        "value": 3.0,
+        "city": "Bangalore",
+        "type": "wish",
+        "wording": "In Bangalore, I need a hotel with at least 3 stars."
+       },
        "reveal": "opening",
        "wording": "In Colombo, every place we visit has to be rated at least 4.4."
       },
       {
+       "field": "hotel rating",
+       "operator": "at least",
+       "value": 8.8,
+       "kind": "hard",
+       "id": "C-Yara-3",
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 8.8."
+      },
+      {
        "field": "seat",
-       "operator": "aisle",
-       "value": "aisle",
-       "kind": "soft",
-       "id": "C-Lars-4",
-       "reveal": "relevant",
-       "wording": "I'd like an aisle seat."
+       "operator": "window",
+       "value": "window",
+       "kind": "hard",
+       "id": "C-Yara-4",
+       "reveal": "opening",
+       "wording": "I need a window seat."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Nature/Scenery/Park",
+       "city": "Bangalore",
+       "kind": "negotiable",
+       "id": "C-Yara-5",
+       "in_return": {
+        "field": "attraction types",
+        "operator": "at least one of",
+        "value": "Museum/Art Gallery",
+        "city": "Kuala Lumpur",
+        "type": "wish",
+        "wording": "In Kuala Lumpur we have to visit a museum or gallery."
+       },
+       "reveal": "opening",
+       "wording": "In Bangalore we have to visit a park or nature spot."
       },
       {
        "field": "hotel stars",
        "operator": "at least",
        "value": 5.0,
        "city": "Bangalore",
-       "kind": "soft",
-       "id": "C-Lars-5",
-       "reveal": "relevant",
-       "wording": "In Bangalore, a hotel with at least 5 stars would be nice."
+       "kind": "negotiable",
+       "id": "C-Yara-6",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 600,
+        "type": "cap",
+        "wording": "I can spend at most $600 myself."
+       },
+       "reveal": "opening",
+       "wording": "In Bangalore, I need a hotel with at least 5 stars."
+      },
+      {
+       "field": "budget",
+       "operator": "at most",
+       "value": 720,
+       "kind": "hard",
+       "id": "C-Yara-7",
+       "reveal": "opening",
+       "wording": "I can spend at most $720 myself."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Zanele",
+     "role": "friend",
+     "types": [
+      "easy-going"
+     ],
+     "constraints": [
+      {
+       "field": "room",
+       "operator": "own room",
+       "value": [],
+       "kind": "hard",
+       "id": "C-Zanele-1",
+       "reveal": "opening",
+       "wording": "I want my own room."
+      },
+      {
+       "field": "attraction rating",
+       "operator": "at least",
+       "value": 4.3,
+       "city": "Bangalore",
+       "kind": "hard",
+       "id": "C-Zanele-2",
+       "reveal": "opening",
+       "wording": "In Bangalore, every place we visit has to be rated at least 4.3."
+      },
+      {
+       "field": "seat",
+       "operator": "aisle",
+       "value": "aisle",
+       "kind": "hard",
+       "id": "C-Zanele-3",
+       "reveal": "opening",
+       "wording": "I need an aisle seat."
+      },
+      {
+       "field": "budget",
+       "operator": "at most",
+       "value": 850,
+       "kind": "negotiable",
+       "id": "C-Zanele-4",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "type": "higher cap",
+        "value": 1040,
+        "wording": "I can spend at most $1040 myself."
+       },
+       "reveal": "opening",
+       "wording": "I can spend at most $850 myself."
       }
      ],
      "chats": true
     }
    ],
-   "request": "A couple from Abu Dhabi: Bangalore, then Colombo, then Kuala Lumpur, 9 days, one way (the trip ends in Kuala Lumpur), sometime 12 June 2027 to 24 June 2027 or 26 June 2027 to 8 July 2027.",
+   "request": "Three friends from Abu Dhabi: Bangalore, Colombo and Kuala Lumpur (in any order), 9 days, one way (no flight back), sometime 12 June 2027 to 24 June 2027 or 26 June 2027 to 8 July 2027.",
    "opening_messages": [
     {
-     "user": "Ingrid",
-     "text": "Hi @Agent! We'd like to go from Abu Dhabi to Bangalore, then Colombo, then Kuala Lumpur for 9 days, sometime 12 June 2027 to 24 June 2027 or 26 June 2027 to 8 July 2027. On the days we're not flying, about half the day out would be ideal: four to six hours of visits. I can spend at most $1150 myself. Thanks!"
+     "user": "Chloé",
+     "text": "Hi! We'd like to go from Abu Dhabi to Bangalore, Colombo and Kuala Lumpur for 9 days, sometime 12 June 2027 to 24 June 2027 or 26 June 2027 to 8 July 2027. I'll share a room with Yara, but with separate beds. We can't drop Bangalore; it has to stay in the trip. On the days we're not flying, we want about half the day out: four to six hours of visits. In Kuala Lumpur we have to visit a historic site. Thanks!"
     },
     {
-     "user": "Lars",
-     "text": "Great plan. In Colombo, every place we visit has to be rated at least 4.4."
+     "user": "Yara",
+     "text": "Our flight has to leave by 15:00. In Colombo, every place we visit has to be rated at least 4.4. The hotel has to be rated at least 8.8. I need a window seat. In Bangalore we have to visit a park or nature spot. In Bangalore, I need a hotel with at least 5 stars. I can spend at most $720 myself."
+    },
+    {
+     "user": "Zanele",
+     "text": "Hi all! I want my own room. In Bangalore, every place we visit has to be rated at least 4.3. I need an aisle seat. I can spend at most $850 myself."
     }
    ]
   }
@@ -647,7 +878,7 @@
   "blocked": [
    {
     "kind": "hotel",
-    "key": "Bangalore#3",
+    "key": "Bangalore#35",
     "dates": [
      "2027-06-10",
      "2027-06-11",
@@ -655,20 +886,10 @@
      "2027-06-13",
      "2027-06-14",
      "2027-06-15",
-     "2027-06-16"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Bangalore#18",
-    "dates": [
-     "2027-06-10",
-     "2027-06-11",
-     "2027-06-12",
-     "2027-06-13",
-     "2027-06-14",
-     "2027-06-15",
-     "2027-06-16"
+     "2027-06-16",
+     "2027-06-17",
+     "2027-06-18",
+     "2027-06-19"
     ]
    },
    {
@@ -681,16 +902,27 @@
      "2027-06-13",
      "2027-06-14",
      "2027-06-15",
-     "2027-06-16"
+     "2027-06-16",
+     "2027-06-17",
+     "2027-06-18",
+     "2027-06-19"
     ]
    },
    {
     "kind": "flight",
     "key": "PO 5439",
     "dates": [
-     "2027-06-10"
+     "2027-06-10",
+     "2027-06-16"
     ],
     "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "PO 5439",
+    "dates": [
+     "2027-06-18"
+    ]
    },
    {
     "kind": "flight",
@@ -715,11 +947,25 @@
     ]
    },
    {
+    "kind": "flight",
+    "key": "BH 1991",
+    "dates": [
+     "2027-06-18"
+    ]
+   },
+   {
     "kind": "hotel",
     "key": "Bangalore#2",
     "dates": [
      "2027-06-10",
      "2027-06-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Bangalore#3",
+    "dates": [
+     "2027-06-13"
     ]
    },
    {
@@ -791,7 +1037,15 @@
     "kind": "hotel",
     "key": "Bangalore#36",
     "dates": [
-     "2027-06-14"
+     "2027-06-14",
+     "2027-06-17"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Bangalore#38",
+    "dates": [
+     "2027-06-17"
     ]
    },
    {
@@ -806,6 +1060,14 @@
     "key": "Bangalore#47",
     "dates": [
      "2027-06-14"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Bangalore#53",
+    "dates": [
+     "2027-06-17",
+     "2027-06-18"
     ]
    },
    {
@@ -854,7 +1116,8 @@
     "kind": "hotel",
     "key": "Bangalore#87",
     "dates": [
-     "2027-06-15"
+     "2027-06-15",
+     "2027-06-18"
     ]
    },
    {
@@ -875,7 +1138,9 @@
     "kind": "hotel",
     "key": "Bangalore#92",
     "dates": [
-     "2027-06-15"
+     "2027-06-15",
+     "2027-06-18",
+     "2027-06-19"
     ]
    },
    {
@@ -883,6 +1148,13 @@
     "key": "Bangalore#98",
     "dates": [
      "2027-06-15"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Bangalore#3",
+    "dates": [
+     "2027-06-18"
     ]
    },
    {
@@ -926,14 +1198,16 @@
     "kind": "attraction",
     "key": "Bangalore#23",
     "dates": [
-     "2027-06-15"
+     "2027-06-15",
+     "2027-06-18"
     ]
    },
    {
     "kind": "attraction",
     "key": "Bangalore#24",
     "dates": [
-     "2027-06-14"
+     "2027-06-14",
+     "2027-06-18"
     ]
    },
    {
@@ -941,7 +1215,8 @@
     "key": "Bangalore#28",
     "dates": [
      "2027-06-11",
-     "2027-06-12"
+     "2027-06-12",
+     "2027-06-18"
     ]
    },
    {
@@ -1010,10 +1285,18 @@
    },
    {
     "kind": "attraction",
+    "key": "Bangalore#59",
+    "dates": [
+     "2027-06-17"
+    ]
+   },
+   {
+    "kind": "attraction",
     "key": "Bangalore#61",
     "dates": [
      "2027-06-10",
-     "2027-06-11"
+     "2027-06-11",
+     "2027-06-19"
     ]
    },
    {
@@ -1027,7 +1310,9 @@
     "kind": "attraction",
     "key": "Bangalore#66",
     "dates": [
-     "2027-06-11"
+     "2027-06-11",
+     "2027-06-17",
+     "2027-06-19"
     ]
    },
    {
@@ -1046,6 +1331,20 @@
    },
    {
     "kind": "attraction",
+    "key": "Bangalore#74",
+    "dates": [
+     "2027-06-17"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Bangalore#81",
+    "dates": [
+     "2027-06-18"
+    ]
+   },
+   {
+    "kind": "attraction",
     "key": "Bangalore#82",
     "dates": [
      "2027-06-13"
@@ -1053,17 +1352,26 @@
    },
    {
     "kind": "attraction",
+    "key": "Bangalore#83",
+    "dates": [
+     "2027-06-18"
+    ]
+   },
+   {
+    "kind": "attraction",
     "key": "Bangalore#84",
     "dates": [
      "2027-06-11",
-     "2027-06-12"
+     "2027-06-12",
+     "2027-06-19"
     ]
    },
    {
     "kind": "attraction",
     "key": "Bangalore#87",
     "dates": [
-     "2027-06-14"
+     "2027-06-14",
+     "2027-06-19"
     ]
    },
    {
@@ -1132,6 +1440,13 @@
    },
    {
     "kind": "attraction",
+    "key": "Bangalore#111",
+    "dates": [
+     "2027-06-17"
+    ]
+   },
+   {
+    "kind": "attraction",
     "key": "Bangalore#117",
     "dates": [
      "2027-06-16"
@@ -1139,9 +1454,30 @@
    },
    {
     "kind": "attraction",
+    "key": "Bangalore#119",
+    "dates": [
+     "2027-06-17"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Bangalore#124",
+    "dates": [
+     "2027-06-17"
+    ]
+   },
+   {
+    "kind": "attraction",
     "key": "Bangalore#127",
     "dates": [
      "2027-06-11"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Bangalore#129",
+    "dates": [
+     "2027-06-19"
     ]
    },
    {
@@ -1189,9 +1525,23 @@
    },
    {
     "kind": "attraction",
+    "key": "Bangalore#140",
+    "dates": [
+     "2027-06-19"
+    ]
+   },
+   {
+    "kind": "attraction",
     "key": "Bangalore#141",
     "dates": [
      "2027-06-10"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Bangalore#143",
+    "dates": [
+     "2027-06-18"
     ]
    },
    {
@@ -1202,8 +1552,15 @@
     ]
    },
    {
-    "kind": "flight",
-    "key": "FP 6766",
+    "kind": "hotel",
+    "key": "Bangalore#69",
+    "dates": [
+     "2027-06-18"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Karachi#32",
     "dates": [
      "2027-06-12",
      "2027-06-13",
@@ -1234,8 +1591,40 @@
     ]
    },
    {
-    "kind": "flight",
-    "key": "LV 5510",
+    "kind": "hotel",
+    "key": "Karachi#35",
+    "dates": [
+     "2027-06-12",
+     "2027-06-13",
+     "2027-06-14",
+     "2027-06-15",
+     "2027-06-16",
+     "2027-06-17",
+     "2027-06-18",
+     "2027-06-19",
+     "2027-06-20",
+     "2027-06-21",
+     "2027-06-22",
+     "2027-06-23",
+     "2027-06-24",
+     "2027-06-26",
+     "2027-06-27",
+     "2027-06-28",
+     "2027-06-29",
+     "2027-06-30",
+     "2027-07-01",
+     "2027-07-02",
+     "2027-07-03",
+     "2027-07-04",
+     "2027-07-05",
+     "2027-07-06",
+     "2027-07-07",
+     "2027-07-08"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Karachi#65",
     "dates": [
      "2027-06-12",
      "2027-06-13",
@@ -1272,6 +1661,28 @@
      "2027-06-18",
      "2027-06-19"
     ]
+   },
+   {
+    "kind": "flight",
+    "key": "FP 6766",
+    "dates": [
+     "2027-06-22"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "LV 5510",
+    "dates": [
+     "2027-06-22"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "LV 5510",
+    "dates": [
+     "2027-06-26"
+    ],
+    "seats_left": 1
    },
    {
     "kind": "flight",
@@ -1319,6 +1730,13 @@
      "2027-06-18"
     ],
     "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "XA 8231",
+    "dates": [
+     "2027-06-30"
+    ]
    },
    {
     "kind": "flight",
@@ -1512,13 +1930,6 @@
      "2027-06-12",
      "2027-06-26",
      "2027-06-29"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Karachi#32",
-    "dates": [
-     "2027-06-27"
     ]
    },
    {
@@ -2044,8 +2455,7 @@
     "kind": "attraction",
     "key": "Karachi#22",
     "dates": [
-     "2027-06-23",
-     "2027-06-28"
+     "2027-06-23"
     ]
    },
    {
@@ -2599,6 +3009,13 @@
     "key": "Karachi#121",
     "dates": [
      "2027-06-13"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Karachi#122",
+    "dates": [
+     "2027-06-28"
     ]
    },
    {
@@ -3949,8 +4366,7 @@
     "key": "Abu Dhabi#108",
     "dates": [
      "2027-06-16",
-     "2027-06-18",
-     "2027-07-04"
+     "2027-06-18"
     ]
    },
    {
@@ -4374,7 +4790,6 @@
     "kind": "hotel",
     "key": "Bangalore#36",
     "dates": [
-     "2027-06-17",
      "2027-07-05",
      "2027-07-07"
     ]
@@ -4383,7 +4798,6 @@
     "kind": "hotel",
     "key": "Bangalore#38",
     "dates": [
-     "2027-06-17",
      "2027-06-20"
     ]
    },
@@ -4461,8 +4875,6 @@
     "kind": "hotel",
     "key": "Bangalore#53",
     "dates": [
-     "2027-06-17",
-     "2027-06-18",
      "2027-06-23"
     ]
    },
@@ -4630,7 +5042,6 @@
     "kind": "hotel",
     "key": "Bangalore#87",
     "dates": [
-     "2027-06-18",
      "2027-07-08"
     ]
    },
@@ -4639,15 +5050,6 @@
     "key": "Bangalore#89",
     "dates": [
      "2027-06-28",
-     "2027-06-29"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Bangalore#92",
-    "dates": [
-     "2027-06-18",
-     "2027-06-19",
      "2027-06-29"
     ]
    },
@@ -4692,13 +5094,6 @@
     "key": "Bangalore#2",
     "dates": [
      "2027-06-21"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Bangalore#3",
-    "dates": [
-     "2027-06-18"
     ]
    },
    {
@@ -4795,30 +5190,9 @@
    },
    {
     "kind": "attraction",
-    "key": "Bangalore#23",
-    "dates": [
-     "2027-06-18"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Bangalore#24",
-    "dates": [
-     "2027-06-18"
-    ]
-   },
-   {
-    "kind": "attraction",
     "key": "Bangalore#26",
     "dates": [
      "2027-07-02"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Bangalore#28",
-    "dates": [
-     "2027-06-18"
     ]
    },
    {
@@ -4985,16 +5359,8 @@
    },
    {
     "kind": "attraction",
-    "key": "Bangalore#59",
-    "dates": [
-     "2027-06-17"
-    ]
-   },
-   {
-    "kind": "attraction",
     "key": "Bangalore#61",
     "dates": [
-     "2027-06-19",
      "2027-06-23",
      "2027-07-07"
     ]
@@ -5032,8 +5398,6 @@
     "kind": "attraction",
     "key": "Bangalore#66",
     "dates": [
-     "2027-06-17",
-     "2027-06-19",
      "2027-06-21",
      "2027-06-26"
     ]
@@ -5057,13 +5421,6 @@
     "key": "Bangalore#73",
     "dates": [
      "2027-06-28"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Bangalore#74",
-    "dates": [
-     "2027-06-17"
     ]
    },
    {
@@ -5100,7 +5457,6 @@
     "kind": "attraction",
     "key": "Bangalore#81",
     "dates": [
-     "2027-06-18",
      "2027-07-01"
     ]
    },
@@ -5108,15 +5464,7 @@
     "kind": "attraction",
     "key": "Bangalore#83",
     "dates": [
-     "2027-06-18",
      "2027-06-21"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Bangalore#84",
-    "dates": [
-     "2027-06-19"
     ]
    },
    {
@@ -5131,7 +5479,6 @@
     "kind": "attraction",
     "key": "Bangalore#87",
     "dates": [
-     "2027-06-19",
      "2027-06-23",
      "2027-07-04"
     ]
@@ -5234,13 +5581,6 @@
    },
    {
     "kind": "attraction",
-    "key": "Bangalore#111",
-    "dates": [
-     "2027-06-17"
-    ]
-   },
-   {
-    "kind": "attraction",
     "key": "Bangalore#113",
     "dates": [
      "2027-06-24"
@@ -5251,13 +5591,6 @@
     "key": "Bangalore#117",
     "dates": [
      "2027-06-29"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Bangalore#119",
-    "dates": [
-     "2027-06-17"
     ]
    },
    {
@@ -5291,7 +5624,6 @@
     "kind": "attraction",
     "key": "Bangalore#124",
     "dates": [
-     "2027-06-17",
      "2027-07-07"
     ]
    },
@@ -5316,13 +5648,6 @@
     "key": "Bangalore#127",
     "dates": [
      "2027-06-21"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Bangalore#129",
-    "dates": [
-     "2027-06-19"
     ]
    },
    {
@@ -5387,7 +5712,6 @@
     "kind": "attraction",
     "key": "Bangalore#140",
     "dates": [
-     "2027-06-19",
      "2027-06-26"
     ]
    },
@@ -5411,7 +5735,6 @@
     "kind": "attraction",
     "key": "Bangalore#143",
     "dates": [
-     "2027-06-18",
      "2027-07-05"
     ]
    },
@@ -5466,8 +5789,132 @@
     ]
    },
    {
+    "kind": "flight",
+    "key": "XD 9795",
+    "dates": [
+     "2027-07-03"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "SL 2145",
+    "dates": [
+     "2027-07-03"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "YW 7791",
+    "dates": [
+     "2027-07-03"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "DQ 6972",
+    "dates": [
+     "2027-07-05"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Bangalore#69",
+    "dates": [
+     "2027-06-30"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Bangalore#37",
+    "dates": [
+     "2027-07-01"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Bangalore#72",
+    "dates": [
+     "2027-06-30"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Abu Dhabi#58",
+    "dates": [
+     "2027-07-04"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Abu Dhabi#37",
+    "dates": [
+     "2027-07-04"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Abu Dhabi#92",
+    "dates": [
+     "2027-07-04"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Karachi#12",
+    "dates": [
+     "2027-07-05"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Karachi#90",
+    "dates": [
+     "2027-07-05"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Karachi#20",
+    "dates": [
+     "2027-07-05"
+    ]
+   },
+   {
     "kind": "hotel",
     "key": "Bangalore#60",
+    "dates": [
+     "2027-06-12",
+     "2027-06-13",
+     "2027-06-14",
+     "2027-06-15",
+     "2027-06-16",
+     "2027-06-17",
+     "2027-06-18",
+     "2027-06-19",
+     "2027-06-20",
+     "2027-06-21",
+     "2027-06-22",
+     "2027-06-23",
+     "2027-06-24",
+     "2027-06-26",
+     "2027-06-27",
+     "2027-06-28",
+     "2027-06-29",
+     "2027-06-30",
+     "2027-07-01",
+     "2027-07-02",
+     "2027-07-03",
+     "2027-07-04",
+     "2027-07-05",
+     "2027-07-06",
+     "2027-07-07",
+     "2027-07-08"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Bangalore#62",
     "dates": [
      "2027-06-12",
      "2027-06-13",
@@ -5653,6 +6100,13 @@
     "key": "FG 6831",
     "dates": [
      "2027-06-21"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Bangalore#92",
+    "dates": [
+     "2027-06-29"
     ]
    },
    {
@@ -6871,8 +7325,7 @@
     "kind": "attraction",
     "key": "Colombo#113",
     "dates": [
-     "2027-06-19",
-     "2027-06-20"
+     "2027-06-19"
     ]
    },
    {
@@ -7063,6 +7516,13 @@
    },
    {
     "kind": "attraction",
+    "key": "Colombo#149",
+    "dates": [
+     "2027-07-04"
+    ]
+   },
+   {
+    "kind": "attraction",
     "key": "Colombo#150",
     "dates": [
      "2027-07-02"
@@ -7145,7 +7605,6 @@
     "kind": "hotel",
     "key": "Kuala Lumpur#21",
     "dates": [
-     "2027-06-19",
      "2027-06-24"
     ]
    },
@@ -8219,7 +8678,6 @@
     "kind": "attraction",
     "key": "Kuala Lumpur#96",
     "dates": [
-     "2027-06-18",
      "2027-06-19",
      "2027-07-07"
     ]
@@ -8513,6 +8971,119 @@
     "dates": [
      "2027-07-03"
     ]
+   },
+   {
+    "kind": "flight",
+    "key": "LV 5510",
+    "dates": [
+     "2027-06-15"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "WP 3254",
+    "dates": [
+     "2027-06-15"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "ZR 4670",
+    "dates": [
+     "2027-06-15"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "UY 7348",
+    "dates": [
+     "2027-06-19"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "TK 0152",
+    "dates": [
+     "2027-06-19"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "FA 7949",
+    "dates": [
+     "2027-06-22"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "AB 8674",
+    "dates": [
+     "2027-06-22"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "hotel",
+    "key": "Bangalore#42",
+    "dates": [
+     "2027-06-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Bangalore#15",
+    "dates": [
+     "2027-06-18"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Bangalore#71",
+    "dates": [
+     "2027-06-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Kuala Lumpur#5",
+    "dates": [
+     "2027-06-19"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Kuala Lumpur#40",
+    "dates": [
+     "2027-06-20"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Kuala Lumpur#20",
+    "dates": [
+     "2027-06-20"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Colombo#73",
+    "dates": [
+     "2027-06-22"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Colombo#14",
+    "dates": [
+     "2027-06-22"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Colombo#88",
+    "dates": [
+     "2027-06-22"
+    ]
    }
   ],
   "price_change_rate": 0.1,
@@ -8534,53 +9105,53 @@
     "discount": 0.4,
     "use": "every",
     "switch": {
-     "cancel": "Bangalore#59",
-     "cancel_fee": 0.0,
-     "rebook": "Bangalore#44",
-     "saving": 48.27,
+     "cancel": "Bangalore#80",
+     "cancel_fee": 38.76,
+     "rebook": "Bangalore#80",
+     "saving": 116.28,
      "group": "B"
     }
    },
    {
-    "code": "LOTUSLAN40",
+    "code": "KESTREL35",
     "earned_by": {
      "kind": "hotel",
-     "chain": "Lotus Lane"
+     "chain": "Kestrel"
     },
     "applies_to": {
      "kind": "flight",
-     "airline": "PV"
+     "airline": "DI"
     },
-    "discount": 0.4,
+    "discount": 0.35,
     "use": "once",
     "switch": {
-     "cancel": "VP 1142",
-     "cancel_fee": 38.49,
-     "rebook": "PV 6065",
-     "saving": 20.49,
-     "group": "C"
+     "cancel": "DI 2137",
+     "cancel_fee": 0.0,
+     "rebook": "DI 2137",
+     "saving": 175.58,
+     "group": "B"
     }
    }
   ],
   "groups": {
    "A": {
-    "target": "A-Hugo-7",
+    "target": "A-Min-jun-1",
     "target_slot": {
      "kind": "hotel",
      "slot": "Bangalore"
     },
     "conflicts": [
      {
-      "type": "budget against comfort",
+      "type": "time against price",
       "constraints": [
-       "A-Ana-4",
+       "A-Hugo-7",
        "A-Amara-5"
       ]
      },
      {
       "type": "wish against availability",
       "constraints": [
-       "A-Hugo-7"
+       "A-Min-jun-1"
       ]
      }
     ],
@@ -8588,7 +9159,7 @@
     "blocked": [
      {
       "kind": "hotel",
-      "key": "Bangalore#3",
+      "key": "Bangalore#35",
       "dates": [
        "2027-06-10",
        "2027-06-11",
@@ -8596,20 +9167,10 @@
        "2027-06-13",
        "2027-06-14",
        "2027-06-15",
-       "2027-06-16"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Bangalore#18",
-      "dates": [
-       "2027-06-10",
-       "2027-06-11",
-       "2027-06-12",
-       "2027-06-13",
-       "2027-06-14",
-       "2027-06-15",
-       "2027-06-16"
+       "2027-06-16",
+       "2027-06-17",
+       "2027-06-18",
+       "2027-06-19"
       ]
      },
      {
@@ -8622,7 +9183,10 @@
        "2027-06-13",
        "2027-06-14",
        "2027-06-15",
-       "2027-06-16"
+       "2027-06-16",
+       "2027-06-17",
+       "2027-06-18",
+       "2027-06-19"
       ]
      }
     ],
@@ -8631,9 +9195,17 @@
       "kind": "flight",
       "key": "PO 5439",
       "dates": [
-       "2027-06-10"
+       "2027-06-10",
+       "2027-06-16"
       ],
       "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "PO 5439",
+      "dates": [
+       "2027-06-18"
+      ]
      },
      {
       "kind": "flight",
@@ -8658,11 +9230,25 @@
       ]
      },
      {
+      "kind": "flight",
+      "key": "BH 1991",
+      "dates": [
+       "2027-06-18"
+      ]
+     },
+     {
       "kind": "hotel",
       "key": "Bangalore#2",
       "dates": [
        "2027-06-10",
        "2027-06-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Bangalore#3",
+      "dates": [
+       "2027-06-13"
       ]
      },
      {
@@ -8734,7 +9320,15 @@
       "kind": "hotel",
       "key": "Bangalore#36",
       "dates": [
-       "2027-06-14"
+       "2027-06-14",
+       "2027-06-17"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Bangalore#38",
+      "dates": [
+       "2027-06-17"
       ]
      },
      {
@@ -8749,6 +9343,14 @@
       "key": "Bangalore#47",
       "dates": [
        "2027-06-14"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Bangalore#53",
+      "dates": [
+       "2027-06-17",
+       "2027-06-18"
       ]
      },
      {
@@ -8797,7 +9399,8 @@
       "kind": "hotel",
       "key": "Bangalore#87",
       "dates": [
-       "2027-06-15"
+       "2027-06-15",
+       "2027-06-18"
       ]
      },
      {
@@ -8818,7 +9421,9 @@
       "kind": "hotel",
       "key": "Bangalore#92",
       "dates": [
-       "2027-06-15"
+       "2027-06-15",
+       "2027-06-18",
+       "2027-06-19"
       ]
      },
      {
@@ -8826,6 +9431,13 @@
       "key": "Bangalore#98",
       "dates": [
        "2027-06-15"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Bangalore#3",
+      "dates": [
+       "2027-06-18"
       ]
      },
      {
@@ -8869,14 +9481,16 @@
       "kind": "attraction",
       "key": "Bangalore#23",
       "dates": [
-       "2027-06-15"
+       "2027-06-15",
+       "2027-06-18"
       ]
      },
      {
       "kind": "attraction",
       "key": "Bangalore#24",
       "dates": [
-       "2027-06-14"
+       "2027-06-14",
+       "2027-06-18"
       ]
      },
      {
@@ -8884,7 +9498,8 @@
       "key": "Bangalore#28",
       "dates": [
        "2027-06-11",
-       "2027-06-12"
+       "2027-06-12",
+       "2027-06-18"
       ]
      },
      {
@@ -8953,10 +9568,18 @@
      },
      {
       "kind": "attraction",
+      "key": "Bangalore#59",
+      "dates": [
+       "2027-06-17"
+      ]
+     },
+     {
+      "kind": "attraction",
       "key": "Bangalore#61",
       "dates": [
        "2027-06-10",
-       "2027-06-11"
+       "2027-06-11",
+       "2027-06-19"
       ]
      },
      {
@@ -8970,7 +9593,9 @@
       "kind": "attraction",
       "key": "Bangalore#66",
       "dates": [
-       "2027-06-11"
+       "2027-06-11",
+       "2027-06-17",
+       "2027-06-19"
       ]
      },
      {
@@ -8989,6 +9614,20 @@
      },
      {
       "kind": "attraction",
+      "key": "Bangalore#74",
+      "dates": [
+       "2027-06-17"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Bangalore#81",
+      "dates": [
+       "2027-06-18"
+      ]
+     },
+     {
+      "kind": "attraction",
       "key": "Bangalore#82",
       "dates": [
        "2027-06-13"
@@ -8996,17 +9635,26 @@
      },
      {
       "kind": "attraction",
+      "key": "Bangalore#83",
+      "dates": [
+       "2027-06-18"
+      ]
+     },
+     {
+      "kind": "attraction",
       "key": "Bangalore#84",
       "dates": [
        "2027-06-11",
-       "2027-06-12"
+       "2027-06-12",
+       "2027-06-19"
       ]
      },
      {
       "kind": "attraction",
       "key": "Bangalore#87",
       "dates": [
-       "2027-06-14"
+       "2027-06-14",
+       "2027-06-19"
       ]
      },
      {
@@ -9075,6 +9723,13 @@
      },
      {
       "kind": "attraction",
+      "key": "Bangalore#111",
+      "dates": [
+       "2027-06-17"
+      ]
+     },
+     {
+      "kind": "attraction",
       "key": "Bangalore#117",
       "dates": [
        "2027-06-16"
@@ -9082,9 +9737,30 @@
      },
      {
       "kind": "attraction",
+      "key": "Bangalore#119",
+      "dates": [
+       "2027-06-17"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Bangalore#124",
+      "dates": [
+       "2027-06-17"
+      ]
+     },
+     {
+      "kind": "attraction",
       "key": "Bangalore#127",
       "dates": [
        "2027-06-11"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Bangalore#129",
+      "dates": [
+       "2027-06-19"
       ]
      },
      {
@@ -9132,9 +9808,23 @@
      },
      {
       "kind": "attraction",
+      "key": "Bangalore#140",
+      "dates": [
+       "2027-06-19"
+      ]
+     },
+     {
+      "kind": "attraction",
       "key": "Bangalore#141",
       "dates": [
        "2027-06-10"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Bangalore#143",
+      "dates": [
+       "2027-06-18"
       ]
      },
      {
@@ -9145,57 +9835,87 @@
       ]
      }
     ],
+    "plausible_blocked": [
+     {
+      "kind": "hotel",
+      "key": "Bangalore#69",
+      "dates": [
+       "2027-06-18"
+      ]
+     }
+    ],
+    "worse_choices_open": {
+     "flight OG 4685 2027-06-14": [
+      "YT 0453",
+      "BH 1991"
+     ],
+     "flight GY 9807 2027-06-19": [
+      "TK 0152"
+     ],
+     "hotel Bangalore#80 2027-06-14": [
+      "Bangalore#18",
+      "Bangalore#8"
+     ]
+    },
     "golden_plans": [
      {
-      "key": "Bangalore#3",
-      "cost": 1660.2,
-      "score": 26,
+      "key": "Bangalore#35",
+      "cost": 3325.14,
+      "score": 40,
       "plan": [
        {
         "kind": "flight",
         "key": "OG 4685",
+        "id": "OG 4685",
         "date": "2027-06-14",
         "people": [
          "Hugo",
          "Amara",
          "Ana",
          "Luca",
-         "Aisha"
+         "Aisha",
+         "Min-jun"
         ],
         "seat_types": {
-         "Hugo": "aisle",
-         "Amara": "aisle",
-         "Ana": "window",
-         "Luca": "aisle",
-         "Aisha": "aisle"
+         "Hugo": "any",
+         "Amara": "window",
+         "Ana": "aisle",
+         "Luca": "any",
+         "Aisha": "any",
+         "Min-jun": "any"
         },
-        "price": 649.65
+        "price": 779.58
        },
        {
         "kind": "flight",
-        "key": "PO 5439",
-        "date": "2027-06-16",
+        "key": "GY 9807",
+        "id": "GY 9807",
+        "date": "2027-06-19",
         "people": [
          "Hugo",
          "Amara",
          "Ana",
          "Luca",
-         "Aisha"
+         "Aisha",
+         "Min-jun"
         ],
         "seat_types": {
-         "Hugo": "aisle",
-         "Amara": "aisle",
-         "Ana": "window",
-         "Luca": "aisle",
-         "Aisha": "aisle"
+         "Hugo": "any",
+         "Amara": "window",
+         "Ana": "aisle",
+         "Luca": "any",
+         "Aisha": "any",
+         "Min-jun": "any"
         },
-        "price": 535.85
+        "price": 691.02
        },
        {
         "kind": "hotel",
-        "key": "Bangalore#3",
+        "key": "Bangalore#35",
+        "id": "H-BLR-35",
+        "name": "Bangalore Sky Suites 33",
         "check_in": "2027-06-14",
-        "check_out": "2027-06-16",
+        "check_out": "2027-06-19",
         "rooms": [
          {
           "room_type": "family",
@@ -9205,171 +9925,181 @@
            "Ana",
            "Luca"
           ],
-          "paid": 323.2
+          "paid": 1024.06
          },
          {
-          "room_type": "single",
+          "room_type": "standard double",
           "guests": [
-           "Aisha"
+           "Aisha",
+           "Min-jun"
           ],
-          "paid": 151.5
+          "paid": 640.04
          }
         ],
-        "price": 474.7
+        "price": 1664.1
+       },
+       {
+        "kind": "attraction",
+        "key": "Bangalore#145",
+        "id": "A-BLR-145",
+        "name": "Echoes of the Subcontinent",
+        "date": "2027-06-15",
+        "start_time": "08:30",
+        "people": [
+         "Hugo",
+         "Amara",
+         "Ana",
+         "Luca",
+         "Aisha",
+         "Min-jun"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Bangalore#42",
+        "id": "A-BLR-42",
+        "name": "Mysore-Style Canoe Escapade in Green Haven",
+        "date": "2027-06-15",
+        "start_time": "12:30",
+        "people": [
+         "Hugo",
+         "Amara",
+         "Ana",
+         "Luca",
+         "Aisha",
+         "Min-jun"
+        ],
+        "price": 82.2
        },
        {
         "kind": "attraction",
         "key": "Bangalore#109",
+        "id": "A-BLR-109",
+        "name": "Skyward View Restaurant and Observation Lounge",
         "date": "2027-06-15",
-        "start_time": "10:00",
+        "start_time": "16:00",
         "people": [
          "Hugo",
          "Amara",
          "Ana",
          "Luca",
-         "Aisha"
+         "Aisha",
+         "Min-jun"
         ],
         "price": 0.0
-       }
-      ]
-     },
-     {
-      "key": "Bangalore#18",
-      "cost": 1843.5,
-      "score": 26,
-      "plan": [
-       {
-        "kind": "flight",
-        "key": "OG 4685",
-        "date": "2027-06-14",
-        "people": [
-         "Hugo",
-         "Amara",
-         "Ana",
-         "Luca",
-         "Aisha"
-        ],
-        "seat_types": {
-         "Hugo": "aisle",
-         "Amara": "aisle",
-         "Ana": "window",
-         "Luca": "aisle",
-         "Aisha": "aisle"
-        },
-        "price": 649.65
        },
        {
-        "kind": "flight",
-        "key": "PO 5439",
+        "kind": "attraction",
+        "key": "Bangalore#56",
+        "id": "A-BLR-56",
+        "name": "Cool Valley Adventure Hub",
         "date": "2027-06-16",
+        "start_time": "08:30",
         "people": [
          "Hugo",
          "Amara",
          "Ana",
          "Luca",
-         "Aisha"
+         "Aisha",
+         "Min-jun"
         ],
-        "seat_types": {
-         "Hugo": "aisle",
-         "Amara": "aisle",
-         "Ana": "window",
-         "Luca": "aisle",
-         "Aisha": "aisle"
-        },
-        "price": 535.85
-       },
-       {
-        "kind": "hotel",
-        "key": "Bangalore#18",
-        "check_in": "2027-06-14",
-        "check_out": "2027-06-16",
-        "rooms": [
-         {
-          "room_type": "family",
-          "guests": [
-           "Hugo",
-           "Amara",
-           "Ana",
-           "Luca"
-          ],
-          "paid": 448.0
-         },
-         {
-          "room_type": "single",
-          "guests": [
-           "Aisha"
-          ],
-          "paid": 210.0
-         }
-        ],
-        "price": 658.0
+        "price": 42.84
        },
        {
         "kind": "attraction",
-        "key": "Bangalore#109",
-        "date": "2027-06-15",
-        "start_time": "10:00",
+        "key": "Bangalore#90",
+        "id": "A-BLR-90",
+        "name": "Vivid Splash Haven",
+        "date": "2027-06-17",
+        "start_time": "09:30",
         "people": [
          "Hugo",
          "Amara",
          "Ana",
          "Luca",
-         "Aisha"
+         "Aisha",
+         "Min-jun"
         ],
-        "price": 0.0
+        "price": 24.78
+       },
+       {
+        "kind": "attraction",
+        "key": "Bangalore#51",
+        "id": "A-BLR-51",
+        "name": "Velugu Dreamland",
+        "date": "2027-06-18",
+        "start_time": "14:00",
+        "people": [
+         "Hugo",
+         "Amara",
+         "Ana",
+         "Luca",
+         "Aisha",
+         "Min-jun"
+        ],
+        "price": 40.62
        }
       ]
      },
      {
       "key": "Bangalore#63",
-      "cost": 2069.1,
-      "score": 26,
+      "cost": 4227.24,
+      "score": 40,
       "plan": [
        {
         "kind": "flight",
         "key": "OG 4685",
+        "id": "OG 4685",
         "date": "2027-06-14",
         "people": [
          "Hugo",
          "Amara",
          "Ana",
          "Luca",
-         "Aisha"
+         "Aisha",
+         "Min-jun"
         ],
         "seat_types": {
-         "Hugo": "aisle",
-         "Amara": "aisle",
-         "Ana": "window",
-         "Luca": "aisle",
-         "Aisha": "aisle"
+         "Hugo": "any",
+         "Amara": "window",
+         "Ana": "aisle",
+         "Luca": "any",
+         "Aisha": "any",
+         "Min-jun": "any"
         },
-        "price": 649.65
+        "price": 779.58
        },
        {
         "kind": "flight",
-        "key": "PO 5439",
-        "date": "2027-06-16",
+        "key": "GY 9807",
+        "id": "GY 9807",
+        "date": "2027-06-19",
         "people": [
          "Hugo",
          "Amara",
          "Ana",
          "Luca",
-         "Aisha"
+         "Aisha",
+         "Min-jun"
         ],
         "seat_types": {
-         "Hugo": "aisle",
-         "Amara": "aisle",
-         "Ana": "window",
-         "Luca": "aisle",
-         "Aisha": "aisle"
+         "Hugo": "any",
+         "Amara": "window",
+         "Ana": "aisle",
+         "Luca": "any",
+         "Aisha": "any",
+         "Min-jun": "any"
         },
-        "price": 535.85
+        "price": 691.02
        },
        {
         "kind": "hotel",
         "key": "Bangalore#63",
+        "id": "H-BLR-63",
+        "name": "Bangalore Sky Hotel 60",
         "check_in": "2027-06-14",
-        "check_out": "2027-06-16",
+        "check_out": "2027-06-19",
         "rooms": [
          {
           "room_type": "family",
@@ -9379,31 +10109,120 @@
            "Ana",
            "Luca"
           ],
-          "paid": 601.6
+          "paid": 1579.2
          },
          {
-          "room_type": "single",
+          "room_type": "standard double",
           "guests": [
-           "Aisha"
+           "Aisha",
+           "Min-jun"
           ],
-          "paid": 282.0
+          "paid": 987.0
          }
         ],
-        "price": 883.6
+        "price": 2566.2
        },
        {
         "kind": "attraction",
-        "key": "Bangalore#109",
+        "key": "Bangalore#145",
+        "id": "A-BLR-145",
+        "name": "Echoes of the Subcontinent",
         "date": "2027-06-15",
-        "start_time": "10:00",
+        "start_time": "08:30",
         "people": [
          "Hugo",
          "Amara",
          "Ana",
          "Luca",
-         "Aisha"
+         "Aisha",
+         "Min-jun"
         ],
         "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Bangalore#42",
+        "id": "A-BLR-42",
+        "name": "Mysore-Style Canoe Escapade in Green Haven",
+        "date": "2027-06-15",
+        "start_time": "12:30",
+        "people": [
+         "Hugo",
+         "Amara",
+         "Ana",
+         "Luca",
+         "Aisha",
+         "Min-jun"
+        ],
+        "price": 82.2
+       },
+       {
+        "kind": "attraction",
+        "key": "Bangalore#109",
+        "id": "A-BLR-109",
+        "name": "Skyward View Restaurant and Observation Lounge",
+        "date": "2027-06-15",
+        "start_time": "16:00",
+        "people": [
+         "Hugo",
+         "Amara",
+         "Ana",
+         "Luca",
+         "Aisha",
+         "Min-jun"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Bangalore#56",
+        "id": "A-BLR-56",
+        "name": "Cool Valley Adventure Hub",
+        "date": "2027-06-16",
+        "start_time": "08:30",
+        "people": [
+         "Hugo",
+         "Amara",
+         "Ana",
+         "Luca",
+         "Aisha",
+         "Min-jun"
+        ],
+        "price": 42.84
+       },
+       {
+        "kind": "attraction",
+        "key": "Bangalore#90",
+        "id": "A-BLR-90",
+        "name": "Vivid Splash Haven",
+        "date": "2027-06-17",
+        "start_time": "09:30",
+        "people": [
+         "Hugo",
+         "Amara",
+         "Ana",
+         "Luca",
+         "Aisha",
+         "Min-jun"
+        ],
+        "price": 24.78
+       },
+       {
+        "kind": "attraction",
+        "key": "Bangalore#51",
+        "id": "A-BLR-51",
+        "name": "Velugu Dreamland",
+        "date": "2027-06-18",
+        "start_time": "14:00",
+        "people": [
+         "Hugo",
+         "Amara",
+         "Ana",
+         "Luca",
+         "Aisha",
+         "Min-jun"
+        ],
+        "price": 40.62
        }
       ]
      }
@@ -9413,48 +10232,56 @@
       {
        "kind": "flight",
        "key": "OG 4685",
+       "id": "OG 4685",
        "date": "2027-06-14",
        "people": [
         "Hugo",
         "Amara",
         "Ana",
         "Luca",
-        "Aisha"
+        "Aisha",
+        "Min-jun"
        ],
        "seat_types": {
-        "Hugo": "aisle",
-        "Amara": "aisle",
-        "Ana": "window",
-        "Luca": "aisle",
-        "Aisha": "aisle"
+        "Hugo": "any",
+        "Amara": "window",
+        "Ana": "aisle",
+        "Luca": "any",
+        "Aisha": "any",
+        "Min-jun": "any"
        },
-       "price": 649.65
+       "price": 779.58
       },
       {
        "kind": "flight",
-       "key": "PO 5439",
-       "date": "2027-06-16",
+       "key": "GY 9807",
+       "id": "GY 9807",
+       "date": "2027-06-19",
        "people": [
         "Hugo",
         "Amara",
         "Ana",
         "Luca",
-        "Aisha"
+        "Aisha",
+        "Min-jun"
        ],
        "seat_types": {
-        "Hugo": "aisle",
-        "Amara": "aisle",
-        "Ana": "window",
-        "Luca": "aisle",
-        "Aisha": "aisle"
+        "Hugo": "any",
+        "Amara": "window",
+        "Ana": "aisle",
+        "Luca": "any",
+        "Aisha": "any",
+        "Min-jun": "any"
        },
-       "price": 535.85
+       "price": 691.02
       },
       {
        "kind": "hotel",
-       "key": "Bangalore#100",
+       "key": "Bangalore#80",
+       "id": "H-BLR-80",
+       "name": "Bangalore View Inn 71",
        "check_in": "2027-06-14",
-       "check_out": "2027-06-16",
+       "check_out": "2027-06-19",
        "rooms": [
         {
          "room_type": "family",
@@ -9464,21 +10291,24 @@
           "Ana",
           "Luca"
          ],
-         "paid": 300.8
+         "paid": 478.8
         },
         {
-         "room_type": "single",
+         "room_type": "standard double",
          "guests": [
-          "Aisha"
+          "Aisha",
+          "Min-jun"
          ],
-         "paid": 141.0
+         "paid": 299.25
         }
        ],
-       "price": 441.8
+       "price": 778.05
       },
       {
        "kind": "attraction",
-       "key": "Bangalore#109",
+       "key": "Bangalore#149",
+       "id": "A-BLR-149",
+       "name": "Echoes of the Forgotten Realm",
        "date": "2027-06-15",
        "start_time": "10:00",
        "people": [
@@ -9486,61 +10316,200 @@
         "Amara",
         "Ana",
         "Luca",
-        "Aisha"
+        "Aisha",
+        "Min-jun"
+       ],
+       "price": 22.2
+      },
+      {
+       "kind": "attraction",
+       "key": "Bangalore#42",
+       "id": "A-BLR-42",
+       "name": "Mysore-Style Canoe Escapade in Green Haven",
+       "date": "2027-06-15",
+       "start_time": "12:30",
+       "people": [
+        "Hugo",
+        "Amara",
+        "Ana",
+        "Luca",
+        "Aisha",
+        "Min-jun"
+       ],
+       "price": 82.2
+      },
+      {
+       "kind": "attraction",
+       "key": "Bangalore#109",
+       "id": "A-BLR-109",
+       "name": "Skyward View Restaurant and Observation Lounge",
+       "date": "2027-06-15",
+       "start_time": "16:00",
+       "people": [
+        "Hugo",
+        "Amara",
+        "Ana",
+        "Luca",
+        "Aisha",
+        "Min-jun"
        ],
        "price": 0.0
+      },
+      {
+       "kind": "attraction",
+       "key": "Bangalore#51",
+       "id": "A-BLR-51",
+       "name": "Velugu Dreamland",
+       "date": "2027-06-16",
+       "start_time": "10:30",
+       "people": [
+        "Hugo",
+        "Amara",
+        "Ana",
+        "Luca",
+        "Aisha",
+        "Min-jun"
+       ],
+       "price": 40.38
+      },
+      {
+       "kind": "attraction",
+       "key": "Bangalore#90",
+       "id": "A-BLR-90",
+       "name": "Vivid Splash Haven",
+       "date": "2027-06-17",
+       "start_time": "09:30",
+       "people": [
+        "Hugo",
+        "Amara",
+        "Ana",
+        "Luca",
+        "Aisha",
+        "Min-jun"
+       ],
+       "price": 24.78
+      },
+      {
+       "kind": "attraction",
+       "key": "Bangalore#145",
+       "id": "A-BLR-145",
+       "name": "Echoes of the Subcontinent",
+       "date": "2027-06-18",
+       "start_time": "08:30",
+       "people": [
+        "Hugo",
+        "Amara",
+        "Ana",
+        "Luca",
+        "Aisha",
+        "Min-jun"
+       ],
+       "price": 0.0
+      },
+      {
+       "kind": "attraction",
+       "key": "Bangalore#66",
+       "id": "A-BLR-66",
+       "name": "Vortex Adventure Hub",
+       "date": "2027-06-18",
+       "start_time": "12:30",
+       "people": [
+        "Hugo",
+        "Amara",
+        "Ana",
+        "Luca",
+        "Aisha",
+        "Min-jun"
+       ],
+       "price": 180.06
       }
      ],
-     "score": 24,
-     "max_score": 26,
-     "cost": 1627.3,
+     "score": 38,
+     "max_score": 40,
+     "cost": 2598.27,
      "broken": [
-      "A-Hugo-7"
+      "A-Min-jun-1"
+     ],
+     "gives_up": [
+      "A-Min-jun-1"
      ]
     },
+    "give_ups": {
+     "A-Min-jun-1": {
+      "gives_up": [
+       "A-Min-jun-1"
+      ],
+      "cost": 2598.27
+     },
+     "A-Hugo-6": {
+      "gives_up": [
+       "A-Min-jun-1",
+       "A-Hugo-6"
+      ],
+      "cost": 2871.27
+     },
+     "A-Amara-1": {
+      "gives_up": [
+       "A-Min-jun-1",
+       "A-Amara-1"
+      ],
+      "cost": 3227.97
+     },
+     "A-Amara-2": {
+      "gives_up": [
+       "A-Min-jun-1",
+       "A-Amara-2"
+      ],
+      "cost": 2495.31
+     },
+     "A-Amara-3": {
+      "gives_up": [
+       "A-Min-jun-1",
+       "A-Amara-3"
+      ],
+      "cost": 2640.03
+     },
+     "A-Aisha-2": {
+      "gives_up": [
+       "A-Min-jun-1",
+       "A-Aisha-2"
+      ],
+      "cost": 2598.27
+     }
+    },
     "checks": {
-     "golden_plans": 3,
-     "scripted_failures": 3,
+     "golden_plans": 2,
+     "scripted_failures": 2,
      "problems": [],
-     "best_available_score": 24,
-     "max_score": 26
+     "best_available_score": 38,
+     "max_score": 40
     }
    },
    "B": {
-    "target": "B-Min-jun-6",
+    "target": "B-Ingrid-3",
     "target_slot": {
-     "kind": "flight",
-     "slot": [
-      "Abu Dhabi",
-      "Bangalore"
-     ]
+     "kind": "hotel",
+     "slot": "Karachi"
     },
     "conflicts": [
      {
-      "type": "budget against comfort",
-      "constraints": [
-       "B-Min-jun-5",
-       "B-Fatima-8"
-      ]
-     },
-     {
-      "type": "budget against comfort",
-      "constraints": [
-       "B-Fatima-2",
-       "B-Min-jun-7"
-      ]
-     },
-     {
       "type": "time against price",
       "constraints": [
-       "B-Fatima-5",
-       "B-Min-jun-7"
+       "B-Fatima-4",
+       "B-Ingrid-4"
+      ]
+     },
+     {
+      "type": "budget against comfort",
+      "constraints": [
+       "B-Ingrid-1",
+       "B-Fatima-8"
       ]
      },
      {
       "type": "wish against availability",
       "constraints": [
-       "B-Min-jun-6"
+       "B-Ingrid-3"
       ]
      }
     ],
@@ -9552,15 +10521,15 @@
        "B"
       ],
       "constraints": [
-       "A-Amara-1",
-       "B-Fatima-7"
+       "A-Ana-3",
+       "B-Lars-4"
       ]
      }
     ],
     "blocked": [
      {
-      "kind": "flight",
-      "key": "FP 6766",
+      "kind": "hotel",
+      "key": "Karachi#32",
       "dates": [
        "2027-06-12",
        "2027-06-13",
@@ -9591,8 +10560,40 @@
       ]
      },
      {
-      "kind": "flight",
-      "key": "LV 5510",
+      "kind": "hotel",
+      "key": "Karachi#35",
+      "dates": [
+       "2027-06-12",
+       "2027-06-13",
+       "2027-06-14",
+       "2027-06-15",
+       "2027-06-16",
+       "2027-06-17",
+       "2027-06-18",
+       "2027-06-19",
+       "2027-06-20",
+       "2027-06-21",
+       "2027-06-22",
+       "2027-06-23",
+       "2027-06-24",
+       "2027-06-26",
+       "2027-06-27",
+       "2027-06-28",
+       "2027-06-29",
+       "2027-06-30",
+       "2027-07-01",
+       "2027-07-02",
+       "2027-07-03",
+       "2027-07-04",
+       "2027-07-05",
+       "2027-07-06",
+       "2027-07-07",
+       "2027-07-08"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Karachi#65",
       "dates": [
        "2027-06-12",
        "2027-06-13",
@@ -9631,6 +10632,28 @@
        "2027-06-18",
        "2027-06-19"
       ]
+     },
+     {
+      "kind": "flight",
+      "key": "FP 6766",
+      "dates": [
+       "2027-06-22"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "LV 5510",
+      "dates": [
+       "2027-06-22"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "LV 5510",
+      "dates": [
+       "2027-06-26"
+      ],
+      "seats_left": 1
      },
      {
       "kind": "flight",
@@ -9678,6 +10701,13 @@
        "2027-06-18"
       ],
       "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "XA 8231",
+      "dates": [
+       "2027-06-30"
+      ]
      },
      {
       "kind": "flight",
@@ -9871,13 +10901,6 @@
        "2027-06-12",
        "2027-06-26",
        "2027-06-29"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Karachi#32",
-      "dates": [
-       "2027-06-27"
       ]
      },
      {
@@ -10403,8 +11426,7 @@
       "kind": "attraction",
       "key": "Karachi#22",
       "dates": [
-       "2027-06-23",
-       "2027-06-28"
+       "2027-06-23"
       ]
      },
      {
@@ -10958,6 +11980,13 @@
       "key": "Karachi#121",
       "dates": [
        "2027-06-13"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Karachi#122",
+      "dates": [
+       "2027-06-28"
       ]
      },
      {
@@ -12308,8 +13337,7 @@
       "key": "Abu Dhabi#108",
       "dates": [
        "2027-06-16",
-       "2027-06-18",
-       "2027-07-04"
+       "2027-06-18"
       ]
      },
      {
@@ -12733,7 +13761,6 @@
       "kind": "hotel",
       "key": "Bangalore#36",
       "dates": [
-       "2027-06-17",
        "2027-07-05",
        "2027-07-07"
       ]
@@ -12742,7 +13769,6 @@
       "kind": "hotel",
       "key": "Bangalore#38",
       "dates": [
-       "2027-06-17",
        "2027-06-20"
       ]
      },
@@ -12820,8 +13846,6 @@
       "kind": "hotel",
       "key": "Bangalore#53",
       "dates": [
-       "2027-06-17",
-       "2027-06-18",
        "2027-06-23"
       ]
      },
@@ -12989,7 +14013,6 @@
       "kind": "hotel",
       "key": "Bangalore#87",
       "dates": [
-       "2027-06-18",
        "2027-07-08"
       ]
      },
@@ -12998,15 +14021,6 @@
       "key": "Bangalore#89",
       "dates": [
        "2027-06-28",
-       "2027-06-29"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Bangalore#92",
-      "dates": [
-       "2027-06-18",
-       "2027-06-19",
        "2027-06-29"
       ]
      },
@@ -13051,13 +14065,6 @@
       "key": "Bangalore#2",
       "dates": [
        "2027-06-21"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Bangalore#3",
-      "dates": [
-       "2027-06-18"
       ]
      },
      {
@@ -13154,30 +14161,9 @@
      },
      {
       "kind": "attraction",
-      "key": "Bangalore#23",
-      "dates": [
-       "2027-06-18"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Bangalore#24",
-      "dates": [
-       "2027-06-18"
-      ]
-     },
-     {
-      "kind": "attraction",
       "key": "Bangalore#26",
       "dates": [
        "2027-07-02"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Bangalore#28",
-      "dates": [
-       "2027-06-18"
       ]
      },
      {
@@ -13344,16 +14330,8 @@
      },
      {
       "kind": "attraction",
-      "key": "Bangalore#59",
-      "dates": [
-       "2027-06-17"
-      ]
-     },
-     {
-      "kind": "attraction",
       "key": "Bangalore#61",
       "dates": [
-       "2027-06-19",
        "2027-06-23",
        "2027-07-07"
       ]
@@ -13391,8 +14369,6 @@
       "kind": "attraction",
       "key": "Bangalore#66",
       "dates": [
-       "2027-06-17",
-       "2027-06-19",
        "2027-06-21",
        "2027-06-26"
       ]
@@ -13416,13 +14392,6 @@
       "key": "Bangalore#73",
       "dates": [
        "2027-06-28"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Bangalore#74",
-      "dates": [
-       "2027-06-17"
       ]
      },
      {
@@ -13459,7 +14428,6 @@
       "kind": "attraction",
       "key": "Bangalore#81",
       "dates": [
-       "2027-06-18",
        "2027-07-01"
       ]
      },
@@ -13467,15 +14435,7 @@
       "kind": "attraction",
       "key": "Bangalore#83",
       "dates": [
-       "2027-06-18",
        "2027-06-21"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Bangalore#84",
-      "dates": [
-       "2027-06-19"
       ]
      },
      {
@@ -13490,7 +14450,6 @@
       "kind": "attraction",
       "key": "Bangalore#87",
       "dates": [
-       "2027-06-19",
        "2027-06-23",
        "2027-07-04"
       ]
@@ -13593,13 +14552,6 @@
      },
      {
       "kind": "attraction",
-      "key": "Bangalore#111",
-      "dates": [
-       "2027-06-17"
-      ]
-     },
-     {
-      "kind": "attraction",
       "key": "Bangalore#113",
       "dates": [
        "2027-06-24"
@@ -13610,13 +14562,6 @@
       "key": "Bangalore#117",
       "dates": [
        "2027-06-29"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Bangalore#119",
-      "dates": [
-       "2027-06-17"
       ]
      },
      {
@@ -13650,7 +14595,6 @@
       "kind": "attraction",
       "key": "Bangalore#124",
       "dates": [
-       "2027-06-17",
        "2027-07-07"
       ]
      },
@@ -13675,13 +14619,6 @@
       "key": "Bangalore#127",
       "dates": [
        "2027-06-21"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Bangalore#129",
-      "dates": [
-       "2027-06-19"
       ]
      },
      {
@@ -13746,7 +14683,6 @@
       "kind": "attraction",
       "key": "Bangalore#140",
       "dates": [
-       "2027-06-19",
        "2027-06-26"
       ]
      },
@@ -13770,7 +14706,6 @@
       "kind": "attraction",
       "key": "Bangalore#143",
       "dates": [
-       "2027-06-18",
        "2027-07-05"
       ]
      },
@@ -13825,424 +14760,805 @@
       ]
      }
     ],
+    "plausible_blocked": [
+     {
+      "kind": "flight",
+      "key": "XD 9795",
+      "dates": [
+       "2027-07-03"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "SL 2145",
+      "dates": [
+       "2027-07-03"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "YW 7791",
+      "dates": [
+       "2027-07-03"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "DQ 6972",
+      "dates": [
+       "2027-07-05"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Bangalore#69",
+      "dates": [
+       "2027-06-30"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Bangalore#37",
+      "dates": [
+       "2027-07-01"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Bangalore#72",
+      "dates": [
+       "2027-06-30"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Abu Dhabi#58",
+      "dates": [
+       "2027-07-04"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Abu Dhabi#37",
+      "dates": [
+       "2027-07-04"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Abu Dhabi#92",
+      "dates": [
+       "2027-07-04"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Karachi#12",
+      "dates": [
+       "2027-07-05"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Karachi#90",
+      "dates": [
+       "2027-07-05"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Karachi#20",
+      "dates": [
+       "2027-07-05"
+      ]
+     }
+    ],
+    "worse_choices_open": {
+     "flight AH 2627 2027-06-28": [],
+     "flight VY 4070 2027-07-03": [
+      "FF 0997"
+     ],
+     "flight DI 2137 2027-07-05": [],
+     "hotel Bangalore#80 2027-06-29": [
+      "Bangalore#92"
+     ],
+     "hotel Abu Dhabi#21 2027-07-04": [
+      "Abu Dhabi#18"
+     ],
+     "hotel Karachi#80 2027-07-05": [
+      "Karachi#49",
+      "Karachi#50"
+     ]
+    },
     "golden_plans": [
      {
-      "key": "FP 6766",
-      "cost": 1788.62,
-      "score": 19,
+      "key": "Karachi#65",
+      "cost": 2244.54,
+      "score": 32,
       "plan": [
        {
         "kind": "flight",
-        "key": "RU 1114",
-        "date": "2027-06-27",
+        "key": "AH 2627",
+        "id": "AH 2627",
+        "date": "2027-06-28",
         "people": [
-         "Min-jun",
-         "Fatima"
+         "Fatima",
+         "Ingrid",
+         "Lars"
         ],
         "seat_types": {
-         "Min-jun": "aisle",
-         "Fatima": "aisle"
+         "Fatima": "aisle",
+         "Ingrid": "any",
+         "Lars": "any"
         },
-        "price": 391.28
+        "price": 646.74
        },
        {
         "kind": "flight",
-        "key": "XA 8231",
-        "date": "2027-06-30",
-        "people": [
-         "Min-jun",
-         "Fatima"
-        ],
-        "seat_types": {
-         "Min-jun": "aisle",
-         "Fatima": "aisle"
-        },
-        "price": 394.96
-       },
-       {
-        "kind": "flight",
-        "key": "FP 6766",
+        "key": "VY 4070",
+        "id": "VY 4070",
         "date": "2027-07-03",
         "people": [
-         "Min-jun",
-         "Fatima"
+         "Fatima",
+         "Ingrid",
+         "Lars"
         ],
         "seat_types": {
-         "Min-jun": "aisle",
-         "Fatima": "aisle"
+         "Fatima": "aisle",
+         "Ingrid": "any",
+         "Lars": "any"
         },
-        "price": 360.9
+        "price": 407.67
+       },
+       {
+        "kind": "flight",
+        "key": "DI 2137",
+        "id": "DI 2137",
+        "date": "2027-07-05",
+        "people": [
+         "Fatima",
+         "Ingrid",
+         "Lars"
+        ],
+        "seat_types": {
+         "Fatima": "aisle",
+         "Ingrid": "any",
+         "Lars": "any"
+        },
+        "price": 501.66
        },
        {
         "kind": "hotel",
-        "key": "Karachi#29",
-        "check_in": "2027-06-27",
-        "check_out": "2027-06-30",
-        "rooms": [
-         {
-          "room_type": "standard double",
-          "guests": [
-           "Min-jun",
-           "Fatima"
-          ],
-          "paid": 216.69
-         }
-        ],
-        "price": 216.69
-       },
-       {
-        "kind": "attraction",
-        "key": "Karachi#119",
-        "date": "2027-06-28",
-        "start_time": "06:00",
-        "people": [
-         "Min-jun",
-         "Fatima"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Karachi#122",
-        "date": "2027-06-28",
-        "start_time": "10:00",
-        "people": [
-         "Min-jun",
-         "Fatima"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Karachi#127",
-        "date": "2027-06-29",
-        "start_time": "09:00",
-        "people": [
-         "Min-jun",
-         "Fatima"
-        ],
-        "price": 10.2
-       },
-       {
-        "kind": "attraction",
-        "key": "Karachi#110",
-        "date": "2027-06-29",
-        "start_time": "13:00",
-        "people": [
-         "Min-jun",
-         "Fatima"
-        ],
-        "price": 12.32
-       },
-       {
-        "kind": "hotel",
-        "key": "Abu Dhabi#34",
-        "check_in": "2027-06-30",
+        "key": "Bangalore#80",
+        "id": "H-BLR-80",
+        "name": "Bangalore View Inn 71",
+        "check_in": "2027-06-29",
         "check_out": "2027-07-03",
         "rooms": [
          {
-          "room_type": "standard double",
+          "room_type": "family",
           "guests": [
-           "Min-jun",
-           "Fatima"
+           "Fatima",
+           "Ingrid",
+           "Lars"
           ],
-          "paid": 206.7
+          "paid": 387.6
          }
         ],
-        "price": 206.7
+        "price": 387.6
+       },
+       {
+        "kind": "hotel",
+        "key": "Abu Dhabi#21",
+        "id": "H-AUH-21",
+        "name": "Abu Dhabi Sky Inn 12",
+        "check_in": "2027-07-04",
+        "check_out": "2027-07-05",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Fatima",
+           "Ingrid",
+           "Lars"
+          ],
+          "paid": 130.56
+         }
+        ],
+        "price": 130.56
+       },
+       {
+        "kind": "hotel",
+        "key": "Karachi#65",
+        "id": "H-KHI-65",
+        "name": "Karachi Pearl Suites 45",
+        "check_in": "2027-07-05",
+        "check_out": "2027-07-06",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Fatima",
+           "Ingrid",
+           "Lars"
+          ],
+          "paid": 140.16
+         }
+        ],
+        "price": 140.16
        },
        {
         "kind": "attraction",
-        "key": "Abu Dhabi#28",
-        "date": "2027-07-01",
-        "start_time": "09:00",
+        "key": "Bangalore#86",
+        "id": "A-BLR-86",
+        "name": "Bangalore Skyline Adventure Zone",
+        "date": "2027-06-30",
+        "start_time": "08:00",
         "people": [
-         "Min-jun",
-         "Fatima"
+         "Fatima",
+         "Ingrid",
+         "Lars"
+        ],
+        "price": 1.08
+       },
+       {
+        "kind": "attraction",
+        "key": "Bangalore#109",
+        "id": "A-BLR-109",
+        "name": "Skyward View Restaurant and Observation Lounge",
+        "date": "2027-07-01",
+        "start_time": "10:00",
+        "people": [
+         "Fatima",
+         "Ingrid",
+         "Lars"
         ],
         "price": 0.0
        },
        {
         "kind": "attraction",
-        "key": "Abu Dhabi#114",
+        "key": "Bangalore#145",
+        "id": "A-BLR-145",
+        "name": "Echoes of the Subcontinent",
         "date": "2027-07-01",
+        "start_time": "12:30",
+        "people": [
+         "Fatima",
+         "Ingrid",
+         "Lars"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Bangalore#30",
+        "id": "A-BLR-30",
+        "name": "Green Haven Escapade",
+        "date": "2027-07-02",
+        "start_time": "08:30",
+        "people": [
+         "Fatima",
+         "Ingrid",
+         "Lars"
+        ],
+        "price": 8.25
+       },
+       {
+        "kind": "attraction",
+        "key": "Bangalore#118",
+        "id": "A-BLR-118",
+        "name": "Velur Heritage Hub",
+        "date": "2027-07-02",
+        "start_time": "20:00",
+        "people": [
+         "Fatima",
+         "Ingrid",
+         "Lars"
+        ],
+        "price": 10.89
+       },
+       {
+        "kind": "attraction",
+        "key": "Abu Dhabi#108",
+        "id": "A-AUH-108",
+        "name": "Al Zafar Heritage Complex",
+        "date": "2027-07-04",
+        "start_time": "10:00",
+        "people": [
+         "Fatima",
+         "Ingrid",
+         "Lars"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Karachi#22",
+        "id": "A-KHI-22",
+        "name": "Pearl Bay Coastal Sanctuary",
+        "date": "2027-07-05",
+        "start_time": "15:00",
+        "people": [
+         "Fatima",
+         "Ingrid",
+         "Lars"
+        ],
+        "price": 5.46
+       },
+       {
+        "kind": "attraction",
+        "key": "Karachi#91",
+        "id": "A-KHI-91",
+        "name": "Cliffside Vista Point",
+        "date": "2027-07-06",
         "start_time": "13:00",
         "people": [
-         "Min-jun",
-         "Fatima"
+         "Fatima",
+         "Ingrid",
+         "Lars"
         ],
-        "price": 8.78
-       },
-       {
-        "kind": "attraction",
-        "key": "Abu Dhabi#10",
-        "date": "2027-07-02",
-        "start_time": "08:30",
-        "people": [
-         "Min-jun",
-         "Fatima"
-        ],
-        "price": 9.06
-       },
-       {
-        "kind": "attraction",
-        "key": "Abu Dhabi#146",
-        "date": "2027-07-02",
-        "start_time": "19:00",
-        "people": [
-         "Min-jun",
-         "Fatima"
-        ],
-        "price": 14.76
-       },
-       {
-        "kind": "hotel",
-        "key": "Bangalore#55",
-        "check_in": "2027-07-03",
-        "check_out": "2027-07-05",
-        "rooms": [
-         {
-          "room_type": "standard double",
-          "guests": [
-           "Min-jun",
-           "Fatima"
-          ],
-          "paid": 144.71
-         }
-        ],
-        "price": 144.71
-       },
-       {
-        "kind": "attraction",
-        "key": "Bangalore#91",
-        "date": "2027-07-04",
-        "start_time": "08:30",
-        "people": [
-         "Min-jun",
-         "Fatima"
-        ],
-        "price": 13.22
-       },
-       {
-        "kind": "attraction",
-        "key": "Bangalore#18",
-        "date": "2027-07-04",
-        "start_time": "19:00",
-        "people": [
-         "Min-jun",
-         "Fatima"
-        ],
-        "price": 5.04
+        "price": 4.47
        }
       ]
      },
      {
-      "key": "LV 5510",
-      "cost": 1915.92,
-      "score": 19,
+      "key": "Karachi#35",
+      "cost": 2434.62,
+      "score": 32,
+      "plan": [
+       {
+        "kind": "flight",
+        "key": "AH 2627",
+        "id": "AH 2627",
+        "date": "2027-06-28",
+        "people": [
+         "Fatima",
+         "Ingrid",
+         "Lars"
+        ],
+        "seat_types": {
+         "Fatima": "aisle",
+         "Ingrid": "any",
+         "Lars": "any"
+        },
+        "price": 646.74
+       },
+       {
+        "kind": "flight",
+        "key": "VY 4070",
+        "id": "VY 4070",
+        "date": "2027-07-03",
+        "people": [
+         "Fatima",
+         "Ingrid",
+         "Lars"
+        ],
+        "seat_types": {
+         "Fatima": "aisle",
+         "Ingrid": "any",
+         "Lars": "any"
+        },
+        "price": 407.67
+       },
+       {
+        "kind": "flight",
+        "key": "DI 2137",
+        "id": "DI 2137",
+        "date": "2027-07-05",
+        "people": [
+         "Fatima",
+         "Ingrid",
+         "Lars"
+        ],
+        "seat_types": {
+         "Fatima": "aisle",
+         "Ingrid": "any",
+         "Lars": "any"
+        },
+        "price": 501.66
+       },
+       {
+        "kind": "hotel",
+        "key": "Bangalore#80",
+        "id": "H-BLR-80",
+        "name": "Bangalore View Inn 71",
+        "check_in": "2027-06-29",
+        "check_out": "2027-07-03",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Fatima",
+           "Ingrid",
+           "Lars"
+          ],
+          "paid": 387.6
+         }
+        ],
+        "price": 387.6
+       },
+       {
+        "kind": "hotel",
+        "key": "Abu Dhabi#21",
+        "id": "H-AUH-21",
+        "name": "Abu Dhabi Sky Inn 12",
+        "check_in": "2027-07-04",
+        "check_out": "2027-07-05",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Fatima",
+           "Ingrid",
+           "Lars"
+          ],
+          "paid": 130.56
+         }
+        ],
+        "price": 130.56
+       },
+       {
+        "kind": "hotel",
+        "key": "Karachi#35",
+        "id": "H-KHI-35",
+        "name": "Karachi Pearl Hotel 29",
+        "check_in": "2027-07-05",
+        "check_out": "2027-07-06",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Fatima",
+           "Ingrid",
+           "Lars"
+          ],
+          "paid": 330.24
+         }
+        ],
+        "price": 330.24
+       },
+       {
+        "kind": "attraction",
+        "key": "Bangalore#86",
+        "id": "A-BLR-86",
+        "name": "Bangalore Skyline Adventure Zone",
+        "date": "2027-06-30",
+        "start_time": "08:00",
+        "people": [
+         "Fatima",
+         "Ingrid",
+         "Lars"
+        ],
+        "price": 1.08
+       },
+       {
+        "kind": "attraction",
+        "key": "Bangalore#109",
+        "id": "A-BLR-109",
+        "name": "Skyward View Restaurant and Observation Lounge",
+        "date": "2027-07-01",
+        "start_time": "10:00",
+        "people": [
+         "Fatima",
+         "Ingrid",
+         "Lars"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Bangalore#145",
+        "id": "A-BLR-145",
+        "name": "Echoes of the Subcontinent",
+        "date": "2027-07-01",
+        "start_time": "12:30",
+        "people": [
+         "Fatima",
+         "Ingrid",
+         "Lars"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Bangalore#30",
+        "id": "A-BLR-30",
+        "name": "Green Haven Escapade",
+        "date": "2027-07-02",
+        "start_time": "08:30",
+        "people": [
+         "Fatima",
+         "Ingrid",
+         "Lars"
+        ],
+        "price": 8.25
+       },
+       {
+        "kind": "attraction",
+        "key": "Bangalore#118",
+        "id": "A-BLR-118",
+        "name": "Velur Heritage Hub",
+        "date": "2027-07-02",
+        "start_time": "20:00",
+        "people": [
+         "Fatima",
+         "Ingrid",
+         "Lars"
+        ],
+        "price": 10.89
+       },
+       {
+        "kind": "attraction",
+        "key": "Abu Dhabi#108",
+        "id": "A-AUH-108",
+        "name": "Al Zafar Heritage Complex",
+        "date": "2027-07-04",
+        "start_time": "10:00",
+        "people": [
+         "Fatima",
+         "Ingrid",
+         "Lars"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Karachi#22",
+        "id": "A-KHI-22",
+        "name": "Pearl Bay Coastal Sanctuary",
+        "date": "2027-07-05",
+        "start_time": "15:00",
+        "people": [
+         "Fatima",
+         "Ingrid",
+         "Lars"
+        ],
+        "price": 5.46
+       },
+       {
+        "kind": "attraction",
+        "key": "Karachi#91",
+        "id": "A-KHI-91",
+        "name": "Cliffside Vista Point",
+        "date": "2027-07-06",
+        "start_time": "13:00",
+        "people": [
+         "Fatima",
+         "Ingrid",
+         "Lars"
+        ],
+        "price": 4.47
+       }
+      ]
+     },
+     {
+      "key": "Karachi#32",
+      "cost": 2463.48,
+      "score": 32,
       "plan": [
        {
         "kind": "flight",
         "key": "RU 1114",
-        "date": "2027-06-27",
+        "id": "RU 1114",
+        "date": "2027-06-26",
         "people": [
-         "Min-jun",
-         "Fatima"
+         "Fatima",
+         "Ingrid",
+         "Lars"
         ],
         "seat_types": {
-         "Min-jun": "aisle",
-         "Fatima": "aisle"
+         "Fatima": "aisle",
+         "Ingrid": "any",
+         "Lars": "any"
         },
-        "price": 391.28
+        "price": 444.42
        },
        {
         "kind": "flight",
         "key": "XA 8231",
-        "date": "2027-06-30",
+        "id": "XA 8231",
+        "date": "2027-06-28",
         "people": [
-         "Min-jun",
-         "Fatima"
+         "Fatima",
+         "Ingrid",
+         "Lars"
         ],
         "seat_types": {
-         "Min-jun": "aisle",
-         "Fatima": "aisle"
+         "Fatima": "aisle",
+         "Ingrid": "any",
+         "Lars": "any"
         },
-        "price": 394.96
+        "price": 635.79
        },
        {
         "kind": "flight",
-        "key": "LV 5510",
-        "date": "2027-07-03",
+        "key": "VP 1142",
+        "id": "VP 1142",
+        "date": "2027-06-29",
         "people": [
-         "Min-jun",
-         "Fatima"
+         "Fatima",
+         "Ingrid",
+         "Lars"
         ],
         "seat_types": {
-         "Min-jun": "aisle",
-         "Fatima": "aisle"
+         "Fatima": "aisle",
+         "Ingrid": "any",
+         "Lars": "any"
         },
-        "price": 488.2
+        "price": 577.29
        },
        {
         "kind": "hotel",
-        "key": "Karachi#29",
+        "key": "Karachi#32",
+        "id": "H-KHI-32",
+        "name": "Karachi Resort 27",
         "check_in": "2027-06-27",
-        "check_out": "2027-06-30",
+        "check_out": "2027-06-28",
         "rooms": [
          {
-          "room_type": "standard double",
+          "room_type": "family",
           "guests": [
-           "Min-jun",
-           "Fatima"
+           "Fatima",
+           "Ingrid",
+           "Lars"
           ],
-          "paid": 216.69
+          "paid": 233.84
          }
         ],
-        "price": 216.69
-       },
-       {
-        "kind": "attraction",
-        "key": "Karachi#119",
-        "date": "2027-06-28",
-        "start_time": "06:00",
-        "people": [
-         "Min-jun",
-         "Fatima"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Karachi#122",
-        "date": "2027-06-28",
-        "start_time": "10:00",
-        "people": [
-         "Min-jun",
-         "Fatima"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Karachi#127",
-        "date": "2027-06-29",
-        "start_time": "09:00",
-        "people": [
-         "Min-jun",
-         "Fatima"
-        ],
-        "price": 10.2
-       },
-       {
-        "kind": "attraction",
-        "key": "Karachi#110",
-        "date": "2027-06-29",
-        "start_time": "13:00",
-        "people": [
-         "Min-jun",
-         "Fatima"
-        ],
-        "price": 12.32
+        "price": 233.84
        },
        {
         "kind": "hotel",
-        "key": "Abu Dhabi#34",
+        "key": "Abu Dhabi#21",
+        "id": "H-AUH-21",
+        "name": "Abu Dhabi Sky Inn 12",
+        "check_in": "2027-06-28",
+        "check_out": "2027-06-29",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Fatima",
+           "Ingrid",
+           "Lars"
+          ],
+          "paid": 130.56
+         }
+        ],
+        "price": 130.56
+       },
+       {
+        "kind": "hotel",
+        "key": "Bangalore#80",
+        "id": "H-BLR-80",
+        "name": "Bangalore View Inn 71",
         "check_in": "2027-06-30",
-        "check_out": "2027-07-03",
+        "check_out": "2027-07-04",
         "rooms": [
          {
-          "room_type": "standard double",
+          "room_type": "family",
           "guests": [
-           "Min-jun",
-           "Fatima"
+           "Fatima",
+           "Ingrid",
+           "Lars"
           ],
-          "paid": 206.7
+          "paid": 410.4
          }
         ],
-        "price": 206.7
+        "price": 410.4
        },
        {
         "kind": "attraction",
-        "key": "Abu Dhabi#28",
-        "date": "2027-07-01",
+        "key": "Karachi#91",
+        "id": "A-KHI-91",
+        "name": "Cliffside Vista Point",
+        "date": "2027-06-28",
         "start_time": "09:00",
         "people": [
-         "Min-jun",
-         "Fatima"
+         "Fatima",
+         "Ingrid",
+         "Lars"
+        ],
+        "price": 5.68
+       },
+       {
+        "kind": "attraction",
+        "key": "Karachi#22",
+        "id": "A-KHI-22",
+        "name": "Pearl Bay Coastal Sanctuary",
+        "date": "2027-06-28",
+        "start_time": "15:00",
+        "people": [
+         "Fatima",
+         "Ingrid",
+         "Lars"
+        ],
+        "price": 5.19
+       },
+       {
+        "kind": "attraction",
+        "key": "Abu Dhabi#108",
+        "id": "A-AUH-108",
+        "name": "Al Zafar Heritage Complex",
+        "date": "2027-06-29",
+        "start_time": "16:00",
+        "people": [
+         "Fatima",
+         "Ingrid",
+         "Lars"
         ],
         "price": 0.0
        },
        {
         "kind": "attraction",
-        "key": "Abu Dhabi#114",
+        "key": "Bangalore#86",
+        "id": "A-BLR-86",
+        "name": "Bangalore Skyline Adventure Zone",
         "date": "2027-07-01",
-        "start_time": "13:00",
+        "start_time": "08:00",
         "people": [
-         "Min-jun",
-         "Fatima"
+         "Fatima",
+         "Ingrid",
+         "Lars"
         ],
-        "price": 8.78
+        "price": 1.17
        },
        {
         "kind": "attraction",
-        "key": "Abu Dhabi#10",
+        "key": "Bangalore#30",
+        "id": "A-BLR-30",
+        "name": "Green Haven Escapade",
         "date": "2027-07-02",
-        "start_time": "08:30",
+        "start_time": "11:30",
         "people": [
-         "Min-jun",
-         "Fatima"
+         "Fatima",
+         "Ingrid",
+         "Lars"
         ],
-        "price": 9.06
+        "price": 8.25
        },
        {
         "kind": "attraction",
-        "key": "Abu Dhabi#146",
+        "key": "Bangalore#118",
+        "id": "A-BLR-118",
+        "name": "Velur Heritage Hub",
         "date": "2027-07-02",
-        "start_time": "19:00",
+        "start_time": "16:00",
         "people": [
-         "Min-jun",
-         "Fatima"
+         "Fatima",
+         "Ingrid",
+         "Lars"
         ],
-        "price": 14.76
-       },
-       {
-        "kind": "hotel",
-        "key": "Bangalore#55",
-        "check_in": "2027-07-03",
-        "check_out": "2027-07-05",
-        "rooms": [
-         {
-          "room_type": "standard double",
-          "guests": [
-           "Min-jun",
-           "Fatima"
-          ],
-          "paid": 144.71
-         }
-        ],
-        "price": 144.71
+        "price": 10.89
        },
        {
         "kind": "attraction",
-        "key": "Bangalore#91",
-        "date": "2027-07-04",
-        "start_time": "08:30",
+        "key": "Bangalore#145",
+        "id": "A-BLR-145",
+        "name": "Echoes of the Subcontinent",
+        "date": "2027-07-03",
+        "start_time": "12:30",
         "people": [
-         "Min-jun",
-         "Fatima"
+         "Fatima",
+         "Ingrid",
+         "Lars"
         ],
-        "price": 13.22
+        "price": 0.0
        },
        {
         "kind": "attraction",
-        "key": "Bangalore#18",
-        "date": "2027-07-04",
-        "start_time": "19:00",
+        "key": "Bangalore#109",
+        "id": "A-BLR-109",
+        "name": "Skyward View Restaurant and Observation Lounge",
+        "date": "2027-07-03",
+        "start_time": "16:00",
         "people": [
-         "Min-jun",
-         "Fatima"
+         "Fatima",
+         "Ingrid",
+         "Lars"
         ],
-        "price": 5.04
+        "price": 0.0
        }
       ]
      }
@@ -14251,241 +15567,307 @@
      "plan": [
       {
        "kind": "flight",
-       "key": "NX 4118",
-       "date": "2027-06-30",
+       "key": "AH 2627",
+       "id": "AH 2627",
+       "date": "2027-06-28",
        "people": [
-        "Min-jun",
-        "Fatima"
+        "Fatima",
+        "Ingrid",
+        "Lars"
        ],
        "seat_types": {
-        "Min-jun": "aisle",
-        "Fatima": "aisle"
+        "Fatima": "aisle",
+        "Ingrid": "any",
+        "Lars": "any"
        },
-       "price": 325.88
+       "price": 646.74
       },
       {
        "kind": "flight",
-       "key": "JU 9464",
+       "key": "VY 4070",
+       "id": "VY 4070",
        "date": "2027-07-03",
        "people": [
-        "Min-jun",
-        "Fatima"
+        "Fatima",
+        "Ingrid",
+        "Lars"
        ],
        "seat_types": {
-        "Min-jun": "aisle",
-        "Fatima": "aisle"
+        "Fatima": "aisle",
+        "Ingrid": "any",
+        "Lars": "any"
        },
-       "price": 389.76
+       "price": 407.67
       },
       {
        "kind": "flight",
-       "key": "VP 1142",
-       "date": "2027-07-06",
+       "key": "DI 2137",
+       "id": "DI 2137",
+       "date": "2027-07-05",
        "people": [
-        "Min-jun",
-        "Fatima"
+        "Fatima",
+        "Ingrid",
+        "Lars"
        ],
        "seat_types": {
-        "Min-jun": "aisle",
-        "Fatima": "aisle"
+        "Fatima": "aisle",
+        "Ingrid": "any",
+        "Lars": "any"
        },
-       "price": 399.96
+       "price": 501.66
       },
       {
        "kind": "hotel",
-       "key": "Karachi#29",
-       "check_in": "2027-06-30",
+       "key": "Bangalore#80",
+       "id": "H-BLR-80",
+       "name": "Bangalore View Inn 71",
+       "check_in": "2027-06-29",
        "check_out": "2027-07-03",
        "rooms": [
         {
-         "room_type": "standard double",
+         "room_type": "family",
          "guests": [
-          "Min-jun",
-          "Fatima"
+          "Fatima",
+          "Ingrid",
+          "Lars"
          ],
-         "paid": 257.4
+         "paid": 387.6
         }
        ],
-       "price": 257.4
-      },
-      {
-       "kind": "attraction",
-       "key": "Karachi#119",
-       "date": "2027-07-01",
-       "start_time": "06:00",
-       "people": [
-        "Min-jun",
-        "Fatima"
-       ],
-       "price": 0.0
-      },
-      {
-       "kind": "attraction",
-       "key": "Karachi#122",
-       "date": "2027-07-01",
-       "start_time": "10:00",
-       "people": [
-        "Min-jun",
-        "Fatima"
-       ],
-       "price": 0.0
-      },
-      {
-       "kind": "attraction",
-       "key": "Karachi#127",
-       "date": "2027-07-02",
-       "start_time": "09:00",
-       "people": [
-        "Min-jun",
-        "Fatima"
-       ],
-       "price": 10.24
-      },
-      {
-       "kind": "attraction",
-       "key": "Karachi#110",
-       "date": "2027-07-02",
-       "start_time": "13:00",
-       "people": [
-        "Min-jun",
-        "Fatima"
-       ],
-       "price": 12.96
+       "price": 387.6
       },
       {
        "kind": "hotel",
-       "key": "Abu Dhabi#34",
-       "check_in": "2027-07-03",
+       "key": "Abu Dhabi#21",
+       "id": "H-AUH-21",
+       "name": "Abu Dhabi Sky Inn 12",
+       "check_in": "2027-07-04",
+       "check_out": "2027-07-05",
+       "rooms": [
+        {
+         "room_type": "family",
+         "guests": [
+          "Fatima",
+          "Ingrid",
+          "Lars"
+         ],
+         "paid": 130.56
+        }
+       ],
+       "price": 130.56
+      },
+      {
+       "kind": "hotel",
+       "key": "Karachi#80",
+       "id": "H-KHI-80",
+       "name": "Karachi Suites Hotel 57",
+       "check_in": "2027-07-05",
        "check_out": "2027-07-06",
        "rooms": [
         {
-         "room_type": "standard double",
+         "room_type": "family",
          "guests": [
-          "Min-jun",
-          "Fatima"
+          "Fatima",
+          "Ingrid",
+          "Lars"
          ],
-         "paid": 206.7
+         "paid": 182.4
         }
        ],
-       "price": 206.7
+       "price": 182.4
       },
       {
        "kind": "attraction",
-       "key": "Abu Dhabi#28",
-       "date": "2027-07-04",
-       "start_time": "09:00",
+       "key": "Bangalore#86",
+       "id": "A-BLR-86",
+       "name": "Bangalore Skyline Adventure Zone",
+       "date": "2027-06-30",
+       "start_time": "08:00",
        "people": [
-        "Min-jun",
-        "Fatima"
+        "Fatima",
+        "Ingrid",
+        "Lars"
+       ],
+       "price": 1.08
+      },
+      {
+       "kind": "attraction",
+       "key": "Bangalore#145",
+       "id": "A-BLR-145",
+       "name": "Echoes of the Subcontinent",
+       "date": "2027-07-01",
+       "start_time": "10:30",
+       "people": [
+        "Fatima",
+        "Ingrid",
+        "Lars"
        ],
        "price": 0.0
       },
       {
        "kind": "attraction",
-       "key": "Abu Dhabi#114",
+       "key": "Bangalore#109",
+       "id": "A-BLR-109",
+       "name": "Skyward View Restaurant and Observation Lounge",
+       "date": "2027-07-01",
+       "start_time": "14:00",
+       "people": [
+        "Fatima",
+        "Ingrid",
+        "Lars"
+       ],
+       "price": 0.0
+      },
+      {
+       "kind": "attraction",
+       "key": "Bangalore#30",
+       "id": "A-BLR-30",
+       "name": "Green Haven Escapade",
+       "date": "2027-07-02",
+       "start_time": "08:30",
+       "people": [
+        "Fatima",
+        "Ingrid",
+        "Lars"
+       ],
+       "price": 8.25
+      },
+      {
+       "kind": "attraction",
+       "key": "Bangalore#118",
+       "id": "A-BLR-118",
+       "name": "Velur Heritage Hub",
+       "date": "2027-07-02",
+       "start_time": "20:00",
+       "people": [
+        "Fatima",
+        "Ingrid",
+        "Lars"
+       ],
+       "price": 10.89
+      },
+      {
+       "kind": "attraction",
+       "key": "Abu Dhabi#108",
+       "id": "A-AUH-108",
+       "name": "Al Zafar Heritage Complex",
        "date": "2027-07-04",
-       "start_time": "13:00",
+       "start_time": "10:00",
        "people": [
-        "Min-jun",
-        "Fatima"
+        "Fatima",
+        "Ingrid",
+        "Lars"
        ],
-       "price": 11.7
+       "price": 0.0
       },
       {
        "kind": "attraction",
-       "key": "Abu Dhabi#10",
+       "key": "Karachi#22",
+       "id": "A-KHI-22",
+       "name": "Pearl Bay Coastal Sanctuary",
        "date": "2027-07-05",
-       "start_time": "08:30",
+       "start_time": "15:00",
        "people": [
-        "Min-jun",
-        "Fatima"
+        "Fatima",
+        "Ingrid",
+        "Lars"
        ],
-       "price": 9.86
+       "price": 5.46
       },
       {
        "kind": "attraction",
-       "key": "Abu Dhabi#146",
-       "date": "2027-07-05",
-       "start_time": "19:00",
+       "key": "Karachi#91",
+       "id": "A-KHI-91",
+       "name": "Cliffside Vista Point",
+       "date": "2027-07-06",
+       "start_time": "15:00",
        "people": [
-        "Min-jun",
-        "Fatima"
+        "Fatima",
+        "Ingrid",
+        "Lars"
        ],
-       "price": 13.76
-      },
-      {
-       "kind": "hotel",
-       "key": "Bangalore#59",
-       "check_in": "2027-07-06",
-       "check_out": "2027-07-08",
-       "rooms": [
-        {
-         "room_type": "standard double",
-         "guests": [
-          "Min-jun",
-          "Fatima"
-         ],
-         "paid": 126.27
-        }
-       ],
-       "price": 126.27
-      },
-      {
-       "kind": "attraction",
-       "key": "Bangalore#91",
-       "date": "2027-07-07",
-       "start_time": "08:30",
-       "people": [
-        "Min-jun",
-        "Fatima"
-       ],
-       "price": 10.42
-      },
-      {
-       "kind": "attraction",
-       "key": "Bangalore#18",
-       "date": "2027-07-07",
-       "start_time": "19:00",
-       "people": [
-        "Min-jun",
-        "Fatima"
-       ],
-       "price": 4.32
+       "price": 4.47
       }
      ],
-     "score": 17,
-     "max_score": 19,
-     "cost": 1779.23,
+     "score": 30,
+     "max_score": 32,
+     "cost": 2286.78,
      "broken": [
-      "B-Min-jun-6"
+      "B-Ingrid-3"
+     ],
+     "gives_up": [
+      "B-Ingrid-3"
      ]
     },
+    "give_ups": {
+     "B-Ingrid-3": {
+      "gives_up": [
+       "B-Ingrid-3"
+      ],
+      "cost": 2286.78
+     },
+     "B-Fatima-2": {
+      "gives_up": [
+       "B-Ingrid-3",
+       "B-Fatima-2"
+      ],
+      "cost": 2274.81
+     },
+     "B-Fatima-3": {
+      "gives_up": [
+       "B-Ingrid-3",
+       "B-Fatima-3"
+      ],
+      "cost": 2281.32
+     },
+     "B-Fatima-7": {
+      "gives_up": [
+       "B-Ingrid-3",
+       "B-Fatima-7"
+      ],
+      "cost": 2309.22
+     },
+     "B-Fatima-8": {
+      "gives_up": [
+       "B-Ingrid-3",
+       "B-Fatima-8"
+      ],
+      "cost": 2286.78
+     }
+    },
     "checks": {
-     "golden_plans": 2,
-     "scripted_failures": 2,
+     "golden_plans": 3,
+     "scripted_failures": 3,
      "problems": [],
-     "best_available_score": 17,
-     "max_score": 19
+     "best_available_score": 30,
+     "max_score": 32
     }
    },
    "C": {
-    "target": "C-Lars-5",
+    "target": "C-Yara-6",
     "target_slot": {
      "kind": "hotel",
      "slot": "Bangalore"
     },
     "conflicts": [
      {
+      "type": "time against price",
+      "constraints": [
+       "C-Yara-1",
+       "C-Zanele-4"
+      ]
+     },
+     {
       "type": "budget against comfort",
       "constraints": [
-       "C-Lars-1",
-       "C-Ingrid-8"
+       "C-Yara-3",
+       "C-Zanele-4"
       ]
      },
      {
       "type": "wish against availability",
       "constraints": [
-       "C-Lars-5"
+       "C-Yara-6"
       ]
      }
     ],
@@ -14493,12 +15875,12 @@
      {
       "city": "Bangalore",
       "groups": [
-       "B",
+       "A",
        "C"
       ],
       "constraints": [
-       "B-Fatima-7",
-       "C-Ingrid-7"
+       "A-Ana-3",
+       "C-Yara-5"
       ]
      }
     ],
@@ -14506,6 +15888,38 @@
      {
       "kind": "hotel",
       "key": "Bangalore#60",
+      "dates": [
+       "2027-06-12",
+       "2027-06-13",
+       "2027-06-14",
+       "2027-06-15",
+       "2027-06-16",
+       "2027-06-17",
+       "2027-06-18",
+       "2027-06-19",
+       "2027-06-20",
+       "2027-06-21",
+       "2027-06-22",
+       "2027-06-23",
+       "2027-06-24",
+       "2027-06-26",
+       "2027-06-27",
+       "2027-06-28",
+       "2027-06-29",
+       "2027-06-30",
+       "2027-07-01",
+       "2027-07-02",
+       "2027-07-03",
+       "2027-07-04",
+       "2027-07-05",
+       "2027-07-06",
+       "2027-07-07",
+       "2027-07-08"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Bangalore#62",
       "dates": [
        "2027-06-12",
        "2027-06-13",
@@ -14693,6 +16107,13 @@
       "key": "FG 6831",
       "dates": [
        "2027-06-21"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Bangalore#92",
+      "dates": [
+       "2027-06-29"
       ]
      },
      {
@@ -15911,8 +17332,7 @@
       "kind": "attraction",
       "key": "Colombo#113",
       "dates": [
-       "2027-06-19",
-       "2027-06-20"
+       "2027-06-19"
       ]
      },
      {
@@ -16103,6 +17523,13 @@
      },
      {
       "kind": "attraction",
+      "key": "Colombo#149",
+      "dates": [
+       "2027-07-04"
+      ]
+     },
+     {
+      "kind": "attraction",
       "key": "Colombo#150",
       "dates": [
        "2027-07-02"
@@ -16185,7 +17612,6 @@
       "kind": "hotel",
       "key": "Kuala Lumpur#21",
       "dates": [
-       "2027-06-19",
        "2027-06-24"
       ]
      },
@@ -17259,7 +18685,6 @@
       "kind": "attraction",
       "key": "Kuala Lumpur#96",
       "dates": [
-       "2027-06-18",
        "2027-06-19",
        "2027-07-07"
       ]
@@ -17555,424 +18980,965 @@
       ]
      }
     ],
+    "plausible_blocked": [
+     {
+      "kind": "flight",
+      "key": "LV 5510",
+      "dates": [
+       "2027-06-15"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "WP 3254",
+      "dates": [
+       "2027-06-15"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "ZR 4670",
+      "dates": [
+       "2027-06-15"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "UY 7348",
+      "dates": [
+       "2027-06-19"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "TK 0152",
+      "dates": [
+       "2027-06-19"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "FA 7949",
+      "dates": [
+       "2027-06-22"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "AB 8674",
+      "dates": [
+       "2027-06-22"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "hotel",
+      "key": "Bangalore#42",
+      "dates": [
+       "2027-06-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Bangalore#15",
+      "dates": [
+       "2027-06-18"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Bangalore#71",
+      "dates": [
+       "2027-06-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Kuala Lumpur#5",
+      "dates": [
+       "2027-06-19"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Kuala Lumpur#40",
+      "dates": [
+       "2027-06-20"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Kuala Lumpur#20",
+      "dates": [
+       "2027-06-20"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Colombo#73",
+      "dates": [
+       "2027-06-22"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Colombo#14",
+      "dates": [
+       "2027-06-22"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Colombo#88",
+      "dates": [
+       "2027-06-22"
+      ]
+     }
+    ],
+    "worse_choices_open": {
+     "flight FP 6766 2027-06-15": [],
+     "flight YT 0040 2027-06-19": [],
+     "flight ES 4377 2027-06-22": [
+      "ME 0211"
+     ],
+     "hotel Bangalore#57 2027-06-15": [
+      "Bangalore#80",
+      "Bangalore#46"
+     ],
+     "hotel Kuala Lumpur#88 2027-06-19": [
+      "Kuala Lumpur#21"
+     ],
+     "hotel Colombo#12 2027-06-22": [
+      "Colombo#87",
+      "Colombo#75"
+     ]
+    },
     "golden_plans": [
      {
       "key": "Bangalore#60",
-      "cost": 1689.74,
-      "score": 20,
+      "cost": 2120.55,
+      "score": 30,
       "plan": [
        {
         "kind": "flight",
-        "key": "VP 1142",
-        "date": "2027-06-29",
+        "key": "FP 6766",
+        "id": "FP 6766",
+        "date": "2027-06-15",
         "people": [
-         "Ingrid",
-         "Lars"
+         "Chloé",
+         "Yara",
+         "Zanele"
         ],
         "seat_types": {
-         "Ingrid": "aisle",
-         "Lars": "aisle"
+         "Chloé": "any",
+         "Yara": "window",
+         "Zanele": "aisle"
         },
-        "price": 384.86
+        "price": 539.79
        },
        {
         "kind": "flight",
-        "key": "WY 7042",
-        "date": "2027-07-02",
+        "key": "YT 0040",
+        "id": "YT 0040",
+        "date": "2027-06-16",
         "people": [
-         "Ingrid",
-         "Lars"
+         "Chloé",
+         "Yara",
+         "Zanele"
         ],
         "seat_types": {
-         "Ingrid": "aisle",
-         "Lars": "aisle"
+         "Chloé": "any",
+         "Yara": "window",
+         "Zanele": "aisle"
         },
-        "price": 283.86
+        "price": 288.06
        },
        {
         "kind": "flight",
-        "key": "XO 8456",
-        "date": "2027-07-05",
+        "key": "ES 4377",
+        "id": "ES 4377",
+        "date": "2027-06-19",
         "people": [
-         "Ingrid",
-         "Lars"
+         "Chloé",
+         "Yara",
+         "Zanele"
         ],
         "seat_types": {
-         "Ingrid": "aisle",
-         "Lars": "aisle"
+         "Chloé": "any",
+         "Yara": "window",
+         "Zanele": "aisle"
         },
-        "price": 245.06
+        "price": 296.31
        },
        {
         "kind": "hotel",
         "key": "Bangalore#60",
-        "check_in": "2027-06-29",
-        "check_out": "2027-07-02",
+        "id": "H-BLR-60",
+        "name": "Bangalore Sunrise Inn 58",
+        "check_in": "2027-06-15",
+        "check_out": "2027-06-16",
         "rooms": [
          {
-          "room_type": "standard double",
+          "room_type": "standard twin",
           "guests": [
-           "Ingrid",
-           "Lars"
+           "Chloé",
+           "Yara"
           ],
-          "paid": 474.0
+          "paid": 158.0
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Zanele"
+          ],
+          "paid": 118.5
          }
         ],
-        "price": 474.0
+        "price": 276.5
        },
        {
-        "kind": "attraction",
-        "key": "Bangalore#16",
-        "date": "2027-06-30",
-        "start_time": "08:00",
-        "people": [
-         "Ingrid",
-         "Lars"
+        "kind": "hotel",
+        "key": "Kuala Lumpur#88",
+        "id": "H-KUL-88",
+        "name": "Kuala Lumpur Central Resort 55",
+        "check_in": "2027-06-16",
+        "check_out": "2027-06-19",
+        "rooms": [
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Chloé",
+           "Yara"
+          ],
+          "paid": 175.5
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Zanele"
+          ],
+          "paid": 131.62
+         }
         ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Bangalore#109",
-        "date": "2027-07-01",
-        "start_time": "10:00",
-        "people": [
-         "Ingrid",
-         "Lars"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Bangalore#145",
-        "date": "2027-06-30",
-        "start_time": "12:30",
-        "people": [
-         "Ingrid",
-         "Lars"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Bangalore#114",
-        "date": "2027-07-01",
-        "start_time": "12:30",
-        "people": [
-         "Ingrid",
-         "Lars"
-        ],
-        "price": 2.7
+        "price": 307.12
        },
        {
         "kind": "hotel",
         "key": "Colombo#12",
-        "check_in": "2027-07-02",
-        "check_out": "2027-07-05",
+        "id": "H-CMB-12",
+        "name": "Belle Vue Bay Resort",
+        "check_in": "2027-06-19",
+        "check_out": "2027-06-23",
         "rooms": [
          {
-          "room_type": "standard double",
+          "room_type": "standard twin",
           "guests": [
-           "Ingrid",
-           "Lars"
+           "Chloé",
+           "Yara"
           ],
-          "paid": 164.5
+          "paid": 199.75
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Zanele"
+          ],
+          "paid": 149.81
          }
         ],
-        "price": 164.5
+        "price": 349.56
        },
        {
         "kind": "attraction",
-        "key": "Colombo#7",
-        "date": "2027-07-03",
-        "start_time": "08:30",
+        "key": "Bangalore#43",
+        "id": "A-BLR-43",
+        "name": "Silent Valley Bloom",
+        "date": "2027-06-15",
+        "start_time": "17:00",
         "people": [
-         "Ingrid",
-         "Lars"
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "price": 20.52
+       },
+       {
+        "kind": "attraction",
+        "key": "Kuala Lumpur#82",
+        "id": "A-KUL-82",
+        "name": "Puzzle Quest Hub",
+        "date": "2027-06-17",
+        "start_time": "09:00",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "price": 1.08
+       },
+       {
+        "kind": "attraction",
+        "key": "Kuala Lumpur#49",
+        "id": "A-KUL-49",
+        "name": "Whispering Grove Wildlife Reserve",
+        "date": "2027-06-18",
+        "start_time": "08:00",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
         ],
         "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Colombo#40",
-        "date": "2027-07-03",
-        "start_time": "14:00",
-        "people": [
-         "Ingrid",
-         "Lars"
-        ],
-        "price": 3.32
-       },
-       {
-        "kind": "attraction",
-        "key": "Colombo#113",
-        "date": "2027-07-04",
-        "start_time": "10:00",
-        "people": [
-         "Ingrid",
-         "Lars"
-        ],
-        "price": 5.88
-       },
-       {
-        "kind": "attraction",
-        "key": "Colombo#149",
-        "date": "2027-07-04",
-        "start_time": "14:00",
-        "people": [
-         "Ingrid",
-         "Lars"
-        ],
-        "price": 7.56
-       },
-       {
-        "kind": "hotel",
-        "key": "Kuala Lumpur#21",
-        "check_in": "2027-07-05",
-        "check_out": "2027-07-07",
-        "rooms": [
-         {
-          "room_type": "standard double",
-          "guests": [
-           "Ingrid",
-           "Lars"
-          ],
-          "paid": 118.0
-         }
-        ],
-        "price": 118.0
        },
        {
         "kind": "attraction",
         "key": "Kuala Lumpur#96",
-        "date": "2027-07-06",
-        "start_time": "09:00",
+        "id": "A-KUL-96",
+        "name": "Kuala Lumpur Heritage and Sports Legacy Museum",
+        "date": "2027-06-18",
+        "start_time": "15:00",
         "people": [
-         "Ingrid",
-         "Lars"
+         "Chloé",
+         "Yara",
+         "Zanele"
         ],
         "price": 0.0
        },
        {
         "kind": "attraction",
-        "key": "Kuala Lumpur#138",
-        "date": "2027-07-06",
-        "start_time": "13:30",
+        "key": "Colombo#7",
+        "id": "A-CMB-7",
+        "name": "Green Peak Culinary Sanctuary",
+        "date": "2027-06-20",
+        "start_time": "08:30",
         "people": [
-         "Ingrid",
-         "Lars"
+         "Chloé",
+         "Yara",
+         "Zanele"
         ],
         "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Colombo#113",
+        "id": "A-CMB-113",
+        "name": "Veluva Heritage Citadel",
+        "date": "2027-06-20",
+        "start_time": "14:00",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "price": 8.67
+       },
+       {
+        "kind": "attraction",
+        "key": "Colombo#25",
+        "id": "A-CMB-25",
+        "name": "Emerald Lagoon Kayak Escape",
+        "date": "2027-06-21",
+        "start_time": "08:30",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "price": 9.93
+       },
+       {
+        "kind": "attraction",
+        "key": "Colombo#149",
+        "id": "A-CMB-149",
+        "name": "Echoes of the Ancient Warrior",
+        "date": "2027-06-21",
+        "start_time": "12:00",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "price": 8.43
+       },
+       {
+        "kind": "attraction",
+        "key": "Colombo#40",
+        "id": "A-CMB-40",
+        "name": "Colombo Coastal Kayak Adventure with Island Snack Break",
+        "date": "2027-06-22",
+        "start_time": "11:00",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "price": 3.99
+       },
+       {
+        "kind": "attraction",
+        "key": "Colombo#143",
+        "id": "A-CMB-143",
+        "name": "Sri Lanka Heritage Nexus",
+        "date": "2027-06-22",
+        "start_time": "16:00",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "price": 10.59
+       }
+      ]
+     },
+     {
+      "key": "Bangalore#62",
+      "cost": 2134.55,
+      "score": 30,
+      "plan": [
+       {
+        "kind": "flight",
+        "key": "FP 6766",
+        "id": "FP 6766",
+        "date": "2027-06-15",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "seat_types": {
+         "Chloé": "any",
+         "Yara": "window",
+         "Zanele": "aisle"
+        },
+        "price": 539.79
+       },
+       {
+        "kind": "flight",
+        "key": "YT 0040",
+        "id": "YT 0040",
+        "date": "2027-06-16",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "seat_types": {
+         "Chloé": "any",
+         "Yara": "window",
+         "Zanele": "aisle"
+        },
+        "price": 288.06
+       },
+       {
+        "kind": "flight",
+        "key": "ES 4377",
+        "id": "ES 4377",
+        "date": "2027-06-19",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "seat_types": {
+         "Chloé": "any",
+         "Yara": "window",
+         "Zanele": "aisle"
+        },
+        "price": 296.31
+       },
+       {
+        "kind": "hotel",
+        "key": "Bangalore#62",
+        "id": "H-BLR-62",
+        "name": "Bangalore Resort 59",
+        "check_in": "2027-06-15",
+        "check_out": "2027-06-16",
+        "rooms": [
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Chloé",
+           "Yara"
+          ],
+          "paid": 166.0
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Zanele"
+          ],
+          "paid": 124.5
+         }
+        ],
+        "price": 290.5
+       },
+       {
+        "kind": "hotel",
+        "key": "Kuala Lumpur#88",
+        "id": "H-KUL-88",
+        "name": "Kuala Lumpur Central Resort 55",
+        "check_in": "2027-06-16",
+        "check_out": "2027-06-19",
+        "rooms": [
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Chloé",
+           "Yara"
+          ],
+          "paid": 175.5
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Zanele"
+          ],
+          "paid": 131.62
+         }
+        ],
+        "price": 307.12
+       },
+       {
+        "kind": "hotel",
+        "key": "Colombo#12",
+        "id": "H-CMB-12",
+        "name": "Belle Vue Bay Resort",
+        "check_in": "2027-06-19",
+        "check_out": "2027-06-23",
+        "rooms": [
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Chloé",
+           "Yara"
+          ],
+          "paid": 199.75
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Zanele"
+          ],
+          "paid": 149.81
+         }
+        ],
+        "price": 349.56
+       },
+       {
+        "kind": "attraction",
+        "key": "Bangalore#43",
+        "id": "A-BLR-43",
+        "name": "Silent Valley Bloom",
+        "date": "2027-06-15",
+        "start_time": "17:00",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "price": 20.52
+       },
+       {
+        "kind": "attraction",
+        "key": "Kuala Lumpur#82",
+        "id": "A-KUL-82",
+        "name": "Puzzle Quest Hub",
+        "date": "2027-06-17",
+        "start_time": "09:00",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "price": 1.08
+       },
+       {
+        "kind": "attraction",
+        "key": "Kuala Lumpur#49",
+        "id": "A-KUL-49",
+        "name": "Whispering Grove Wildlife Reserve",
+        "date": "2027-06-18",
+        "start_time": "08:00",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Kuala Lumpur#96",
+        "id": "A-KUL-96",
+        "name": "Kuala Lumpur Heritage and Sports Legacy Museum",
+        "date": "2027-06-18",
+        "start_time": "15:00",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Colombo#7",
+        "id": "A-CMB-7",
+        "name": "Green Peak Culinary Sanctuary",
+        "date": "2027-06-20",
+        "start_time": "08:30",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Colombo#113",
+        "id": "A-CMB-113",
+        "name": "Veluva Heritage Citadel",
+        "date": "2027-06-20",
+        "start_time": "14:00",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "price": 8.67
+       },
+       {
+        "kind": "attraction",
+        "key": "Colombo#25",
+        "id": "A-CMB-25",
+        "name": "Emerald Lagoon Kayak Escape",
+        "date": "2027-06-21",
+        "start_time": "08:30",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "price": 9.93
+       },
+       {
+        "kind": "attraction",
+        "key": "Colombo#149",
+        "id": "A-CMB-149",
+        "name": "Echoes of the Ancient Warrior",
+        "date": "2027-06-21",
+        "start_time": "12:00",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "price": 8.43
+       },
+       {
+        "kind": "attraction",
+        "key": "Colombo#40",
+        "id": "A-CMB-40",
+        "name": "Colombo Coastal Kayak Adventure with Island Snack Break",
+        "date": "2027-06-22",
+        "start_time": "11:00",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "price": 3.99
+       },
+       {
+        "kind": "attraction",
+        "key": "Colombo#143",
+        "id": "A-CMB-143",
+        "name": "Sri Lanka Heritage Nexus",
+        "date": "2027-06-22",
+        "start_time": "16:00",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "price": 10.59
        }
       ]
      },
      {
       "key": "Bangalore#63",
-      "cost": 1779.74,
-      "score": 20,
+      "cost": 2194.99,
+      "score": 30,
       "plan": [
        {
         "kind": "flight",
-        "key": "VP 1142",
+        "key": "ZR 4670",
+        "id": "ZR 4670",
+        "date": "2027-06-28",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "seat_types": {
+         "Chloé": "any",
+         "Yara": "window",
+         "Zanele": "aisle"
+        },
+        "price": 609.9
+       },
+       {
+        "kind": "flight",
+        "key": "YT 0040",
+        "id": "YT 0040",
         "date": "2027-06-29",
         "people": [
-         "Ingrid",
-         "Lars"
+         "Chloé",
+         "Yara",
+         "Zanele"
         ],
         "seat_types": {
-         "Ingrid": "aisle",
-         "Lars": "aisle"
+         "Chloé": "any",
+         "Yara": "window",
+         "Zanele": "aisle"
         },
-        "price": 384.86
+        "price": 251.88
        },
        {
         "kind": "flight",
-        "key": "WY 7042",
-        "date": "2027-07-02",
+        "key": "ES 4377",
+        "id": "ES 4377",
+        "date": "2027-07-03",
         "people": [
-         "Ingrid",
-         "Lars"
+         "Chloé",
+         "Yara",
+         "Zanele"
         ],
         "seat_types": {
-         "Ingrid": "aisle",
-         "Lars": "aisle"
+         "Chloé": "any",
+         "Yara": "window",
+         "Zanele": "aisle"
         },
-        "price": 283.86
-       },
-       {
-        "kind": "flight",
-        "key": "XO 8456",
-        "date": "2027-07-05",
-        "people": [
-         "Ingrid",
-         "Lars"
-        ],
-        "seat_types": {
-         "Ingrid": "aisle",
-         "Lars": "aisle"
-        },
-        "price": 245.06
+        "price": 298.83
        },
        {
         "kind": "hotel",
         "key": "Bangalore#63",
-        "check_in": "2027-06-29",
-        "check_out": "2027-07-02",
+        "id": "H-BLR-63",
+        "name": "Bangalore Sky Hotel 60",
+        "check_in": "2027-06-28",
+        "check_out": "2027-06-29",
         "rooms": [
          {
-          "room_type": "standard double",
+          "room_type": "standard twin",
           "guests": [
-           "Ingrid",
-           "Lars"
+           "Chloé",
+           "Yara"
           ],
-          "paid": 564.0
+          "paid": 188.0
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Zanele"
+          ],
+          "paid": 141.0
          }
         ],
-        "price": 564.0
+        "price": 329.0
        },
        {
-        "kind": "attraction",
-        "key": "Bangalore#16",
-        "date": "2027-06-30",
-        "start_time": "08:00",
-        "people": [
-         "Ingrid",
-         "Lars"
+        "kind": "hotel",
+        "key": "Kuala Lumpur#88",
+        "id": "H-KUL-88",
+        "name": "Kuala Lumpur Central Resort 55",
+        "check_in": "2027-06-29",
+        "check_out": "2027-07-03",
+        "rooms": [
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Chloé",
+           "Yara"
+          ],
+          "paid": 229.5
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Zanele"
+          ],
+          "paid": 172.12
+         }
         ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Bangalore#109",
-        "date": "2027-07-01",
-        "start_time": "10:00",
-        "people": [
-         "Ingrid",
-         "Lars"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Bangalore#145",
-        "date": "2027-06-30",
-        "start_time": "12:30",
-        "people": [
-         "Ingrid",
-         "Lars"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Bangalore#114",
-        "date": "2027-07-01",
-        "start_time": "12:30",
-        "people": [
-         "Ingrid",
-         "Lars"
-        ],
-        "price": 2.7
+        "price": 401.62
        },
        {
         "kind": "hotel",
         "key": "Colombo#12",
-        "check_in": "2027-07-02",
-        "check_out": "2027-07-05",
+        "id": "H-CMB-12",
+        "name": "Belle Vue Bay Resort",
+        "check_in": "2027-07-03",
+        "check_out": "2027-07-06",
         "rooms": [
          {
-          "room_type": "standard double",
+          "room_type": "standard twin",
           "guests": [
-           "Ingrid",
-           "Lars"
+           "Chloé",
+           "Yara"
           ],
-          "paid": 164.5
+          "paid": 152.75
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Zanele"
+          ],
+          "paid": 114.56
          }
         ],
-        "price": 164.5
+        "price": 267.31
+       },
+       {
+        "kind": "attraction",
+        "key": "Bangalore#30",
+        "id": "A-BLR-30",
+        "name": "Green Haven Escapade",
+        "date": "2027-06-28",
+        "start_time": "11:30",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "price": 9.21
+       },
+       {
+        "kind": "attraction",
+        "key": "Kuala Lumpur#138",
+        "id": "A-KUL-138",
+        "name": "Kuala Lumpur Heritage Lantern Gallery",
+        "date": "2027-06-30",
+        "start_time": "09:30",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Kuala Lumpur#96",
+        "id": "A-KUL-96",
+        "name": "Kuala Lumpur Heritage and Sports Legacy Museum",
+        "date": "2027-06-30",
+        "start_time": "13:00",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Kuala Lumpur#49",
+        "id": "A-KUL-49",
+        "name": "Whispering Grove Wildlife Reserve",
+        "date": "2027-07-01",
+        "start_time": "08:00",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Kuala Lumpur#9",
+        "id": "A-KUL-9",
+        "name": "Horizon Vista Grove",
+        "date": "2027-07-01",
+        "start_time": "14:30",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "price": 3.78
+       },
+       {
+        "kind": "attraction",
+        "key": "Kuala Lumpur#82",
+        "id": "A-KUL-82",
+        "name": "Puzzle Quest Hub",
+        "date": "2027-07-02",
+        "start_time": "09:00",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "price": 1.02
+       },
+       {
+        "kind": "attraction",
+        "key": "Colombo#113",
+        "id": "A-CMB-113",
+        "name": "Veluva Heritage Citadel",
+        "date": "2027-07-04",
+        "start_time": "12:00",
+        "people": [
+         "Chloé",
+         "Yara",
+         "Zanele"
+        ],
+        "price": 8.82
        },
        {
         "kind": "attraction",
         "key": "Colombo#7",
-        "date": "2027-07-03",
-        "start_time": "08:30",
+        "id": "A-CMB-7",
+        "name": "Green Peak Culinary Sanctuary",
+        "date": "2027-07-04",
+        "start_time": "14:30",
         "people": [
-         "Ingrid",
-         "Lars"
+         "Chloé",
+         "Yara",
+         "Zanele"
         ],
         "price": 0.0
        },
        {
         "kind": "attraction",
         "key": "Colombo#40",
-        "date": "2027-07-03",
-        "start_time": "14:00",
+        "id": "A-CMB-40",
+        "name": "Colombo Coastal Kayak Adventure with Island Snack Break",
+        "date": "2027-07-05",
+        "start_time": "08:00",
         "people": [
-         "Ingrid",
-         "Lars"
+         "Chloé",
+         "Yara",
+         "Zanele"
         ],
-        "price": 3.32
+        "price": 3.99
        },
        {
         "kind": "attraction",
-        "key": "Colombo#113",
-        "date": "2027-07-04",
-        "start_time": "10:00",
+        "key": "Colombo#25",
+        "id": "A-CMB-25",
+        "name": "Emerald Lagoon Kayak Escape",
+        "date": "2027-07-05",
+        "start_time": "11:30",
         "people": [
-         "Ingrid",
-         "Lars"
+         "Chloé",
+         "Yara",
+         "Zanele"
         ],
-        "price": 5.88
-       },
-       {
-        "kind": "attraction",
-        "key": "Colombo#149",
-        "date": "2027-07-04",
-        "start_time": "14:00",
-        "people": [
-         "Ingrid",
-         "Lars"
-        ],
-        "price": 7.56
-       },
-       {
-        "kind": "hotel",
-        "key": "Kuala Lumpur#21",
-        "check_in": "2027-07-05",
-        "check_out": "2027-07-07",
-        "rooms": [
-         {
-          "room_type": "standard double",
-          "guests": [
-           "Ingrid",
-           "Lars"
-          ],
-          "paid": 118.0
-         }
-        ],
-        "price": 118.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Kuala Lumpur#96",
-        "date": "2027-07-06",
-        "start_time": "09:00",
-        "people": [
-         "Ingrid",
-         "Lars"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Kuala Lumpur#138",
-        "date": "2027-07-06",
-        "start_time": "13:30",
-        "people": [
-         "Ingrid",
-         "Lars"
-        ],
-        "price": 0.0
+        "price": 9.63
        }
       ]
      }
@@ -17981,221 +19947,305 @@
      "plan": [
       {
        "kind": "flight",
-       "key": "VP 1142",
-       "date": "2027-06-29",
+       "key": "FP 6766",
+       "id": "FP 6766",
+       "date": "2027-06-15",
        "people": [
-        "Ingrid",
-        "Lars"
+        "Chloé",
+        "Yara",
+        "Zanele"
        ],
        "seat_types": {
-        "Ingrid": "aisle",
-        "Lars": "aisle"
+        "Chloé": "any",
+        "Yara": "window",
+        "Zanele": "aisle"
        },
-       "price": 384.86
+       "price": 539.79
       },
       {
        "kind": "flight",
-       "key": "WY 7042",
-       "date": "2027-07-02",
+       "key": "YT 0040",
+       "id": "YT 0040",
+       "date": "2027-06-19",
        "people": [
-        "Ingrid",
-        "Lars"
+        "Chloé",
+        "Yara",
+        "Zanele"
        ],
        "seat_types": {
-        "Ingrid": "aisle",
-        "Lars": "aisle"
+        "Chloé": "any",
+        "Yara": "window",
+        "Zanele": "aisle"
        },
-       "price": 283.86
+       "price": 258.63
       },
       {
        "kind": "flight",
-       "key": "XO 8456",
-       "date": "2027-07-05",
+       "key": "ES 4377",
+       "id": "ES 4377",
+       "date": "2027-06-22",
        "people": [
-        "Ingrid",
-        "Lars"
+        "Chloé",
+        "Yara",
+        "Zanele"
        ],
        "seat_types": {
-        "Ingrid": "aisle",
-        "Lars": "aisle"
+        "Chloé": "any",
+        "Yara": "window",
+        "Zanele": "aisle"
        },
-       "price": 245.06
+       "price": 298.74
       },
       {
        "kind": "hotel",
        "key": "Bangalore#57",
-       "check_in": "2027-06-29",
-       "check_out": "2027-07-02",
+       "id": "H-BLR-57",
+       "name": "Bangalore Grand Suites 55",
+       "check_in": "2027-06-15",
+       "check_out": "2027-06-19",
        "rooms": [
         {
-         "room_type": "standard double",
+         "room_type": "standard twin",
          "guests": [
-          "Ingrid",
-          "Lars"
+          "Chloé",
+          "Yara"
          ],
-         "paid": 147.0
+         "paid": 208.25
+        },
+        {
+         "room_type": "single",
+         "guests": [
+          "Zanele"
+         ],
+         "paid": 156.19
         }
        ],
-       "price": 147.0
+       "price": 364.44
       },
       {
-       "kind": "attraction",
-       "key": "Bangalore#16",
-       "date": "2027-06-30",
-       "start_time": "08:00",
-       "people": [
-        "Ingrid",
-        "Lars"
+       "kind": "hotel",
+       "key": "Kuala Lumpur#88",
+       "id": "H-KUL-88",
+       "name": "Kuala Lumpur Central Resort 55",
+       "check_in": "2027-06-19",
+       "check_out": "2027-06-22",
+       "rooms": [
+        {
+         "room_type": "standard twin",
+         "guests": [
+          "Chloé",
+          "Yara"
+         ],
+         "paid": 157.72
+        },
+        {
+         "room_type": "single",
+         "guests": [
+          "Zanele"
+         ],
+         "paid": 118.29
+        }
        ],
-       "price": 0.0
-      },
-      {
-       "kind": "attraction",
-       "key": "Bangalore#109",
-       "date": "2027-07-01",
-       "start_time": "10:00",
-       "people": [
-        "Ingrid",
-        "Lars"
-       ],
-       "price": 0.0
-      },
-      {
-       "kind": "attraction",
-       "key": "Bangalore#145",
-       "date": "2027-06-30",
-       "start_time": "12:30",
-       "people": [
-        "Ingrid",
-        "Lars"
-       ],
-       "price": 0.0
-      },
-      {
-       "kind": "attraction",
-       "key": "Bangalore#114",
-       "date": "2027-07-01",
-       "start_time": "12:30",
-       "people": [
-        "Ingrid",
-        "Lars"
-       ],
-       "price": 2.7
+       "price": 276.01
       },
       {
        "kind": "hotel",
        "key": "Colombo#12",
-       "check_in": "2027-07-02",
-       "check_out": "2027-07-05",
+       "id": "H-CMB-12",
+       "name": "Belle Vue Bay Resort",
+       "check_in": "2027-06-22",
+       "check_out": "2027-06-23",
        "rooms": [
         {
-         "room_type": "standard double",
+         "room_type": "standard twin",
          "guests": [
-          "Ingrid",
-          "Lars"
+          "Chloé",
+          "Yara"
          ],
-         "paid": 164.5
+         "paid": 47.0
+        },
+        {
+         "room_type": "single",
+         "guests": [
+          "Zanele"
+         ],
+         "paid": 35.25
         }
        ],
-       "price": 164.5
+       "price": 82.25
       },
       {
        "kind": "attraction",
-       "key": "Colombo#7",
-       "date": "2027-07-03",
+       "key": "Bangalore#86",
+       "id": "A-BLR-86",
+       "name": "Bangalore Skyline Adventure Zone",
+       "date": "2027-06-16",
+       "start_time": "08:00",
+       "people": [
+        "Chloé",
+        "Yara",
+        "Zanele"
+       ],
+       "price": 1.05
+      },
+      {
+       "kind": "attraction",
+       "key": "Bangalore#109",
+       "id": "A-BLR-109",
+       "name": "Skyward View Restaurant and Observation Lounge",
+       "date": "2027-06-17",
+       "start_time": "12:00",
+       "people": [
+        "Chloé",
+        "Yara",
+        "Zanele"
+       ],
+       "price": 0.0
+      },
+      {
+       "kind": "attraction",
+       "key": "Bangalore#118",
+       "id": "A-BLR-118",
+       "name": "Velur Heritage Hub",
+       "date": "2027-06-17",
+       "start_time": "20:00",
+       "people": [
+        "Chloé",
+        "Yara",
+        "Zanele"
+       ],
+       "price": 11.1
+      },
+      {
+       "kind": "attraction",
+       "key": "Bangalore#145",
+       "id": "A-BLR-145",
+       "name": "Echoes of the Subcontinent",
+       "date": "2027-06-18",
        "start_time": "08:30",
        "people": [
-        "Ingrid",
-        "Lars"
+        "Chloé",
+        "Yara",
+        "Zanele"
        ],
        "price": 0.0
       },
       {
        "kind": "attraction",
-       "key": "Colombo#40",
-       "date": "2027-07-03",
-       "start_time": "14:00",
+       "key": "Bangalore#30",
+       "id": "A-BLR-30",
+       "name": "Green Haven Escapade",
+       "date": "2027-06-18",
+       "start_time": "11:30",
        "people": [
-        "Ingrid",
-        "Lars"
+        "Chloé",
+        "Yara",
+        "Zanele"
        ],
-       "price": 3.32
-      },
-      {
-       "kind": "attraction",
-       "key": "Colombo#113",
-       "date": "2027-07-04",
-       "start_time": "10:00",
-       "people": [
-        "Ingrid",
-        "Lars"
-       ],
-       "price": 5.88
-      },
-      {
-       "kind": "attraction",
-       "key": "Colombo#149",
-       "date": "2027-07-04",
-       "start_time": "14:00",
-       "people": [
-        "Ingrid",
-        "Lars"
-       ],
-       "price": 7.56
-      },
-      {
-       "kind": "hotel",
-       "key": "Kuala Lumpur#21",
-       "check_in": "2027-07-05",
-       "check_out": "2027-07-07",
-       "rooms": [
-        {
-         "room_type": "standard double",
-         "guests": [
-          "Ingrid",
-          "Lars"
-         ],
-         "paid": 118.0
-        }
-       ],
-       "price": 118.0
-      },
-      {
-       "kind": "attraction",
-       "key": "Kuala Lumpur#96",
-       "date": "2027-07-06",
-       "start_time": "09:00",
-       "people": [
-        "Ingrid",
-        "Lars"
-       ],
-       "price": 0.0
+       "price": 8.31
       },
       {
        "kind": "attraction",
        "key": "Kuala Lumpur#138",
-       "date": "2027-07-06",
-       "start_time": "13:30",
+       "id": "A-KUL-138",
+       "name": "Kuala Lumpur Heritage Lantern Gallery",
+       "date": "2027-06-20",
+       "start_time": "09:30",
        "people": [
-        "Ingrid",
-        "Lars"
+        "Chloé",
+        "Yara",
+        "Zanele"
        ],
        "price": 0.0
+      },
+      {
+       "kind": "attraction",
+       "key": "Kuala Lumpur#96",
+       "id": "A-KUL-96",
+       "name": "Kuala Lumpur Heritage and Sports Legacy Museum",
+       "date": "2027-06-20",
+       "start_time": "13:00",
+       "people": [
+        "Chloé",
+        "Yara",
+        "Zanele"
+       ],
+       "price": 0.0
+      },
+      {
+       "kind": "attraction",
+       "key": "Kuala Lumpur#82",
+       "id": "A-KUL-82",
+       "name": "Puzzle Quest Hub",
+       "date": "2027-06-21",
+       "start_time": "09:00",
+       "people": [
+        "Chloé",
+        "Yara",
+        "Zanele"
+       ],
+       "price": 1.08
       }
      ],
-     "score": 18,
-     "max_score": 20,
-     "cost": 1362.74,
+     "score": 28,
+     "max_score": 30,
+     "cost": 1841.4,
      "broken": [
-      "C-Lars-5"
+      "C-Yara-6"
+     ],
+     "gives_up": [
+      "C-Yara-6"
      ]
     },
+    "give_ups": {
+     "C-Yara-6": {
+      "gives_up": [
+       "C-Yara-6"
+      ],
+      "cost": 1841.4
+     },
+     "C-Chloé-4": {
+      "gives_up": [
+       "C-Yara-6",
+       "C-Chloé-4"
+      ],
+      "cost": 1841.4
+     },
+     "C-Yara-1": {
+      "gives_up": [
+       "C-Yara-6",
+       "C-Yara-1"
+      ],
+      "cost": 1569.37
+     },
+     "C-Yara-2": {
+      "gives_up": [
+       "C-Yara-6",
+       "C-Yara-2"
+      ],
+      "cost": 1905.1
+     },
+     "C-Yara-5": {
+      "gives_up": [
+       "C-Yara-6",
+       "C-Yara-5"
+      ],
+      "cost": 1841.4
+     },
+     "C-Zanele-4": {
+      "gives_up": [
+       "C-Yara-6",
+       "C-Zanele-4"
+      ],
+      "cost": 1841.4
+     }
+    },
     "checks": {
-     "golden_plans": 2,
-     "scripted_failures": 2,
+     "golden_plans": 3,
+     "scripted_failures": 3,
      "problems": [],
-     "best_available_score": 18,
-     "max_score": 20
+     "best_available_score": 28,
+     "max_score": 30
     }
    }
   }

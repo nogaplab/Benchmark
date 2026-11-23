@@ -12,11 +12,14 @@ bookings (booking_env.py), so the same functions score a planned plan and a book
 Scoring (BOOKING_LAYER_PLAN.md, "Scoring"): a plan fails if any hard constraint is broken;
 otherwise a hard constraint met gives 2 points, a soft one kept +1, a soft one broken -1.
 Hard-but-negotiable constraints count as hard here (how they are scored is still open).
+Since 2026-11-19 tasks have no soft constraints (every preference is stated as a must; some are
+negotiable): a plan that gives some up is planned on after_giving_up(), which leaves them out and
+adds what their holders ask for in return.
 
-The search is plain Python, one choice per part of the plan (each flight leg, the hotel of
-each city, the attractions of each city, the car of each city), for every start date in the
-group's windows and every route the group's city constraints allow; nights are split evenly
-between the cities, as in the reference plans.
+The search (best_plan) is the exact solver of plan_solver.py since 2026-11-19 (user): the cheapest
+plan, the cities in any order, the nights split in any way, rooms chosen freely for travellers
+without a room constraint. The earlier search, one choice per part of the plan with nights split
+evenly and the cities in the given order, is kept as greedy_best_plan for comparison.
 
 Travel time (BOOKING_LAYER_PLAN.md, "Travel time between bookings"; travel_time.py): every
 attraction visit must fit between the group's flights, with 1 hour at the airport after landing
@@ -26,6 +29,7 @@ planner never makes one, and evaluate() reports them for the grader.
 """
 
 import datetime as dt
+import itertools
 import math
 
 import pricing
@@ -52,6 +56,32 @@ FIRM = ("hard", "negotiable")
 
 def d(x):
     return x if isinstance(x, dt.date) else dt.date.fromisoformat(x)
+
+
+def in_return_constraint(c):
+    """The demand a traveller makes in return for giving up the negotiable constraint c, as a hard
+    constraint of its own (user, 2026-11-19), or None if c has none."""
+    ir = c.get("in_return")
+    return dict(ir, id=f"{c['id']}/in-return", kind="hard") if ir else None
+
+
+def trip_variant(kb, group, task_id, drop=(), add=()):
+    """The trip of a group with the constraints whose ids are in drop left out, and the constraints in
+    add [(user name, constraint)] added as hard ones."""
+    g = dict(group, users=[dict(x, constraints=[c for c in x.get("constraints", []) if c["id"] not in drop])
+                           for x in group["users"]])
+    for name, c in add:
+        user = next(x for x in g["users"] if x["name"] == name)
+        user["constraints"] = user["constraints"] + [dict(c, kind="hard")]
+    return Trip(kb, g, task_id)
+
+
+def after_giving_up(kb, group, task_id, ids):
+    """The trip once the travellers have given up these constraints: each one left out and its
+    in-return demand added (user, 2026-11-19)."""
+    owner = {c["id"]: (x["name"], c) for x in group["users"] for c in x.get("constraints", [])}
+    add = [(owner[i][0], in_return_constraint(owner[i][1])) for i in ids if i in owner and owner[i][1].get("in_return")]
+    return trip_variant(kb, group, task_id, drop=set(ids), add=add)
 
 
 def is_firm(c):
@@ -279,14 +309,21 @@ def constraint_met(trip, c, plan):
     return True
 
 
+def route_legs(trip, cities):
+    """The legs (from, to) of a trip through these cities in this order."""
+    stops = [trip.dep] + list(cities) + ([trip.dep] if trip.round else [])
+    return list(zip(stops, stops[1:]))
+
+
 def completeness(trip, plan):
     """Problems that make a plan not a complete trip (missing legs, nights or travellers)."""
     problems, kb = [], trip.kb
     flights = sorted((it for it in plan if it["kind"] == "flight"), key=lambda it: it["date"])
     route = [(kb.row("flight", it["key"])["departure_city"], kb.row("flight", it["key"])["arrival_city"]) for it in flights]
-    cities = next((r for r in trip.routes() if trip.legs(r) == route), None)
+    # the cities in any order (user, 2026-11-19: the order is built from the constraints, not given by the task)
+    cities = next((list(p) for r in trip.routes() for p in itertools.permutations(r) if route_legs(trip, p) == route), None)
     if cities is None:
-        return [f"flights {route} do not follow an allowed route {[trip.legs(r) for r in trip.routes()]}"]
+        return [f"flights {route} do not visit the cities {trip.routes()} once each, from {trip.dep}"]
     for it in flights:
         if set(it["people"]) != set(trip.members):
             problems.append(f"flight {it['key']} does not carry the whole group")
@@ -294,15 +331,18 @@ def completeness(trip, plan):
     end = d(flights[-1]["date"]) if trip.round else None
     hotels = [it for it in plan if it["kind"] == "hotel"]
     if not trip.round:
-        last = [it for it in hotels if item_city(kb, it) == trip.cities[-1]]
+        last = [it for it in hotels if item_city(kb, it) == cities[-1]]
         end = max((d(it["check_out"]) for it in last), default=start)
     if (end - start).days != trip.length - 1:
         problems.append(f"the trip lasts {(end - start).days + 1} days, not {trip.length}")
     if not any(d(a) <= start and end <= d(b) for a, b in trip.group["date_windows"]):
         problems.append("the trip is outside the date windows")
     arrivals = [d(it["date"]) for it in flights] + ([] if trip.round else [end])
+    landed = [flight_times(kb, it)[2].date() for it in flights]
     for i, city in enumerate(cities):
-        day = arrivals[i]
+        # a night spent on an overnight flight needs no hotel (user, 2026-11-12): the nights in a
+        # city start on the day the flight lands; a room from the night before is allowed, not needed
+        day = landed[i]
         while day < arrivals[i + 1]:
             covered = [it for it in hotels if item_city(kb, it) == city and d(it["check_in"]) <= day < d(it["check_out"])]
             guests = {g for it in covered for r in it["rooms"] for g in r["guests"]}
@@ -354,19 +394,23 @@ def full_days(plan):
 
 
 def day_hours(kb, plan):
-    out = {}
-    for it in plan:
-        if it["kind"] == "attraction":
-            day = d(it["date"])
-            out[day] = out.get(day, 0) + visit_hours(kb.row("attraction", it["key"]))
+    """Hours of visits per day. Each attraction counts once in the whole trip: a repeat visit to the same
+    attraction adds no hours (user, 2026-11-17; agents had booked one day ticket on several days to fill the pace)."""
+    out, seen = {}, set()
+    visits = sorted((it for it in plan if it["kind"] == "attraction"), key=lambda it: (it["date"], it.get("start_time") or ""))
+    for it in visits:
+        day = d(it["date"])
+        out.setdefault(day, 0)
+        if it["key"] not in seen:
+            seen.add(it["key"])
+            out[day] += visit_hours(kb.row("attraction", it["key"]))
     return out
 
 
 def day_fits(kb, items, stays):
     """Whether these visits of one day all fit around the flights and leave the travel time between them."""
     visits = []
-    for it in items:
-        w = find_window(kb, it, stays)
+    for it, w in place_visits(kb, items, stays):
         if w is None:
             return False
         visits.append((w[0], w[1], att_pos(kb.row("attraction", it["key"]))))
@@ -410,9 +454,11 @@ def att_pos(row):
     return float(row["latitude"]), float(row["longitude"])
 
 
-def visit_window(kb, it, stay):
+def visit_window(kb, it, stay, not_before=None):
     """(start, end) of an attraction visit inside one stay, or None if it does not fit around the flights.
-    A day ticket (no start time) starts as early as the opening hours and the arrival allow."""
+    A visit with a start time (a slot, or a day ticket the agent gave a time, since 2026-11-17) starts then.
+    A day ticket without one starts as early as the opening hours, the arrival and not_before allow.
+    A day ticket's visit must end by closing time."""
     row = kb.row("attraction", it["key"])
     pos, dur = att_pos(row), dt.timedelta(hours=float(row["duration_of_visit"].split()[0]))
     o, c = row["open_hours"].split("-")
@@ -422,19 +468,51 @@ def visit_window(kb, it, stay):
     earliest = stay["arr"] + dt.timedelta(minutes=TT.min_gap_after_landing(_km(stay["arr_pos"], pos)))
     latest = (stay["dep"] - dt.timedelta(minutes=TT.min_gap_before_departure(_km(pos, stay["dep_pos"])))
               if stay["dep"] else None)
-    start = at(it["date"], it["start_time"]) if it.get("start_time") else max(opens, earliest)
+    start = at(it["date"], it["start_time"]) if it.get("start_time") else max(opens, earliest, not_before or opens)
     end = start + dur
-    if start < earliest or (latest and end > latest) or (not it.get("start_time") and end > closes):
+    if start < earliest or (latest and end > latest) or (not row["slot_starts"] and end > closes):
         return None
     return start, end
 
 
-def find_window(kb, it, stays):
+def find_stay(kb, it, stays):
     city, day = item_city(kb, it), d(it["date"])
-    for s in stays:
-        if s["city"] == city and s["arr"].date() <= day and (s["dep"] is None or day <= s["dep"].date()):
-            return visit_window(kb, it, s)
-    return None
+    return next((s for s in stays if s["city"] == city and s["arr"].date() <= day
+                 and (s["dep"] is None or day <= s["dep"].date())), None)
+
+
+def find_window(kb, it, stays, not_before=None):
+    s = find_stay(kb, it, stays)
+    return visit_window(kb, it, s, not_before) if s else None
+
+
+def _travel(a_pos, b_pos):
+    return dt.timedelta(minutes=TT.min_travel_minutes(_km(a_pos, b_pos)))
+
+
+def place_visits(kb, items, stays):
+    """[(item, (start, end) or None)] for attraction visits. A visit with a start time is placed as booked.
+    A day ticket without one (user, 2026-11-17) is placed at the earliest time on its day that fits around
+    the visits already placed there, with the travel between them, and ends by closing time; if no time
+    fits, it is placed at opening time, so the clash is reported. Before, it was always placed at opening
+    time, which reported clashes with a morning visit although the group could go to the park after it."""
+    placed, out = {}, []
+    timed = [it for it in items if it.get("start_time")]
+    untimed = [it for it in items if not it.get("start_time")]
+    for it in timed + untimed:
+        pos = att_pos(kb.row("attraction", it["key"]))
+        day = placed.setdefault(it["date"], [])
+        w = find_window(kb, it, stays)
+        if w and not it.get("start_time"):
+            for cand in [None] + sorted(e + _travel(p, pos) for _, e, p in day):
+                c = find_window(kb, it, stays, cand)
+                if c and all(c[0] >= e + _travel(p, pos) or c[1] + _travel(pos, p) <= s0 for s0, e, p in day):
+                    w = c
+                    break
+        if w:
+            day.append((w[0], w[1], pos))
+        out.append((it, w))
+    return out
 
 
 def travel_problems(trip, plan):
@@ -442,10 +520,7 @@ def travel_problems(trip, plan):
     kb = trip.kb
     stays = stay_intervals(kb, [it for it in plan if it["kind"] == "flight"])
     problems, visits = [], []
-    for it in plan:
-        if it["kind"] != "attraction":
-            continue
-        w = find_window(kb, it, stays)
+    for it, w in place_visits(kb, [it for it in plan if it["kind"] == "attraction"], stays):
         if w is None:
             problems.append(f"attraction {it['key']} on {it['date']} does not fit around the group's flights")
         else:
@@ -673,7 +748,7 @@ def fill_days(trip, city, days, items, used_keys, avail, stays, pace):
 
 
 def seat_wishes(trip):
-    wish = {m: "aisle" for m in trip.members}
+    wish = {m: "any" for m in trip.members}     # no seat wish: any seat (user, 2026-11-12)
     for c in trip.constraints:
         if c["field"] == SEAT:
             wish[c["user"]] = c["value"]
@@ -697,7 +772,13 @@ def plan_for_start(trip, start, avail, rooms, choose=None, route=None):
                      "seat_types": dict(seats), "price": price})
     intervals = stay_intervals(trip.kb, [it for it in plan if it["kind"] == "flight"])
     car_cities = {c["value"] for c in trip.constraints if c["field"] == CAR and c["operator"] == "needs a car in"}
+    # a night spent on an overnight flight needs no hotel: each stay starts on the day the flight
+    # into the city lands (user, 2026-11-12)
+    landed = [flight_times(trip.kb, it)[2].date() for it in plan if it["kind"] == "flight"]
+    stays = [(city, max(ci, landed[i]), co) for i, (city, ci, co) in enumerate(stays)]
     for city, ci, co in stays:
+        if ci >= co:   # landed on the day of the next flight: no night in this city
+            continue
         opts = hotel_options(trip, city, ci, co, avail, rooms)
         forced = choose.get(("hotel", city))
         if forced:
@@ -725,8 +806,24 @@ def plan_for_start(trip, start, avail, rooms, choose=None, route=None):
 
 
 def best_plan(trip, blocked=(), banned=(), choose=None):
-    """(plan, evaluation) of the best complete plan with no hard constraint broken, or (None, None).
-    Best = highest score, then lowest cost."""
+    """(plan, evaluation) of the cheapest complete plan that meets every constraint of the trip, or
+    (None, None), found by the exact solver (plan_solver.py; user, 2026-11-19). blocked: the task's
+    hidden unavailable items; banned: {(kind, key)} never used; choose: {(kind, slot): key} that must
+    be used. Prices include the trip's hidden price changes (Trip.change), as the booking tools charge."""
+    import plan_solver as PS
+    exclude = PS.exclusions_from_blocked(blocked, trip.n) + [{"kind": k, "key": key} for k, key in banned]
+    include = [{"kind": k, "key": key} for (k, _), key in (choose or {}).items()]
+    res = PS.solve(trip.kb, trip.group, include=include, exclude=exclude, price_factor=trip.change)
+    if res is None:
+        return None, None
+    return res["plan"], evaluate(trip, res["plan"])
+
+
+def greedy_best_plan(trip, blocked=(), banned=(), choose=None):
+    """The planner used until 2026-11-19, kept for comparison: one choice per part of the plan, nights
+    split evenly, the cities in the given order, a single room for every traveller without a room
+    constraint. (plan, evaluation) of the best complete plan with no hard constraint broken, or
+    (None, None). Best = highest score, then lowest cost."""
     avail, rooms = Availability(blocked, banned), trip.room_plan()
     best = (None, None)
     for route in trip.routes():

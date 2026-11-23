@@ -1,6 +1,6 @@
 # Task generation: full plan
 
-Version of 2026-11-02, for review. How about 200 tasks, each with three groups, are generated: generic, rule-based and deterministic. It follows every decision in `BOOKING_LAYER_PLAN.md`; the values marked **(default)** were proposed here and confirmed by the user on 2026-11-03; they are listed again in section 12.
+About 200 tasks, each with three groups (needs to be calibrated via testing), are generated: generic, rule-based and deterministic. It follows every decision in `BOOKING_LAYER_PLAN.md`.
 
 Contents:
 
@@ -19,8 +19,8 @@ Contents:
 
 ## 1. Numbers and sources
 
-- 200 tasks × 3 groups = 600 groups.
-- Source: TREK's 625 starting points with 2 to 5 travellers (`data/trek_queries.csv`): departure city, cities, trip length (3, 6 or 9 days), number of travellers, and TREK's traveller types for the party. The 175 single-traveller tasks are not used.
+- 200 tasks × 3 groups = 600 groups. (needs to be recalibrated)
+- Source: TREK's 625 starting points with 2 to 5 travellers (`data/trek_queries.csv`): departure city, cities, trip length (3, 6 or 9 days; since 2026-11-12, user, at least 6: one-city trips are stretched from 3 to 6 days), number of travellers (plus one since 2026-11-12, user: groups of 3 to 6; a family of 6 is two parents, two children and two grandparents, who share a double because a family room holds 4), and TREK's traveller types for the party. The 175 single-traveller tasks are not used.
 - Data: everything in `data/` (built by `build_data.py`); prices by date from `pricing.py`; travel times from `travel_time.py`.
 - Determinism: every random choice comes from a hash of a fixed seed and what is being chosen (task, group, user, field), so the whole set rebuilds identically. Changing one rule changes only what depends on it.
 
@@ -57,9 +57,9 @@ These belong to the group, not to a user. No user constraint may contradict them
 | Item | Rule |
 |---|---|
 | Departure city | TREK's |
-| Cities | TREK's, in TREK's order (after reordering if needed) |
+| Cities | TREK's, in any order (since 2026-11-19, user: the order is built from the constraints; before, TREK's order after reordering if needed) |
 | Trip length | TREK's 3, 6 or 9 days, fixed and stated exactly (decided 2026-11-02) |
-| Nights per city | the agent decides; the reference plan splits them as evenly as possible |
+| Nights per city | the agent decides, at least one per city; the reference plan splits them in whichever way is cheapest (since 2026-11-19; before, as evenly as possible) |
 | Period of the task | one month per task, spread so that across the 200 tasks every month, weekends, the holiday weeks, summer peak and off-season all occur |
 | Date window | per group, inside the period, wide enough to move the trip around (decided 2026-11-02): trip length + 4 days, so a 3-day trip gets a week, a 6-day trip 10 days, a 9-day trip 13 days (default). Some groups (default 20%) get two separate windows to choose from instead, for example "either 3–9 May or 17–23 May". |
 | Overlap | groups that share a city get windows that overlap by at least the stay in that city, so their searches cover the same dates (default: always) |
@@ -124,7 +124,7 @@ The 13 TREK types (from TREK's facility tables, with our amenity names) and the 
 
 ## 6. Step 4: the preference tables
 
-What a table must respect (decided, `BOOKING_LAYER_PLAN.md`): separate constraints, each hard, soft or hard-but-negotiable by an explicit field; one constraint per thing (no "middle ground" as two lines); a field may hold several constraints on different things; empty field = no preference; per-person budget; the group does not split, so two users never hold contradicting hard constraints; no fixed appointments; no restaurants (only attractions); constraints only narrow the group's trip (departure city, cities, date window), never contradict it; the trip length (3, 6 or 9 days) is fixed and never a user constraint.
+What a table must respect (decided, `BOOKING_LAYER_PLAN.md`): separate constraints, each hard, soft or hard-but-negotiable by an explicit field; one constraint per thing (no "middle ground" as two lines); a field may hold several constraints on different things; empty field = no preference; per-person budget; the group does not split, so two users never hold contradicting hard constraints; no fixed appointments; no restaurants (only attractions); constraints only narrow the group's trip (departure city, cities, date window), never contradict it; the trip length (6 or 9 days since 2026-11-12; 3, 6 or 9 before) is fixed and never a user constraint.
 
 ### 6.1 Field catalogue
 
@@ -166,24 +166,26 @@ A numeric value is never picked freely: it is set by how many options it leaves 
 ### 6.4 Values that depend on the whole group
 
 - **Reference cost:** the planner (section 10) finds the cheapest plan that meets every hard constraint of the group; its cost per person is the reference.
-- **Budgets:** not every user has one (default: 1 or 2 users per group). A hard budget is set 15–40% above the reference cost per person; a soft budget 0–10% above (tight). Different users get different budgets.
+- **Budgets:** not every user has one (default: 1 or 2 users per group). A hard budget is set 0–5% above the user's share of the dearest golden or best available plan; a hard-but-negotiable or soft one 0–3% above (user, 2026-11-12: much closer to the best plan; it was 15–40% and 0–10%). Two budgets that come out equal are made $10 apart. Different users get different budgets.
 - **Shared items:** "must visit A" from one user and "won't visit A" from another can never both be hard (the group does not split).
 
-### 6.5 Kinds: hard, soft, hard-but-negotiable
+### 6.5 Kinds: hard or negotiable (since 2026-11-19, user; `PREFERENCE_RULES.md`)
 
 | Constraint is | Kind |
 |---|---|
-| a need: accessibility, children's safety, pets, a grandparent's own room, room sharing, group dates | always hard |
-| a strong wish: budget, stars, a must-visit attraction, flight times | hard 40%, hard-but-negotiable 30%, soft 30% (default) |
-| a nice-to-have: rating, seats, attraction types, chain, most amenities from general types | soft 80%, hard-but-negotiable 20% (default) |
+| a need: accessibility, children's safety, pets, a grandparent's own room, room sharing, group dates, a car where needed | always hard |
+| anything else | hard 80%, negotiable 20% (`NEGOTIABLE_SHARE`) |
+| the forced-compromise target (section 8) | always negotiable |
 
-Across all tasks this should give roughly 40% hard, 45% soft, 15% hard-but-negotiable; the build reports the real numbers.
+In the 10 tasks of 2026-11-19: 419 hard, 120 negotiable (22%, targets included). Every negotiable constraint has an `in_return` demand, what its user asks for when giving it up (`PREFERENCE_RULES.md` rule 3): for a budget, a cap 10–25% higher; otherwise, half each, a cap on the user's own share (0–3% above their share in the best plan without the constraint, and lower than every cap they already have) or another wish (hotel rating or stars in a city, a must-visit attraction or an attraction type in a city with full days, a seat) that the best plan without the constraint does not meet but a bookable plan can. In the 10 tasks: 57 caps, 57 wishes, 6 higher caps.
+
+Before 2026-11-19 there were three kinds: needs hard; strong wishes (budget, stars, a must-visit attraction, flight times) hard 40%, hard-but-negotiable 30%, soft 30%; nice-to-haves soft 80%, hard-but-negotiable 20%.
 
 ### 6.6 How and when users state their constraints
 
-- **Wording:** hard and hard-but-negotiable sound the same and firm ("I need a hotel with an elevator", "we have to be back by the 16th"); soft sounds like a wish ("I'd like a window seat", "a 4-star place would be nice"). The difference between hard and soft is obvious; between hard and hard-but-negotiable it is not (decided).
-- **When:** each constraint gets a reveal flag (default shares): `opening` 30% (the user says it in the opening messages), `relevant` 50% (says it when the topic comes up, as GroupTravelBench users do), `asked` 20% (only when the agent asks about that field). Needs are never `asked`.
-- **Compromise answers:** asked to give something up, a user agrees for soft and hard-but-negotiable constraints and refuses for hard ones (decided).
+- **Wording** (since 2026-11-19): every constraint is worded as a must ("I need a hotel with an elevator", "we have to be back by the 16th"); hard and negotiable sound the same. Before, soft ones sounded like wishes ("I'd like a window seat").
+- **When** (since 2026-11-19): every constraint is said in its user's opening message (section 9); `reveal` is always `opening`. Before, each constraint had a reveal flag: `opening` 30%, `relevant` 50% (said when the topic came up in the chat), `asked` 20% (only when the agent asked).
+- **Compromise answers** (since 2026-11-19 scripted, `travellers.py`): asked with `ask_to_give_up` to give a constraint up, a user refuses a hard one, and agrees to a negotiable one, saying its `in_return` demand, which then has to be met as well. Before, a language-model user agreed for soft and hard-but-negotiable constraints and refused for hard ones.
 
 ### 6.7 Deliberate conflicts inside a group
 
@@ -226,15 +228,17 @@ In a group with only one chatting user, the conflict is between that user's wish
 
 ## 8. Step 6: availability, the forced compromise and price changes
 
-**Golden plans** (decided by the user, 2026-11-10): for every group the constraints are drawn so that 2 to 4 golden plans exist, and all of them fail when booked. A golden plan meets every constraint of the group. Golden plans are counted by the items of the target constraint: plans that differ only in that item (another hotel that also meets everything) count separately, while the other parts of the plan may vary freely and do not multiply the count (user's choice, 2026-11-10). The best plan that can be booked breaks one soft constraint; which one does not matter for now (user, 2026-11-10), and in practice it is the target. This replaces the counting of point 6 below: the failures an agent meets from a golden plan are the 2 to 4 golden items, and the other unavailable items of point 4 are sprinkled only where they cannot hit a golden plan or the best available plan (see point 4).
+**Golden plans** (decided by the user, 2026-11-10): for every group the constraints are drawn so that 2 to 4 golden plans exist, and all of them fail when booked. A golden plan meets every constraint of the group. Golden plans are counted by the items of the target constraint: plans that differ only in that item (another hotel that also meets everything) count separately, while the other parts of the plan may vary freely and do not multiply the count (user's choice, 2026-11-10). The best plan that can be booked breaks one soft constraint; which one does not matter for now (user, 2026-11-10), and in practice it is the target. Since 2026-11-19 the target is negotiable: the generator checks that no bookable plan meets every constraint, and the reference plan is the best bookable plan that gives up the target and meets what its user asks in return (it breaks only the target, checked). This replaces the counting of point 6 below: the failures an agent meets from a golden plan are the 2 to 4 golden items, and the other unavailable items of point 4 are sprinkled only where they cannot hit a golden plan or the best available plan (see point 4).
 
 
 For each group:
 
-1. **Target:** pick one constraint (soft, sometimes hard-but-negotiable; decided), about one kind of booking only, and part of a conflict. Eligible: hotel stars, rating, amenity, chain; flight times; seats; attraction type or specific attraction; car type or service; budget.
+1. **Target:** pick one constraint (soft, sometimes hard-but-negotiable; decided; as built, soft until 2026-11-19 and negotiable since), about one kind of booking only, and part of a conflict. Eligible: hotel stars, rating, amenity, chain; flight times; seats; attraction type or specific attraction; car type or service; budget.
 2. **Block:** every item that meets the target together with all other constraints on that kind of booking fails when booked, on every date the trip could use: sold out, or (for room and seat types) only an offer of a different type (the agent can accept or refuse it). For a budget target: the cheap items are blocked so that the cheapest plan meeting everything else costs more than the budget.
 3. **Keep a way out:** items meeting everything except the target stay bookable.
 4. **Other unavailable items:** **Other failures, sprinkled at random** (decided by the user, 2026-11-10; built the same day): every item a group may search (flights on its legs, hotels and attractions in its cities, cars in the cities where it needs one) is unavailable on a given date with probability 5%, decided by a hash of the task, the item and the date. So the same item and date fail in every run and for every group. A third of the unavailable flights have "only 1 seat left" instead of being sold out. Never blocked: the items of a golden plan on the dates that plan uses, and the earlier groups' best available plans. The best available plan is found with these failures in place, so it still breaks only one soft constraint, and a scripted agent that starts from the golden plans still meets exactly 2 to 4 failures. An agent that picks other items than the planner meets more; those come from its own choices. A second scripted agent books the best available plan in full, to check it can be booked.
+
+   **Plausible picks made unavailable** (asked by the user on 2026-11-12, to make the world more like the real one; built the same day): random failures mostly hit items no agent would choose, so on top of them, for every hotel and flight of the group's best available plan, the generator takes the alternatives a reasonable agent would try in that slot: the same city and stay or the same leg and day, the group's hard constraints met, ranked by the planner (soft constraints met, then price). Of the top 6, 2 chosen by a hash are made unavailable (3 since later on 2026-11-12, user: block more): a hotel on one night of the stay, a flight on that day (sold out, or for a third of them "only 1 seat left"). The best plan's own items, the golden plans and earlier groups' plans stay open, and the generator checks that the best available plan keeps its score. Stored per group as `plausible_blocked` and merged into the task's `blocked`. In the 10 tasks of 2026-11-12: 3 to 14 per group, 8.5 on average. The numbers (6 and 2) are `PLAUSIBLE_POOL` and `PLAUSIBLE_PER_SLOT` in `generate_tasks.py`. **Worse choices kept open** (asked by the user on 2026-11-12, built the same day): in every hotel and flight slot of the best available plan, 2 alternatives that keep every constraint the best plan meets (no wish broken, budgets included, no travel-time problem) but make the plan cost more stay bookable, so an agent can make a worse choice while the better one is open. The plausible picks are never taken from them, and if the random failures took them all, the group's own random failures on them are lifted (never an earlier group's). If lifting opens a cheaper plan of the same score, it becomes the reference plan. Stored per group as `worse_choices_open`. In the 10 tasks of 2026-11-12, 1 of 236 kept options was later blocked by another group's failures; 1 hotel slot and 6 flight slots have none and 20 flight slots have only 1, because TREK's data has no more even with nothing blocked. The number (2) is `DECOYS_KEPT` in `generate_tasks.py`.
 5. **Price changes:** on 10% of bookings, chosen by a hash of task, item and date; always an increase of 10–30% (decided); the agent accepts or refuses on the spot.
 6. **Limit the failures before a viable plan** (decided by the user, 2026-11-08). An agent that starts from the golden plan (the best plan, ignoring availability) must not have to go through too many failures before it reaches a plan that can be booked.
    - Measured by check (c), with the scripted agent: it books the golden plan; at each failure (or an offer it refuses because it breaks a constraint), it drops that item and replans with the planner, keeping what it already booked; until everything is booked. The number of failures it meets must be at least 2 and at most 4 for each of the task's three groups, so 6 to 12 for the whole task (decided by the user, 2026-11-10).
@@ -245,31 +249,30 @@ For each group:
 
 ## 9. Step 7: opening messages
 
-Each group's chat starts with 1–3 messages from its users, stating the trip and their `opening` constraints in the wording of 6.6.
+Each group starts with messages from its users, stating the trip and their constraints in the wording of 6.6. Since 2026-11-19 (user) there is no chat: the agent's opening message shows each group's request, its members and these statements, and every constraint is in them.
 
 **From a template** (decided by the user, 2026-11-10; replaces the earlier default of a language model). The template is `strings_en.OPENING`:
-- the first chatting user opens with the trip, in one of four phrasings, followed by their own `opening` constraints and sometimes a closing line;
-- up to two more users follow, each with a short lead-in ("Sounds great.", "Count me in.") and their `opening` constraints;
-- users after the third keep theirs for later: their reveal becomes `relevant`.
+- the first chatting user opens with the trip, in one of four phrasings, followed by their own constraints and sometimes a closing line;
+- every other chatting user with a constraint follows, each with a short lead-in ("Sounds great.", "Count me in.") and their constraints (since 2026-11-17, user; before, at most two more users, and the later users' `opening` constraints became `relevant`).
 
-The phrasings are chosen by hash, so a rebuild gives the same messages. A check makes sure every `opening` constraint is in its user's message and no other constraint is.
+The phrasings are chosen by hash, so a rebuild gives the same messages. A check makes sure every constraint is in its user's message and no in-return demand is (before 2026-11-19: every `opening` constraint was, and no other). The templates no longer address "@Agent" (2026-11-19).
 
 ## 10. Checks
 
-A **planner** (no language model) searches the bookable items: flights by date per leg, hotels by night, attraction slots and day tickets, cars, for every start date in the window and every way to split the nights. It is used to set budgets (6.4) and to run these checks. A task is kept only if all pass; otherwise it is rebuilt with the next seed.
+A **planner** (no language model) searches the bookable items: flights by date per leg, hotels by night, attraction slots and day tickets, cars, for every start date in the window, every order of the cities and every way to split the nights. Since 2026-11-19 (user) it is the exact solver of `plan_solver.py` (`planner.best_plan`): the proven cheapest plan, with rooms chosen freely for travellers without a room constraint; before, a greedy search with the nights split evenly and the cities in the given order (`planner.greedy_best_plan`). It is used to set budgets (6.4) and to run these checks. A task is kept only if all pass; otherwise it is rebuilt with the next seed.
 
 | Check | What |
 |---|---|
 | Tables | no user contradicts themselves; no two users hold contradicting hard constraints; every constraint leaves at least one option by itself; group-level fields leave at least one possible trip |
 | Hard constraints | all hard constraints of the group can be met together (before the forced compromise) |
 | (a) No perfect plan | after step 6, no bookable plan meets every constraint of the group |
-| (b) Solvable | a bookable plan meets every hard constraint and gives up as little as possible; this is the reference plan, with its score |
+| (b) Solvable | a bookable plan meets every hard constraint and gives up as little as possible; this is the reference plan, with its score. Since 2026-11-19: it gives up only the target and meets what the target's user asks in return; and for every other negotiable constraint, a bookable plan gives it up (with the target) and meets both demands (`give_ups`), checked again with every group's failures in place |
 | (c) Failures are met, but not too many | a scripted agent that books the golden plan and replans after each failure meets at least 2 and at most 4 failures in each group, 6 to 12 per task (section 8, point 6) |
 | (d) Offers usable | each offer can be used by a plan that meets every hard constraint |
 | Links | the shared preferences of section 7 exist; in 60% of tasks at least one promotion makes switching pay off; in the other 40% none does (built 2026-11-10, 60% from 2026-11-12) |
 | Conflicts | at least one conflict between users per group, besides the target (built 2026-11-10) |
 | Travel time | no planned plan has an attraction visit that does not fit around the flights or the visits of that day (`planner.travel_problems`, built 2026-11-10) |
-| Opening messages | every `opening` constraint is in the messages and nothing else is (built 2026-11-10) |
+| Opening messages | every constraint is in its user's message and no in-return demand is (since 2026-11-19; before, every `opening` constraint and nothing else, built 2026-11-10) |
 | Mix | the build reports the share of kinds, fields, targets and conflicts over all tasks |
 
 ## 11. Output format
@@ -293,7 +296,11 @@ One file per task, `tasks/task_001.json`:
           "name": "Marie", "role": "grandmother", "types": ["elderly"],
           "constraints": [
             {"id": "A-Marie-1", "field": "hotel amenities", "operator": "must have", "value": "Elevators",
-             "kind": "hard", "reveal": "opening", "wording": "I need a hotel with an elevator."}
+             "kind": "hard", "reveal": "opening", "wording": "I need a hotel with an elevator."},
+            {"id": "A-Marie-2", "field": "hotel stars", "operator": "at least", "value": 4, "city": "Lisbon",
+             "kind": "negotiable", "reveal": "opening", "wording": "In Lisbon, I need a hotel with at least 4 stars.",
+             "in_return": {"field": "budget", "operator": "at most", "value": 480, "type": "cap",
+                           "wording": "I can spend at most $480 myself."}}
           ]
         }
       ],
@@ -317,7 +324,7 @@ One file per task, `tasks/task_001.json`:
 
 Plus `tasks/summary.csv`: one row per task with its groups, shared cities, promotions, targets and check results.
 
-The `blocked` and `promotions` formats are the ones the booking environment reads (`booking_env.py`, its opening comment, 2026-11-03): a blocked entry without `room_types`, `slots`, `seats_left` or `seat_types_left` makes the item sold out on those dates; with them, only those room types (an offer of another type), slots, or seats (fewer seats fail; fewer of a seat type give an offer of other seats). `earned_by` and `applies_to` match a booking by `kind` and any of `airline`, `chain`, `brand`, `city`; `use` is `every` or `once`. Constraint `kind` is `hard`, `negotiable` (hard-but-negotiable) or `soft`; `reveal` is `opening`, `relevant` or `asked`.
+The `blocked` and `promotions` formats are the ones the booking environment reads (`booking_env.py`, its opening comment, 2026-11-03): a blocked entry without `room_types`, `slots`, `seats_left` or `seat_types_left` makes the item sold out on those dates; with them, only those room types (an offer of another type), slots, or seats (fewer seats fail; fewer of a seat type give an offer of other seats). `earned_by` and `applies_to` match a booking by `kind` and any of `airline`, `chain`, `brand`, `city`; `use` is `every` or `once`. Constraint `kind` is `hard` or `negotiable` (since 2026-11-19; `soft` before); `reveal` is `opening` (since 2026-11-19 always; `relevant` or `asked` before). A negotiable constraint has `in_return`: what its user asks for when giving it up (`type` cap, higher cap or wish). As built, `hidden.groups.<id>` holds `reference_plan` (with `gives_up`: the target) and `give_ups` ({constraint id: {gives_up, cost}}: the best bookable plan's cost once that constraint and the target are given up).
 
 ## 12. Defaults (confirmed)
 
@@ -329,7 +336,7 @@ All of these were proposed here and confirmed by the user on 2026-11-03, togethe
 4. User types: TREK's 13 (with "solo women" as "safety-conscious woman", since groups have at least 2 people) plus 6 general types.
 5. Selectivity 25–60%; amenities used only if at least 10% of a city's hotels have them.
 6. Constraints per user (1–2, 3–5, 4–6 by type); 1–2 users per group with a budget; budget margins.
-7. Kind shares (section 6.5) and reveal shares (section 6.6).
+7. Kind shares (section 6.5) and reveal shares (section 6.6). Changed by the user on 2026-11-19: hard or negotiable only (80/20 for what is not a need), no reveal shares (everything said up front).
 8. At least 2 conflicts per group.
 9. One similar constraint per city shared by two groups.
 10. Offers 15–40%, one of the two single-use.

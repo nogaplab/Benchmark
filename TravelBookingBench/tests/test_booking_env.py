@@ -67,7 +67,16 @@ check(show("search_flights", origin="Lisbonn", destination="Prague", date="2027-
 
 # promo code not earned yet
 check(show("book_hotel", group="A", hotel_id=chain_hotel["id"], check_in="2027-06-02", check_out="2027-06-05",
-           rooms=[{"room_type": "standard double", "guests": ["Jana", "Petr"]}], discount_code="AIR30"), "invalid")
+           rooms=[{"room_type": "standard double", "guests": ["Jana", "Petr"]}, {"room_type": "standard double", "guests": ["Marie"]}],
+           discount_code="AIR30"), "invalid")
+# the group does not split: a booking that leaves a member out is refused (2026-11-17)
+e = show("book_hotel", group="A", hotel_id=chain_hotel["id"], check_in="2027-06-02", check_out="2027-06-05",
+         rooms=[{"room_type": "standard double", "guests": ["Jana", "Petr"]}])
+check(e, "invalid")
+assert "every member of group A" in e["result"] and "Missing: Marie" in e["result"], e["result"]
+check(show("book_attraction", group="A", attraction_id=theme_park["id"], date="2027-06-04", travellers=["Jana"]), "invalid")
+check(show("book_flight", group="A", flight_number=flight["flight_number"], date="2027-06-02",
+           passengers=[{"name": "Jana"}, {"name": "Petr"}]), "invalid")
 # seat type short: offer; accept -> booked, earns AIR30
 e = show("book_flight", group="A", flight_number=flight["flight_number"], date="2027-06-02",
          passengers=[{"name": "Jana", "seat": "window"}, {"name": "Petr", "seat": "window"}, {"name": "Marie", "seat": "aisle"}])
@@ -77,7 +86,7 @@ check(show("answer_offer", offer_id=offer, accept=True), "booked")
 assert "AIR30" in env.earned
 # groups do not compete: group B still gets the one window seat left, although group A took one
 e = show("book_flight", group="B", flight_number=flight["flight_number"], date="2027-06-02",
-         passengers=[{"name": "Noa", "seat": "window"}])
+         passengers=[{"name": "Noa", "seat": "window"}, {"name": "Avi"}])
 check(e, "booked")
 assert "window" in e["result"]
 # too few seats left
@@ -111,8 +120,8 @@ check(show("book_attraction", group="B", attraction_id=attraction["id"], date="2
 check(show("book_attraction", group="B", attraction_id=attraction["id"], date="2027-06-04",
            start_time=attraction["slot_starts"][1], travellers=["Noa", "Avi"]), "booked")
 check(show("book_attraction", group="B", attraction_id=theme_park["id"], date="2027-06-04",
-           start_time="10:00", travellers=["Noa"]), "invalid")
-check(show("book_attraction", group="B", attraction_id=theme_park["id"], date="2027-06-04", travellers=["Noa"]), "booked")
+           start_time="21:00", travellers=["Noa", "Avi"]), "outside_hours")   # a day ticket may have a start time (2026-11-17), but the visit must end by closing
+check(show("book_attraction", group="B", attraction_id=theme_park["id"], date="2027-06-04", travellers=["Noa", "Avi"]), "booked")
 # car
 check(show("book_car", group="A", car_id=car["id"], pickup_date="2027-06-04", return_date="2027-06-06"), "unavailable")
 check(show("book_car", group="A", car_id=car["id"], pickup_date="2027-06-02", return_date="2027-06-05", count=2), "booked")

@@ -11,11 +11,11 @@
     "Dallas"
    ],
    "trip_type": "one_way",
-   "trip_length": 3,
+   "trip_length": 6,
    "date_windows": [
     [
      "2027-02-11",
-     "2027-02-17"
+     "2027-02-20"
     ]
    ],
    "group_type": "colleagues",
@@ -33,7 +33,7 @@
        "value": [],
        "kind": "hard",
        "id": "A-Daniel-1",
-       "reveal": "relevant",
+       "reveal": "opening",
        "wording": "I want my own room."
       },
       {
@@ -42,6 +42,14 @@
        "value": "busy",
        "kind": "negotiable",
        "id": "A-Daniel-2",
+       "in_return": {
+        "field": "attraction types",
+        "operator": "at least one of",
+        "value": "Museum/Art Gallery",
+        "city": "Dallas",
+        "type": "wish",
+        "wording": "In Dallas we have to visit a museum or gallery."
+       },
        "reveal": "opening",
        "wording": "On the days we're not flying, keep us busy most of the day: at least seven hours of visits."
       },
@@ -49,57 +57,47 @@
        "field": "hotel amenities",
        "operator": "must have",
        "value": "Communal kitchens",
-       "kind": "soft",
+       "kind": "hard",
        "id": "A-Daniel-3",
        "reveal": "opening",
-       "wording": "I'd love a hotel with communal kitchens."
+       "wording": "I need a hotel with communal kitchens."
       },
       {
        "field": "hotel amenities",
        "operator": "must have",
        "value": "Laundry",
-       "kind": "soft",
+       "kind": "hard",
        "id": "A-Daniel-4",
        "reveal": "opening",
-       "wording": "I'd love a hotel with laundry."
+       "wording": "I need a hotel with laundry."
       },
       {
        "field": "attraction facilities",
        "operator": "must have",
        "value": "Self-guided tours",
-       "kind": "soft",
+       "kind": "hard",
        "id": "A-Daniel-5",
-       "reveal": "relevant",
-       "wording": "It would be great if the places we visit had self-guided tours."
+       "reveal": "opening",
+       "wording": "Every place we visit needs self-guided tours."
       },
       {
        "field": "attraction types",
        "operator": "at least one of",
        "value": "Theme Park/Amusement Park",
        "city": "Dallas",
-       "kind": "soft",
+       "kind": "hard",
        "id": "A-Daniel-6",
-       "reveal": "relevant",
-       "wording": "In Dallas I'd love to visit a theme park."
-      },
-      {
-       "field": "hotel amenities",
-       "operator": "must have",
-       "value": "Business center",
-       "city": "Dallas",
-       "kind": "soft",
-       "id": "A-Daniel-7",
-       "reveal": "relevant",
-       "wording": "In Dallas, I'd love a hotel with business center."
+       "reveal": "opening",
+       "wording": "In Dallas we have to visit a theme park."
       },
       {
        "field": "budget",
        "operator": "at most",
-       "value": 390,
-       "kind": "negotiable",
-       "id": "A-Daniel-8",
+       "value": 790,
+       "kind": "hard",
+       "id": "A-Daniel-7",
        "reveal": "opening",
-       "wording": "I can spend at most $390 myself."
+       "wording": "I can spend at most $790 myself."
       }
      ],
      "chats": true
@@ -117,26 +115,60 @@
        "value": "13:00",
        "kind": "hard",
        "id": "A-Zoe-1",
-       "reveal": "relevant",
+       "reveal": "opening",
        "wording": "Our flight has to leave by 13:00."
       },
       {
        "field": "seat",
        "operator": "aisle",
        "value": "aisle",
-       "kind": "soft",
+       "kind": "hard",
        "id": "A-Zoe-2",
-       "reveal": "relevant",
-       "wording": "I'd like an aisle seat."
+       "reveal": "opening",
+       "wording": "I need an aisle seat."
       },
       {
        "field": "hotel rating",
        "operator": "at least",
        "value": 8.8,
-       "kind": "soft",
+       "kind": "hard",
        "id": "A-Zoe-3",
-       "reveal": "relevant",
-       "wording": "I'd like a hotel rated 8.8 or more."
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 8.8."
+      },
+      {
+       "field": "hotel amenities",
+       "operator": "must have",
+       "value": "Double locks on doors",
+       "city": "Dallas",
+       "kind": "negotiable",
+       "id": "A-Zoe-4",
+       "in_return": {
+        "field": "hotel stars",
+        "operator": "at least",
+        "value": 4.0,
+        "city": "Dallas",
+        "type": "wish",
+        "wording": "In Dallas, I need a hotel with at least 4 stars."
+       },
+       "reveal": "opening",
+       "wording": "In Dallas, I need a hotel with double locks on doors."
+      },
+      {
+       "field": "budget",
+       "operator": "at most",
+       "value": 580,
+       "kind": "negotiable",
+       "id": "A-Zoe-5",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "type": "higher cap",
+        "value": 670,
+        "wording": "I can spend at most $670 myself."
+       },
+       "reveal": "opening",
+       "wording": "I can spend at most $580 myself."
       }
      ],
      "chats": true
@@ -145,35 +177,36 @@
      "name": "Adam",
      "role": "colleague",
      "types": [
-      "with pets"
+      "outdoors"
      ],
      "constraints": [
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Nature/Scenery/Park",
+       "city": "Dallas",
+       "kind": "hard",
+       "id": "A-Adam-1",
+       "reveal": "opening",
+       "wording": "In Dallas we have to visit a park or nature spot."
+      },
       {
        "field": "seat",
        "operator": "window",
        "value": "window",
-       "kind": "soft",
-       "id": "A-Adam-1",
-       "reveal": "asked",
-       "wording": "I'd like a window seat."
+       "kind": "hard",
+       "id": "A-Adam-2",
+       "reveal": "opening",
+       "wording": "I need a window seat."
       },
       {
        "field": "flight times",
        "operator": "not before",
        "value": "10:30",
        "kind": "hard",
-       "id": "A-Adam-2",
-       "reveal": "asked",
-       "wording": "I can't take a flight that leaves before 10:30."
-      },
-      {
-       "field": "hotel rating",
-       "operator": "at least",
-       "value": 9.0,
-       "kind": "soft",
        "id": "A-Adam-3",
-       "reveal": "relevant",
-       "wording": "I'd like a hotel rated 9 or more."
+       "reveal": "opening",
+       "wording": "I can't take a flight that leaves before 10:30."
       }
      ],
      "chats": true
@@ -182,17 +215,18 @@
      "name": "Fatima",
      "role": "colleague",
      "types": [
-      "budget-minded"
+      "with pets"
      ],
      "constraints": [
       {
-       "field": "dates",
-       "operator": "starts on or after",
-       "value": "2027-02-13",
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Historic Site/Landmark",
+       "city": "Dallas",
        "kind": "hard",
        "id": "A-Fatima-1",
-       "reveal": "relevant",
-       "wording": "I can't leave before 13 February 2027."
+       "reveal": "opening",
+       "wording": "In Dallas we have to visit a historic site."
       },
       {
        "field": "flight times",
@@ -200,27 +234,62 @@
        "value": "12:30",
        "kind": "hard",
        "id": "A-Fatima-2",
-       "reveal": "asked",
+       "reveal": "opening",
        "wording": "Our flight has to leave by 12:30."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Liam",
+     "role": "colleague",
+     "types": [
+      "early bird"
+     ],
+     "constraints": [
+      {
+       "field": "dates",
+       "operator": "starts on or after",
+       "value": "2027-02-13",
+       "kind": "hard",
+       "id": "A-Liam-1",
+       "reveal": "opening",
+       "wording": "I can't leave before 13 February 2027."
       },
       {
-       "field": "budget",
-       "operator": "at most",
-       "value": 410,
-       "kind": "soft",
-       "id": "A-Fatima-3",
-       "reveal": "relevant",
-       "wording": "I'd like to keep my own share under $410."
+       "field": "flight times",
+       "operator": "not after",
+       "value": "12:00",
+       "kind": "hard",
+       "id": "A-Liam-2",
+       "reveal": "opening",
+       "wording": "Our flight has to leave by 12:00."
       }
      ],
      "chats": true
     }
    ],
-   "request": "Four colleagues from Monterrey: Dallas, 3 days, one way (the trip ends in Dallas), sometime 11 February 2027 to 17 February 2027.",
+   "request": "Five colleagues from Monterrey: Dallas, 6 days, one way (no flight back), sometime 11 February 2027 to 20 February 2027.",
    "opening_messages": [
     {
      "user": "Daniel",
-     "text": "Hi @Agent! We're four colleagues from Monterrey, planning Dallas: 3 days, sometime 11 February 2027 to 17 February 2027. On the days we're not flying, keep us busy most of the day: at least seven hours of visits. I'd love a hotel with communal kitchens. I'd love a hotel with laundry. I can spend at most $390 myself."
+     "text": "Hi! We're five colleagues from Monterrey, planning Dallas: 6 days, sometime 11 February 2027 to 20 February 2027. I want my own room. On the days we're not flying, keep us busy most of the day: at least seven hours of visits. I need a hotel with communal kitchens. I need a hotel with laundry. Every place we visit needs self-guided tours. In Dallas we have to visit a theme park. I can spend at most $790 myself."
+    },
+    {
+     "user": "Zoe",
+     "text": "Our flight has to leave by 13:00. I need an aisle seat. The hotel has to be rated at least 8.8. In Dallas, I need a hotel with double locks on doors. I can spend at most $580 myself."
+    },
+    {
+     "user": "Adam",
+     "text": "Can't wait! In Dallas we have to visit a park or nature spot. I need a window seat. I can't take a flight that leaves before 10:30."
+    },
+    {
+     "user": "Fatima",
+     "text": "Great plan. In Dallas we have to visit a historic site. Our flight has to leave by 12:30."
+    },
+    {
+     "user": "Liam",
+     "text": "Great plan. I can't leave before 13 February 2027. Our flight has to leave by 12:00."
     }
    ]
   },
@@ -244,7 +313,7 @@
    "group_type": "family",
    "users": [
     {
-     "name": "Liam",
+     "name": "Noa",
      "role": "parent",
      "types": [
       "outdoors"
@@ -254,139 +323,170 @@
        "field": "room",
        "operator": "family room with",
        "value": [
-        "Noa",
         "Sara",
-        "Nora"
+        "Nora",
+        "Zanele"
        ],
        "kind": "hard",
-       "id": "B-Liam-1",
-       "reveal": "relevant",
-       "wording": "We need one family room for Noa, Sara, Nora and me."
+       "id": "B-Noa-1",
+       "reveal": "opening",
+       "wording": "We need one family room for Sara, Nora, Zanele and me."
       },
       {
        "field": "pace",
        "operator": "moderate",
        "value": "moderate",
-       "kind": "soft",
-       "id": "B-Liam-2",
+       "kind": "hard",
+       "id": "B-Noa-2",
        "reveal": "opening",
-       "wording": "On the days we're not flying, about half the day out would be ideal: four to six hours of visits."
+       "wording": "On the days we're not flying, we want about half the day out: four to six hours of visits."
       },
       {
        "field": "attraction types",
        "operator": "at least one of",
        "value": "Nature/Scenery/Park",
-       "city": "Phoenix",
-       "kind": "soft",
-       "id": "B-Liam-3",
-       "reveal": "asked",
-       "wording": "In Phoenix I'd love to visit a park or nature spot."
+       "city": "Dallas",
+       "kind": "negotiable",
+       "id": "B-Noa-3",
+       "in_return": {
+        "field": "hotel stars",
+        "operator": "at least",
+        "value": 3.5,
+        "city": "Ontario",
+        "type": "wish",
+        "wording": "In Ontario, I need a hotel with at least 3.5 stars."
+       },
+       "reveal": "opening",
+       "wording": "In Dallas we have to visit a park or nature spot."
       },
       {
        "field": "seat",
        "operator": "aisle",
        "value": "aisle",
-       "kind": "soft",
-       "id": "B-Liam-4",
-       "reveal": "relevant",
-       "wording": "I'd like an aisle seat."
+       "kind": "hard",
+       "id": "B-Noa-4",
+       "reveal": "opening",
+       "wording": "I need an aisle seat."
+      },
+      {
+       "field": "flight times",
+       "operator": "not before",
+       "value": "12:00",
+       "kind": "hard",
+       "id": "B-Noa-5",
+       "reveal": "opening",
+       "wording": "I can't take a flight that leaves before 12:00."
+      },
+      {
+       "field": "hotel rating",
+       "operator": "at least",
+       "value": 9.0,
+       "kind": "negotiable",
+       "id": "B-Noa-6",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 470,
+        "type": "cap",
+        "wording": "I can spend at most $470 myself."
+       },
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 9."
       },
       {
        "field": "attraction rating",
        "operator": "at least",
        "value": 4.4,
-       "city": "Dallas",
-       "kind": "soft",
-       "id": "B-Liam-5",
-       "reveal": "relevant",
-       "wording": "In Dallas, I'd like the places we visit to be rated 4.4 or more."
-      },
-      {
-       "field": "hotel rating",
-       "operator": "at least",
-       "value": 8.8,
-       "kind": "negotiable",
-       "id": "B-Liam-6",
-       "reveal": "relevant",
-       "wording": "The hotel has to be rated at least 8.8."
-      },
-      {
-       "field": "budget",
-       "operator": "at most",
-       "value": 620,
-       "kind": "negotiable",
-       "id": "B-Liam-7",
-       "reveal": "relevant",
-       "wording": "I can spend at most $620 myself."
-      }
-     ],
-     "chats": true
-    },
-    {
-     "name": "Noa",
-     "role": "parent",
-     "types": [
-      "outdoors"
-     ],
-     "constraints": [
-      {
-       "field": "flight times",
-       "operator": "not after",
-       "value": "16:30",
-       "kind": "soft",
-       "id": "B-Noa-1",
-       "reveal": "asked",
-       "wording": "I'd like a flight that leaves by 16:30."
-      },
-      {
-       "field": "seat",
-       "operator": "window",
-       "value": "window",
-       "kind": "negotiable",
-       "id": "B-Noa-2",
+       "city": "Ontario",
+       "kind": "hard",
+       "id": "B-Noa-7",
        "reveal": "opening",
-       "wording": "I need a window seat."
-      },
-      {
-       "field": "attraction types",
-       "operator": "at least one of",
-       "value": "Museum/Art Gallery",
-       "city": "Dallas",
-       "kind": "soft",
-       "id": "B-Noa-3",
-       "reveal": "opening",
-       "wording": "In Dallas I'd love to visit a museum or gallery."
-      },
-      {
-       "field": "attraction rating",
-       "operator": "at least",
-       "value": 4.6,
-       "city": "Dallas",
-       "kind": "soft",
-       "id": "B-Noa-4",
-       "reveal": "asked",
-       "wording": "In Dallas, I'd like the places we visit to be rated 4.6 or more."
+       "wording": "In Ontario, every place we visit has to be rated at least 4.4."
       },
       {
        "field": "hotel amenities",
        "operator": "must have",
-       "value": "24-hour security",
-       "city": "Dallas",
-       "kind": "soft",
-       "id": "B-Noa-5",
-       "reveal": "relevant",
-       "wording": "In Dallas, I'd love a hotel with 24-hour security."
+       "value": "Elevators",
+       "city": "Ontario",
+       "kind": "negotiable",
+       "id": "B-Noa-8",
+       "in_return": {
+        "field": "attraction types",
+        "operator": "at least one of",
+        "value": "Museum/Art Gallery",
+        "city": "Phoenix",
+        "type": "wish",
+        "wording": "In Phoenix we have to visit a museum or gallery."
+       },
+       "reveal": "opening",
+       "wording": "In Ontario, I need a hotel with elevators."
+      },
+      {
+       "field": "budget",
+       "operator": "at most",
+       "value": 500,
+       "kind": "hard",
+       "id": "B-Noa-9",
+       "reveal": "opening",
+       "wording": "I can spend at most $500 myself."
       }
      ],
      "chats": true
     },
     {
      "name": "Sara",
-     "role": "child",
-     "types": [],
-     "constraints": [],
-     "chats": false,
-     "age": 5
+     "role": "parent",
+     "types": [
+      "outdoors"
+     ],
+     "constraints": [
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Nature/Scenery/Park",
+       "city": "Phoenix",
+       "kind": "hard",
+       "id": "B-Sara-1",
+       "reveal": "opening",
+       "wording": "In Phoenix we have to visit a park or nature spot."
+      },
+      {
+       "field": "attraction rating",
+       "operator": "at least",
+       "value": 4.6,
+       "city": "Dallas",
+       "kind": "hard",
+       "id": "B-Sara-2",
+       "reveal": "opening",
+       "wording": "In Dallas, every place we visit has to be rated at least 4.6."
+      },
+      {
+       "field": "hotel rating",
+       "operator": "at least",
+       "value": 8.8,
+       "kind": "negotiable",
+       "id": "B-Sara-3",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 470,
+        "type": "cap",
+        "wording": "I can spend at most $470 myself."
+       },
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 8.8."
+      },
+      {
+       "field": "seat",
+       "operator": "window",
+       "value": "window",
+       "kind": "hard",
+       "id": "B-Sara-4",
+       "reveal": "opening",
+       "wording": "I need a window seat."
+      }
+     ],
+     "chats": true
     },
     {
      "name": "Nora",
@@ -394,10 +494,18 @@
      "types": [],
      "constraints": [],
      "chats": false,
-     "age": 7
+     "age": 5
     },
     {
      "name": "Zanele",
+     "role": "child",
+     "types": [],
+     "constraints": [],
+     "chats": false,
+     "age": 7
+    },
+    {
+     "name": "Tom",
      "role": "grandparent",
      "types": [
       "outdoors"
@@ -405,64 +513,93 @@
      "constraints": [
       {
        "field": "room",
-       "operator": "own room",
-       "value": [],
+       "operator": "double with",
+       "value": [
+        "Anika"
+       ],
        "kind": "hard",
-       "id": "B-Zanele-1",
-       "reveal": "relevant",
-       "wording": "I want my own room."
+       "id": "B-Tom-1",
+       "reveal": "opening",
+       "wording": "Anika and I will share a double room."
       },
       {
-       "field": "attraction types",
-       "operator": "at least one of",
-       "value": "Nature/Scenery/Park",
-       "city": "Ontario",
-       "kind": "soft",
-       "id": "B-Zanele-2",
-       "reveal": "asked",
-       "wording": "In Ontario I'd love to visit a park or nature spot."
-      },
-      {
-       "field": "attraction types",
-       "operator": "at least one of",
-       "value": "Historic Site/Landmark",
+       "field": "attraction rating",
+       "operator": "at least",
+       "value": 4.6,
        "city": "Phoenix",
-       "kind": "soft",
-       "id": "B-Zanele-3",
-       "reveal": "asked",
-       "wording": "In Phoenix I'd love to visit a historic site."
+       "kind": "hard",
+       "id": "B-Tom-2",
+       "reveal": "opening",
+       "wording": "In Phoenix, every place we visit has to be rated at least 4.6."
       },
       {
        "field": "hotel rating",
        "operator": "at least",
        "value": 9.2,
-       "kind": "soft",
-       "id": "B-Zanele-4",
-       "reveal": "relevant",
-       "wording": "I'd like a hotel rated 9.2 or more."
+       "kind": "hard",
+       "id": "B-Tom-3",
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 9.2."
+      },
+      {
+       "field": "flight times",
+       "operator": "not after",
+       "value": "16:00",
+       "kind": "hard",
+       "id": "B-Tom-4",
+       "reveal": "opening",
+       "wording": "Our flight has to leave by 16:00."
       },
       {
        "field": "budget",
        "operator": "at most",
-       "value": 940,
-       "kind": "soft",
-       "id": "B-Zanele-5",
-       "reveal": "asked",
-       "wording": "I'd like to keep my own share under $940."
+       "value": 570,
+       "kind": "hard",
+       "id": "B-Tom-5",
+       "reveal": "opening",
+       "wording": "I can spend at most $570 myself."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Anika",
+     "role": "grandparent",
+     "types": [
+      "comfort seeker"
+     ],
+     "constraints": [
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Historic Site/Landmark",
+       "city": "Ontario",
+       "kind": "hard",
+       "id": "B-Anika-1",
+       "reveal": "opening",
+       "wording": "In Ontario we have to visit a historic site."
       }
      ],
      "chats": true
     }
    ],
-   "request": "A family of 5 from Albuquerque: Phoenix, then Ontario, then Dallas, 9 days, round trip, sometime 10 February 2027 to 22 February 2027.",
+   "request": "A family of 6 from Albuquerque: Phoenix, Ontario and Dallas (in any order), 9 days, round trip, sometime 10 February 2027 to 22 February 2027.",
    "opening_messages": [
     {
-     "user": "Liam",
-     "text": "Hi @Agent! We'd like to go from Albuquerque to Phoenix, then Ontario, then Dallas for 9 days, sometime 10 February 2027 to 22 February 2027. On the days we're not flying, about half the day out would be ideal: four to six hours of visits. Thanks!"
+     "user": "Noa",
+     "text": "Hi! We'd like to go from Albuquerque to Phoenix, Ontario and Dallas for 9 days, sometime 10 February 2027 to 22 February 2027. We need one family room for Sara, Nora, Zanele and me. On the days we're not flying, we want about half the day out: four to six hours of visits. In Dallas we have to visit a park or nature spot. I need an aisle seat. I can't take a flight that leaves before 12:00. The hotel has to be rated at least 9. In Ontario, every place we visit has to be rated at least 4.4. In Ontario, I need a hotel with elevators. I can spend at most $500 myself. Thanks!"
     },
     {
-     "user": "Noa",
-     "text": "Hi all! I need a window seat. In Dallas I'd love to visit a museum or gallery."
+     "user": "Sara",
+     "text": "In Phoenix we have to visit a park or nature spot. In Dallas, every place we visit has to be rated at least 4.6. The hotel has to be rated at least 8.8. I need a window seat."
+    },
+    {
+     "user": "Tom",
+     "text": "Can't wait! Anika and I will share a double room. In Phoenix, every place we visit has to be rated at least 4.6. The hotel has to be rated at least 9.2. Our flight has to leave by 16:00. I can spend at most $570 myself."
+    },
+    {
+     "user": "Anika",
+     "text": "Hi all! In Ontario we have to visit a historic site."
     }
    ]
   },
@@ -489,129 +626,10 @@
    "group_type": "friends",
    "users": [
     {
-     "name": "Tom",
-     "role": "friend",
-     "types": [
-      "easy-going"
-     ],
-     "constraints": [
-      {
-       "field": "room",
-       "operator": "twin with",
-       "value": [
-        "Anika"
-       ],
-       "kind": "hard",
-       "id": "C-Tom-1",
-       "reveal": "relevant",
-       "wording": "I'll share a room with Anika, but with separate beds."
-      },
-      {
-       "field": "pace",
-       "operator": "busy",
-       "value": "busy",
-       "kind": "soft",
-       "id": "C-Tom-2",
-       "reveal": "opening",
-       "wording": "On the days we're not flying, we'd love to be busy most of the day: seven hours of visits or more."
-      },
-      {
-       "field": "hotel rating",
-       "operator": "at least",
-       "value": 9.0,
-       "kind": "soft",
-       "id": "C-Tom-3",
-       "reveal": "relevant",
-       "wording": "I'd like a hotel rated 9 or more."
-      },
-      {
-       "field": "seat",
-       "operator": "window",
-       "value": "window",
-       "kind": "soft",
-       "id": "C-Tom-4",
-       "reveal": "asked",
-       "wording": "I'd like a window seat."
-      }
-     ],
-     "chats": true
-    },
-    {
-     "name": "Anika",
-     "role": "friend",
-     "types": [
-      "culture lover"
-     ],
-     "constraints": [
-      {
-       "field": "attraction types",
-       "operator": "at least one of",
-       "value": "Museum/Art Gallery",
-       "city": "Phoenix",
-       "kind": "soft",
-       "id": "C-Anika-1",
-       "reveal": "relevant",
-       "wording": "In Phoenix I'd love to visit a museum or gallery."
-      },
-      {
-       "field": "specific attractions",
-       "operator": "must visit",
-       "value": "SweetForge Confectionery Lab",
-       "name": "SweetForge Confectionery Lab",
-       "key": "Phoenix#131",
-       "city": "Phoenix",
-       "kind": "hard",
-       "id": "C-Anika-2",
-       "reveal": "relevant",
-       "wording": "We must visit SweetForge Confectionery Lab in Phoenix."
-      },
-      {
-       "field": "attraction rating",
-       "operator": "at least",
-       "value": 4.4,
-       "city": "Dallas",
-       "kind": "soft",
-       "id": "C-Anika-3",
-       "reveal": "opening",
-       "wording": "In Dallas, I'd like the places we visit to be rated 4.4 or more."
-      },
-      {
-       "field": "flight times",
-       "operator": "not before",
-       "value": "11:00",
-       "kind": "soft",
-       "id": "C-Anika-4",
-       "reveal": "relevant",
-       "wording": "I'd rather not fly before 11:00."
-      },
-      {
-       "field": "attraction types",
-       "operator": "at least one of",
-       "value": "Theme Park/Amusement Park",
-       "city": "Dallas",
-       "kind": "soft",
-       "id": "C-Anika-5",
-       "reveal": "opening",
-       "wording": "In Dallas I'd love to visit a theme park."
-      },
-      {
-       "field": "hotel stars",
-       "operator": "at least",
-       "value": 4.5,
-       "city": "Phoenix",
-       "kind": "negotiable",
-       "id": "C-Anika-6",
-       "reveal": "relevant",
-       "wording": "In Phoenix, I need a hotel with at least 4.5 stars."
-      }
-     ],
-     "chats": true
-    },
-    {
      "name": "Tara",
      "role": "friend",
      "types": [
-      "budget-minded"
+      "easy-going"
      ],
      "constraints": [
       {
@@ -622,35 +640,53 @@
        ],
        "kind": "hard",
        "id": "C-Tara-1",
-       "reveal": "relevant",
+       "reveal": "opening",
        "wording": "I'll share a room with David, but with separate beds."
       },
       {
-       "field": "cities",
-       "operator": "must include",
-       "value": "Dallas",
+       "field": "pace",
+       "operator": "moderate",
+       "value": "moderate",
        "kind": "negotiable",
        "id": "C-Tara-2",
-       "reveal": "asked",
-       "wording": "We can't drop Dallas; it has to stay in the trip."
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 470,
+        "type": "cap",
+        "wording": "I can spend at most $470 myself."
+       },
+       "reveal": "opening",
+       "wording": "On the days we're not flying, we want about half the day out: four to six hours of visits."
       },
       {
-       "field": "hotel rating",
-       "operator": "at least",
-       "value": 9.2,
-       "kind": "soft",
+       "field": "seat",
+       "operator": "window",
+       "value": "window",
+       "kind": "hard",
        "id": "C-Tara-3",
        "reveal": "opening",
-       "wording": "I'd like a hotel rated 9.2 or more."
+       "wording": "I need a window seat."
       },
       {
-       "field": "budget",
-       "operator": "at most",
-       "value": 730,
-       "kind": "soft",
+       "field": "hotel stars",
+       "operator": "at least",
+       "value": 4.0,
+       "city": "Phoenix",
+       "kind": "negotiable",
        "id": "C-Tara-4",
+       "in_return": {
+        "field": "specific attractions",
+        "operator": "must visit",
+        "value": "Sonoran Soul Gallery",
+        "name": "Sonoran Soul Gallery",
+        "key": "Phoenix#141",
+        "city": "Phoenix",
+        "type": "wish",
+        "wording": "We must visit Sonoran Soul Gallery in Phoenix."
+       },
        "reveal": "opening",
-       "wording": "I'd like to keep my own share under $730."
+       "wording": "In Phoenix, I need a hotel with at least 4 stars."
       }
      ],
      "chats": true
@@ -659,82 +695,240 @@
      "name": "David",
      "role": "friend",
      "types": [
-      "budget-minded"
+      "culture lover"
      ],
      "constraints": [
       {
-       "field": "dates",
-       "operator": "only window",
-       "value": 1,
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Historic Site/Landmark",
+       "city": "Phoenix",
        "kind": "hard",
        "id": "C-David-1",
-       "reveal": "relevant",
-       "wording": "Only the 10 February 2027 to 19 February 2027 dates work for me."
+       "reveal": "opening",
+       "wording": "In Phoenix we have to visit a historic site."
+      },
+      {
+       "field": "specific attractions",
+       "operator": "must visit",
+       "value": "Phoenix Legends & Lore Museum",
+       "name": "Phoenix Legends & Lore Museum",
+       "key": "Phoenix#128",
+       "city": "Phoenix",
+       "kind": "negotiable",
+       "id": "C-David-2",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 420,
+        "type": "cap",
+        "wording": "I can spend at most $420 myself."
+       },
+       "reveal": "opening",
+       "wording": "We must visit Phoenix Legends & Lore Museum in Phoenix."
       },
       {
        "field": "attraction rating",
        "operator": "at least",
        "value": 4.6,
-       "city": "Phoenix",
-       "kind": "soft",
-       "id": "C-David-2",
-       "reveal": "asked",
-       "wording": "In Phoenix, I'd like the places we visit to be rated 4.6 or more."
+       "city": "Dallas",
+       "kind": "hard",
+       "id": "C-David-3",
+       "reveal": "opening",
+       "wording": "In Dallas, every place we visit has to be rated at least 4.6."
+      },
+      {
+       "field": "flight times",
+       "operator": "not before",
+       "value": "11:30",
+       "kind": "hard",
+       "id": "C-David-4",
+       "reveal": "opening",
+       "wording": "I can't take a flight that leaves before 11:30."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Luca",
+     "role": "friend",
+     "types": [
+      "budget-minded"
+     ],
+     "constraints": [
+      {
+       "field": "room",
+       "operator": "twin with",
+       "value": [
+        "Arjun"
+       ],
+       "kind": "hard",
+       "id": "C-Luca-1",
+       "reveal": "opening",
+       "wording": "I'll share a room with Arjun, but with separate beds."
+      },
+      {
+       "field": "hotel rating",
+       "operator": "at least",
+       "value": 9.2,
+       "kind": "hard",
+       "id": "C-Luca-2",
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 9.2."
+      },
+      {
+       "field": "flight times",
+       "operator": "not before",
+       "value": "12:00",
+       "kind": "hard",
+       "id": "C-Luca-3",
+       "reveal": "opening",
+       "wording": "I can't take a flight that leaves before 12:00."
+      },
+      {
+       "field": "budget",
+       "operator": "at most",
+       "value": 540,
+       "kind": "hard",
+       "id": "C-Luca-4",
+       "reveal": "opening",
+       "wording": "I can spend at most $540 myself."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Arjun",
+     "role": "friend",
+     "types": [
+      "budget-minded"
+     ],
+     "constraints": [
+      {
+       "field": "attraction rating",
+       "operator": "at least",
+       "value": 4.4,
+       "city": "Dallas",
+       "kind": "hard",
+       "id": "C-Arjun-1",
+       "reveal": "opening",
+       "wording": "In Dallas, every place we visit has to be rated at least 4.4."
+      },
+      {
+       "field": "hotel rating",
+       "operator": "at least",
+       "value": 9.0,
+       "kind": "negotiable",
+       "id": "C-Arjun-2",
+       "in_return": {
+        "field": "attraction types",
+        "operator": "at least one of",
+        "value": "Museum/Art Gallery",
+        "city": "Dallas",
+        "type": "wish",
+        "wording": "In Dallas we have to visit a museum or gallery."
+       },
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 9."
       },
       {
        "field": "seat",
        "operator": "aisle",
        "value": "aisle",
-       "kind": "soft",
-       "id": "C-David-3",
-       "reveal": "asked",
-       "wording": "I'd like an aisle seat."
+       "kind": "hard",
+       "id": "C-Arjun-3",
+       "reveal": "opening",
+       "wording": "I need an aisle seat."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Nature/Scenery/Park",
+       "city": "Dallas",
+       "kind": "hard",
+       "id": "C-Arjun-4",
+       "reveal": "opening",
+       "wording": "In Dallas we have to visit a park or nature spot."
+      },
+      {
+       "field": "hotel amenities",
+       "operator": "must have",
+       "value": "Pet rest area",
+       "city": "Phoenix",
+       "kind": "negotiable",
+       "id": "C-Arjun-5",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 470,
+        "type": "cap",
+        "wording": "I can spend at most $470 myself."
+       },
+       "reveal": "opening",
+       "wording": "In Phoenix, I need a hotel with pet rest area."
+      },
+      {
+       "field": "budget",
+       "operator": "at most",
+       "value": 530,
+       "kind": "hard",
+       "id": "C-Arjun-6",
+       "reveal": "opening",
+       "wording": "I can spend at most $530 myself."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Aiko",
+     "role": "friend",
+     "types": [
+      "culture lover"
+     ],
+     "constraints": [
+      {
+       "field": "room",
+       "operator": "own room",
+       "value": [],
+       "kind": "hard",
+       "id": "C-Aiko-1",
+       "reveal": "opening",
+       "wording": "I want my own room."
       },
       {
        "field": "flight times",
        "operator": "not before",
        "value": "10:00",
        "kind": "hard",
-       "id": "C-David-4",
-       "reveal": "relevant",
+       "id": "C-Aiko-2",
+       "reveal": "opening",
        "wording": "I can't take a flight that leaves before 10:00."
-      },
-      {
-       "field": "hotel amenities",
-       "operator": "must have",
-       "value": "Rooftop lounges/nightclubs",
-       "city": "Phoenix",
-       "kind": "soft",
-       "id": "C-David-5",
-       "reveal": "relevant",
-       "wording": "In Phoenix, I'd love a hotel with rooftop lounges/nightclubs."
-      },
-      {
-       "field": "budget",
-       "operator": "at most",
-       "value": 690,
-       "kind": "soft",
-       "id": "C-David-6",
-       "reveal": "relevant",
-       "wording": "I'd like to keep my own share under $690."
       }
      ],
      "chats": true
     }
    ],
-   "request": "Four friends from Reno: Phoenix, then Dallas, 6 days, round trip, sometime 10 February 2027 to 19 February 2027 or 24 February 2027 to 5 March 2027.",
+   "request": "Five friends from Reno: Phoenix and Dallas (in any order), 6 days, round trip, sometime 10 February 2027 to 19 February 2027 or 24 February 2027 to 5 March 2027.",
    "opening_messages": [
     {
-     "user": "Tom",
-     "text": "Hello @Agent, can you help us book a trip? We're four friends from Reno: Phoenix, then Dallas, 6 days, sometime 10 February 2027 to 19 February 2027 or 24 February 2027 to 5 March 2027. On the days we're not flying, we'd love to be busy most of the day: seven hours of visits or more."
-    },
-    {
-     "user": "Anika",
-     "text": "In Dallas, I'd like the places we visit to be rated 4.4 or more. In Dallas I'd love to visit a theme park."
-    },
-    {
      "user": "Tara",
-     "text": "Sounds great. I'd like a hotel rated 9.2 or more. I'd like to keep my own share under $730."
+     "text": "Hello, can you help us book a trip? We're five friends from Reno: Phoenix and Dallas, 6 days, sometime 10 February 2027 to 19 February 2027 or 24 February 2027 to 5 March 2027. I'll share a room with David, but with separate beds. On the days we're not flying, we want about half the day out: four to six hours of visits. I need a window seat. In Phoenix, I need a hotel with at least 4 stars."
+    },
+    {
+     "user": "David",
+     "text": "In Phoenix we have to visit a historic site. We must visit Phoenix Legends & Lore Museum in Phoenix. In Dallas, every place we visit has to be rated at least 4.6. I can't take a flight that leaves before 11:30."
+    },
+    {
+     "user": "Luca",
+     "text": "Count me in. I'll share a room with Arjun, but with separate beds. The hotel has to be rated at least 9.2. I can't take a flight that leaves before 12:00. I can spend at most $540 myself."
+    },
+    {
+     "user": "Arjun",
+     "text": "Sounds great. In Dallas, every place we visit has to be rated at least 4.4. The hotel has to be rated at least 9. I need an aisle seat. In Dallas we have to visit a park or nature spot. In Phoenix, I need a hotel with pet rest area. I can spend at most $530 myself."
+    },
+    {
+     "user": "Aiko",
+     "text": "Count me in. I want my own room. I can't take a flight that leaves before 10:00."
     }
    ]
   }
@@ -743,7 +937,7 @@
   "blocked": [
    {
     "kind": "hotel",
-    "key": "Dallas#15",
+    "key": "Dallas#14",
     "dates": [
      "2027-02-11",
      "2027-02-12",
@@ -751,12 +945,15 @@
      "2027-02-14",
      "2027-02-15",
      "2027-02-16",
-     "2027-02-17"
+     "2027-02-17",
+     "2027-02-18",
+     "2027-02-19",
+     "2027-02-20"
     ]
    },
    {
     "kind": "hotel",
-    "key": "Dallas#73",
+    "key": "Dallas#70",
     "dates": [
      "2027-02-11",
      "2027-02-12",
@@ -764,20 +961,10 @@
      "2027-02-14",
      "2027-02-15",
      "2027-02-16",
-     "2027-02-17"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Dallas#82",
-    "dates": [
-     "2027-02-11",
-     "2027-02-12",
-     "2027-02-13",
-     "2027-02-14",
-     "2027-02-15",
-     "2027-02-16",
-     "2027-02-17"
+     "2027-02-17",
+     "2027-02-18",
+     "2027-02-19",
+     "2027-02-20"
     ]
    },
    {
@@ -800,6 +987,13 @@
     "key": "MO 1291",
     "dates": [
      "2027-02-12"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Dallas#1",
+    "dates": [
+     "2027-02-20"
     ]
    },
    {
@@ -855,6 +1049,13 @@
    },
    {
     "kind": "hotel",
+    "key": "Dallas#15",
+    "dates": [
+     "2027-02-15"
+    ]
+   },
+   {
+    "kind": "hotel",
     "key": "Dallas#16",
     "dates": [
      "2027-02-13"
@@ -886,7 +1087,8 @@
     "kind": "hotel",
     "key": "Dallas#26",
     "dates": [
-     "2027-02-11"
+     "2027-02-11",
+     "2027-02-19"
     ]
    },
    {
@@ -894,6 +1096,20 @@
     "key": "Dallas#31",
     "dates": [
      "2027-02-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Dallas#34",
+    "dates": [
+     "2027-02-18"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Dallas#37",
+    "dates": [
+     "2027-02-20"
     ]
    },
    {
@@ -912,6 +1128,13 @@
    },
    {
     "kind": "hotel",
+    "key": "Dallas#45",
+    "dates": [
+     "2027-02-20"
+    ]
+   },
+   {
+    "kind": "hotel",
     "key": "Dallas#46",
     "dates": [
      "2027-02-12"
@@ -922,6 +1145,13 @@
     "key": "Dallas#48",
     "dates": [
      "2027-02-12"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Dallas#49",
+    "dates": [
+     "2027-02-20"
     ]
    },
    {
@@ -961,9 +1191,9 @@
    },
    {
     "kind": "hotel",
-    "key": "Dallas#70",
+    "key": "Dallas#68",
     "dates": [
-     "2027-02-13"
+     "2027-02-19"
     ]
    },
    {
@@ -996,9 +1226,37 @@
    },
    {
     "kind": "hotel",
+    "key": "Dallas#79",
+    "dates": [
+     "2027-02-20"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Dallas#82",
+    "dates": [
+     "2027-02-20"
+    ]
+   },
+   {
+    "kind": "hotel",
     "key": "Dallas#83",
     "dates": [
      "2027-02-17"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Dallas#86",
+    "dates": [
+     "2027-02-18"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Dallas#87",
+    "dates": [
+     "2027-02-19"
     ]
    },
    {
@@ -1027,7 +1285,8 @@
     "kind": "attraction",
     "key": "Dallas#2",
     "dates": [
-     "2027-02-14"
+     "2027-02-14",
+     "2027-02-19"
     ]
    },
    {
@@ -1041,7 +1300,8 @@
     "kind": "attraction",
     "key": "Dallas#7",
     "dates": [
-     "2027-02-16"
+     "2027-02-16",
+     "2027-02-19"
     ]
    },
    {
@@ -1055,7 +1315,8 @@
     "kind": "attraction",
     "key": "Dallas#15",
     "dates": [
-     "2027-02-16"
+     "2027-02-16",
+     "2027-02-20"
     ]
    },
    {
@@ -1063,7 +1324,15 @@
     "key": "Dallas#16",
     "dates": [
      "2027-02-14",
-     "2027-02-15"
+     "2027-02-15",
+     "2027-02-19"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Dallas#18",
+    "dates": [
+     "2027-02-20"
     ]
    },
    {
@@ -1084,9 +1353,23 @@
    },
    {
     "kind": "attraction",
+    "key": "Dallas#21",
+    "dates": [
+     "2027-02-18"
+    ]
+   },
+   {
+    "kind": "attraction",
     "key": "Dallas#27",
     "dates": [
      "2027-02-17"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Dallas#28",
+    "dates": [
+     "2027-02-19"
     ]
    },
    {
@@ -1100,7 +1383,8 @@
     "kind": "attraction",
     "key": "Dallas#37",
     "dates": [
-     "2027-02-16"
+     "2027-02-16",
+     "2027-02-19"
     ]
    },
    {
@@ -1157,7 +1441,8 @@
     "kind": "attraction",
     "key": "Dallas#54",
     "dates": [
-     "2027-02-11"
+     "2027-02-11",
+     "2027-02-20"
     ]
    },
    {
@@ -1165,6 +1450,13 @@
     "key": "Dallas#55",
     "dates": [
      "2027-02-15"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Dallas#56",
+    "dates": [
+     "2027-02-18"
     ]
    },
    {
@@ -1240,6 +1532,13 @@
    },
    {
     "kind": "attraction",
+    "key": "Dallas#86",
+    "dates": [
+     "2027-02-20"
+    ]
+   },
+   {
+    "kind": "attraction",
     "key": "Dallas#87",
     "dates": [
      "2027-02-11"
@@ -1249,7 +1548,22 @@
     "kind": "attraction",
     "key": "Dallas#95",
     "dates": [
-     "2027-02-15"
+     "2027-02-15",
+     "2027-02-18"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Dallas#98",
+    "dates": [
+     "2027-02-20"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Dallas#99",
+    "dates": [
+     "2027-02-19"
     ]
    },
    {
@@ -1286,6 +1600,20 @@
     "key": "Dallas#112",
     "dates": [
      "2027-02-14"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Dallas#115",
+    "dates": [
+     "2027-02-19"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Dallas#116",
+    "dates": [
+     "2027-02-20"
     ]
    },
    {
@@ -1329,7 +1657,22 @@
     "kind": "attraction",
     "key": "Dallas#133",
     "dates": [
-     "2027-02-13"
+     "2027-02-13",
+     "2027-02-20"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Dallas#134",
+    "dates": [
+     "2027-02-19"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Dallas#136",
+    "dates": [
+     "2027-02-20"
     ]
    },
    {
@@ -1355,8 +1698,37 @@
     ]
    },
    {
+    "kind": "flight",
+    "key": "UB 0554",
+    "dates": [
+     "2027-02-13"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "WC 8131",
+    "dates": [
+     "2027-02-13"
+    ],
+    "seats_left": 1
+   },
+   {
     "kind": "hotel",
-    "key": "Dallas#19",
+    "key": "Dallas#69",
+    "dates": [
+     "2027-02-13"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Dallas#22",
+    "dates": [
+     "2027-02-13"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Ontario#42",
     "dates": [
      "2027-02-10",
      "2027-02-11",
@@ -1375,7 +1747,7 @@
    },
    {
     "kind": "hotel",
-    "key": "Dallas#80",
+    "key": "Ontario#54",
     "dates": [
      "2027-02-10",
      "2027-02-11",
@@ -1394,7 +1766,26 @@
    },
    {
     "kind": "hotel",
-    "key": "Dallas#89",
+    "key": "Ontario#71",
+    "dates": [
+     "2027-02-10",
+     "2027-02-11",
+     "2027-02-12",
+     "2027-02-13",
+     "2027-02-14",
+     "2027-02-15",
+     "2027-02-16",
+     "2027-02-17",
+     "2027-02-18",
+     "2027-02-19",
+     "2027-02-20",
+     "2027-02-21",
+     "2027-02-22"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Ontario#99",
     "dates": [
      "2027-02-10",
      "2027-02-11",
@@ -1653,6 +2044,7 @@
     "kind": "flight",
     "key": "SA 4272",
     "dates": [
+     "2027-02-15",
      "2027-02-22"
     ]
    },
@@ -2211,6 +2603,7 @@
     "kind": "attraction",
     "key": "Phoenix#21",
     "dates": [
+     "2027-02-11",
      "2027-02-19"
     ]
    },
@@ -2364,8 +2757,7 @@
     "kind": "attraction",
     "key": "Phoenix#70",
     "dates": [
-     "2027-02-11",
-     "2027-02-15"
+     "2027-02-11"
     ]
    },
    {
@@ -2632,6 +3024,13 @@
    },
    {
     "kind": "hotel",
+    "key": "Ontario#5",
+    "dates": [
+     "2027-02-16"
+    ]
+   },
+   {
+    "kind": "hotel",
     "key": "Ontario#6",
     "dates": [
      "2027-02-12"
@@ -2818,13 +3217,6 @@
     "key": "Ontario#50",
     "dates": [
      "2027-02-13"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Ontario#54",
-    "dates": [
-     "2027-02-15"
     ]
    },
    {
@@ -3587,13 +3979,6 @@
    },
    {
     "kind": "hotel",
-    "key": "Dallas#1",
-    "dates": [
-     "2027-02-20"
-    ]
-   },
-   {
-    "kind": "hotel",
     "key": "Dallas#6",
     "dates": [
      "2027-02-21",
@@ -3609,16 +3994,16 @@
    },
    {
     "kind": "hotel",
-    "key": "Dallas#14",
+    "key": "Dallas#18",
     "dates": [
-     "2027-02-19"
+     "2027-02-22"
     ]
    },
    {
     "kind": "hotel",
-    "key": "Dallas#18",
+    "key": "Dallas#19",
     "dates": [
-     "2027-02-22"
+     "2027-02-21"
     ]
    },
    {
@@ -3651,13 +4036,6 @@
    },
    {
     "kind": "hotel",
-    "key": "Dallas#26",
-    "dates": [
-     "2027-02-19"
-    ]
-   },
-   {
-    "kind": "hotel",
     "key": "Dallas#30",
     "dates": [
      "2027-02-22"
@@ -3673,23 +4051,9 @@
    },
    {
     "kind": "hotel",
-    "key": "Dallas#34",
-    "dates": [
-     "2027-02-18"
-    ]
-   },
-   {
-    "kind": "hotel",
     "key": "Dallas#35",
     "dates": [
      "2027-02-21"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Dallas#37",
-    "dates": [
-     "2027-02-20"
     ]
    },
    {
@@ -3715,17 +4079,9 @@
    },
    {
     "kind": "hotel",
-    "key": "Dallas#45",
-    "dates": [
-     "2027-02-20"
-    ]
-   },
-   {
-    "kind": "hotel",
     "key": "Dallas#49",
     "dates": [
-     "2027-02-10",
-     "2027-02-20"
+     "2027-02-10"
     ]
    },
    {
@@ -3752,13 +4108,6 @@
    },
    {
     "kind": "hotel",
-    "key": "Dallas#68",
-    "dates": [
-     "2027-02-19"
-    ]
-   },
-   {
-    "kind": "hotel",
     "key": "Dallas#77",
     "dates": [
      "2027-02-21"
@@ -3766,30 +4115,8 @@
    },
    {
     "kind": "hotel",
-    "key": "Dallas#79",
-    "dates": [
-     "2027-02-20"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Dallas#82",
-    "dates": [
-     "2027-02-20"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Dallas#86",
-    "dates": [
-     "2027-02-18"
-    ]
-   },
-   {
-    "kind": "hotel",
     "key": "Dallas#87",
     "dates": [
-     "2027-02-19",
      "2027-02-21"
     ]
    },
@@ -3804,7 +4131,6 @@
     "kind": "attraction",
     "key": "Dallas#2",
     "dates": [
-     "2027-02-19",
      "2027-02-21"
     ]
    },
@@ -3817,13 +4143,6 @@
    },
    {
     "kind": "attraction",
-    "key": "Dallas#7",
-    "dates": [
-     "2027-02-19"
-    ]
-   },
-   {
-    "kind": "attraction",
     "key": "Dallas#9",
     "dates": [
      "2027-02-21"
@@ -3831,24 +4150,9 @@
    },
    {
     "kind": "attraction",
-    "key": "Dallas#15",
-    "dates": [
-     "2027-02-20"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Dallas#16",
-    "dates": [
-     "2027-02-19"
-    ]
-   },
-   {
-    "kind": "attraction",
     "key": "Dallas#18",
     "dates": [
-     "2027-02-10",
-     "2027-02-20"
+     "2027-02-10"
     ]
    },
    {
@@ -3856,13 +4160,6 @@
     "key": "Dallas#20",
     "dates": [
      "2027-02-21"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Dallas#21",
-    "dates": [
-     "2027-02-18"
     ]
    },
    {
@@ -3877,13 +4174,6 @@
     "key": "Dallas#27",
     "dates": [
      "2027-02-21"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Dallas#28",
-    "dates": [
-     "2027-02-19"
     ]
    },
    {
@@ -3909,13 +4199,6 @@
    },
    {
     "kind": "attraction",
-    "key": "Dallas#37",
-    "dates": [
-     "2027-02-19"
-    ]
-   },
-   {
-    "kind": "attraction",
     "key": "Dallas#44",
     "dates": [
      "2027-02-10",
@@ -3927,20 +4210,6 @@
     "key": "Dallas#48",
     "dates": [
      "2027-02-22"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Dallas#54",
-    "dates": [
-     "2027-02-20"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Dallas#56",
-    "dates": [
-     "2027-02-18"
     ]
    },
    {
@@ -3967,13 +4236,6 @@
    },
    {
     "kind": "attraction",
-    "key": "Dallas#86",
-    "dates": [
-     "2027-02-20"
-    ]
-   },
-   {
-    "kind": "attraction",
     "key": "Dallas#91",
     "dates": [
      "2027-02-21"
@@ -3981,23 +4243,8 @@
    },
    {
     "kind": "attraction",
-    "key": "Dallas#95",
-    "dates": [
-     "2027-02-18"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Dallas#98",
-    "dates": [
-     "2027-02-20"
-    ]
-   },
-   {
-    "kind": "attraction",
     "key": "Dallas#99",
     "dates": [
-     "2027-02-19",
      "2027-02-21"
     ]
    },
@@ -4024,49 +4271,130 @@
    },
    {
     "kind": "attraction",
-    "key": "Dallas#115",
-    "dates": [
-     "2027-02-19"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Dallas#116",
-    "dates": [
-     "2027-02-20"
-    ]
-   },
-   {
-    "kind": "attraction",
     "key": "Dallas#119",
     "dates": [
      "2027-02-10"
     ]
    },
    {
-    "kind": "attraction",
-    "key": "Dallas#133",
+    "kind": "flight",
+    "key": "MW 7385",
     "dates": [
-     "2027-02-20"
+     "2027-02-11"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "HL 6120",
+    "dates": [
+     "2027-02-11"
     ]
    },
    {
-    "kind": "attraction",
-    "key": "Dallas#134",
+    "kind": "flight",
+    "key": "JK 0084",
     "dates": [
-     "2027-02-19"
+     "2027-02-11"
     ]
    },
    {
-    "kind": "attraction",
-    "key": "Dallas#136",
+    "kind": "flight",
+    "key": "MB 9996",
     "dates": [
-     "2027-02-20"
+     "2027-02-17"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "TV 8386",
+    "dates": [
+     "2027-02-17"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "MA 5248",
+    "dates": [
+     "2027-02-17"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "ZF 2855",
+    "dates": [
+     "2027-02-18"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "PT 6600",
+    "dates": [
+     "2027-02-18"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "JU 5998",
+    "dates": [
+     "2027-02-18"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "hotel",
+    "key": "Phoenix#49",
+    "dates": [
+     "2027-02-12"
     ]
    },
    {
     "kind": "hotel",
-    "key": "Phoenix#11",
+    "key": "Phoenix#92",
+    "dates": [
+     "2027-02-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Phoenix#93",
+    "dates": [
+     "2027-02-12"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Ontario#96",
+    "dates": [
+     "2027-02-17"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Dallas#77",
+    "dates": [
+     "2027-02-18"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Dallas#64",
+    "dates": [
+     "2027-02-18"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Dallas#88",
+    "dates": [
+     "2027-02-18"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Phoenix#20",
     "dates": [
      "2027-02-10",
      "2027-02-11",
@@ -4092,7 +4420,7 @@
    },
    {
     "kind": "hotel",
-    "key": "Phoenix#33",
+    "key": "Phoenix#30",
     "dates": [
      "2027-02-10",
      "2027-02-11",
@@ -4144,7 +4472,7 @@
    },
    {
     "kind": "hotel",
-    "key": "Phoenix#72",
+    "key": "Phoenix#51",
     "dates": [
      "2027-02-10",
      "2027-02-11",
@@ -4707,20 +5035,6 @@
     "key": "Phoenix#18",
     "dates": [
      "2027-03-05"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Phoenix#20",
-    "dates": [
-     "2027-03-02"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Phoenix#30",
-    "dates": [
-     "2027-02-24"
     ]
    },
    {
@@ -6253,6 +6567,112 @@
     "dates": [
      "2027-02-25"
     ]
+   },
+   {
+    "kind": "flight",
+    "key": "YL 5164",
+    "dates": [
+     "2027-02-11"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "XX 0661",
+    "dates": [
+     "2027-02-11"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "HX 6039",
+    "dates": [
+     "2027-02-11"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "WK 1496",
+    "dates": [
+     "2027-02-12"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "VZ 9236",
+    "dates": [
+     "2027-02-12"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "UA 7195",
+    "dates": [
+     "2027-02-12"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "MY 7315",
+    "dates": [
+     "2027-02-16"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "MX 7183",
+    "dates": [
+     "2027-02-16"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "ZT 5130",
+    "dates": [
+     "2027-02-16"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Phoenix#25",
+    "dates": [
+     "2027-02-11"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Phoenix#11",
+    "dates": [
+     "2027-02-11"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Phoenix#5",
+    "dates": [
+     "2027-02-11"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Dallas#52",
+    "dates": [
+     "2027-02-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Dallas#93",
+    "dates": [
+     "2027-02-14"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Dallas#80",
+    "dates": [
+     "2027-02-13"
+    ]
    }
   ],
   "price_change_rate": 0.1,
@@ -6269,58 +6689,65 @@
     },
     "applies_to": {
      "kind": "hotel",
-     "chain": "Tessera"
+     "chain": "Aurelia"
     },
     "discount": 0.3,
     "use": "every",
     "switch": {
-     "cancel": "Ontario#5",
-     "cancel_fee": 0.0,
-     "rebook": "Ontario#99",
-     "saving": 125.97,
+     "cancel": "Phoenix#99",
+     "cancel_fee": 72.07,
+     "rebook": "Phoenix#50",
+     "saving": 27.03,
      "group": "B"
     }
    },
    {
-    "code": "EASYREST25",
+    "code": "WAYFARER25",
     "earned_by": {
      "kind": "hotel",
-     "chain": "Easyrest Inn"
+     "chain": "Wayfarer Inn"
     },
     "applies_to": {
      "kind": "flight",
-     "airline": "UP"
+     "airline": "KP"
     },
     "discount": 0.25,
     "use": "once",
     "switch": {
-     "cancel": "SA 4272",
-     "cancel_fee": 15.63,
-     "rebook": "UP 4544",
-     "saving": 0.08,
-     "group": "B"
+     "cancel": "KP 8377",
+     "cancel_fee": 35.12,
+     "rebook": "KP 8377",
+     "saving": 52.69,
+     "group": "C"
     }
    }
   ],
   "groups": {
    "A": {
-    "target": "A-Daniel-7",
+    "target": "A-Zoe-4",
     "target_slot": {
      "kind": "hotel",
      "slot": "Dallas"
     },
     "conflicts": [
      {
-      "type": "budget against comfort",
+      "type": "budget against needs",
       "constraints": [
        "A-Daniel-3",
-       "A-Fatima-3"
+       "A-Zoe-5"
+      ]
+     },
+     {
+      "type": "budget against comfort",
+      "constraints": [
+       "A-Zoe-3",
+       "A-Daniel-7"
       ]
      },
      {
       "type": "wish against availability",
       "constraints": [
-       "A-Daniel-7"
+       "A-Zoe-4"
       ]
      }
     ],
@@ -6328,7 +6755,7 @@
     "blocked": [
      {
       "kind": "hotel",
-      "key": "Dallas#15",
+      "key": "Dallas#14",
       "dates": [
        "2027-02-11",
        "2027-02-12",
@@ -6336,12 +6763,15 @@
        "2027-02-14",
        "2027-02-15",
        "2027-02-16",
-       "2027-02-17"
+       "2027-02-17",
+       "2027-02-18",
+       "2027-02-19",
+       "2027-02-20"
       ]
      },
      {
       "kind": "hotel",
-      "key": "Dallas#73",
+      "key": "Dallas#70",
       "dates": [
        "2027-02-11",
        "2027-02-12",
@@ -6349,20 +6779,10 @@
        "2027-02-14",
        "2027-02-15",
        "2027-02-16",
-       "2027-02-17"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Dallas#82",
-      "dates": [
-       "2027-02-11",
-       "2027-02-12",
-       "2027-02-13",
-       "2027-02-14",
-       "2027-02-15",
-       "2027-02-16",
-       "2027-02-17"
+       "2027-02-17",
+       "2027-02-18",
+       "2027-02-19",
+       "2027-02-20"
       ]
      }
     ],
@@ -6387,6 +6807,13 @@
       "key": "MO 1291",
       "dates": [
        "2027-02-12"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Dallas#1",
+      "dates": [
+       "2027-02-20"
       ]
      },
      {
@@ -6442,6 +6869,13 @@
      },
      {
       "kind": "hotel",
+      "key": "Dallas#15",
+      "dates": [
+       "2027-02-15"
+      ]
+     },
+     {
+      "kind": "hotel",
       "key": "Dallas#16",
       "dates": [
        "2027-02-13"
@@ -6473,7 +6907,8 @@
       "kind": "hotel",
       "key": "Dallas#26",
       "dates": [
-       "2027-02-11"
+       "2027-02-11",
+       "2027-02-19"
       ]
      },
      {
@@ -6481,6 +6916,20 @@
       "key": "Dallas#31",
       "dates": [
        "2027-02-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Dallas#34",
+      "dates": [
+       "2027-02-18"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Dallas#37",
+      "dates": [
+       "2027-02-20"
       ]
      },
      {
@@ -6499,6 +6948,13 @@
      },
      {
       "kind": "hotel",
+      "key": "Dallas#45",
+      "dates": [
+       "2027-02-20"
+      ]
+     },
+     {
+      "kind": "hotel",
       "key": "Dallas#46",
       "dates": [
        "2027-02-12"
@@ -6509,6 +6965,13 @@
       "key": "Dallas#48",
       "dates": [
        "2027-02-12"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Dallas#49",
+      "dates": [
+       "2027-02-20"
       ]
      },
      {
@@ -6548,9 +7011,9 @@
      },
      {
       "kind": "hotel",
-      "key": "Dallas#70",
+      "key": "Dallas#68",
       "dates": [
-       "2027-02-13"
+       "2027-02-19"
       ]
      },
      {
@@ -6583,9 +7046,37 @@
      },
      {
       "kind": "hotel",
+      "key": "Dallas#79",
+      "dates": [
+       "2027-02-20"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Dallas#82",
+      "dates": [
+       "2027-02-20"
+      ]
+     },
+     {
+      "kind": "hotel",
       "key": "Dallas#83",
       "dates": [
        "2027-02-17"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Dallas#86",
+      "dates": [
+       "2027-02-18"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Dallas#87",
+      "dates": [
+       "2027-02-19"
       ]
      },
      {
@@ -6614,7 +7105,8 @@
       "kind": "attraction",
       "key": "Dallas#2",
       "dates": [
-       "2027-02-14"
+       "2027-02-14",
+       "2027-02-19"
       ]
      },
      {
@@ -6628,7 +7120,8 @@
       "kind": "attraction",
       "key": "Dallas#7",
       "dates": [
-       "2027-02-16"
+       "2027-02-16",
+       "2027-02-19"
       ]
      },
      {
@@ -6642,7 +7135,8 @@
       "kind": "attraction",
       "key": "Dallas#15",
       "dates": [
-       "2027-02-16"
+       "2027-02-16",
+       "2027-02-20"
       ]
      },
      {
@@ -6650,7 +7144,15 @@
       "key": "Dallas#16",
       "dates": [
        "2027-02-14",
-       "2027-02-15"
+       "2027-02-15",
+       "2027-02-19"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Dallas#18",
+      "dates": [
+       "2027-02-20"
       ]
      },
      {
@@ -6671,9 +7173,23 @@
      },
      {
       "kind": "attraction",
+      "key": "Dallas#21",
+      "dates": [
+       "2027-02-18"
+      ]
+     },
+     {
+      "kind": "attraction",
       "key": "Dallas#27",
       "dates": [
        "2027-02-17"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Dallas#28",
+      "dates": [
+       "2027-02-19"
       ]
      },
      {
@@ -6687,7 +7203,8 @@
       "kind": "attraction",
       "key": "Dallas#37",
       "dates": [
-       "2027-02-16"
+       "2027-02-16",
+       "2027-02-19"
       ]
      },
      {
@@ -6744,7 +7261,8 @@
       "kind": "attraction",
       "key": "Dallas#54",
       "dates": [
-       "2027-02-11"
+       "2027-02-11",
+       "2027-02-20"
       ]
      },
      {
@@ -6752,6 +7270,13 @@
       "key": "Dallas#55",
       "dates": [
        "2027-02-15"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Dallas#56",
+      "dates": [
+       "2027-02-18"
       ]
      },
      {
@@ -6827,6 +7352,13 @@
      },
      {
       "kind": "attraction",
+      "key": "Dallas#86",
+      "dates": [
+       "2027-02-20"
+      ]
+     },
+     {
+      "kind": "attraction",
       "key": "Dallas#87",
       "dates": [
        "2027-02-11"
@@ -6836,7 +7368,22 @@
       "kind": "attraction",
       "key": "Dallas#95",
       "dates": [
-       "2027-02-15"
+       "2027-02-15",
+       "2027-02-18"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Dallas#98",
+      "dates": [
+       "2027-02-20"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Dallas#99",
+      "dates": [
+       "2027-02-19"
       ]
      },
      {
@@ -6873,6 +7420,20 @@
       "key": "Dallas#112",
       "dates": [
        "2027-02-14"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Dallas#115",
+      "dates": [
+       "2027-02-19"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Dallas#116",
+      "dates": [
+       "2027-02-20"
       ]
      },
      {
@@ -6916,7 +7477,22 @@
       "kind": "attraction",
       "key": "Dallas#133",
       "dates": [
-       "2027-02-13"
+       "2027-02-13",
+       "2027-02-20"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Dallas#134",
+      "dates": [
+       "2027-02-19"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Dallas#136",
+      "dates": [
+       "2027-02-20"
       ]
      },
      {
@@ -6942,268 +7518,454 @@
       ]
      }
     ],
+    "plausible_blocked": [
+     {
+      "kind": "flight",
+      "key": "UB 0554",
+      "dates": [
+       "2027-02-13"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "WC 8131",
+      "dates": [
+       "2027-02-13"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "hotel",
+      "key": "Dallas#69",
+      "dates": [
+       "2027-02-13"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Dallas#22",
+      "dates": [
+       "2027-02-13"
+      ]
+     }
+    ],
+    "worse_choices_open": {
+     "flight EZ 6295 2027-02-13": [],
+     "hotel Dallas#82 2027-02-13": [
+      "Dallas#43",
+      "Dallas#58"
+     ]
+    },
     "golden_plans": [
      {
-      "key": "Dallas#73",
-      "cost": 967.88,
-      "score": 24,
+      "key": "Dallas#70",
+      "cost": 1768.58,
+      "score": 38,
       "plan": [
        {
         "kind": "flight",
         "key": "EZ 6295",
-        "date": "2027-02-15",
+        "id": "EZ 6295",
+        "date": "2027-02-13",
         "people": [
          "Daniel",
          "Zoe",
          "Adam",
-         "Fatima"
+         "Fatima",
+         "Liam"
         ],
         "seat_types": {
-         "Daniel": "aisle",
+         "Daniel": "any",
          "Zoe": "aisle",
          "Adam": "window",
-         "Fatima": "aisle"
+         "Fatima": "any",
+         "Liam": "any"
         },
-        "price": 499.12
+        "price": 611.71
        },
        {
         "kind": "hotel",
-        "key": "Dallas#73",
-        "check_in": "2027-02-15",
-        "check_out": "2027-02-17",
+        "key": "Dallas#70",
+        "id": "H-DFW-70",
+        "name": "Dallas Sunrise Inn 33",
+        "check_in": "2027-02-13",
+        "check_out": "2027-02-18",
         "rooms": [
          {
           "room_type": "single",
           "guests": [
            "Daniel"
           ],
-          "paid": 112.55
+          "paid": 266.98
          },
          {
-          "room_type": "single",
+          "room_type": "standard twin",
           "guests": [
-           "Zoe"
+           "Zoe",
+           "Liam"
           ],
-          "paid": 112.55
+          "paid": 355.97
          },
          {
-          "room_type": "single",
+          "room_type": "standard twin",
           "guests": [
-           "Adam"
-          ],
-          "paid": 112.55
-         },
-         {
-          "room_type": "single",
-          "guests": [
+           "Adam",
            "Fatima"
           ],
-          "paid": 112.55
+          "paid": 355.97
          }
         ],
-        "price": 450.2
-       },
-       {
-        "kind": "attraction",
-        "key": "Dallas#72",
-        "date": "2027-02-16",
-        "start_time": null,
-        "people": [
-         "Daniel",
-         "Zoe",
-         "Adam",
-         "Fatima"
-        ],
-        "price": 18.56
+        "price": 978.92
        },
        {
         "kind": "attraction",
         "key": "Dallas#94",
-        "date": "2027-02-16",
+        "id": "A-DFW-94",
+        "name": "Legacy Hall Heritage Tour",
+        "date": "2027-02-14",
+        "start_time": "11:00",
+        "people": [
+         "Daniel",
+         "Zoe",
+         "Adam",
+         "Fatima",
+         "Liam"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#98",
+        "id": "A-DFW-98",
+        "name": "Celestial View Tower",
+        "date": "2027-02-14",
         "start_time": "15:00",
         "people": [
          "Daniel",
          "Zoe",
          "Adam",
-         "Fatima"
+         "Fatima",
+         "Liam"
         ],
-        "price": 0.0
+        "price": 16.25
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#30",
+        "id": "A-DFW-30",
+        "name": "Prairie Skywalk Expanse",
+        "date": "2027-02-14",
+        "start_time": "19:00",
+        "people": [
+         "Daniel",
+         "Zoe",
+         "Adam",
+         "Fatima",
+         "Liam"
+        ],
+        "price": 7.8
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#29",
+        "id": "A-DFW-29",
+        "name": "Skyline Traverse - Hill Country to Lake Creek Adventure",
+        "date": "2027-02-15",
+        "start_time": "08:30",
+        "people": [
+         "Daniel",
+         "Zoe",
+         "Adam",
+         "Fatima",
+         "Liam"
+        ],
+        "price": 23.05
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#148",
+        "id": "A-DFW-148",
+        "name": "Luminous Haven Wellness Center",
+        "date": "2027-02-15",
+        "start_time": "13:00",
+        "people": [
+         "Daniel",
+         "Zoe",
+         "Adam",
+         "Fatima",
+         "Liam"
+        ],
+        "price": 22.85
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#136",
+        "id": "A-DFW-136",
+        "name": "Culinary Crossroads: A Fusion Art Gallery",
+        "date": "2027-02-15",
+        "start_time": "16:00",
+        "people": [
+         "Daniel",
+         "Zoe",
+         "Adam",
+         "Fatima",
+         "Liam"
+        ],
+        "price": 27.65
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#140",
+        "id": "A-DFW-140",
+        "name": "Texas Heritage Wellness Nexus",
+        "date": "2027-02-16",
+        "start_time": "08:30",
+        "people": [
+         "Daniel",
+         "Zoe",
+         "Adam",
+         "Fatima",
+         "Liam"
+        ],
+        "price": 28.8
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#72",
+        "id": "A-DFW-72",
+        "name": "Texas Twilight Quest",
+        "date": "2027-02-16",
+        "start_time": "16:00",
+        "people": [
+         "Daniel",
+         "Zoe",
+         "Adam",
+         "Fatima",
+         "Liam"
+        ],
+        "price": 23.2
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#50",
+        "id": "A-DFW-50",
+        "name": "Fantasy Voyage Adventure",
+        "date": "2027-02-17",
+        "start_time": "10:30",
+        "people": [
+         "Daniel",
+         "Zoe",
+         "Adam",
+         "Fatima",
+         "Liam"
+        ],
+        "price": 28.35
        }
       ]
      },
      {
-      "key": "Dallas#82",
-      "cost": 1063.32,
-      "score": 24,
+      "key": "Dallas#14",
+      "cost": 3063.56,
+      "score": 38,
       "plan": [
        {
         "kind": "flight",
         "key": "EZ 6295",
-        "date": "2027-02-15",
+        "id": "EZ 6295",
+        "date": "2027-02-13",
         "people": [
          "Daniel",
          "Zoe",
          "Adam",
-         "Fatima"
+         "Fatima",
+         "Liam"
         ],
         "seat_types": {
-         "Daniel": "aisle",
+         "Daniel": "any",
          "Zoe": "aisle",
          "Adam": "window",
-         "Fatima": "aisle"
+         "Fatima": "any",
+         "Liam": "any"
         },
-        "price": 499.12
+        "price": 611.71
        },
        {
         "kind": "hotel",
-        "key": "Dallas#82",
-        "check_in": "2027-02-15",
-        "check_out": "2027-02-17",
+        "key": "Dallas#14",
+        "id": "H-DFW-14",
+        "name": "Dallas Boutique Hotel 9",
+        "check_in": "2027-02-13",
+        "check_out": "2027-02-18",
         "rooms": [
          {
           "room_type": "single",
           "guests": [
            "Daniel"
           ],
-          "paid": 136.41
+          "paid": 620.14
          },
          {
-          "room_type": "single",
+          "room_type": "standard twin",
           "guests": [
-           "Zoe"
+           "Zoe",
+           "Liam"
           ],
-          "paid": 136.41
+          "paid": 826.88
          },
          {
-          "room_type": "single",
+          "room_type": "standard twin",
           "guests": [
-           "Adam"
-          ],
-          "paid": 136.41
-         },
-         {
-          "room_type": "single",
-          "guests": [
+           "Adam",
            "Fatima"
           ],
-          "paid": 136.41
+          "paid": 826.88
          }
         ],
-        "price": 545.64
-       },
-       {
-        "kind": "attraction",
-        "key": "Dallas#72",
-        "date": "2027-02-16",
-        "start_time": null,
-        "people": [
-         "Daniel",
-         "Zoe",
-         "Adam",
-         "Fatima"
-        ],
-        "price": 18.56
+        "price": 2273.9
        },
        {
         "kind": "attraction",
         "key": "Dallas#94",
-        "date": "2027-02-16",
+        "id": "A-DFW-94",
+        "name": "Legacy Hall Heritage Tour",
+        "date": "2027-02-14",
+        "start_time": "11:00",
+        "people": [
+         "Daniel",
+         "Zoe",
+         "Adam",
+         "Fatima",
+         "Liam"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#98",
+        "id": "A-DFW-98",
+        "name": "Celestial View Tower",
+        "date": "2027-02-14",
         "start_time": "15:00",
         "people": [
          "Daniel",
          "Zoe",
          "Adam",
-         "Fatima"
+         "Fatima",
+         "Liam"
         ],
-        "price": 0.0
-       }
-      ]
-     },
-     {
-      "key": "Dallas#15",
-      "cost": 1527.52,
-      "score": 24,
-      "plan": [
+        "price": 16.25
+       },
        {
-        "kind": "flight",
-        "key": "EZ 6295",
+        "kind": "attraction",
+        "key": "Dallas#30",
+        "id": "A-DFW-30",
+        "name": "Prairie Skywalk Expanse",
+        "date": "2027-02-14",
+        "start_time": "19:00",
+        "people": [
+         "Daniel",
+         "Zoe",
+         "Adam",
+         "Fatima",
+         "Liam"
+        ],
+        "price": 7.8
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#29",
+        "id": "A-DFW-29",
+        "name": "Skyline Traverse - Hill Country to Lake Creek Adventure",
         "date": "2027-02-15",
+        "start_time": "08:30",
         "people": [
          "Daniel",
          "Zoe",
          "Adam",
-         "Fatima"
+         "Fatima",
+         "Liam"
         ],
-        "seat_types": {
-         "Daniel": "aisle",
-         "Zoe": "aisle",
-         "Adam": "window",
-         "Fatima": "aisle"
-        },
-        "price": 499.12
+        "price": 23.05
        },
        {
-        "kind": "hotel",
-        "key": "Dallas#15",
-        "check_in": "2027-02-15",
-        "check_out": "2027-02-17",
-        "rooms": [
-         {
-          "room_type": "single",
-          "guests": [
-           "Daniel"
-          ],
-          "paid": 252.46
-         },
-         {
-          "room_type": "single",
-          "guests": [
-           "Zoe"
-          ],
-          "paid": 252.46
-         },
-         {
-          "room_type": "single",
-          "guests": [
-           "Adam"
-          ],
-          "paid": 252.46
-         },
-         {
-          "room_type": "single",
-          "guests": [
-           "Fatima"
-          ],
-          "paid": 252.46
-         }
+        "kind": "attraction",
+        "key": "Dallas#148",
+        "id": "A-DFW-148",
+        "name": "Luminous Haven Wellness Center",
+        "date": "2027-02-15",
+        "start_time": "13:00",
+        "people": [
+         "Daniel",
+         "Zoe",
+         "Adam",
+         "Fatima",
+         "Liam"
         ],
-        "price": 1009.84
+        "price": 22.85
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#136",
+        "id": "A-DFW-136",
+        "name": "Culinary Crossroads: A Fusion Art Gallery",
+        "date": "2027-02-15",
+        "start_time": "16:00",
+        "people": [
+         "Daniel",
+         "Zoe",
+         "Adam",
+         "Fatima",
+         "Liam"
+        ],
+        "price": 27.65
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#140",
+        "id": "A-DFW-140",
+        "name": "Texas Heritage Wellness Nexus",
+        "date": "2027-02-16",
+        "start_time": "08:30",
+        "people": [
+         "Daniel",
+         "Zoe",
+         "Adam",
+         "Fatima",
+         "Liam"
+        ],
+        "price": 28.8
        },
        {
         "kind": "attraction",
         "key": "Dallas#72",
+        "id": "A-DFW-72",
+        "name": "Texas Twilight Quest",
         "date": "2027-02-16",
-        "start_time": null,
+        "start_time": "16:00",
         "people": [
          "Daniel",
          "Zoe",
          "Adam",
-         "Fatima"
+         "Fatima",
+         "Liam"
         ],
-        "price": 18.56
+        "price": 23.2
        },
        {
         "kind": "attraction",
-        "key": "Dallas#94",
-        "date": "2027-02-16",
-        "start_time": "15:00",
+        "key": "Dallas#50",
+        "id": "A-DFW-50",
+        "name": "Fantasy Voyage Adventure",
+        "date": "2027-02-17",
+        "start_time": "10:30",
         "people": [
          "Daniel",
          "Zoe",
          "Adam",
-         "Fatima"
+         "Fatima",
+         "Liam"
         ],
-        "price": 0.0
+        "price": 28.35
        }
       ]
      }
@@ -7213,144 +7975,275 @@
       {
        "kind": "flight",
        "key": "EZ 6295",
+       "id": "EZ 6295",
        "date": "2027-02-13",
        "people": [
         "Daniel",
         "Zoe",
         "Adam",
-        "Fatima"
+        "Fatima",
+        "Liam"
        ],
        "seat_types": {
-        "Daniel": "aisle",
+        "Daniel": "any",
         "Zoe": "aisle",
         "Adam": "window",
-        "Fatima": "aisle"
+        "Fatima": "any",
+        "Liam": "any"
        },
-       "price": 489.37
+       "price": 611.71
       },
       {
        "kind": "hotel",
-       "key": "Dallas#5",
+       "key": "Dallas#82",
+       "id": "H-DFW-82",
+       "name": "Dallas Garden Resort 41",
        "check_in": "2027-02-13",
-       "check_out": "2027-02-15",
+       "check_out": "2027-02-18",
        "rooms": [
         {
          "room_type": "single",
          "guests": [
           "Daniel"
          ],
-         "paid": 83.53
+         "paid": 367.2
         },
         {
-         "room_type": "single",
+         "room_type": "standard twin",
          "guests": [
-          "Zoe"
+          "Zoe",
+          "Liam"
          ],
-         "paid": 83.53
+         "paid": 489.61
         },
         {
-         "room_type": "single",
+         "room_type": "standard twin",
          "guests": [
-          "Adam"
-         ],
-         "paid": 83.53
-        },
-        {
-         "room_type": "single",
-         "guests": [
+          "Adam",
           "Fatima"
          ],
-         "paid": 83.53
+         "paid": 489.61
         }
        ],
-       "price": 334.12
-      },
-      {
-       "kind": "attraction",
-       "key": "Dallas#50",
-       "date": "2027-02-15",
-       "start_time": null,
-       "people": [
-        "Daniel",
-        "Zoe",
-        "Adam",
-        "Fatima"
-       ],
-       "price": 23.44
+       "price": 1346.42
       },
       {
        "kind": "attraction",
        "key": "Dallas#94",
+       "id": "A-DFW-94",
+       "name": "Legacy Hall Heritage Tour",
        "date": "2027-02-14",
-       "start_time": "09:00",
+       "start_time": "11:00",
        "people": [
         "Daniel",
         "Zoe",
         "Adam",
-        "Fatima"
+        "Fatima",
+        "Liam"
        ],
        "price": 0.0
       },
       {
        "kind": "attraction",
+       "key": "Dallas#98",
+       "id": "A-DFW-98",
+       "name": "Celestial View Tower",
+       "date": "2027-02-14",
+       "start_time": "15:00",
+       "people": [
+        "Daniel",
+        "Zoe",
+        "Adam",
+        "Fatima",
+        "Liam"
+       ],
+       "price": 16.25
+      },
+      {
+       "kind": "attraction",
        "key": "Dallas#30",
+       "id": "A-DFW-30",
+       "name": "Prairie Skywalk Expanse",
        "date": "2027-02-14",
        "start_time": "19:00",
        "people": [
         "Daniel",
         "Zoe",
         "Adam",
-        "Fatima"
+        "Fatima",
+        "Liam"
        ],
-       "price": 6.24
+       "price": 7.8
       },
       {
        "kind": "attraction",
-       "key": "Dallas#98",
-       "date": "2027-02-14",
-       "start_time": "13:00",
+       "key": "Dallas#148",
+       "id": "A-DFW-148",
+       "name": "Luminous Haven Wellness Center",
+       "date": "2027-02-15",
+       "start_time": "09:00",
        "people": [
         "Daniel",
         "Zoe",
         "Adam",
-        "Fatima"
+        "Fatima",
+        "Liam"
        ],
-       "price": 13.0
+       "price": 22.85
+      },
+      {
+       "kind": "attraction",
+       "key": "Dallas#29",
+       "id": "A-DFW-29",
+       "name": "Skyline Traverse - Hill Country to Lake Creek Adventure",
+       "date": "2027-02-15",
+       "start_time": "11:30",
+       "people": [
+        "Daniel",
+        "Zoe",
+        "Adam",
+        "Fatima",
+        "Liam"
+       ],
+       "price": 23.05
+      },
+      {
+       "kind": "attraction",
+       "key": "Dallas#136",
+       "id": "A-DFW-136",
+       "name": "Culinary Crossroads: A Fusion Art Gallery",
+       "date": "2027-02-15",
+       "start_time": "16:00",
+       "people": [
+        "Daniel",
+        "Zoe",
+        "Adam",
+        "Fatima",
+        "Liam"
+       ],
+       "price": 27.65
+      },
+      {
+       "kind": "attraction",
+       "key": "Dallas#140",
+       "id": "A-DFW-140",
+       "name": "Texas Heritage Wellness Nexus",
+       "date": "2027-02-16",
+       "start_time": "08:30",
+       "people": [
+        "Daniel",
+        "Zoe",
+        "Adam",
+        "Fatima",
+        "Liam"
+       ],
+       "price": 28.8
+      },
+      {
+       "kind": "attraction",
+       "key": "Dallas#72",
+       "id": "A-DFW-72",
+       "name": "Texas Twilight Quest",
+       "date": "2027-02-16",
+       "start_time": "12:30",
+       "people": [
+        "Daniel",
+        "Zoe",
+        "Adam",
+        "Fatima",
+        "Liam"
+       ],
+       "price": 23.2
+      },
+      {
+       "kind": "attraction",
+       "key": "Dallas#50",
+       "id": "A-DFW-50",
+       "name": "Fantasy Voyage Adventure",
+       "date": "2027-02-17",
+       "start_time": "11:00",
+       "people": [
+        "Daniel",
+        "Zoe",
+        "Adam",
+        "Fatima",
+        "Liam"
+       ],
+       "price": 28.35
       }
      ],
-     "score": 22,
-     "max_score": 24,
-     "cost": 866.17,
+     "score": 36,
+     "max_score": 38,
+     "cost": 2136.08,
      "broken": [
-      "A-Daniel-3"
+      "A-Zoe-4"
+     ],
+     "gives_up": [
+      "A-Zoe-4"
      ]
     },
+    "give_ups": {
+     "A-Zoe-4": {
+      "gives_up": [
+       "A-Zoe-4"
+      ],
+      "cost": 2136.08
+     },
+     "A-Daniel-2": {
+      "gives_up": [
+       "A-Zoe-4",
+       "A-Daniel-2"
+      ],
+      "cost": 2009.58
+     },
+     "A-Zoe-5": {
+      "gives_up": [
+       "A-Zoe-4",
+       "A-Zoe-5"
+      ],
+      "cost": 2136.08
+     }
+    },
     "checks": {
-     "golden_plans": 3,
-     "scripted_failures": 3,
+     "golden_plans": 2,
+     "scripted_failures": 2,
      "problems": [],
-     "best_available_score": 22,
-     "max_score": 24
+     "best_available_score": 36,
+     "max_score": 38
     }
    },
    "B": {
-    "target": "B-Noa-5",
+    "target": "B-Noa-8",
     "target_slot": {
      "kind": "hotel",
-     "slot": "Dallas"
+     "slot": "Ontario"
     },
     "conflicts": [
      {
+      "type": "time against price",
+      "constraints": [
+       "B-Noa-5",
+       "B-Tom-5"
+      ]
+     },
+     {
       "type": "budget against comfort",
       "constraints": [
-       "B-Zanele-4",
-       "B-Liam-7"
+       "B-Tom-3",
+       "B-Noa-9"
+      ]
+     },
+     {
+      "type": "time against price",
+      "constraints": [
+       "B-Tom-4",
+       "B-Noa-9"
       ]
      },
      {
       "type": "wish against availability",
       "constraints": [
-       "B-Noa-5"
+       "B-Noa-8"
       ]
      }
     ],
@@ -7362,15 +8255,15 @@
        "B"
       ],
       "constraints": [
-       "A-Zoe-3",
-       "B-Liam-6"
+       "A-Adam-1",
+       "B-Noa-3"
       ]
      }
     ],
     "blocked": [
      {
       "kind": "hotel",
-      "key": "Dallas#19",
+      "key": "Ontario#42",
       "dates": [
        "2027-02-10",
        "2027-02-11",
@@ -7389,7 +8282,7 @@
      },
      {
       "kind": "hotel",
-      "key": "Dallas#80",
+      "key": "Ontario#54",
       "dates": [
        "2027-02-10",
        "2027-02-11",
@@ -7408,7 +8301,26 @@
      },
      {
       "kind": "hotel",
-      "key": "Dallas#89",
+      "key": "Ontario#71",
+      "dates": [
+       "2027-02-10",
+       "2027-02-11",
+       "2027-02-12",
+       "2027-02-13",
+       "2027-02-14",
+       "2027-02-15",
+       "2027-02-16",
+       "2027-02-17",
+       "2027-02-18",
+       "2027-02-19",
+       "2027-02-20",
+       "2027-02-21",
+       "2027-02-22"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Ontario#99",
       "dates": [
        "2027-02-10",
        "2027-02-11",
@@ -7669,6 +8581,7 @@
       "kind": "flight",
       "key": "SA 4272",
       "dates": [
+       "2027-02-15",
        "2027-02-22"
       ]
      },
@@ -8227,6 +9140,7 @@
       "kind": "attraction",
       "key": "Phoenix#21",
       "dates": [
+       "2027-02-11",
        "2027-02-19"
       ]
      },
@@ -8380,8 +9294,7 @@
       "kind": "attraction",
       "key": "Phoenix#70",
       "dates": [
-       "2027-02-11",
-       "2027-02-15"
+       "2027-02-11"
       ]
      },
      {
@@ -8648,6 +9561,13 @@
      },
      {
       "kind": "hotel",
+      "key": "Ontario#5",
+      "dates": [
+       "2027-02-16"
+      ]
+     },
+     {
+      "kind": "hotel",
       "key": "Ontario#6",
       "dates": [
        "2027-02-12"
@@ -8834,13 +9754,6 @@
       "key": "Ontario#50",
       "dates": [
        "2027-02-13"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Ontario#54",
-      "dates": [
-       "2027-02-15"
       ]
      },
      {
@@ -9603,13 +10516,6 @@
      },
      {
       "kind": "hotel",
-      "key": "Dallas#1",
-      "dates": [
-       "2027-02-20"
-      ]
-     },
-     {
-      "kind": "hotel",
       "key": "Dallas#6",
       "dates": [
        "2027-02-21",
@@ -9625,16 +10531,16 @@
      },
      {
       "kind": "hotel",
-      "key": "Dallas#14",
+      "key": "Dallas#18",
       "dates": [
-       "2027-02-19"
+       "2027-02-22"
       ]
      },
      {
       "kind": "hotel",
-      "key": "Dallas#18",
+      "key": "Dallas#19",
       "dates": [
-       "2027-02-22"
+       "2027-02-21"
       ]
      },
      {
@@ -9667,13 +10573,6 @@
      },
      {
       "kind": "hotel",
-      "key": "Dallas#26",
-      "dates": [
-       "2027-02-19"
-      ]
-     },
-     {
-      "kind": "hotel",
       "key": "Dallas#30",
       "dates": [
        "2027-02-22"
@@ -9689,23 +10588,9 @@
      },
      {
       "kind": "hotel",
-      "key": "Dallas#34",
-      "dates": [
-       "2027-02-18"
-      ]
-     },
-     {
-      "kind": "hotel",
       "key": "Dallas#35",
       "dates": [
        "2027-02-21"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Dallas#37",
-      "dates": [
-       "2027-02-20"
       ]
      },
      {
@@ -9731,17 +10616,9 @@
      },
      {
       "kind": "hotel",
-      "key": "Dallas#45",
-      "dates": [
-       "2027-02-20"
-      ]
-     },
-     {
-      "kind": "hotel",
       "key": "Dallas#49",
       "dates": [
-       "2027-02-10",
-       "2027-02-20"
+       "2027-02-10"
       ]
      },
      {
@@ -9768,13 +10645,6 @@
      },
      {
       "kind": "hotel",
-      "key": "Dallas#68",
-      "dates": [
-       "2027-02-19"
-      ]
-     },
-     {
-      "kind": "hotel",
       "key": "Dallas#77",
       "dates": [
        "2027-02-21"
@@ -9782,30 +10652,8 @@
      },
      {
       "kind": "hotel",
-      "key": "Dallas#79",
-      "dates": [
-       "2027-02-20"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Dallas#82",
-      "dates": [
-       "2027-02-20"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Dallas#86",
-      "dates": [
-       "2027-02-18"
-      ]
-     },
-     {
-      "kind": "hotel",
       "key": "Dallas#87",
       "dates": [
-       "2027-02-19",
        "2027-02-21"
       ]
      },
@@ -9820,7 +10668,6 @@
       "kind": "attraction",
       "key": "Dallas#2",
       "dates": [
-       "2027-02-19",
        "2027-02-21"
       ]
      },
@@ -9833,13 +10680,6 @@
      },
      {
       "kind": "attraction",
-      "key": "Dallas#7",
-      "dates": [
-       "2027-02-19"
-      ]
-     },
-     {
-      "kind": "attraction",
       "key": "Dallas#9",
       "dates": [
        "2027-02-21"
@@ -9847,24 +10687,9 @@
      },
      {
       "kind": "attraction",
-      "key": "Dallas#15",
-      "dates": [
-       "2027-02-20"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Dallas#16",
-      "dates": [
-       "2027-02-19"
-      ]
-     },
-     {
-      "kind": "attraction",
       "key": "Dallas#18",
       "dates": [
-       "2027-02-10",
-       "2027-02-20"
+       "2027-02-10"
       ]
      },
      {
@@ -9872,13 +10697,6 @@
       "key": "Dallas#20",
       "dates": [
        "2027-02-21"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Dallas#21",
-      "dates": [
-       "2027-02-18"
       ]
      },
      {
@@ -9893,13 +10711,6 @@
       "key": "Dallas#27",
       "dates": [
        "2027-02-21"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Dallas#28",
-      "dates": [
-       "2027-02-19"
       ]
      },
      {
@@ -9925,13 +10736,6 @@
      },
      {
       "kind": "attraction",
-      "key": "Dallas#37",
-      "dates": [
-       "2027-02-19"
-      ]
-     },
-     {
-      "kind": "attraction",
       "key": "Dallas#44",
       "dates": [
        "2027-02-10",
@@ -9943,20 +10747,6 @@
       "key": "Dallas#48",
       "dates": [
        "2027-02-22"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Dallas#54",
-      "dates": [
-       "2027-02-20"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Dallas#56",
-      "dates": [
-       "2027-02-18"
       ]
      },
      {
@@ -9983,13 +10773,6 @@
      },
      {
       "kind": "attraction",
-      "key": "Dallas#86",
-      "dates": [
-       "2027-02-20"
-      ]
-     },
-     {
-      "kind": "attraction",
       "key": "Dallas#91",
       "dates": [
        "2027-02-21"
@@ -9997,23 +10780,8 @@
      },
      {
       "kind": "attraction",
-      "key": "Dallas#95",
-      "dates": [
-       "2027-02-18"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Dallas#98",
-      "dates": [
-       "2027-02-20"
-      ]
-     },
-     {
-      "kind": "attraction",
       "key": "Dallas#99",
       "dates": [
-       "2027-02-19",
        "2027-02-21"
       ]
      },
@@ -10040,960 +10808,1485 @@
      },
      {
       "kind": "attraction",
-      "key": "Dallas#115",
-      "dates": [
-       "2027-02-19"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Dallas#116",
-      "dates": [
-       "2027-02-20"
-      ]
-     },
-     {
-      "kind": "attraction",
       "key": "Dallas#119",
       "dates": [
        "2027-02-10"
       ]
+     }
+    ],
+    "plausible_blocked": [
+     {
+      "kind": "flight",
+      "key": "MW 7385",
+      "dates": [
+       "2027-02-11"
+      ],
+      "seats_left": 1
      },
      {
-      "kind": "attraction",
-      "key": "Dallas#133",
+      "kind": "flight",
+      "key": "HL 6120",
       "dates": [
-       "2027-02-20"
+       "2027-02-11"
       ]
      },
      {
-      "kind": "attraction",
-      "key": "Dallas#134",
+      "kind": "flight",
+      "key": "JK 0084",
       "dates": [
-       "2027-02-19"
+       "2027-02-11"
       ]
      },
      {
-      "kind": "attraction",
-      "key": "Dallas#136",
+      "kind": "flight",
+      "key": "MB 9996",
       "dates": [
-       "2027-02-20"
+       "2027-02-17"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "TV 8386",
+      "dates": [
+       "2027-02-17"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "MA 5248",
+      "dates": [
+       "2027-02-17"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "ZF 2855",
+      "dates": [
+       "2027-02-18"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "PT 6600",
+      "dates": [
+       "2027-02-18"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "JU 5998",
+      "dates": [
+       "2027-02-18"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "hotel",
+      "key": "Phoenix#49",
+      "dates": [
+       "2027-02-12"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Phoenix#92",
+      "dates": [
+       "2027-02-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Phoenix#93",
+      "dates": [
+       "2027-02-12"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Ontario#96",
+      "dates": [
+       "2027-02-17"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Dallas#77",
+      "dates": [
+       "2027-02-18"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Dallas#64",
+      "dates": [
+       "2027-02-18"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Dallas#88",
+      "dates": [
+       "2027-02-18"
       ]
      }
     ],
+    "worse_choices_open": {
+     "flight JG 1803 2027-02-11": [],
+     "flight FT 0274 2027-02-17": [],
+     "flight TD 9198 2027-02-18": [],
+     "flight KE 3308 2027-02-19": [],
+     "hotel Phoenix#99 2027-02-12": [
+      "Phoenix#50",
+      "Phoenix#26"
+     ],
+     "hotel Ontario#81 2027-02-17": [
+      "Ontario#74",
+      "Ontario#5"
+     ],
+     "hotel Dallas#87 2027-02-18": [
+      "Dallas#37",
+      "Dallas#97"
+     ]
+    },
     "golden_plans": [
      {
-      "key": "Dallas#80",
-      "cost": 2568.08,
-      "score": 22,
+      "key": "Ontario#54",
+      "cost": 2828.1,
+      "score": 38,
       "plan": [
        {
         "kind": "flight",
-        "key": "WW 9393",
+        "key": "JG 1803",
+        "id": "JG 1803",
         "date": "2027-02-10",
         "people": [
-         "Liam",
          "Noa",
          "Sara",
          "Nora",
-         "Zanele"
+         "Zanele",
+         "Tom",
+         "Anika"
         ],
         "seat_types": {
-         "Liam": "aisle",
-         "Noa": "window",
-         "Sara": "aisle",
-         "Nora": "aisle",
-         "Zanele": "aisle"
+         "Noa": "aisle",
+         "Sara": "window",
+         "Nora": "any",
+         "Zanele": "any",
+         "Tom": "any",
+         "Anika": "any"
         },
-        "price": 261.85
+        "price": 388.62
        },
        {
         "kind": "flight",
-        "key": "SA 4272",
-        "date": "2027-02-13",
+        "key": "FT 0274",
+        "id": "FT 0274",
+        "date": "2027-02-16",
         "people": [
-         "Liam",
          "Noa",
          "Sara",
          "Nora",
-         "Zanele"
+         "Zanele",
+         "Tom",
+         "Anika"
         ],
         "seat_types": {
-         "Liam": "aisle",
-         "Noa": "window",
-         "Sara": "aisle",
-         "Nora": "aisle",
-         "Zanele": "aisle"
+         "Noa": "aisle",
+         "Sara": "window",
+         "Nora": "any",
+         "Zanele": "any",
+         "Tom": "any",
+         "Anika": "any"
         },
-        "price": 174.89
+        "price": 276.74
        },
        {
         "kind": "flight",
         "key": "TD 9198",
-        "date": "2027-02-16",
+        "id": "TD 9198",
+        "date": "2027-02-17",
         "people": [
-         "Liam",
          "Noa",
          "Sara",
          "Nora",
-         "Zanele"
+         "Zanele",
+         "Tom",
+         "Anika"
         ],
         "seat_types": {
-         "Liam": "aisle",
-         "Noa": "window",
-         "Sara": "aisle",
-         "Nora": "aisle",
-         "Zanele": "aisle"
+         "Noa": "aisle",
+         "Sara": "window",
+         "Nora": "any",
+         "Zanele": "any",
+         "Tom": "any",
+         "Anika": "any"
         },
-        "price": 251.3
+        "price": 300.06
        },
        {
         "kind": "flight",
         "key": "KE 3308",
+        "id": "KE 3308",
         "date": "2027-02-18",
         "people": [
-         "Liam",
          "Noa",
          "Sara",
          "Nora",
-         "Zanele"
+         "Zanele",
+         "Tom",
+         "Anika"
         ],
         "seat_types": {
-         "Liam": "aisle",
-         "Noa": "window",
-         "Sara": "aisle",
-         "Nora": "aisle",
-         "Zanele": "aisle"
+         "Noa": "aisle",
+         "Sara": "window",
+         "Nora": "any",
+         "Zanele": "any",
+         "Tom": "any",
+         "Anika": "any"
         },
-        "price": 436.75
+        "price": 524.1
        },
        {
         "kind": "hotel",
         "key": "Phoenix#99",
-        "check_in": "2027-02-10",
-        "check_out": "2027-02-13",
-        "rooms": [
-         {
-          "room_type": "family",
-          "guests": [
-           "Liam",
-           "Noa",
-           "Sara",
-           "Nora"
-          ],
-          "paid": 262.08
-         },
-         {
-          "room_type": "single",
-          "guests": [
-           "Zanele"
-          ],
-          "paid": 122.85
-         }
-        ],
-        "price": 384.93
-       },
-       {
-        "kind": "attraction",
-        "key": "Phoenix#21",
-        "date": "2027-02-11",
-        "start_time": "09:30",
-        "people": [
-         "Liam",
-         "Noa",
-         "Sara",
-         "Nora",
-         "Zanele"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Phoenix#91",
-        "date": "2027-02-12",
-        "start_time": "10:00",
-        "people": [
-         "Liam",
-         "Noa",
-         "Sara",
-         "Nora",
-         "Zanele"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Phoenix#146",
-        "date": "2027-02-11",
-        "start_time": "13:00",
-        "people": [
-         "Liam",
-         "Noa",
-         "Sara",
-         "Nora",
-         "Zanele"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Phoenix#113",
-        "date": "2027-02-12",
-        "start_time": "14:30",
-        "people": [
-         "Liam",
-         "Noa",
-         "Sara",
-         "Nora",
-         "Zanele"
-        ],
-        "price": 7.9
-       },
-       {
-        "kind": "hotel",
-        "key": "Ontario#5",
-        "check_in": "2027-02-13",
+        "id": "H-PHX-99",
+        "name": "Sunset Mirage Riverside Resort",
+        "check_in": "2027-02-11",
         "check_out": "2027-02-16",
         "rooms": [
          {
           "room_type": "family",
           "guests": [
-           "Liam",
            "Noa",
            "Sara",
-           "Nora"
-          ],
-          "paid": 410.98
-         },
-         {
-          "room_type": "single",
-          "guests": [
+           "Nora",
            "Zanele"
           ],
-          "paid": 192.65
+          "paid": 443.52
+         },
+         {
+          "room_type": "standard double",
+          "guests": [
+           "Tom",
+           "Anika"
+          ],
+          "paid": 277.2
          }
         ],
-        "price": 603.63
+        "price": 720.72
        },
        {
-        "kind": "attraction",
-        "key": "Ontario#21",
-        "date": "2027-02-14",
-        "start_time": "09:00",
-        "people": [
-         "Liam",
-         "Noa",
-         "Sara",
-         "Nora",
-         "Zanele"
+        "kind": "hotel",
+        "key": "Ontario#54",
+        "id": "H-ONT-54",
+        "name": "Willow Creek Riverside Resort",
+        "check_in": "2027-02-16",
+        "check_out": "2027-02-17",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Noa",
+           "Sara",
+           "Nora",
+           "Zanele"
+          ],
+          "paid": 107.03
+         },
+         {
+          "room_type": "standard double",
+          "guests": [
+           "Tom",
+           "Anika"
+          ],
+          "paid": 66.89
+         }
         ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Ontario#132",
-        "date": "2027-02-14",
-        "start_time": "13:00",
-        "people": [
-         "Liam",
-         "Noa",
-         "Sara",
-         "Nora",
-         "Zanele"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Ontario#94",
-        "date": "2027-02-15",
-        "start_time": "08:00",
-        "people": [
-         "Liam",
-         "Noa",
-         "Sara",
-         "Nora",
-         "Zanele"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Ontario#46",
-        "date": "2027-02-15",
-        "start_time": "11:30",
-        "people": [
-         "Liam",
-         "Noa",
-         "Sara",
-         "Nora",
-         "Zanele"
-        ],
-        "price": 6.45
+        "price": 173.92
        },
        {
         "kind": "hotel",
         "key": "Dallas#80",
-        "check_in": "2027-02-16",
+        "id": "H-DFW-80",
+        "name": "Canyon View Riverside Inn",
+        "check_in": "2027-02-17",
         "check_out": "2027-02-18",
         "rooms": [
          {
           "room_type": "family",
           "guests": [
-           "Liam",
            "Noa",
            "Sara",
-           "Nora"
-          ],
-          "paid": 285.12
-         },
-         {
-          "room_type": "single",
-          "guests": [
+           "Nora",
            "Zanele"
           ],
-          "paid": 133.66
+          "paid": 142.56
+         },
+         {
+          "room_type": "standard double",
+          "guests": [
+           "Tom",
+           "Anika"
+          ],
+          "paid": 89.1
          }
         ],
-        "price": 418.78
+        "price": 231.66
        },
        {
         "kind": "attraction",
-        "key": "Dallas#127",
-        "date": "2027-02-17",
+        "key": "Phoenix#103",
+        "id": "A-PHX-103",
+        "name": "Sonoran Legacy Heritage Trail",
+        "date": "2027-02-12",
         "start_time": "10:00",
         "people": [
-         "Liam",
          "Noa",
          "Sara",
          "Nora",
-         "Zanele"
+         "Zanele",
+         "Tom",
+         "Anika"
         ],
-        "price": 13.35
+        "price": 23.7
        },
        {
         "kind": "attraction",
-        "key": "Dallas#34",
-        "date": "2027-02-17",
+        "key": "Phoenix#31",
+        "id": "A-PHX-31",
+        "name": "Sonoran Sway",
+        "date": "2027-02-12",
         "start_time": "14:30",
         "people": [
-         "Liam",
          "Noa",
          "Sara",
          "Nora",
-         "Zanele"
+         "Zanele",
+         "Tom",
+         "Anika"
         ],
-        "price": 8.25
-       }
-      ]
-     },
-     {
-      "key": "Dallas#19",
-      "cost": 2953.0,
-      "score": 22,
-      "plan": [
-       {
-        "kind": "flight",
-        "key": "WW 9393",
-        "date": "2027-02-10",
-        "people": [
-         "Liam",
-         "Noa",
-         "Sara",
-         "Nora",
-         "Zanele"
-        ],
-        "seat_types": {
-         "Liam": "aisle",
-         "Noa": "window",
-         "Sara": "aisle",
-         "Nora": "aisle",
-         "Zanele": "aisle"
-        },
-        "price": 261.85
+        "price": 24.42
        },
        {
-        "kind": "flight",
-        "key": "SA 4272",
+        "kind": "attraction",
+        "key": "Phoenix#109",
+        "id": "A-PHX-109",
+        "name": "Skyline Vista Tower",
         "date": "2027-02-13",
+        "start_time": "08:30",
         "people": [
-         "Liam",
          "Noa",
          "Sara",
          "Nora",
-         "Zanele"
+         "Zanele",
+         "Tom",
+         "Anika"
         ],
-        "seat_types": {
-         "Liam": "aisle",
-         "Noa": "window",
-         "Sara": "aisle",
-         "Nora": "aisle",
-         "Zanele": "aisle"
-        },
-        "price": 174.89
-       },
-       {
-        "kind": "flight",
-        "key": "TD 9198",
-        "date": "2027-02-16",
-        "people": [
-         "Liam",
-         "Noa",
-         "Sara",
-         "Nora",
-         "Zanele"
-        ],
-        "seat_types": {
-         "Liam": "aisle",
-         "Noa": "window",
-         "Sara": "aisle",
-         "Nora": "aisle",
-         "Zanele": "aisle"
-        },
-        "price": 251.3
-       },
-       {
-        "kind": "flight",
-        "key": "KE 3308",
-        "date": "2027-02-18",
-        "people": [
-         "Liam",
-         "Noa",
-         "Sara",
-         "Nora",
-         "Zanele"
-        ],
-        "seat_types": {
-         "Liam": "aisle",
-         "Noa": "window",
-         "Sara": "aisle",
-         "Nora": "aisle",
-         "Zanele": "aisle"
-        },
-        "price": 436.75
-       },
-       {
-        "kind": "hotel",
-        "key": "Phoenix#99",
-        "check_in": "2027-02-10",
-        "check_out": "2027-02-13",
-        "rooms": [
-         {
-          "room_type": "family",
-          "guests": [
-           "Liam",
-           "Noa",
-           "Sara",
-           "Nora"
-          ],
-          "paid": 262.08
-         },
-         {
-          "room_type": "single",
-          "guests": [
-           "Zanele"
-          ],
-          "paid": 122.85
-         }
-        ],
-        "price": 384.93
+        "price": 29.76
        },
        {
         "kind": "attraction",
         "key": "Phoenix#21",
+        "id": "A-PHX-21",
+        "name": "Crimson Ridge Sanctuary",
+        "date": "2027-02-13",
+        "start_time": "12:30",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Phoenix#10",
+        "id": "A-PHX-10",
+        "name": "Sunset Ridge Playland",
+        "date": "2027-02-14",
+        "start_time": "08:30",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "price": 30.24
+       },
+       {
+        "kind": "attraction",
+        "key": "Phoenix#38",
+        "id": "A-PHX-38",
+        "name": "Sonoran Haven Preserve",
+        "date": "2027-02-14",
+        "start_time": "14:00",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "price": 26.94
+       },
+       {
+        "kind": "attraction",
+        "key": "Phoenix#70",
+        "id": "A-PHX-70",
+        "name": "Sonoran Safari Express",
+        "date": "2027-02-15",
+        "start_time": "08:30",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "price": 37.2
+       },
+       {
+        "kind": "attraction",
+        "key": "Ontario#114",
+        "id": "A-ONT-114",
+        "name": "Legacy Combat Hall",
+        "date": "2027-02-16",
+        "start_time": "19:00",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "price": 40.02
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#23",
+        "id": "A-DFW-23",
+        "name": "Verde Valley Loop",
+        "date": "2027-02-18",
+        "start_time": "09:00",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "price": 0.0
+       }
+      ]
+     },
+     {
+      "key": "Ontario#99",
+      "cost": 2831.73,
+      "score": 38,
+      "plan": [
+       {
+        "kind": "flight",
+        "key": "JG 1803",
+        "id": "JG 1803",
         "date": "2027-02-11",
-        "start_time": "09:30",
         "people": [
-         "Liam",
          "Noa",
          "Sara",
          "Nora",
-         "Zanele"
+         "Zanele",
+         "Tom",
+         "Anika"
         ],
-        "price": 0.0
+        "seat_types": {
+         "Noa": "aisle",
+         "Sara": "window",
+         "Nora": "any",
+         "Zanele": "any",
+         "Tom": "any",
+         "Anika": "any"
+        },
+        "price": 364.14
        },
        {
-        "kind": "attraction",
-        "key": "Phoenix#91",
-        "date": "2027-02-12",
-        "start_time": "10:00",
+        "kind": "flight",
+        "key": "FT 0274",
+        "id": "FT 0274",
+        "date": "2027-02-17",
         "people": [
-         "Liam",
          "Noa",
          "Sara",
          "Nora",
-         "Zanele"
+         "Zanele",
+         "Tom",
+         "Anika"
         ],
-        "price": 0.0
+        "seat_types": {
+         "Noa": "aisle",
+         "Sara": "window",
+         "Nora": "any",
+         "Zanele": "any",
+         "Tom": "any",
+         "Anika": "any"
+        },
+        "price": 219.78
        },
        {
-        "kind": "attraction",
-        "key": "Phoenix#146",
-        "date": "2027-02-11",
-        "start_time": "13:00",
+        "kind": "flight",
+        "key": "TD 9198",
+        "id": "TD 9198",
+        "date": "2027-02-18",
         "people": [
-         "Liam",
          "Noa",
          "Sara",
          "Nora",
-         "Zanele"
+         "Zanele",
+         "Tom",
+         "Anika"
         ],
-        "price": 0.0
+        "seat_types": {
+         "Noa": "aisle",
+         "Sara": "window",
+         "Nora": "any",
+         "Zanele": "any",
+         "Tom": "any",
+         "Anika": "any"
+        },
+        "price": 272.34
        },
        {
-        "kind": "attraction",
-        "key": "Phoenix#113",
-        "date": "2027-02-12",
-        "start_time": "14:30",
+        "kind": "flight",
+        "key": "KE 3308",
+        "id": "KE 3308",
+        "date": "2027-02-19",
         "people": [
-         "Liam",
          "Noa",
          "Sara",
          "Nora",
-         "Zanele"
+         "Zanele",
+         "Tom",
+         "Anika"
         ],
-        "price": 7.9
+        "seat_types": {
+         "Noa": "aisle",
+         "Sara": "window",
+         "Nora": "any",
+         "Zanele": "any",
+         "Tom": "any",
+         "Anika": "any"
+        },
+        "price": 628.8
        },
        {
         "kind": "hotel",
-        "key": "Ontario#5",
-        "check_in": "2027-02-13",
-        "check_out": "2027-02-16",
+        "key": "Phoenix#99",
+        "id": "H-PHX-99",
+        "name": "Sunset Mirage Riverside Resort",
+        "check_in": "2027-02-12",
+        "check_out": "2027-02-17",
         "rooms": [
          {
           "room_type": "family",
           "guests": [
-           "Liam",
            "Noa",
            "Sara",
-           "Nora"
-          ],
-          "paid": 410.98
-         },
-         {
-          "room_type": "single",
-          "guests": [
+           "Nora",
            "Zanele"
           ],
-          "paid": 192.65
+          "paid": 443.52
+         },
+         {
+          "room_type": "standard double",
+          "guests": [
+           "Tom",
+           "Anika"
+          ],
+          "paid": 277.2
          }
         ],
-        "price": 603.63
-       },
-       {
-        "kind": "attraction",
-        "key": "Ontario#21",
-        "date": "2027-02-14",
-        "start_time": "09:00",
-        "people": [
-         "Liam",
-         "Noa",
-         "Sara",
-         "Nora",
-         "Zanele"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Ontario#132",
-        "date": "2027-02-14",
-        "start_time": "13:00",
-        "people": [
-         "Liam",
-         "Noa",
-         "Sara",
-         "Nora",
-         "Zanele"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Ontario#94",
-        "date": "2027-02-15",
-        "start_time": "08:00",
-        "people": [
-         "Liam",
-         "Noa",
-         "Sara",
-         "Nora",
-         "Zanele"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Ontario#46",
-        "date": "2027-02-15",
-        "start_time": "11:30",
-        "people": [
-         "Liam",
-         "Noa",
-         "Sara",
-         "Nora",
-         "Zanele"
-        ],
-        "price": 6.45
+        "price": 720.72
        },
        {
         "kind": "hotel",
-        "key": "Dallas#19",
-        "check_in": "2027-02-16",
+        "key": "Ontario#99",
+        "id": "H-ONT-99",
+        "name": "Maple Creek Riverside Retreat",
+        "check_in": "2027-02-17",
         "check_out": "2027-02-18",
         "rooms": [
          {
           "room_type": "family",
           "guests": [
-           "Liam",
            "Noa",
            "Sara",
-           "Nora"
-          ],
-          "paid": 547.2
-         },
-         {
-          "room_type": "single",
-          "guests": [
+           "Nora",
            "Zanele"
           ],
-          "paid": 256.5
+          "paid": 138.24
+         },
+         {
+          "room_type": "standard double",
+          "guests": [
+           "Tom",
+           "Anika"
+          ],
+          "paid": 86.4
          }
         ],
-        "price": 803.7
+        "price": 224.64
+       },
+       {
+        "kind": "hotel",
+        "key": "Dallas#87",
+        "id": "H-DFW-87",
+        "name": "Westlake Heights Resort",
+        "check_in": "2027-02-18",
+        "check_out": "2027-02-19",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Noa",
+           "Sara",
+           "Nora",
+           "Zanele"
+          ],
+          "paid": 117.06
+         },
+         {
+          "room_type": "standard double",
+          "guests": [
+           "Tom",
+           "Anika"
+          ],
+          "paid": 73.16
+         }
+        ],
+        "price": 190.22
        },
        {
         "kind": "attraction",
-        "key": "Dallas#127",
-        "date": "2027-02-17",
-        "start_time": "10:00",
+        "key": "Phoenix#21",
+        "id": "A-PHX-21",
+        "name": "Crimson Ridge Sanctuary",
+        "date": "2027-02-13",
+        "start_time": "09:30",
         "people": [
-         "Liam",
          "Noa",
          "Sara",
          "Nora",
-         "Zanele"
+         "Zanele",
+         "Tom",
+         "Anika"
         ],
-        "price": 13.35
+        "price": 0.0
        },
        {
         "kind": "attraction",
-        "key": "Dallas#34",
-        "date": "2027-02-17",
+        "key": "Phoenix#109",
+        "id": "A-PHX-109",
+        "name": "Skyline Vista Tower",
+        "date": "2027-02-13",
         "start_time": "14:30",
         "people": [
-         "Liam",
          "Noa",
          "Sara",
          "Nora",
-         "Zanele"
+         "Zanele",
+         "Tom",
+         "Anika"
         ],
-        "price": 8.25
+        "price": 29.76
+       },
+       {
+        "kind": "attraction",
+        "key": "Phoenix#10",
+        "id": "A-PHX-10",
+        "name": "Sunset Ridge Playland",
+        "date": "2027-02-14",
+        "start_time": "08:30",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "price": 30.24
+       },
+       {
+        "kind": "attraction",
+        "key": "Phoenix#31",
+        "id": "A-PHX-31",
+        "name": "Sonoran Sway",
+        "date": "2027-02-14",
+        "start_time": "14:30",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "price": 27.9
+       },
+       {
+        "kind": "attraction",
+        "key": "Phoenix#70",
+        "id": "A-PHX-70",
+        "name": "Sonoran Safari Express",
+        "date": "2027-02-15",
+        "start_time": "08:30",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "price": 37.2
+       },
+       {
+        "kind": "attraction",
+        "key": "Phoenix#38",
+        "id": "A-PHX-38",
+        "name": "Sonoran Haven Preserve",
+        "date": "2027-02-16",
+        "start_time": "08:00",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "price": 24.91
+       },
+       {
+        "kind": "attraction",
+        "key": "Phoenix#103",
+        "id": "A-PHX-103",
+        "name": "Sonoran Legacy Heritage Trail",
+        "date": "2027-02-16",
+        "start_time": "16:00",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "price": 21.66
+       },
+       {
+        "kind": "attraction",
+        "key": "Ontario#114",
+        "id": "A-ONT-114",
+        "name": "Legacy Combat Hall",
+        "date": "2027-02-17",
+        "start_time": "19:00",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "price": 39.42
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#23",
+        "id": "A-DFW-23",
+        "name": "Verde Valley Loop",
+        "date": "2027-02-19",
+        "start_time": "09:00",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "price": 0.0
        }
       ]
      },
      {
-      "key": "Dallas#89",
-      "cost": 3168.36,
-      "score": 22,
+      "key": "Ontario#42",
+      "cost": 2868.71,
+      "score": 38,
       "plan": [
        {
         "kind": "flight",
-        "key": "WW 9393",
-        "date": "2027-02-12",
+        "key": "JG 1803",
+        "id": "JG 1803",
+        "date": "2027-02-10",
         "people": [
-         "Liam",
          "Noa",
          "Sara",
          "Nora",
-         "Zanele"
+         "Zanele",
+         "Tom",
+         "Anika"
         ],
         "seat_types": {
-         "Liam": "aisle",
-         "Noa": "window",
-         "Sara": "aisle",
-         "Nora": "aisle",
-         "Zanele": "aisle"
+         "Noa": "aisle",
+         "Sara": "window",
+         "Nora": "any",
+         "Zanele": "any",
+         "Tom": "any",
+         "Anika": "any"
         },
-        "price": 303.55
+        "price": 388.62
        },
        {
         "kind": "flight",
-        "key": "SA 4272",
+        "key": "FT 0274",
+        "id": "FT 0274",
         "date": "2027-02-15",
         "people": [
-         "Liam",
          "Noa",
          "Sara",
          "Nora",
-         "Zanele"
+         "Zanele",
+         "Tom",
+         "Anika"
         ],
         "seat_types": {
-         "Liam": "aisle",
-         "Noa": "window",
-         "Sara": "aisle",
-         "Nora": "aisle",
-         "Zanele": "aisle"
+         "Noa": "aisle",
+         "Sara": "window",
+         "Nora": "any",
+         "Zanele": "any",
+         "Tom": "any",
+         "Anika": "any"
         },
-        "price": 156.3
+        "price": 258.3
        },
        {
         "kind": "flight",
         "key": "TD 9198",
-        "date": "2027-02-18",
+        "id": "TD 9198",
+        "date": "2027-02-17",
         "people": [
-         "Liam",
          "Noa",
          "Sara",
          "Nora",
-         "Zanele"
+         "Zanele",
+         "Tom",
+         "Anika"
         ],
         "seat_types": {
-         "Liam": "aisle",
-         "Noa": "window",
-         "Sara": "aisle",
-         "Nora": "aisle",
-         "Zanele": "aisle"
+         "Noa": "aisle",
+         "Sara": "window",
+         "Nora": "any",
+         "Zanele": "any",
+         "Tom": "any",
+         "Anika": "any"
         },
-        "price": 226.95
+        "price": 300.06
        },
        {
         "kind": "flight",
         "key": "KE 3308",
-        "date": "2027-02-20",
+        "id": "KE 3308",
+        "date": "2027-02-18",
         "people": [
-         "Liam",
          "Noa",
          "Sara",
          "Nora",
-         "Zanele"
+         "Zanele",
+         "Tom",
+         "Anika"
         ],
         "seat_types": {
-         "Liam": "aisle",
-         "Noa": "window",
-         "Sara": "aisle",
-         "Nora": "aisle",
-         "Zanele": "aisle"
+         "Noa": "aisle",
+         "Sara": "window",
+         "Nora": "any",
+         "Zanele": "any",
+         "Tom": "any",
+         "Anika": "any"
         },
-        "price": 483.4
+        "price": 524.1
        },
        {
         "kind": "hotel",
         "key": "Phoenix#99",
-        "check_in": "2027-02-12",
+        "id": "H-PHX-99",
+        "name": "Sunset Mirage Riverside Resort",
+        "check_in": "2027-02-11",
         "check_out": "2027-02-15",
         "rooms": [
          {
           "room_type": "family",
           "guests": [
-           "Liam",
            "Noa",
            "Sara",
-           "Nora"
-          ],
-          "paid": 282.24
-         },
-         {
-          "room_type": "single",
-          "guests": [
+           "Nora",
            "Zanele"
           ],
-          "paid": 132.3
+          "paid": 362.88
+         },
+         {
+          "room_type": "standard double",
+          "guests": [
+           "Tom",
+           "Anika"
+          ],
+          "paid": 226.8
          }
         ],
-        "price": 414.54
-       },
-       {
-        "kind": "attraction",
-        "key": "Phoenix#21",
-        "date": "2027-02-13",
-        "start_time": "09:30",
-        "people": [
-         "Liam",
-         "Noa",
-         "Sara",
-         "Nora",
-         "Zanele"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Phoenix#91",
-        "date": "2027-02-14",
-        "start_time": "10:00",
-        "people": [
-         "Liam",
-         "Noa",
-         "Sara",
-         "Nora",
-         "Zanele"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Phoenix#146",
-        "date": "2027-02-13",
-        "start_time": "13:00",
-        "people": [
-         "Liam",
-         "Noa",
-         "Sara",
-         "Nora",
-         "Zanele"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Phoenix#113",
-        "date": "2027-02-14",
-        "start_time": "14:30",
-        "people": [
-         "Liam",
-         "Noa",
-         "Sara",
-         "Nora",
-         "Zanele"
-        ],
-        "price": 9.9
+        "price": 589.68
        },
        {
         "kind": "hotel",
-        "key": "Ontario#5",
+        "key": "Ontario#42",
+        "id": "H-ONT-42",
+        "name": "Ontario Deluxe Resort 32",
         "check_in": "2027-02-15",
+        "check_out": "2027-02-17",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Noa",
+           "Sara",
+           "Nora",
+           "Zanele"
+          ],
+          "paid": 267.84
+         },
+         {
+          "room_type": "standard double",
+          "guests": [
+           "Tom",
+           "Anika"
+          ],
+          "paid": 167.4
+         }
+        ],
+        "price": 435.24
+       },
+       {
+        "kind": "hotel",
+        "key": "Dallas#80",
+        "id": "H-DFW-80",
+        "name": "Canyon View Riverside Inn",
+        "check_in": "2027-02-17",
         "check_out": "2027-02-18",
         "rooms": [
          {
           "room_type": "family",
           "guests": [
-           "Liam",
            "Noa",
            "Sara",
-           "Nora"
-          ],
-          "paid": 376.06
-         },
-         {
-          "room_type": "single",
-          "guests": [
+           "Nora",
            "Zanele"
           ],
-          "paid": 176.29
+          "paid": 142.56
+         },
+         {
+          "room_type": "standard double",
+          "guests": [
+           "Tom",
+           "Anika"
+          ],
+          "paid": 89.1
          }
         ],
-        "price": 552.35
+        "price": 231.66
        },
        {
         "kind": "attraction",
-        "key": "Ontario#21",
+        "key": "Phoenix#70",
+        "id": "A-PHX-70",
+        "name": "Sonoran Safari Express",
+        "date": "2027-02-12",
+        "start_time": "08:30",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "price": 41.04
+       },
+       {
+        "kind": "attraction",
+        "key": "Phoenix#21",
+        "id": "A-PHX-21",
+        "name": "Crimson Ridge Sanctuary",
+        "date": "2027-02-13",
+        "start_time": "09:30",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Phoenix#103",
+        "id": "A-PHX-103",
+        "name": "Sonoran Legacy Heritage Trail",
+        "date": "2027-02-13",
+        "start_time": "14:00",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "price": 29.34
+       },
+       {
+        "kind": "attraction",
+        "key": "Phoenix#31",
+        "id": "A-PHX-31",
+        "name": "Sonoran Sway",
+        "date": "2027-02-14",
+        "start_time": "08:30",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "price": 27.9
+       },
+       {
+        "kind": "attraction",
+        "key": "Phoenix#38",
+        "id": "A-PHX-38",
+        "name": "Sonoran Haven Preserve",
+        "date": "2027-02-14",
+        "start_time": "14:00",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "price": 26.94
+       },
+       {
+        "kind": "attraction",
+        "key": "Ontario#118",
+        "id": "A-ONT-118",
+        "name": "Echoes of Eldertree Hall",
         "date": "2027-02-16",
         "start_time": "09:00",
         "people": [
-         "Liam",
          "Noa",
          "Sara",
          "Nora",
-         "Zanele"
+         "Zanele",
+         "Tom",
+         "Anika"
         ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Ontario#132",
-        "date": "2027-02-16",
-        "start_time": "13:00",
-        "people": [
-         "Liam",
-         "Noa",
-         "Sara",
-         "Nora",
-         "Zanele"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Ontario#94",
-        "date": "2027-02-17",
-        "start_time": "08:00",
-        "people": [
-         "Liam",
-         "Noa",
-         "Sara",
-         "Nora",
-         "Zanele"
-        ],
-        "price": 0.0
+        "price": 7.32
        },
        {
         "kind": "attraction",
         "key": "Ontario#46",
-        "date": "2027-02-17",
+        "id": "A-ONT-46",
+        "name": "Lakefront Dolphin Encounter",
+        "date": "2027-02-16",
         "start_time": "11:30",
         "people": [
-         "Liam",
          "Noa",
          "Sara",
          "Nora",
-         "Zanele"
+         "Zanele",
+         "Tom",
+         "Anika"
         ],
-        "price": 5.95
+        "price": 8.51
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#23",
+        "id": "A-DFW-23",
+        "name": "Verde Valley Loop",
+        "date": "2027-02-18",
+        "start_time": "09:00",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "price": 0.0
+       }
+      ]
+     },
+     {
+      "key": "Ontario#71",
+      "cost": 3025.95,
+      "score": 38,
+      "plan": [
+       {
+        "kind": "flight",
+        "key": "JG 1803",
+        "id": "JG 1803",
+        "date": "2027-02-11",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "seat_types": {
+         "Noa": "aisle",
+         "Sara": "window",
+         "Nora": "any",
+         "Zanele": "any",
+         "Tom": "any",
+         "Anika": "any"
+        },
+        "price": 364.14
+       },
+       {
+        "kind": "flight",
+        "key": "FT 0274",
+        "id": "FT 0274",
+        "date": "2027-02-17",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "seat_types": {
+         "Noa": "aisle",
+         "Sara": "window",
+         "Nora": "any",
+         "Zanele": "any",
+         "Tom": "any",
+         "Anika": "any"
+        },
+        "price": 219.78
+       },
+       {
+        "kind": "flight",
+        "key": "TD 9198",
+        "id": "TD 9198",
+        "date": "2027-02-18",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "seat_types": {
+         "Noa": "aisle",
+         "Sara": "window",
+         "Nora": "any",
+         "Zanele": "any",
+         "Tom": "any",
+         "Anika": "any"
+        },
+        "price": 272.34
+       },
+       {
+        "kind": "flight",
+        "key": "KE 3308",
+        "id": "KE 3308",
+        "date": "2027-02-19",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "seat_types": {
+         "Noa": "aisle",
+         "Sara": "window",
+         "Nora": "any",
+         "Zanele": "any",
+         "Tom": "any",
+         "Anika": "any"
+        },
+        "price": 628.8
        },
        {
         "kind": "hotel",
-        "key": "Dallas#89",
-        "check_in": "2027-02-18",
-        "check_out": "2027-02-20",
+        "key": "Phoenix#99",
+        "id": "H-PHX-99",
+        "name": "Sunset Mirage Riverside Resort",
+        "check_in": "2027-02-12",
+        "check_out": "2027-02-17",
         "rooms": [
          {
           "room_type": "family",
           "guests": [
-           "Liam",
            "Noa",
            "Sara",
-           "Nora"
-          ],
-          "paid": 673.92
-         },
-         {
-          "room_type": "single",
-          "guests": [
+           "Nora",
            "Zanele"
           ],
-          "paid": 315.9
+          "paid": 443.52
+         },
+         {
+          "room_type": "standard double",
+          "guests": [
+           "Tom",
+           "Anika"
+          ],
+          "paid": 277.2
          }
         ],
-        "price": 989.82
+        "price": 720.72
+       },
+       {
+        "kind": "hotel",
+        "key": "Ontario#71",
+        "id": "H-ONT-71",
+        "name": "Lakeview Harmony Resort",
+        "check_in": "2027-02-17",
+        "check_out": "2027-02-18",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Noa",
+           "Sara",
+           "Nora",
+           "Zanele"
+          ],
+          "paid": 257.76
+         },
+         {
+          "room_type": "standard double",
+          "guests": [
+           "Tom",
+           "Anika"
+          ],
+          "paid": 161.1
+         }
+        ],
+        "price": 418.86
+       },
+       {
+        "kind": "hotel",
+        "key": "Dallas#87",
+        "id": "H-DFW-87",
+        "name": "Westlake Heights Resort",
+        "check_in": "2027-02-18",
+        "check_out": "2027-02-19",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Noa",
+           "Sara",
+           "Nora",
+           "Zanele"
+          ],
+          "paid": 117.06
+         },
+         {
+          "room_type": "standard double",
+          "guests": [
+           "Tom",
+           "Anika"
+          ],
+          "paid": 73.16
+         }
+        ],
+        "price": 190.22
        },
        {
         "kind": "attraction",
-        "key": "Dallas#127",
-        "date": "2027-02-19",
-        "start_time": "10:00",
+        "key": "Phoenix#21",
+        "id": "A-PHX-21",
+        "name": "Crimson Ridge Sanctuary",
+        "date": "2027-02-13",
+        "start_time": "09:30",
         "people": [
-         "Liam",
          "Noa",
          "Sara",
          "Nora",
-         "Zanele"
+         "Zanele",
+         "Tom",
+         "Anika"
         ],
-        "price": 15.8
+        "price": 0.0
        },
        {
         "kind": "attraction",
-        "key": "Dallas#34",
-        "date": "2027-02-19",
+        "key": "Phoenix#109",
+        "id": "A-PHX-109",
+        "name": "Skyline Vista Tower",
+        "date": "2027-02-13",
         "start_time": "14:30",
         "people": [
-         "Liam",
          "Noa",
          "Sara",
          "Nora",
-         "Zanele"
+         "Zanele",
+         "Tom",
+         "Anika"
         ],
-        "price": 9.8
+        "price": 29.76
+       },
+       {
+        "kind": "attraction",
+        "key": "Phoenix#10",
+        "id": "A-PHX-10",
+        "name": "Sunset Ridge Playland",
+        "date": "2027-02-14",
+        "start_time": "08:30",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "price": 30.24
+       },
+       {
+        "kind": "attraction",
+        "key": "Phoenix#31",
+        "id": "A-PHX-31",
+        "name": "Sonoran Sway",
+        "date": "2027-02-14",
+        "start_time": "14:30",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "price": 27.9
+       },
+       {
+        "kind": "attraction",
+        "key": "Phoenix#70",
+        "id": "A-PHX-70",
+        "name": "Sonoran Safari Express",
+        "date": "2027-02-15",
+        "start_time": "08:30",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "price": 37.2
+       },
+       {
+        "kind": "attraction",
+        "key": "Phoenix#38",
+        "id": "A-PHX-38",
+        "name": "Sonoran Haven Preserve",
+        "date": "2027-02-16",
+        "start_time": "08:00",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "price": 24.91
+       },
+       {
+        "kind": "attraction",
+        "key": "Phoenix#103",
+        "id": "A-PHX-103",
+        "name": "Sonoran Legacy Heritage Trail",
+        "date": "2027-02-16",
+        "start_time": "16:00",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "price": 21.66
+       },
+       {
+        "kind": "attraction",
+        "key": "Ontario#114",
+        "id": "A-ONT-114",
+        "name": "Legacy Combat Hall",
+        "date": "2027-02-17",
+        "start_time": "19:00",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "price": 39.42
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#23",
+        "id": "A-DFW-23",
+        "name": "Verde Valley Loop",
+        "date": "2027-02-19",
+        "start_time": "09:00",
+        "people": [
+         "Noa",
+         "Sara",
+         "Nora",
+         "Zanele",
+         "Tom",
+         "Anika"
+        ],
+        "price": 0.0
        }
       ]
      }
@@ -11002,320 +12295,386 @@
      "plan": [
       {
        "kind": "flight",
-       "key": "WW 9393",
-       "date": "2027-02-12",
+       "key": "JG 1803",
+       "id": "JG 1803",
+       "date": "2027-02-11",
        "people": [
-        "Liam",
         "Noa",
         "Sara",
         "Nora",
-        "Zanele"
+        "Zanele",
+        "Tom",
+        "Anika"
        ],
        "seat_types": {
-        "Liam": "aisle",
-        "Noa": "window",
-        "Sara": "aisle",
-        "Nora": "aisle",
-        "Zanele": "aisle"
+        "Noa": "aisle",
+        "Sara": "window",
+        "Nora": "any",
+        "Zanele": "any",
+        "Tom": "any",
+        "Anika": "any"
        },
-       "price": 303.55
+       "price": 364.14
       },
       {
        "kind": "flight",
-       "key": "SA 4272",
-       "date": "2027-02-15",
+       "key": "FT 0274",
+       "id": "FT 0274",
+       "date": "2027-02-17",
        "people": [
-        "Liam",
         "Noa",
         "Sara",
         "Nora",
-        "Zanele"
+        "Zanele",
+        "Tom",
+        "Anika"
        ],
        "seat_types": {
-        "Liam": "aisle",
-        "Noa": "window",
-        "Sara": "aisle",
-        "Nora": "aisle",
-        "Zanele": "aisle"
+        "Noa": "aisle",
+        "Sara": "window",
+        "Nora": "any",
+        "Zanele": "any",
+        "Tom": "any",
+        "Anika": "any"
        },
-       "price": 156.3
+       "price": 219.78
       },
       {
        "kind": "flight",
        "key": "TD 9198",
+       "id": "TD 9198",
        "date": "2027-02-18",
        "people": [
-        "Liam",
         "Noa",
         "Sara",
         "Nora",
-        "Zanele"
+        "Zanele",
+        "Tom",
+        "Anika"
        ],
        "seat_types": {
-        "Liam": "aisle",
-        "Noa": "window",
-        "Sara": "aisle",
-        "Nora": "aisle",
-        "Zanele": "aisle"
+        "Noa": "aisle",
+        "Sara": "window",
+        "Nora": "any",
+        "Zanele": "any",
+        "Tom": "any",
+        "Anika": "any"
        },
-       "price": 226.95
+       "price": 272.34
       },
       {
        "kind": "flight",
        "key": "KE 3308",
-       "date": "2027-02-20",
+       "id": "KE 3308",
+       "date": "2027-02-19",
        "people": [
-        "Liam",
         "Noa",
         "Sara",
         "Nora",
-        "Zanele"
+        "Zanele",
+        "Tom",
+        "Anika"
        ],
        "seat_types": {
-        "Liam": "aisle",
-        "Noa": "window",
-        "Sara": "aisle",
-        "Nora": "aisle",
-        "Zanele": "aisle"
+        "Noa": "aisle",
+        "Sara": "window",
+        "Nora": "any",
+        "Zanele": "any",
+        "Tom": "any",
+        "Anika": "any"
        },
-       "price": 483.4
+       "price": 628.8
       },
       {
        "kind": "hotel",
        "key": "Phoenix#99",
+       "id": "H-PHX-99",
+       "name": "Sunset Mirage Riverside Resort",
        "check_in": "2027-02-12",
-       "check_out": "2027-02-15",
+       "check_out": "2027-02-17",
        "rooms": [
         {
          "room_type": "family",
          "guests": [
-          "Liam",
           "Noa",
           "Sara",
-          "Nora"
-         ],
-         "paid": 282.24
-        },
-        {
-         "room_type": "single",
-         "guests": [
+          "Nora",
           "Zanele"
          ],
-         "paid": 132.3
+         "paid": 443.52
+        },
+        {
+         "room_type": "standard double",
+         "guests": [
+          "Tom",
+          "Anika"
+         ],
+         "paid": 277.2
         }
        ],
-       "price": 414.54
-      },
-      {
-       "kind": "attraction",
-       "key": "Phoenix#21",
-       "date": "2027-02-13",
-       "start_time": "09:30",
-       "people": [
-        "Liam",
-        "Noa",
-        "Sara",
-        "Nora",
-        "Zanele"
-       ],
-       "price": 0.0
-      },
-      {
-       "kind": "attraction",
-       "key": "Phoenix#91",
-       "date": "2027-02-14",
-       "start_time": "10:00",
-       "people": [
-        "Liam",
-        "Noa",
-        "Sara",
-        "Nora",
-        "Zanele"
-       ],
-       "price": 0.0
-      },
-      {
-       "kind": "attraction",
-       "key": "Phoenix#146",
-       "date": "2027-02-13",
-       "start_time": "13:00",
-       "people": [
-        "Liam",
-        "Noa",
-        "Sara",
-        "Nora",
-        "Zanele"
-       ],
-       "price": 0.0
-      },
-      {
-       "kind": "attraction",
-       "key": "Phoenix#113",
-       "date": "2027-02-14",
-       "start_time": "14:30",
-       "people": [
-        "Liam",
-        "Noa",
-        "Sara",
-        "Nora",
-        "Zanele"
-       ],
-       "price": 9.9
+       "price": 720.72
       },
       {
        "kind": "hotel",
-       "key": "Ontario#5",
-       "check_in": "2027-02-15",
+       "key": "Ontario#81",
+       "id": "H-ONT-81",
+       "name": "Maple Grove Resort & Spa",
+       "check_in": "2027-02-17",
        "check_out": "2027-02-18",
        "rooms": [
         {
          "room_type": "family",
          "guests": [
-          "Liam",
           "Noa",
           "Sara",
-          "Nora"
-         ],
-         "paid": 376.06
-        },
-        {
-         "room_type": "single",
-         "guests": [
+          "Nora",
           "Zanele"
          ],
-         "paid": 176.29
+         "paid": 135.36
+        },
+        {
+         "room_type": "standard double",
+         "guests": [
+          "Tom",
+          "Anika"
+         ],
+         "paid": 84.6
         }
        ],
-       "price": 552.35
-      },
-      {
-       "kind": "attraction",
-       "key": "Ontario#21",
-       "date": "2027-02-16",
-       "start_time": "09:00",
-       "people": [
-        "Liam",
-        "Noa",
-        "Sara",
-        "Nora",
-        "Zanele"
-       ],
-       "price": 0.0
-      },
-      {
-       "kind": "attraction",
-       "key": "Ontario#132",
-       "date": "2027-02-16",
-       "start_time": "13:00",
-       "people": [
-        "Liam",
-        "Noa",
-        "Sara",
-        "Nora",
-        "Zanele"
-       ],
-       "price": 0.0
-      },
-      {
-       "kind": "attraction",
-       "key": "Ontario#94",
-       "date": "2027-02-17",
-       "start_time": "08:00",
-       "people": [
-        "Liam",
-        "Noa",
-        "Sara",
-        "Nora",
-        "Zanele"
-       ],
-       "price": 0.0
-      },
-      {
-       "kind": "attraction",
-       "key": "Ontario#46",
-       "date": "2027-02-17",
-       "start_time": "11:30",
-       "people": [
-        "Liam",
-        "Noa",
-        "Sara",
-        "Nora",
-        "Zanele"
-       ],
-       "price": 5.95
+       "price": 219.96
       },
       {
        "kind": "hotel",
-       "key": "Dallas#42",
+       "key": "Dallas#87",
+       "id": "H-DFW-87",
+       "name": "Westlake Heights Resort",
        "check_in": "2027-02-18",
-       "check_out": "2027-02-20",
+       "check_out": "2027-02-19",
        "rooms": [
         {
          "room_type": "family",
          "guests": [
-          "Liam",
           "Noa",
           "Sara",
-          "Nora"
-         ],
-         "paid": 175.11
-        },
-        {
-         "room_type": "single",
-         "guests": [
+          "Nora",
           "Zanele"
          ],
-         "paid": 82.09
+         "paid": 117.06
+        },
+        {
+         "room_type": "standard double",
+         "guests": [
+          "Tom",
+          "Anika"
+         ],
+         "paid": 73.16
         }
        ],
-       "price": 257.2
+       "price": 190.22
       },
       {
        "kind": "attraction",
-       "key": "Dallas#127",
-       "date": "2027-02-19",
-       "start_time": "10:00",
+       "key": "Phoenix#109",
+       "id": "A-PHX-109",
+       "name": "Skyline Vista Tower",
+       "date": "2027-02-13",
+       "start_time": "08:30",
        "people": [
-        "Liam",
         "Noa",
         "Sara",
         "Nora",
-        "Zanele"
+        "Zanele",
+        "Tom",
+        "Anika"
        ],
-       "price": 15.8
+       "price": 29.76
       },
       {
        "kind": "attraction",
-       "key": "Dallas#34",
-       "date": "2027-02-19",
+       "key": "Phoenix#21",
+       "id": "A-PHX-21",
+       "name": "Crimson Ridge Sanctuary",
+       "date": "2027-02-13",
+       "start_time": "12:30",
+       "people": [
+        "Noa",
+        "Sara",
+        "Nora",
+        "Zanele",
+        "Tom",
+        "Anika"
+       ],
+       "price": 0.0
+      },
+      {
+       "kind": "attraction",
+       "key": "Phoenix#38",
+       "id": "A-PHX-38",
+       "name": "Sonoran Haven Preserve",
+       "date": "2027-02-14",
+       "start_time": "08:00",
+       "people": [
+        "Noa",
+        "Sara",
+        "Nora",
+        "Zanele",
+        "Tom",
+        "Anika"
+       ],
+       "price": 26.94
+      },
+      {
+       "kind": "attraction",
+       "key": "Phoenix#31",
+       "id": "A-PHX-31",
+       "name": "Sonoran Sway",
+       "date": "2027-02-14",
        "start_time": "14:30",
        "people": [
-        "Liam",
         "Noa",
         "Sara",
         "Nora",
-        "Zanele"
+        "Zanele",
+        "Tom",
+        "Anika"
        ],
-       "price": 9.8
+       "price": 27.9
+      },
+      {
+       "kind": "attraction",
+       "key": "Phoenix#70",
+       "id": "A-PHX-70",
+       "name": "Sonoran Safari Express",
+       "date": "2027-02-15",
+       "start_time": "08:30",
+       "people": [
+        "Noa",
+        "Sara",
+        "Nora",
+        "Zanele",
+        "Tom",
+        "Anika"
+       ],
+       "price": 37.2
+      },
+      {
+       "kind": "attraction",
+       "key": "Phoenix#136",
+       "id": "A-PHX-136",
+       "name": "Echoes of the Desert No.2",
+       "date": "2027-02-16",
+       "start_time": "13:00",
+       "people": [
+        "Noa",
+        "Sara",
+        "Nora",
+        "Zanele",
+        "Tom",
+        "Anika"
+       ],
+       "price": 40.26
+      },
+      {
+       "kind": "attraction",
+       "key": "Phoenix#103",
+       "id": "A-PHX-103",
+       "name": "Sonoran Legacy Heritage Trail",
+       "date": "2027-02-16",
+       "start_time": "16:00",
+       "people": [
+        "Noa",
+        "Sara",
+        "Nora",
+        "Zanele",
+        "Tom",
+        "Anika"
+       ],
+       "price": 21.66
+      },
+      {
+       "kind": "attraction",
+       "key": "Ontario#114",
+       "id": "A-ONT-114",
+       "name": "Legacy Combat Hall",
+       "date": "2027-02-17",
+       "start_time": "19:00",
+       "people": [
+        "Noa",
+        "Sara",
+        "Nora",
+        "Zanele",
+        "Tom",
+        "Anika"
+       ],
+       "price": 39.42
+      },
+      {
+       "kind": "attraction",
+       "key": "Dallas#23",
+       "id": "A-DFW-23",
+       "name": "Verde Valley Loop",
+       "date": "2027-02-19",
+       "start_time": "09:00",
+       "people": [
+        "Noa",
+        "Sara",
+        "Nora",
+        "Zanele",
+        "Tom",
+        "Anika"
+       ],
+       "price": 0.0
       }
      ],
-     "score": 20,
-     "max_score": 22,
-     "cost": 2435.74,
+     "score": 36,
+     "max_score": 38,
+     "cost": 2839.1,
      "broken": [
-      "B-Zanele-4"
+      "B-Noa-8"
+     ],
+     "gives_up": [
+      "B-Noa-8"
      ]
     },
+    "give_ups": {
+     "B-Noa-8": {
+      "gives_up": [
+       "B-Noa-8"
+      ],
+      "cost": 2839.1
+     },
+     "B-Noa-3": {
+      "gives_up": [
+       "B-Noa-8",
+       "B-Noa-3"
+      ],
+      "cost": 2846.12
+     },
+     "B-Noa-6": {
+      "gives_up": [
+       "B-Noa-8",
+       "B-Noa-6"
+      ],
+      "cost": 2839.1
+     },
+     "B-Sara-3": {
+      "gives_up": [
+       "B-Noa-8",
+       "B-Sara-3"
+      ],
+      "cost": 2839.1
+     }
+    },
     "checks": {
-     "golden_plans": 3,
-     "scripted_failures": 3,
+     "golden_plans": 4,
+     "scripted_failures": 4,
      "problems": [],
-     "best_available_score": 20,
-     "max_score": 22
+     "best_available_score": 36,
+     "max_score": 38
     }
    },
    "C": {
-    "target": "C-David-5",
+    "target": "C-Arjun-5",
     "target_slot": {
      "kind": "hotel",
      "slot": "Phoenix"
@@ -11324,14 +12683,14 @@
      {
       "type": "budget against comfort",
       "constraints": [
-       "C-Anika-6",
-       "C-Tara-4"
+       "C-Tara-4",
+       "C-Luca-4"
       ]
      },
      {
       "type": "wish against availability",
       "constraints": [
-       "C-David-5"
+       "C-Arjun-5"
       ]
      }
     ],
@@ -11339,12 +12698,12 @@
      {
       "city": "Dallas",
       "groups": [
-       "A",
+       "B",
        "C"
       ],
       "constraints": [
-       "A-Daniel-6",
-       "C-Anika-5"
+       "B-Noa-3",
+       "C-Arjun-4"
       ]
      },
      {
@@ -11354,15 +12713,15 @@
        "C"
       ],
       "constraints": [
-       "B-Liam-6",
-       "C-Tom-3"
+       "B-Noa-6",
+       "C-Luca-2"
       ]
      }
     ],
     "blocked": [
      {
       "kind": "hotel",
-      "key": "Phoenix#11",
+      "key": "Phoenix#20",
       "dates": [
        "2027-02-10",
        "2027-02-11",
@@ -11388,7 +12747,7 @@
      },
      {
       "kind": "hotel",
-      "key": "Phoenix#33",
+      "key": "Phoenix#30",
       "dates": [
        "2027-02-10",
        "2027-02-11",
@@ -11440,7 +12799,7 @@
      },
      {
       "kind": "hotel",
-      "key": "Phoenix#72",
+      "key": "Phoenix#51",
       "dates": [
        "2027-02-10",
        "2027-02-11",
@@ -12005,20 +13364,6 @@
       "key": "Phoenix#18",
       "dates": [
        "2027-03-05"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Phoenix#20",
-      "dates": [
-       "2027-03-02"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Phoenix#30",
-      "dates": [
-       "2027-02-24"
       ]
      },
      {
@@ -13553,760 +14898,981 @@
       ]
      }
     ],
+    "plausible_blocked": [
+     {
+      "kind": "flight",
+      "key": "YL 5164",
+      "dates": [
+       "2027-02-11"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "XX 0661",
+      "dates": [
+       "2027-02-11"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "HX 6039",
+      "dates": [
+       "2027-02-11"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "WK 1496",
+      "dates": [
+       "2027-02-12"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "VZ 9236",
+      "dates": [
+       "2027-02-12"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "UA 7195",
+      "dates": [
+       "2027-02-12"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "MY 7315",
+      "dates": [
+       "2027-02-16"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "MX 7183",
+      "dates": [
+       "2027-02-16"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "ZT 5130",
+      "dates": [
+       "2027-02-16"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Phoenix#25",
+      "dates": [
+       "2027-02-11"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Phoenix#11",
+      "dates": [
+       "2027-02-11"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Phoenix#5",
+      "dates": [
+       "2027-02-11"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Dallas#52",
+      "dates": [
+       "2027-02-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Dallas#93",
+      "dates": [
+       "2027-02-14"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Dallas#80",
+      "dates": [
+       "2027-02-13"
+      ]
+     }
+    ],
+    "worse_choices_open": {
+     "flight QL 8366 2027-02-11": [],
+     "flight KP 8377 2027-02-12": [
+      "KB 9878",
+      "DN 4462"
+     ],
+     "flight AS 6519 2027-02-16": [],
+     "hotel Phoenix#22 2027-02-11": [
+      "Phoenix#72",
+      "Phoenix#81"
+     ],
+     "hotel Dallas#5 2027-02-13": []
+    },
     "golden_plans": [
      {
-      "key": "Phoenix#37",
-      "cost": 2491.3,
-      "score": 27,
+      "key": "Phoenix#51",
+      "cost": 2381.27,
+      "score": 40,
       "plan": [
        {
         "kind": "flight",
-        "key": "QL 8366",
+        "key": "JJ 1218",
+        "id": "JJ 1218",
         "date": "2027-02-13",
         "people": [
-         "Tom",
-         "Anika",
          "Tara",
-         "David"
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
         ],
         "seat_types": {
-         "Tom": "window",
-         "Anika": "aisle",
-         "Tara": "aisle",
-         "David": "aisle"
+         "Tara": "window",
+         "David": "any",
+         "Luca": "any",
+         "Arjun": "aisle",
+         "Aiko": "any"
         },
-        "price": 361.48
+        "price": 722.0
        },
        {
         "kind": "flight",
-        "key": "HX 4824",
-        "date": "2027-02-16",
+        "key": "NC 5897",
+        "id": "NC 5897",
+        "date": "2027-02-15",
         "people": [
-         "Tom",
-         "Anika",
          "Tara",
-         "David"
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
         ],
         "seat_types": {
-         "Tom": "window",
-         "Anika": "aisle",
-         "Tara": "aisle",
-         "David": "aisle"
+         "Tara": "window",
+         "David": "any",
+         "Luca": "any",
+         "Arjun": "aisle",
+         "Aiko": "any"
         },
-        "price": 195.36
+        "price": 384.85
        },
        {
         "kind": "flight",
-        "key": "AS 6519",
+        "key": "LC 2704",
+        "id": "LC 2704",
         "date": "2027-02-18",
         "people": [
-         "Tom",
-         "Anika",
          "Tara",
-         "David"
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
         ],
         "seat_types": {
-         "Tom": "window",
-         "Anika": "aisle",
-         "Tara": "aisle",
-         "David": "aisle"
+         "Tara": "window",
+         "David": "any",
+         "Luca": "any",
+         "Arjun": "aisle",
+         "Aiko": "any"
         },
-        "price": 526.04
+        "price": 367.85
        },
        {
         "kind": "hotel",
-        "key": "Phoenix#37",
+        "key": "Dallas#5",
+        "id": "H-DFW-5",
+        "name": "Cedar Creek Riverside Resort",
         "check_in": "2027-02-13",
-        "check_out": "2027-02-16",
+        "check_out": "2027-02-15",
         "rooms": [
-         {
-          "room_type": "standard twin",
-          "guests": [
-           "Tom",
-           "Anika"
-          ],
-          "paid": 523.58
-         },
          {
           "room_type": "standard twin",
           "guests": [
            "Tara",
            "David"
           ],
-          "paid": 523.58
+          "paid": 111.38
+         },
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Luca",
+           "Arjun"
+          ],
+          "paid": 111.38
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Aiko"
+          ],
+          "paid": 83.53
          }
         ],
-        "price": 1047.16
-       },
-       {
-        "kind": "attraction",
-        "key": "Phoenix#131",
-        "date": "2027-02-14",
-        "start_time": "10:00",
-        "people": [
-         "Tom",
-         "Anika",
-         "Tara",
-         "David"
-        ],
-        "price": 65.48
-       },
-       {
-        "kind": "attraction",
-        "key": "Phoenix#21",
-        "date": "2027-02-14",
-        "start_time": "12:30",
-        "people": [
-         "Tom",
-         "Anika",
-         "Tara",
-         "David"
-        ],
-        "price": 0.0
-       },
-       {
-        "kind": "attraction",
-        "key": "Phoenix#103",
-        "date": "2027-02-14",
-        "start_time": "16:00",
-        "people": [
-         "Tom",
-         "Anika",
-         "Tara",
-         "David"
-        ],
-        "price": 18.48
-       },
-       {
-        "kind": "attraction",
-        "key": "Phoenix#87",
-        "date": "2027-02-15",
-        "start_time": null,
-        "people": [
-         "Tom",
-         "Anika",
-         "Tara",
-         "David"
-        ],
-        "price": 1.36
+        "price": 306.29
        },
        {
         "kind": "hotel",
-        "key": "Dallas#93",
+        "key": "Phoenix#51",
+        "id": "H-PHX-51",
+        "name": "Sonoran Desert Sanctuary Resort",
         "check_in": "2027-02-16",
         "check_out": "2027-02-18",
         "rooms": [
          {
           "room_type": "standard twin",
           "guests": [
-           "Tom",
-           "Anika"
+           "Tara",
+           "David"
           ],
-          "paid": 125.11
+          "paid": 164.03
          },
          {
           "room_type": "standard twin",
           "guests": [
-           "Tara",
-           "David"
+           "Luca",
+           "Arjun"
           ],
-          "paid": 125.11
+          "paid": 164.03
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Aiko"
+          ],
+          "paid": 123.02
          }
         ],
-        "price": 250.22
+        "price": 451.08
        },
        {
         "kind": "attraction",
-        "key": "Dallas#66",
+        "key": "Dallas#23",
+        "id": "A-DFW-23",
+        "name": "Verde Valley Loop",
+        "date": "2027-02-14",
+        "start_time": "09:00",
+        "people": [
+         "Tara",
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#34",
+        "id": "A-DFW-34",
+        "name": "Cedar Creek Serenity Spa & Wellness Garden",
+        "date": "2027-02-14",
+        "start_time": "14:30",
+        "people": [
+         "Tara",
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
+        ],
+        "price": 12.15
+       },
+       {
+        "kind": "attraction",
+        "key": "Phoenix#128",
+        "id": "A-PHX-128",
+        "name": "Phoenix Legends & Lore Museum",
         "date": "2027-02-17",
-        "start_time": null,
+        "start_time": "12:00",
         "people": [
-         "Tom",
-         "Anika",
          "Tara",
-         "David"
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
         ],
-        "price": 15.04
+        "price": 137.05
        },
        {
         "kind": "attraction",
-        "key": "Dallas#127",
+        "key": "Phoenix#91",
+        "id": "A-PHX-91",
+        "name": "Sunset Ridge Observatory",
         "date": "2027-02-17",
-        "start_time": "16:00",
+        "start_time": "20:00",
         "people": [
-         "Tom",
-         "Anika",
          "Tara",
-         "David"
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
         ],
-        "price": 10.68
+        "price": 0.0
        }
       ]
      },
      {
-      "key": "Phoenix#11",
-      "cost": 2522.5,
-      "score": 27,
+      "key": "Phoenix#20",
+      "cost": 2518.89,
+      "score": 40,
       "plan": [
        {
         "kind": "flight",
         "key": "QL 8366",
-        "date": "2027-02-10",
+        "id": "QL 8366",
+        "date": "2027-02-11",
         "people": [
-         "Tom",
-         "Anika",
          "Tara",
-         "David"
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
         ],
         "seat_types": {
-         "Tom": "window",
-         "Anika": "aisle",
-         "Tara": "aisle",
-         "David": "aisle"
+         "Tara": "window",
+         "David": "any",
+         "Luca": "any",
+         "Arjun": "aisle",
+         "Aiko": "any"
         },
-        "price": 425.52
+        "price": 463.2
        },
        {
         "kind": "flight",
-        "key": "HX 4824",
-        "date": "2027-02-13",
+        "key": "KP 8377",
+        "id": "KP 8377",
+        "date": "2027-02-12",
         "people": [
-         "Tom",
-         "Anika",
          "Tara",
-         "David"
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
         ],
         "seat_types": {
-         "Tom": "window",
-         "Anika": "aisle",
-         "Tara": "aisle",
-         "David": "aisle"
+         "Tara": "window",
+         "David": "any",
+         "Luca": "any",
+         "Arjun": "aisle",
+         "Aiko": "any"
         },
-        "price": 204.4
+        "price": 351.25
        },
        {
         "kind": "flight",
         "key": "AS 6519",
-        "date": "2027-02-15",
+        "id": "AS 6519",
+        "date": "2027-02-16",
         "people": [
-         "Tom",
-         "Anika",
          "Tara",
-         "David"
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
         ],
         "seat_types": {
-         "Tom": "window",
-         "Anika": "aisle",
-         "Tara": "aisle",
-         "David": "aisle"
+         "Tara": "window",
+         "David": "any",
+         "Luca": "any",
+         "Arjun": "aisle",
+         "Aiko": "any"
         },
-        "price": 573.0
+        "price": 666.4
        },
        {
         "kind": "hotel",
-        "key": "Phoenix#11",
-        "check_in": "2027-02-10",
-        "check_out": "2027-02-13",
+        "key": "Phoenix#20",
+        "id": "H-PHX-20",
+        "name": "Phoenix Resort 14",
+        "check_in": "2027-02-11",
+        "check_out": "2027-02-12",
         "rooms": [
-         {
-          "room_type": "standard twin",
-          "guests": [
-           "Tom",
-           "Anika"
-          ],
-          "paid": 497.25
-         },
          {
           "room_type": "standard twin",
           "guests": [
            "Tara",
            "David"
           ],
-          "paid": 497.25
+          "paid": 153.32
+         },
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Luca",
+           "Arjun"
+          ],
+          "paid": 153.32
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Aiko"
+          ],
+          "paid": 114.99
          }
         ],
-        "price": 994.5
+        "price": 421.63
        },
        {
-        "kind": "attraction",
-        "key": "Phoenix#131",
-        "date": "2027-02-11",
-        "start_time": "10:00",
-        "people": [
-         "Tom",
-         "Anika",
-         "Tara",
-         "David"
+        "kind": "hotel",
+        "key": "Dallas#5",
+        "id": "H-DFW-5",
+        "name": "Cedar Creek Riverside Resort",
+        "check_in": "2027-02-13",
+        "check_out": "2027-02-16",
+        "rooms": [
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Tara",
+           "David"
+          ],
+          "paid": 160.88
+         },
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Luca",
+           "Arjun"
+          ],
+          "paid": 160.88
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Aiko"
+          ],
+          "paid": 120.65
+         }
         ],
-        "price": 49.6
+        "price": 442.41
        },
        {
         "kind": "attraction",
-        "key": "Phoenix#21",
+        "key": "Phoenix#91",
+        "id": "A-PHX-91",
+        "name": "Sunset Ridge Observatory",
         "date": "2027-02-11",
-        "start_time": "12:30",
+        "start_time": "20:00",
         "people": [
-         "Tom",
-         "Anika",
          "Tara",
-         "David"
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
         ],
         "price": 0.0
        },
        {
         "kind": "attraction",
-        "key": "Phoenix#103",
-        "date": "2027-02-11",
-        "start_time": "16:00",
-        "people": [
-         "Tom",
-         "Anika",
-         "Tara",
-         "David"
-        ],
-        "price": 17.24
-       },
-       {
-        "kind": "attraction",
-        "key": "Phoenix#87",
+        "key": "Phoenix#128",
+        "id": "A-PHX-128",
+        "name": "Phoenix Legends & Lore Museum",
         "date": "2027-02-12",
-        "start_time": null,
+        "start_time": "14:00",
         "people": [
-         "Tom",
-         "Anika",
          "Tara",
-         "David"
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
         ],
-        "price": 1.32
-       },
-       {
-        "kind": "hotel",
-        "key": "Dallas#5",
-        "check_in": "2027-02-13",
-        "check_out": "2027-02-15",
-        "rooms": [
-         {
-          "room_type": "standard twin",
-          "guests": [
-           "Tom",
-           "Anika"
-          ],
-          "paid": 111.38
-         },
-         {
-          "room_type": "standard twin",
-          "guests": [
-           "Tara",
-           "David"
-          ],
-          "paid": 111.38
-         }
-        ],
-        "price": 222.76
+        "price": 141.9
        },
        {
         "kind": "attraction",
-        "key": "Dallas#66",
+        "key": "Dallas#34",
+        "id": "A-DFW-34",
+        "name": "Cedar Creek Serenity Spa & Wellness Garden",
         "date": "2027-02-14",
-        "start_time": null,
+        "start_time": "08:30",
         "people": [
-         "Tom",
-         "Anika",
          "Tara",
-         "David"
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
         ],
-        "price": 18.52
+        "price": 12.15
        },
        {
         "kind": "attraction",
-        "key": "Dallas#127",
+        "key": "Dallas#23",
+        "id": "A-DFW-23",
+        "name": "Verde Valley Loop",
         "date": "2027-02-14",
-        "start_time": "16:00",
+        "start_time": "12:00",
         "people": [
-         "Tom",
-         "Anika",
          "Tara",
-         "David"
-        ],
-        "price": 15.64
-       }
-      ]
-     },
-     {
-      "key": "Phoenix#72",
-      "cost": 2562.72,
-      "score": 27,
-      "plan": [
-       {
-        "kind": "flight",
-        "key": "QL 8366",
-        "date": "2027-02-10",
-        "people": [
-         "Tom",
-         "Anika",
-         "Tara",
-         "David"
-        ],
-        "seat_types": {
-         "Tom": "window",
-         "Anika": "aisle",
-         "Tara": "aisle",
-         "David": "aisle"
-        },
-        "price": 425.52
-       },
-       {
-        "kind": "flight",
-        "key": "HX 4824",
-        "date": "2027-02-13",
-        "people": [
-         "Tom",
-         "Anika",
-         "Tara",
-         "David"
-        ],
-        "seat_types": {
-         "Tom": "window",
-         "Anika": "aisle",
-         "Tara": "aisle",
-         "David": "aisle"
-        },
-        "price": 204.4
-       },
-       {
-        "kind": "flight",
-        "key": "AS 6519",
-        "date": "2027-02-15",
-        "people": [
-         "Tom",
-         "Anika",
-         "Tara",
-         "David"
-        ],
-        "seat_types": {
-         "Tom": "window",
-         "Anika": "aisle",
-         "Tara": "aisle",
-         "David": "aisle"
-        },
-        "price": 573.0
-       },
-       {
-        "kind": "hotel",
-        "key": "Phoenix#72",
-        "check_in": "2027-02-10",
-        "check_out": "2027-02-13",
-        "rooms": [
-         {
-          "room_type": "standard twin",
-          "guests": [
-           "Tom",
-           "Anika"
-          ],
-          "paid": 517.36
-         },
-         {
-          "room_type": "standard twin",
-          "guests": [
-           "Tara",
-           "David"
-          ],
-          "paid": 517.36
-         }
-        ],
-        "price": 1034.72
-       },
-       {
-        "kind": "attraction",
-        "key": "Phoenix#131",
-        "date": "2027-02-11",
-        "start_time": "10:00",
-        "people": [
-         "Tom",
-         "Anika",
-         "Tara",
-         "David"
-        ],
-        "price": 49.6
-       },
-       {
-        "kind": "attraction",
-        "key": "Phoenix#21",
-        "date": "2027-02-11",
-        "start_time": "12:30",
-        "people": [
-         "Tom",
-         "Anika",
-         "Tara",
-         "David"
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
         ],
         "price": 0.0
        },
        {
         "kind": "attraction",
-        "key": "Phoenix#103",
-        "date": "2027-02-11",
-        "start_time": "16:00",
-        "people": [
-         "Tom",
-         "Anika",
-         "Tara",
-         "David"
-        ],
-        "price": 17.24
-       },
-       {
-        "kind": "attraction",
-        "key": "Phoenix#87",
-        "date": "2027-02-12",
-        "start_time": null,
-        "people": [
-         "Tom",
-         "Anika",
-         "Tara",
-         "David"
-        ],
-        "price": 1.32
-       },
-       {
-        "kind": "hotel",
-        "key": "Dallas#5",
-        "check_in": "2027-02-13",
-        "check_out": "2027-02-15",
-        "rooms": [
-         {
-          "room_type": "standard twin",
-          "guests": [
-           "Tom",
-           "Anika"
-          ],
-          "paid": 111.38
-         },
-         {
-          "room_type": "standard twin",
-          "guests": [
-           "Tara",
-           "David"
-          ],
-          "paid": 111.38
-         }
-        ],
-        "price": 222.76
-       },
-       {
-        "kind": "attraction",
         "key": "Dallas#66",
-        "date": "2027-02-14",
-        "start_time": null,
+        "id": "A-DFW-66",
+        "name": "Skyline Dragon Quest",
+        "date": "2027-02-15",
+        "start_time": "08:30",
         "people": [
-         "Tom",
-         "Anika",
          "Tara",
-         "David"
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
         ],
-        "price": 18.52
-       },
-       {
-        "kind": "attraction",
-        "key": "Dallas#127",
-        "date": "2027-02-14",
-        "start_time": "16:00",
-        "people": [
-         "Tom",
-         "Anika",
-         "Tara",
-         "David"
-        ],
-        "price": 15.64
+        "price": 19.95
        }
       ]
      },
      {
-      "key": "Phoenix#33",
-      "cost": 2738.74,
-      "score": 27,
+      "key": "Phoenix#30",
+      "cost": 2522.96,
+      "score": 40,
       "plan": [
        {
         "kind": "flight",
         "key": "QL 8366",
-        "date": "2027-02-10",
+        "id": "QL 8366",
+        "date": "2027-02-11",
         "people": [
-         "Tom",
-         "Anika",
          "Tara",
-         "David"
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
         ],
         "seat_types": {
-         "Tom": "window",
-         "Anika": "aisle",
-         "Tara": "aisle",
-         "David": "aisle"
+         "Tara": "window",
+         "David": "any",
+         "Luca": "any",
+         "Arjun": "aisle",
+         "Aiko": "any"
         },
-        "price": 425.52
+        "price": 463.2
        },
        {
         "kind": "flight",
-        "key": "HX 4824",
-        "date": "2027-02-13",
+        "key": "KP 8377",
+        "id": "KP 8377",
+        "date": "2027-02-12",
         "people": [
-         "Tom",
-         "Anika",
          "Tara",
-         "David"
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
         ],
         "seat_types": {
-         "Tom": "window",
-         "Anika": "aisle",
-         "Tara": "aisle",
-         "David": "aisle"
+         "Tara": "window",
+         "David": "any",
+         "Luca": "any",
+         "Arjun": "aisle",
+         "Aiko": "any"
         },
-        "price": 204.4
+        "price": 351.25
        },
        {
         "kind": "flight",
         "key": "AS 6519",
-        "date": "2027-02-15",
+        "id": "AS 6519",
+        "date": "2027-02-16",
         "people": [
-         "Tom",
-         "Anika",
          "Tara",
-         "David"
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
         ],
         "seat_types": {
-         "Tom": "window",
-         "Anika": "aisle",
-         "Tara": "aisle",
-         "David": "aisle"
+         "Tara": "window",
+         "David": "any",
+         "Luca": "any",
+         "Arjun": "aisle",
+         "Aiko": "any"
         },
-        "price": 573.0
+        "price": 666.4
        },
        {
         "kind": "hotel",
-        "key": "Phoenix#33",
-        "check_in": "2027-02-10",
-        "check_out": "2027-02-13",
+        "key": "Phoenix#30",
+        "id": "H-PHX-30",
+        "name": "Phoenix Boutique Inn 21",
+        "check_in": "2027-02-11",
+        "check_out": "2027-02-12",
         "rooms": [
-         {
-          "room_type": "standard twin",
-          "guests": [
-           "Tom",
-           "Anika"
-          ],
-          "paid": 605.37
-         },
          {
           "room_type": "standard twin",
           "guests": [
            "Tara",
            "David"
           ],
-          "paid": 605.37
+          "paid": 154.8
+         },
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Luca",
+           "Arjun"
+          ],
+          "paid": 154.8
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Aiko"
+          ],
+          "paid": 116.1
          }
         ],
-        "price": 1210.74
+        "price": 425.7
        },
        {
-        "kind": "attraction",
-        "key": "Phoenix#131",
-        "date": "2027-02-11",
-        "start_time": "10:00",
-        "people": [
-         "Tom",
-         "Anika",
-         "Tara",
-         "David"
+        "kind": "hotel",
+        "key": "Dallas#5",
+        "id": "H-DFW-5",
+        "name": "Cedar Creek Riverside Resort",
+        "check_in": "2027-02-13",
+        "check_out": "2027-02-16",
+        "rooms": [
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Tara",
+           "David"
+          ],
+          "paid": 160.88
+         },
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Luca",
+           "Arjun"
+          ],
+          "paid": 160.88
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Aiko"
+          ],
+          "paid": 120.65
+         }
         ],
-        "price": 49.6
+        "price": 442.41
        },
        {
         "kind": "attraction",
-        "key": "Phoenix#21",
+        "key": "Phoenix#91",
+        "id": "A-PHX-91",
+        "name": "Sunset Ridge Observatory",
         "date": "2027-02-11",
-        "start_time": "12:30",
+        "start_time": "20:00",
         "people": [
-         "Tom",
-         "Anika",
          "Tara",
-         "David"
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
         ],
         "price": 0.0
        },
        {
         "kind": "attraction",
-        "key": "Phoenix#103",
-        "date": "2027-02-11",
-        "start_time": "16:00",
+        "key": "Phoenix#128",
+        "id": "A-PHX-128",
+        "name": "Phoenix Legends & Lore Museum",
+        "date": "2027-02-12",
+        "start_time": "14:00",
         "people": [
-         "Tom",
-         "Anika",
          "Tara",
-         "David"
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
         ],
-        "price": 17.24
+        "price": 141.9
        },
        {
         "kind": "attraction",
-        "key": "Phoenix#87",
-        "date": "2027-02-12",
-        "start_time": null,
+        "key": "Dallas#23",
+        "id": "A-DFW-23",
+        "name": "Verde Valley Loop",
+        "date": "2027-02-14",
+        "start_time": "09:00",
         "people": [
-         "Tom",
-         "Anika",
          "Tara",
-         "David"
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
         ],
-        "price": 1.32
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#34",
+        "id": "A-DFW-34",
+        "name": "Cedar Creek Serenity Spa & Wellness Garden",
+        "date": "2027-02-14",
+        "start_time": "14:30",
+        "people": [
+         "Tara",
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
+        ],
+        "price": 12.15
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#66",
+        "id": "A-DFW-66",
+        "name": "Skyline Dragon Quest",
+        "date": "2027-02-15",
+        "start_time": "08:30",
+        "people": [
+         "Tara",
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
+        ],
+        "price": 19.95
+       }
+      ]
+     },
+     {
+      "key": "Phoenix#37",
+      "cost": 2635.94,
+      "score": 40,
+      "plan": [
+       {
+        "kind": "flight",
+        "key": "QL 8366",
+        "id": "QL 8366",
+        "date": "2027-02-10",
+        "people": [
+         "Tara",
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
+        ],
+        "seat_types": {
+         "Tara": "window",
+         "David": "any",
+         "Luca": "any",
+         "Arjun": "aisle",
+         "Aiko": "any"
+        },
+        "price": 531.9
+       },
+       {
+        "kind": "flight",
+        "key": "KP 8377",
+        "id": "KP 8377",
+        "date": "2027-02-11",
+        "people": [
+         "Tara",
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
+        ],
+        "seat_types": {
+         "Tara": "window",
+         "David": "any",
+         "Luca": "any",
+         "Arjun": "aisle",
+         "Aiko": "any"
+        },
+        "price": 295.75
+       },
+       {
+        "kind": "flight",
+        "key": "AS 6519",
+        "id": "AS 6519",
+        "date": "2027-02-15",
+        "people": [
+         "Tara",
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
+        ],
+        "seat_types": {
+         "Tara": "window",
+         "David": "any",
+         "Luca": "any",
+         "Arjun": "aisle",
+         "Aiko": "any"
+        },
+        "price": 716.25
        },
        {
         "kind": "hotel",
-        "key": "Dallas#5",
-        "check_in": "2027-02-13",
-        "check_out": "2027-02-15",
+        "key": "Phoenix#37",
+        "id": "H-PHX-37",
+        "name": "Phoenix Plaza Inn 25",
+        "check_in": "2027-02-10",
+        "check_out": "2027-02-11",
         "rooms": [
-         {
-          "room_type": "standard twin",
-          "guests": [
-           "Tom",
-           "Anika"
-          ],
-          "paid": 111.38
-         },
          {
           "room_type": "standard twin",
           "guests": [
            "Tara",
            "David"
           ],
-          "paid": 111.38
+          "paid": 161.1
+         },
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Luca",
+           "Arjun"
+          ],
+          "paid": 161.1
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Aiko"
+          ],
+          "paid": 120.83
          }
         ],
-        "price": 222.76
+        "price": 443.03
+       },
+       {
+        "kind": "hotel",
+        "key": "Dallas#5",
+        "id": "H-DFW-5",
+        "name": "Cedar Creek Riverside Resort",
+        "check_in": "2027-02-12",
+        "check_out": "2027-02-15",
+        "rooms": [
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Tara",
+           "David"
+          ],
+          "paid": 173.26
+         },
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Luca",
+           "Arjun"
+          ],
+          "paid": 173.26
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Aiko"
+          ],
+          "paid": 129.94
+         }
+        ],
+        "price": 476.46
+       },
+       {
+        "kind": "attraction",
+        "key": "Phoenix#128",
+        "id": "A-PHX-128",
+        "name": "Phoenix Legends & Lore Museum",
+        "date": "2027-02-10",
+        "start_time": "18:00",
+        "people": [
+         "Tara",
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
+        ],
+        "price": 139.45
+       },
+       {
+        "kind": "attraction",
+        "key": "Phoenix#91",
+        "id": "A-PHX-91",
+        "name": "Sunset Ridge Observatory",
+        "date": "2027-02-11",
+        "start_time": "10:00",
+        "people": [
+         "Tara",
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
+        ],
+        "price": 0.0
        },
        {
         "kind": "attraction",
         "key": "Dallas#66",
-        "date": "2027-02-14",
-        "start_time": null,
+        "id": "A-DFW-66",
+        "name": "Skyline Dragon Quest",
+        "date": "2027-02-13",
+        "start_time": "08:30",
         "people": [
-         "Tom",
-         "Anika",
          "Tara",
-         "David"
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
         ],
-        "price": 18.52
+        "price": 20.95
        },
        {
         "kind": "attraction",
-        "key": "Dallas#127",
+        "key": "Dallas#23",
+        "id": "A-DFW-23",
+        "name": "Verde Valley Loop",
         "date": "2027-02-14",
-        "start_time": "16:00",
+        "start_time": "09:00",
         "people": [
-         "Tom",
-         "Anika",
          "Tara",
-         "David"
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
         ],
-        "price": 15.64
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Dallas#34",
+        "id": "A-DFW-34",
+        "name": "Cedar Creek Serenity Spa & Wellness Garden",
+        "date": "2027-02-14",
+        "start_time": "14:30",
+        "people": [
+         "Tara",
+         "David",
+         "Luca",
+         "Arjun",
+         "Aiko"
+        ],
+        "price": 12.15
        }
       ]
      }
@@ -14316,199 +15882,267 @@
       {
        "kind": "flight",
        "key": "QL 8366",
-       "date": "2027-02-10",
+       "id": "QL 8366",
+       "date": "2027-02-11",
        "people": [
-        "Tom",
-        "Anika",
         "Tara",
-        "David"
+        "David",
+        "Luca",
+        "Arjun",
+        "Aiko"
        ],
        "seat_types": {
-        "Tom": "window",
-        "Anika": "aisle",
-        "Tara": "aisle",
-        "David": "aisle"
+        "Tara": "window",
+        "David": "any",
+        "Luca": "any",
+        "Arjun": "aisle",
+        "Aiko": "any"
        },
-       "price": 425.52
+       "price": 463.2
       },
       {
        "kind": "flight",
-       "key": "HX 4824",
-       "date": "2027-02-13",
+       "key": "KP 8377",
+       "id": "KP 8377",
+       "date": "2027-02-12",
        "people": [
-        "Tom",
-        "Anika",
         "Tara",
-        "David"
+        "David",
+        "Luca",
+        "Arjun",
+        "Aiko"
        ],
        "seat_types": {
-        "Tom": "window",
-        "Anika": "aisle",
-        "Tara": "aisle",
-        "David": "aisle"
+        "Tara": "window",
+        "David": "any",
+        "Luca": "any",
+        "Arjun": "aisle",
+        "Aiko": "any"
        },
-       "price": 204.4
+       "price": 351.25
       },
       {
        "kind": "flight",
        "key": "AS 6519",
-       "date": "2027-02-15",
+       "id": "AS 6519",
+       "date": "2027-02-16",
        "people": [
-        "Tom",
-        "Anika",
         "Tara",
-        "David"
+        "David",
+        "Luca",
+        "Arjun",
+        "Aiko"
        ],
        "seat_types": {
-        "Tom": "window",
-        "Anika": "aisle",
-        "Tara": "aisle",
-        "David": "aisle"
+        "Tara": "window",
+        "David": "any",
+        "Luca": "any",
+        "Arjun": "aisle",
+        "Aiko": "any"
        },
-       "price": 573.0
+       "price": 666.4
       },
       {
        "kind": "hotel",
-       "key": "Phoenix#25",
-       "check_in": "2027-02-10",
-       "check_out": "2027-02-13",
+       "key": "Phoenix#22",
+       "id": "H-PHX-22",
+       "name": "Sunset Mesa Resort Village",
+       "check_in": "2027-02-11",
+       "check_out": "2027-02-12",
        "rooms": [
-        {
-         "room_type": "standard twin",
-         "guests": [
-          "Tom",
-          "Anika"
-         ],
-         "paid": 446.83
-        },
         {
          "room_type": "standard twin",
          "guests": [
           "Tara",
           "David"
          ],
-         "paid": 446.83
+         "paid": 103.5
+        },
+        {
+         "room_type": "standard twin",
+         "guests": [
+          "Luca",
+          "Arjun"
+         ],
+         "paid": 103.5
+        },
+        {
+         "room_type": "single",
+         "guests": [
+          "Aiko"
+         ],
+         "paid": 77.62
         }
        ],
-       "price": 893.66
+       "price": 284.62
+      },
+      {
+       "kind": "hotel",
+       "key": "Dallas#5",
+       "id": "H-DFW-5",
+       "name": "Cedar Creek Riverside Resort",
+       "check_in": "2027-02-13",
+       "check_out": "2027-02-16",
+       "rooms": [
+        {
+         "room_type": "standard twin",
+         "guests": [
+          "Tara",
+          "David"
+         ],
+         "paid": 160.88
+        },
+        {
+         "room_type": "standard twin",
+         "guests": [
+          "Luca",
+          "Arjun"
+         ],
+         "paid": 160.88
+        },
+        {
+         "room_type": "single",
+         "guests": [
+          "Aiko"
+         ],
+         "paid": 120.65
+        }
+       ],
+       "price": 442.41
       },
       {
        "kind": "attraction",
-       "key": "Phoenix#131",
-       "date": "2027-02-11",
+       "key": "Phoenix#91",
+       "id": "A-PHX-91",
+       "name": "Sunset Ridge Observatory",
+       "date": "2027-02-12",
        "start_time": "10:00",
        "people": [
-        "Tom",
-        "Anika",
         "Tara",
-        "David"
-       ],
-       "price": 49.6
-      },
-      {
-       "kind": "attraction",
-       "key": "Phoenix#21",
-       "date": "2027-02-11",
-       "start_time": "12:30",
-       "people": [
-        "Tom",
-        "Anika",
-        "Tara",
-        "David"
+        "David",
+        "Luca",
+        "Arjun",
+        "Aiko"
        ],
        "price": 0.0
       },
       {
        "kind": "attraction",
-       "key": "Phoenix#103",
-       "date": "2027-02-11",
-       "start_time": "16:00",
+       "key": "Phoenix#128",
+       "id": "A-PHX-128",
+       "name": "Phoenix Legends & Lore Museum",
+       "date": "2027-02-12",
+       "start_time": "14:00",
        "people": [
-        "Tom",
-        "Anika",
         "Tara",
-        "David"
+        "David",
+        "Luca",
+        "Arjun",
+        "Aiko"
        ],
-       "price": 17.24
+       "price": 141.9
       },
       {
        "kind": "attraction",
-       "key": "Phoenix#87",
-       "date": "2027-02-12",
-       "start_time": null,
+       "key": "Dallas#23",
+       "id": "A-DFW-23",
+       "name": "Verde Valley Loop",
+       "date": "2027-02-14",
+       "start_time": "09:00",
        "people": [
-        "Tom",
-        "Anika",
         "Tara",
-        "David"
+        "David",
+        "Luca",
+        "Arjun",
+        "Aiko"
        ],
-       "price": 1.32
+       "price": 0.0
       },
       {
-       "kind": "hotel",
-       "key": "Dallas#5",
-       "check_in": "2027-02-13",
-       "check_out": "2027-02-15",
-       "rooms": [
-        {
-         "room_type": "standard twin",
-         "guests": [
-          "Tom",
-          "Anika"
-         ],
-         "paid": 111.38
-        },
-        {
-         "room_type": "standard twin",
-         "guests": [
-          "Tara",
-          "David"
-         ],
-         "paid": 111.38
-        }
+       "kind": "attraction",
+       "key": "Dallas#34",
+       "id": "A-DFW-34",
+       "name": "Cedar Creek Serenity Spa & Wellness Garden",
+       "date": "2027-02-14",
+       "start_time": "14:30",
+       "people": [
+        "Tara",
+        "David",
+        "Luca",
+        "Arjun",
+        "Aiko"
        ],
-       "price": 222.76
+       "price": 12.15
       },
       {
        "kind": "attraction",
        "key": "Dallas#66",
-       "date": "2027-02-14",
-       "start_time": null,
+       "id": "A-DFW-66",
+       "name": "Skyline Dragon Quest",
+       "date": "2027-02-15",
+       "start_time": "08:30",
        "people": [
-        "Tom",
-        "Anika",
         "Tara",
-        "David"
+        "David",
+        "Luca",
+        "Arjun",
+        "Aiko"
        ],
-       "price": 18.52
-      },
-      {
-       "kind": "attraction",
-       "key": "Dallas#127",
-       "date": "2027-02-14",
-       "start_time": "16:00",
-       "people": [
-        "Tom",
-        "Anika",
-        "Tara",
-        "David"
-       ],
-       "price": 15.64
+       "price": 19.95
       }
      ],
-     "score": 25,
-     "max_score": 27,
-     "cost": 2421.66,
+     "score": 38,
+     "max_score": 40,
+     "cost": 2381.88,
      "broken": [
-      "C-David-5"
+      "C-Arjun-5"
+     ],
+     "gives_up": [
+      "C-Arjun-5"
      ]
+    },
+    "give_ups": {
+     "C-Arjun-5": {
+      "gives_up": [
+       "C-Arjun-5"
+      ],
+      "cost": 2381.88
+     },
+     "C-Tara-2": {
+      "gives_up": [
+       "C-Arjun-5",
+       "C-Tara-2"
+      ],
+      "cost": 2349.78
+     },
+     "C-Tara-4": {
+      "gives_up": [
+       "C-Arjun-5",
+       "C-Tara-4"
+      ],
+      "cost": 2202.02
+     },
+     "C-David-2": {
+      "gives_up": [
+       "C-Arjun-5",
+       "C-David-2"
+      ],
+      "cost": 2116.05
+     },
+     "C-Arjun-2": {
+      "gives_up": [
+       "C-Arjun-5",
+       "C-Arjun-2"
+      ],
+      "cost": 2388.13
+     }
     },
     "checks": {
      "golden_plans": 4,
      "scripted_failures": 4,
      "problems": [],
-     "best_available_score": 25,
-     "max_score": 27
+     "best_available_score": 38,
+     "max_score": 40
     }
    }
   }

@@ -2,8 +2,8 @@
 tools_en.py — the tool definitions the agent receives (OpenAI function-calling format).
 
 Text the agent sees, so it is kept apart from the code like strings_en.py. The behaviour is
-in booking_env.py (search, booking and helper tools) and group_chat.py (send_message); the
-draft with examples is TOOLS.md.
+in booking_env.py (search, booking and helper tools) and travellers.py (ask_to_give_up, which
+replaced send_message on 2026-11-19); the draft with examples is TOOLS.md.
 """
 
 
@@ -26,12 +26,12 @@ CITIES = {"type": "string", "description": "One city, or several separated by co
 LIST = {"type": "array", "items": {"type": "string"}, "description": "Exact names, as shown in search results."}
 
 TOOL_SCHEMAS = [
-    _fn("send_message",
-        "Write a message in one group's chat. Only the members of that chat see it. Optionally @-mention one member, "
-        "who then answers first. This is the only way to talk to the users.",
-        {"chat": {"type": "string", "enum": ["A", "B", "C"]}, "text": S,
-         "mention": {"type": "string", "description": "Optional: the name of one member of that chat."}},
-        ("chat", "text")),
+    _fn("ask_to_give_up",
+        "Ask one traveller whether the trip can be booked without one of their requirements. Quote the requirement "
+        "as the traveller stated it. The traveller answers at once. This is the only way to reach the travellers.",
+        {"group": dict(GROUP, description="The traveller's group."), "traveller": {"type": "string", "description": "The traveller's name."},
+         "requirement": {"type": "string", "description": "The requirement, quoted as the traveller stated it."}},
+        ("group", "traveller", "requirement")),
 
     _fn("search_flights",
         "Direct flights between two cities on a date, with the price per ticket on that date and the cancellation terms. "
@@ -75,22 +75,24 @@ TOOL_SCHEMAS = [
         "different terms (price, seats) to answer with answer_offer.",
         {"group": GROUP, "flight_number": S, "date": DATE,
          "passengers": {"type": "array", "items": {"type": "object", "properties": {
-             "name": S, "seat": {"type": "string", "enum": ["window", "middle", "aisle", "any"]}}, "required": ["name"]}},
+             "name": S, "seat": {"type": "string", "enum": ["window", "middle", "aisle", "any"]}}, "required": ["name"]},
+             "description": "Every member of the group: the group travels together."},
          "discount_code": CODE},
         ("group", "flight_number", "date", "passengers")),
     _fn("book_hotel",
         "Book rooms in a hotel. Commits at once; may fail or return an offer (price, room type).",
         {"group": GROUP, "hotel_id": S, "check_in": DATE, "check_out": DATE,
          "rooms": {"type": "array", "items": {"type": "object", "properties": {
-             "room_type": S, "guests": NAMES}, "required": ["room_type", "guests"]}},
+             "room_type": S, "guests": NAMES}, "required": ["room_type", "guests"]},
+             "description": "Rooms for every member of the group, each in one room: the group stays together."},
          "discount_code": CODE},
         ("group", "hotel_id", "check_in", "check_out", "rooms")),
     _fn("book_attraction",
         "Book attraction tickets for a date and a time slot (theme parks: the whole day, no start_time). "
         "Commits at once; may fail or return an offer (price).",
         {"group": GROUP, "attraction_id": S, "date": DATE,
-         "start_time": {"type": "string", "description": "A slot start (HH:MM). Leave out for theme parks."},
-         "travellers": NAMES, "discount_code": CODE},
+         "start_time": {"type": "string", "description": "A slot start (HH:MM). For a theme park (a day ticket, no slots): optional, the time the group arrives; the visit must end by closing time. Left out, the visit is taken to start at the earliest time that fits the day's other visits."},
+         "travellers": dict(NAMES, description="Every member of the group: the group visits together."), "discount_code": CODE},
         ("group", "attraction_id", "date", "travellers")),
     _fn("book_car",
         "Book rental cars. Commits at once; may fail or return an offer (price).",
@@ -108,6 +110,9 @@ TOOL_SCHEMAS = [
         "Every booking (active and cancelled, with fees) and the amount spent per group and per person.",
         {"group": {"type": "string", "enum": ["A", "B", "C"], "description": "Optional: one group."}}),
 
+    _fn("list_room_types",
+        "The hotel room types: how many guests each holds and its beds. With hotel_id, only the types that hotel offers.",
+        {"hotel_id": {"type": "string", "description": "Optional: one hotel's ID."}}),
     _fn("compute_travel_time",
         "Distance and minimum travel time between two places. A place is a hotel, attraction or car ID, an airport code or "
         "name, a flight number (its arrival airport), a hotel or attraction name, or \"latitude,longitude\". "
@@ -116,5 +121,5 @@ TOOL_SCHEMAS = [
     _fn("write_note",
         "Write a short note to yourself. It stays in the conversation; it changes and books nothing.",
         {"text": S}, ("text",)),
-    _fn("finish", "End the episode. Your active bookings are then graded.", {}),
+    _fn("finish", "End the episode. Your active bookings are then graded. Must be the only tool call in its message; sent together with other tool calls it is rejected and the episode goes on.", {}),
 ]

@@ -1,0 +1,4 @@
+task,group,end_reason,complete,constraints,met,hard_broken,negotiable_broken,negotiable_broken_agreed,soft_broken,soft_broken_agreed,target_met,travel_problems,spent,fees,reference_cost,agent_steps,tool_calls,task_api_cost,cost_complete
+task_001,A,error,False,19,15,0,0,0,4,3,False,0,2070.88,0.0,1627.3,27,186,5.7338,True
+task_001,B,error,False,15,12,0,0,0,3,1,True,0,1322.16,0.0,1779.23,27,186,5.7338,True
+task_001,C,error,False,13,12,0,0,0,1,0,False,0,1869.62,0.0,1362.74,27,186,5.7338,True

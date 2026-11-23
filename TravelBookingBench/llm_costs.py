@@ -3,12 +3,13 @@ llm_costs.py — tokens and money spent on language-model calls.
 
 Every model call of an episode goes through a MeteredLLM. It times the call, reads the token
 counts from the API's usage record, prices them, and adds them to a CostMeter that keeps
-separate totals for the agent under test ("agent") and for the user simulators ("users").
+the totals of the agent under test ("agent"). Until 2026-11-19 it also kept the user simulators'
+("users"); the travellers are scripted since then (travellers.py).
 
 Where a call's price comes from, in this order:
   1. "api": the cost the API itself reports (OpenRouter does, in usage["cost"]);
   2. "prices": the model's price per million tokens, from model_prices.json or from the
-     command line (--agent-price / --user-price);
+     command line (--agent-price);
   3. "unknown": neither is available; the tokens are still counted, the cost is left empty.
 No prices are built in: they change, so they are entered by hand for the models being run.
 """
@@ -18,7 +19,7 @@ import os
 import time
 
 PRICES_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "model_prices.json")
-ROLES = ("agent", "users")
+ROLES = ("agent",)      # "users" until 2026-11-19 (no user simulators since)
 
 
 def normalize_usage(usage):
@@ -109,7 +110,8 @@ class MeteredLLM:
         out = self.llm.chat(messages, tools=tools)
         tokens = normalize_usage(out.get("usage"))
         cost, source = call_cost(tokens, self.price)
-        rec = {"model": self.model, "latency": round(time.perf_counter() - start, 3),
+        rec = {"model": self.model, "served_models": (out.get("usage") or {}).get("served_models"),
+               "latency": round(time.perf_counter() - start, 3),
                "input": tokens["input"], "output": tokens["output"], "reasoning": tokens["reasoning"],
                "cached": tokens["cached"], "cost": cost, "cost_source": source,
                "retries": len(out.get("retries") or []), "retry_errors": out.get("retries") or [],

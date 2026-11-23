@@ -77,6 +77,152 @@ class ChatLLM:
                 time.sleep(random.uniform(0, min(60, 2 ** attempt)))
 
 
+CLI_PROTOCOL = """
+
+[How you call tools here]
+The tools listed below are not called directly: the only thing you can call is StructuredOutput, once, to give your reply. To use the tools, write the calls into the "tool_calls" list of that reply: each call is {{"name": tool name, "arguments": {{...}}}}, with the arguments the tool's parameters describe. The system then carries them out in order, and their results come back to you in the next message. "content" is optional text that reaches nobody (use send_message to write to a chat). Only the listed tools exist.
+
+[Tools]
+{tools}"""
+
+# added to every call (agent and users), as the user chose on 2026-11-12: the CLI adds the real date
+CLI_DATE_NOTE = """
+
+The date that counts is the one given in these instructions; ignore any other date or environment information you may see."""
+
+CLI_SCHEMA = {"type": "object", "properties": {
+    "content": {"type": ["string", "null"]},
+    "tool_calls": {"type": "array", "items": {"type": "object", "properties": {
+        "name": {"type": "string"}, "arguments": {"type": "object"}}, "required": ["name", "arguments"]}}},
+    "required": ["tool_calls"]}
+
+
+def _render(messages):
+    """The conversation (OpenAI format, without system messages) as one text, oldest first."""
+    names, out = {}, []
+    for m in messages:
+        role = m["role"]
+        if role == "system":
+            continue
+        if role == "assistant":
+            part = ["=== your earlier reply ==="]
+            if m.get("content"):
+                part.append(m["content"])
+            for tc in m.get("tool_calls") or []:
+                fn = tc.get("function") or tc
+                args = fn.get("arguments")
+                args = args if isinstance(args, str) else json.dumps(args, ensure_ascii=False)
+                names[tc.get("id")] = fn.get("name")
+                part.append(f"tool call {fn.get('name')}({args})")
+            out.append("\n".join(part))
+        elif role == "tool":
+            out.append(f"=== result of {names.get(m.get('tool_call_id'), 'tool')} ===\n{m.get('content') or ''}")
+        else:
+            out.append(f"=== message ===\n{m.get('content') or ''}")
+    return "\n\n".join(out)
+
+
+class ClaudeCodeLLM:
+    """A Claude model run through the Claude Code command line (`claude -p`), on the user's Claude
+    subscription instead of an API key (asked by the user on 2026-11-12).
+
+    Each call is one fresh, stateless `claude -p` run: the system prompt is the benchmark's, plus
+    the tool list and how to call tools (CLI_PROTOCOL); the conversation so far is the prompt; the
+    reply comes back as structured output (CLI_SCHEMA) and is turned into tool calls.
+    Isolation: run from a new empty folder outside the repository, with every built-in tool,
+    MCP server, settings file, slash command and CLAUDE.md switched off, and no session saved. The
+    model has no way to read files. What the CLI still adds and cannot be switched off on a
+    subscription login: a short environment block (the empty folder's path, the OS, the real
+    date) and the account's email. (`--bare` removes them but needs an API key.)
+    usage["cost"] is the CLI's own estimate at API list prices; a subscription is not billed per call.
+    """
+
+    def __init__(self, model, effort=None, exe=None, timeout=1800, max_retries=4):
+        self.model, self.effort, self.timeout, self.max_retries = model, effort, timeout, max_retries
+        self.exe = exe or os.environ.get("CLAUDE_CLI") or _find_claude_cli()
+
+    def chat(self, messages, tools=None):
+        import shutil
+        import subprocess
+        import tempfile
+        system = "\n\n".join(m["content"] for m in messages if m["role"] == "system" and m.get("content"))
+        if tools:
+            listing = "\n".join(json.dumps({"name": t["function"]["name"], "description": t["function"].get("description", ""),
+                                            "parameters": t["function"].get("parameters", {})}, ensure_ascii=False)
+                                for t in tools)
+            system += CLI_PROTOCOL.format(tools=listing)
+        system += CLI_DATE_NOTE
+        prompt = _render(messages) + ("\n\nYour next step." if tools else "")
+        args = [self.exe, "-p", "--model", self.model, "--tools", "", "--strict-mcp-config", "--setting-sources", "",
+                "--no-session-persistence", "--disable-slash-commands", "--output-format", "json"]
+        if self.effort:
+            args += ["--effort", self.effort]
+        if tools:
+            args += ["--json-schema", json.dumps(CLI_SCHEMA)]
+        env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL")}
+        env.update(CLAUDE_CODE_DISABLE_CLAUDE_MDS="1", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1",
+                   CLAUDE_CODE_DISABLE_ATTACHMENTS="1")
+        errors = []
+        for attempt in range(1, self.max_retries + 1):
+            work = tempfile.mkdtemp(prefix="tbb_agent_")
+            try:
+                with open(os.path.join(work, "..", os.path.basename(work) + "_system.txt"), "w", encoding="utf-8") as f:
+                    sys_path = f.name
+                    f.write(system)
+                p = subprocess.run(args + ["--system-prompt-file", sys_path], input=prompt, cwd=work, env=env,
+                                   capture_output=True, text=True, encoding="utf-8", timeout=self.timeout)
+                d = json.loads(p.stdout)
+                if d.get("is_error"):
+                    raise RuntimeError(f"claude -p: {d.get('result') or d.get('subtype')}")
+                u = d.get("usage") or {}
+                cached, created = u.get("cache_read_input_tokens") or 0, u.get("cache_creation_input_tokens") or 0
+                usage = {"prompt_tokens": (u.get("input_tokens") or 0) + cached + created,
+                         "completion_tokens": u.get("output_tokens"),
+                         "prompt_tokens_details": {"cached_tokens": cached},
+                         "completion_tokens_details": {"reasoning_tokens": (u.get("output_tokens_details") or {}).get("thinking_tokens")},
+                         "cost": d.get("total_cost_usd"),
+                         # the models the CLI reports having used (it may add a small internal call)
+                         "served_models": sorted((d.get("modelUsage") or {}).keys())}
+                if usage["served_models"] and self.model not in usage["served_models"]:
+                    print(f"WARNING: asked for {self.model}, the CLI used {usage['served_models']}", flush=True)
+                if tools:
+                    so = d.get("structured_output")
+                    if so is None:
+                        so = json.loads(d.get("result") or "{}")
+                    calls = [{"id": f"call_{attempt}_{i}_{os.urandom(3).hex()}", "name": c["name"],
+                              "arguments": c.get("arguments") or {}} for i, c in enumerate(so.get("tool_calls") or [])]
+                    content = (so.get("content") or "").strip() or None
+                else:
+                    calls, content = [], (d.get("result") or "").strip() or None
+                return {"content": content, "tool_calls": calls, "reasoning": None, "usage": usage, "retries": errors}
+            except Exception as e:
+                errors.append(f"{type(e).__name__}: {e}"[:500])
+                if attempt == self.max_retries:
+                    raise
+                time.sleep(random.uniform(0, min(60, 2 ** attempt)))
+            finally:
+                shutil.rmtree(work, ignore_errors=True)
+                try:
+                    os.remove(sys_path)
+                except (OSError, UnboundLocalError):
+                    pass
+
+
+def _find_claude_cli():
+    """The `claude` executable: on PATH, or the one bundled with the VS Code extension (newest)."""
+    import glob
+    import shutil
+    found = shutil.which("claude")
+    if found:
+        return found
+    pattern = os.path.join(os.path.expanduser("~"), ".vscode", "extensions", "anthropic.claude-code-*",
+                           "resources", "native-binary", "claude*")
+    hits = sorted(glob.glob(pattern), key=os.path.getmtime)
+    if not hits:
+        raise SystemExit("claude command line not found: install Claude Code or set CLAUDE_CLI to its path")
+    return hits[-1]
+
+
 class ScriptedLLM:
     """policy(messages, tools) -> str (a text reply) or dict (content / tool_calls / reasoning / usage)."""
 

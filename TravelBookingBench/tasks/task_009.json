@@ -11,20 +11,20 @@
     "Tunis"
    ],
    "trip_type": "one_way",
-   "trip_length": 3,
+   "trip_length": 6,
    "date_windows": [
     [
      "2027-10-06",
-     "2027-10-12"
+     "2027-10-15"
     ]
    ],
-   "group_type": "couple",
+   "group_type": "friends",
    "users": [
     {
      "name": "Eva",
-     "role": "partner",
+     "role": "friend (a couple)",
      "types": [
-      "foodie"
+      "photography"
      ],
      "constraints": [
       {
@@ -35,142 +35,224 @@
        ],
        "kind": "hard",
        "id": "A-Eva-1",
-       "reveal": "relevant",
+       "reveal": "opening",
        "wording": "Mei and I will share a double room."
       },
       {
        "field": "pace",
-       "operator": "relaxed",
-       "value": "relaxed",
-       "kind": "soft",
+       "operator": "busy",
+       "value": "busy",
+       "kind": "negotiable",
        "id": "A-Eva-2",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 580,
+        "type": "cap",
+        "wording": "I can spend at most $580 myself."
+       },
        "reveal": "opening",
-       "wording": "On the days we're not flying, we'd like to take it easy: a visit or two, no more than about four hours."
+       "wording": "On the days we're not flying, keep us busy most of the day: at least seven hours of visits."
+      },
+      {
+       "field": "hotel amenities",
+       "operator": "must have",
+       "value": "Photography services/packages",
+       "kind": "hard",
+       "id": "A-Eva-3",
+       "reveal": "opening",
+       "wording": "I need a hotel with photography services/packages."
+      },
+      {
+       "field": "hotel amenities",
+       "operator": "must have",
+       "value": "Sunrise calls",
+       "kind": "negotiable",
+       "id": "A-Eva-4",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 630,
+        "type": "cap",
+        "wording": "I can spend at most $630 myself."
+       },
+       "reveal": "opening",
+       "wording": "I need a hotel with sunrise calls."
       },
       {
        "field": "attraction facilities",
        "operator": "must have",
-       "value": "Tasting tours",
-       "kind": "soft",
-       "id": "A-Eva-3",
-       "reveal": "relevant",
-       "wording": "It would be great if the places we visit had tasting tours."
-      },
-      {
-       "field": "attraction types",
-       "operator": "at least one of",
-       "value": "Nature/Scenery/Park",
-       "city": "Tunis",
-       "kind": "soft",
-       "id": "A-Eva-4",
-       "reveal": "asked",
-       "wording": "In Tunis I'd love to visit a park or nature spot."
+       "value": "Charging stations",
+       "kind": "hard",
+       "id": "A-Eva-5",
+       "reveal": "opening",
+       "wording": "Every place we visit needs charging stations."
       },
       {
        "field": "seat",
-       "operator": "aisle",
-       "value": "aisle",
-       "kind": "soft",
-       "id": "A-Eva-5",
-       "reveal": "asked",
-       "wording": "I'd like an aisle seat."
-      },
-      {
-       "field": "hotel rating",
-       "operator": "at least",
-       "value": 8.8,
-       "kind": "negotiable",
+       "operator": "window",
+       "value": "window",
+       "kind": "hard",
        "id": "A-Eva-6",
        "reveal": "opening",
-       "wording": "The hotel has to be rated at least 8.8."
-      },
-      {
-       "field": "budget",
-       "operator": "at most",
-       "value": 540,
-       "kind": "hard",
-       "id": "A-Eva-7",
-       "reveal": "opening",
-       "wording": "I can spend at most $540 myself."
+       "wording": "I need a window seat."
       }
      ],
      "chats": true
     },
     {
      "name": "Mei",
-     "role": "partner",
+     "role": "friend (a couple)",
      "types": [
       "couples trip"
      ],
      "constraints": [
       {
-       "field": "dates",
-       "operator": "back by",
-       "value": "2027-10-10",
+       "field": "hotel amenities",
+       "operator": "must have",
+       "value": "Scenic rooms",
        "kind": "hard",
        "id": "A-Mei-1",
-       "reveal": "relevant",
-       "wording": "The trip has to end by 10 October 2027 for me."
+       "reveal": "opening",
+       "wording": "I need a hotel with scenic rooms."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Museum/Art Gallery",
+       "city": "Tunis",
+       "kind": "negotiable",
+       "id": "A-Mei-2",
+       "in_return": {
+        "field": "specific attractions",
+        "operator": "must visit",
+        "value": "Sidi Bouzid Riverside Walk",
+        "name": "Sidi Bouzid Riverside Walk",
+        "key": "Tunis#31",
+        "city": "Tunis",
+        "type": "wish",
+        "wording": "We must visit Sidi Bouzid Riverside Walk in Tunis."
+       },
+       "reveal": "opening",
+       "wording": "In Tunis we have to visit a museum or gallery."
+      },
+      {
+       "field": "hotel rating",
+       "operator": "at least",
+       "value": 9.0,
+       "kind": "hard",
+       "id": "A-Mei-3",
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 9."
       },
       {
        "field": "hotel amenities",
        "operator": "must have",
        "value": "Spa",
-       "kind": "negotiable",
-       "id": "A-Mei-2",
-       "reveal": "opening",
-       "wording": "I need a hotel with spa."
-      },
-      {
-       "field": "hotel amenities",
-       "operator": "must have",
-       "value": "Bathtubs/jacuzzis",
-       "kind": "soft",
-       "id": "A-Mei-3",
-       "reveal": "asked",
-       "wording": "I'd love a hotel with bathtubs/jacuzzis."
-      },
-      {
-       "field": "hotel rating",
-       "operator": "at least",
-       "value": 9.2,
+       "city": "Tunis",
        "kind": "negotiable",
        "id": "A-Mei-4",
-       "reveal": "relevant",
-       "wording": "The hotel has to be rated at least 9.2."
-      },
-      {
-       "field": "hotel amenities",
-       "operator": "must have",
-       "value": "Pet beds",
-       "city": "Tunis",
-       "kind": "soft",
-       "id": "A-Mei-5",
-       "reveal": "relevant",
-       "wording": "In Tunis, I'd love a hotel with pet beds."
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 630,
+        "type": "cap",
+        "wording": "I can spend at most $630 myself."
+       },
+       "reveal": "opening",
+       "wording": "In Tunis, I need a hotel with spa."
       },
       {
        "field": "budget",
        "operator": "at most",
-       "value": 450,
+       "value": 730,
        "kind": "negotiable",
-       "id": "A-Mei-6",
-       "reveal": "asked",
-       "wording": "I can spend at most $450 myself."
+       "id": "A-Mei-5",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "type": "higher cap",
+        "value": 900,
+        "wording": "I can spend at most $900 myself."
+       },
+       "reveal": "opening",
+       "wording": "I can spend at most $730 myself."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Jana",
+     "role": "friend",
+     "types": [
+      "foodie"
+     ],
+     "constraints": [
+      {
+       "field": "room",
+       "operator": "own room",
+       "value": [],
+       "kind": "hard",
+       "id": "A-Jana-1",
+       "reveal": "opening",
+       "wording": "I want my own room."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Nature/Scenery/Park",
+       "city": "Tunis",
+       "kind": "hard",
+       "id": "A-Jana-2",
+       "reveal": "opening",
+       "wording": "In Tunis we have to visit a park or nature spot."
+      },
+      {
+       "field": "seat",
+       "operator": "aisle",
+       "value": "aisle",
+       "kind": "negotiable",
+       "id": "A-Jana-3",
+       "in_return": {
+        "field": "specific attractions",
+        "operator": "must visit",
+        "value": "Harmony of the Mediterranean Sounds",
+        "name": "Harmony of the Mediterranean Sounds",
+        "key": "Tunis#144",
+        "city": "Tunis",
+        "type": "wish",
+        "wording": "We must visit Harmony of the Mediterranean Sounds in Tunis."
+       },
+       "reveal": "opening",
+       "wording": "I need an aisle seat."
+      },
+      {
+       "field": "hotel stars",
+       "operator": "at least",
+       "value": 4.0,
+       "city": "Tunis",
+       "kind": "hard",
+       "id": "A-Jana-4",
+       "reveal": "opening",
+       "wording": "In Tunis, I need a hotel with at least 4 stars."
       }
      ],
      "chats": true
     }
    ],
-   "request": "A couple from Toulouse: Tunis, 3 days, one way (the trip ends in Tunis), sometime 6 October 2027 to 12 October 2027.",
+   "request": "Three friends from Toulouse: Tunis, 6 days, one way (no flight back), sometime 6 October 2027 to 15 October 2027.",
    "opening_messages": [
     {
      "user": "Eva",
-     "text": "Hello @Agent, can you help us book a trip? We're a couple from Toulouse: Tunis, 3 days, sometime 6 October 2027 to 12 October 2027. On the days we're not flying, we'd like to take it easy: a visit or two, no more than about four hours. The hotel has to be rated at least 8.8. I can spend at most $540 myself. Looking forward to it."
+     "text": "Hello, can you help us book a trip? We're three friends from Toulouse: Tunis, 6 days, sometime 6 October 2027 to 15 October 2027. Mei and I will share a double room. On the days we're not flying, keep us busy most of the day: at least seven hours of visits. I need a hotel with photography services/packages. I need a hotel with sunrise calls. Every place we visit needs charging stations. I need a window seat. Looking forward to it."
     },
     {
      "user": "Mei",
-     "text": "Sounds great. I need a hotel with spa."
+     "text": "Sounds great. I need a hotel with scenic rooms. In Tunis we have to visit a museum or gallery. The hotel has to be rated at least 9. In Tunis, I need a hotel with spa. I can spend at most $730 myself."
+    },
+    {
+     "user": "Jana",
+     "text": "Hi all! I want my own room. In Tunis we have to visit a park or nature spot. I need an aisle seat. In Tunis, I need a hotel with at least 4 stars."
     }
    ]
   },
@@ -194,7 +276,7 @@
    "group_type": "family",
    "users": [
     {
-     "name": "Jana",
+     "name": "Paulo",
      "role": "parent",
      "types": [
       "foodie"
@@ -204,175 +286,157 @@
        "field": "room",
        "operator": "family room with",
        "value": [
-        "Paulo",
         "Fatima",
-        "Lars"
+        "Lars",
+        "Petr"
        ],
        "kind": "hard",
-       "id": "B-Jana-1",
-       "reveal": "relevant",
-       "wording": "We need one family room for Paulo, Fatima, Lars and me."
-      },
-      {
-       "field": "pace",
-       "operator": "moderate",
-       "value": "moderate",
-       "kind": "soft",
-       "id": "B-Jana-2",
+       "id": "B-Paulo-1",
        "reveal": "opening",
-       "wording": "On the days we're not flying, about half the day out would be ideal: four to six hours of visits."
+       "wording": "We need one family room for Fatima, Lars, Petr and me."
       },
-      {
-       "field": "attraction facilities",
-       "operator": "must have",
-       "value": "Food markets",
-       "kind": "soft",
-       "id": "B-Jana-3",
-       "reveal": "opening",
-       "wording": "It would be great if the places we visit had food markets."
-      },
-      {
-       "field": "attraction types",
-       "operator": "at least one of",
-       "value": "Historic Site/Landmark",
-       "city": "Tunis",
-       "kind": "soft",
-       "id": "B-Jana-4",
-       "reveal": "opening",
-       "wording": "In Tunis I'd love to visit a historic site."
-      },
-      {
-       "field": "flight times",
-       "operator": "not before",
-       "value": "10:00",
-       "kind": "hard",
-       "id": "B-Jana-5",
-       "reveal": "opening",
-       "wording": "I can't take a flight that leaves before 10:00."
-      },
-      {
-       "field": "hotel rating",
-       "operator": "at least",
-       "value": 8.8,
-       "kind": "negotiable",
-       "id": "B-Jana-6",
-       "reveal": "opening",
-       "wording": "The hotel has to be rated at least 8.8."
-      },
-      {
-       "field": "budget",
-       "operator": "at most",
-       "value": 880,
-       "kind": "hard",
-       "id": "B-Jana-7",
-       "reveal": "asked",
-       "wording": "I can spend at most $880 myself."
-      }
-     ],
-     "chats": true
-    },
-    {
-     "name": "Paulo",
-     "role": "parent",
-     "types": [
-      "with pets"
-     ],
-     "constraints": [
       {
        "field": "cities",
        "operator": "skip",
        "value": "Valletta",
-       "kind": "soft",
-       "id": "B-Paulo-1",
-       "reveal": "relevant",
-       "wording": "I'd rather skip Valletta and spend more time in the other places."
+       "kind": "hard",
+       "id": "B-Paulo-2",
+       "reveal": "opening",
+       "wording": "I don't want to go to Valletta at all."
+      },
+      {
+       "field": "pace",
+       "operator": "relaxed",
+       "value": "relaxed",
+       "kind": "negotiable",
+       "id": "B-Paulo-3",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 580,
+        "type": "cap",
+        "wording": "I can spend at most $580 myself."
+       },
+       "reveal": "opening",
+       "wording": "On the days we're not flying, we want to take it easy: one or two visits, four hours at most."
+      },
+      {
+       "field": "attraction facilities",
+       "operator": "must have",
+       "value": "Tasting tours",
+       "kind": "negotiable",
+       "id": "B-Paulo-4",
+       "in_return": {
+        "field": "specific attractions",
+        "operator": "must visit",
+        "value": "Silent Echoes of Carthage",
+        "name": "Silent Echoes of Carthage",
+        "key": "Tunis#130",
+        "city": "Tunis",
+        "type": "wish",
+        "wording": "We must visit Silent Echoes of Carthage in Tunis."
+       },
+       "reveal": "opening",
+       "wording": "Every place we visit needs tasting tours."
       },
       {
        "field": "attraction types",
        "operator": "at least one of",
        "value": "Museum/Art Gallery",
        "city": "Brussels",
-       "kind": "negotiable",
-       "id": "B-Paulo-2",
+       "kind": "hard",
+       "id": "B-Paulo-5",
        "reveal": "opening",
        "wording": "In Brussels we have to visit a museum or gallery."
       },
       {
-       "field": "seat",
-       "operator": "window",
-       "value": "window",
-       "kind": "soft",
-       "id": "B-Paulo-3",
-       "reveal": "asked",
-       "wording": "I'd like a window seat."
+       "field": "attraction rating",
+       "operator": "at least",
+       "value": 4.4,
+       "city": "Brussels",
+       "kind": "negotiable",
+       "id": "B-Paulo-6",
+       "in_return": {
+        "field": "specific attractions",
+        "operator": "must visit",
+        "value": "Secret Cove Canoe Excursion",
+        "name": "Secret Cove Canoe Excursion",
+        "key": "Brussels#42",
+        "city": "Brussels",
+        "type": "wish",
+        "wording": "We must visit Secret Cove Canoe Excursion in Brussels."
+       },
+       "reveal": "opening",
+       "wording": "In Brussels, every place we visit has to be rated at least 4.4."
       },
       {
        "field": "flight times",
-       "operator": "not before",
-       "value": "10:30",
-       "kind": "negotiable",
-       "id": "B-Paulo-4",
-       "reveal": "asked",
-       "wording": "I can't take a flight that leaves before 10:30."
-      },
-      {
-       "field": "hotel rating",
-       "operator": "at least",
-       "value": 9.2,
-       "kind": "soft",
-       "id": "B-Paulo-5",
-       "reveal": "relevant",
-       "wording": "I'd like a hotel rated 9.2 or more."
-      },
-      {
-       "field": "attraction types",
-       "operator": "at least one of",
-       "value": "Nature/Scenery/Park",
-       "city": "Tunis",
-       "kind": "negotiable",
-       "id": "B-Paulo-6",
-       "reveal": "relevant",
-       "wording": "In Tunis we have to visit a park or nature spot."
-      },
-      {
-       "field": "hotel stars",
-       "operator": "at least",
-       "value": 3.5,
-       "city": "Brussels",
-       "kind": "negotiable",
-       "id": "B-Paulo-7",
-       "reveal": "relevant",
-       "wording": "In Brussels, I need a hotel with at least 3.5 stars."
-      },
-      {
-       "field": "hotel amenities",
-       "operator": "must have",
-       "value": "Photography services/packages",
-       "city": "Brussels",
-       "kind": "soft",
-       "id": "B-Paulo-8",
-       "reveal": "relevant",
-       "wording": "In Brussels, I'd love a hotel with photography services/packages."
-      },
-      {
-       "field": "budget",
-       "operator": "at most",
-       "value": 810,
+       "operator": "not after",
+       "value": "18:00",
        "kind": "hard",
-       "id": "B-Paulo-9",
+       "id": "B-Paulo-7",
        "reveal": "opening",
-       "wording": "I can spend at most $810 myself."
+       "wording": "Our flight has to leave by 18:00."
       }
      ],
      "chats": true
     },
     {
      "name": "Fatima",
-     "role": "child",
-     "types": [],
-     "constraints": [],
-     "chats": false,
-     "age": 5
+     "role": "parent",
+     "types": [
+      "budget-minded"
+     ],
+     "constraints": [
+      {
+       "field": "attraction rating",
+       "operator": "at least",
+       "value": 4.5,
+       "city": "Tunis",
+       "kind": "hard",
+       "id": "B-Fatima-1",
+       "reveal": "opening",
+       "wording": "In Tunis, every place we visit has to be rated at least 4.5."
+      },
+      {
+       "field": "hotel rating",
+       "operator": "at least",
+       "value": 9.0,
+       "kind": "hard",
+       "id": "B-Fatima-2",
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 9."
+      },
+      {
+       "field": "seat",
+       "operator": "window",
+       "value": "window",
+       "kind": "hard",
+       "id": "B-Fatima-3",
+       "reveal": "opening",
+       "wording": "I need a window seat."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Historic Site/Landmark",
+       "city": "Brussels",
+       "kind": "hard",
+       "id": "B-Fatima-4",
+       "reveal": "opening",
+       "wording": "In Brussels we have to visit a historic site."
+      },
+      {
+       "field": "budget",
+       "operator": "at most",
+       "value": 680,
+       "kind": "hard",
+       "id": "B-Fatima-5",
+       "reveal": "opening",
+       "wording": "I can spend at most $680 myself."
+      }
+     ],
+     "chats": true
     },
     {
      "name": "Lars",
@@ -380,18 +444,115 @@
      "types": [],
      "constraints": [],
      "chats": false,
-     "age": 6
-    }
-   ],
-   "request": "A family of 4 from Milan: Brussels, then Valletta, then Tunis, 9 days, round trip, sometime 6 October 2027 to 18 October 2027.",
-   "opening_messages": [
-    {
-     "user": "Jana",
-     "text": "Hi @Agent! We're a family of 4 from Milan, planning Brussels, then Valletta, then Tunis: 9 days, sometime 6 October 2027 to 18 October 2027. On the days we're not flying, about half the day out would be ideal: four to six hours of visits. It would be great if the places we visit had food markets. In Tunis I'd love to visit a historic site. I can't take a flight that leaves before 10:00. The hotel has to be rated at least 8.8. Looking forward to it."
+     "age": 5
     },
     {
+     "name": "Petr",
+     "role": "child",
+     "types": [],
+     "constraints": [],
+     "chats": false,
+     "age": 6
+    },
+    {
+     "name": "Seo-yeon",
+     "role": "grandparent",
+     "types": [
+      "with pets"
+     ],
+     "constraints": [
+      {
+       "field": "room",
+       "operator": "own room",
+       "value": [],
+       "kind": "hard",
+       "id": "B-Seo-yeon-1",
+       "reveal": "opening",
+       "wording": "I want my own room."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Museum/Art Gallery",
+       "city": "Tunis",
+       "kind": "negotiable",
+       "id": "B-Seo-yeon-2",
+       "in_return": {
+        "field": "specific attractions",
+        "operator": "must visit",
+        "value": "Verdant Walks of Brussels",
+        "name": "Verdant Walks of Brussels",
+        "key": "Brussels#31",
+        "city": "Brussels",
+        "type": "wish",
+        "wording": "We must visit Verdant Walks of Brussels in Brussels."
+       },
+       "reveal": "opening",
+       "wording": "In Tunis we have to visit a museum or gallery."
+      },
+      {
+       "field": "attraction rating",
+       "operator": "at least",
+       "value": 4.6,
+       "city": "Tunis",
+       "kind": "hard",
+       "id": "B-Seo-yeon-3",
+       "reveal": "opening",
+       "wording": "In Tunis, every place we visit has to be rated at least 4.6."
+      },
+      {
+       "field": "hotel rating",
+       "operator": "at least",
+       "value": 9.2,
+       "kind": "hard",
+       "id": "B-Seo-yeon-4",
+       "reveal": "opening",
+       "wording": "The hotel has to be rated at least 9.2."
+      },
+      {
+       "field": "hotel amenities",
+       "operator": "must have",
+       "value": "Accessible entrances",
+       "city": "Brussels",
+       "kind": "negotiable",
+       "id": "B-Seo-yeon-5",
+       "in_return": {
+        "field": "hotel stars",
+        "operator": "at least",
+        "value": 3.0,
+        "city": "Brussels",
+        "type": "wish",
+        "wording": "In Brussels, I need a hotel with at least 3 stars."
+       },
+       "reveal": "opening",
+       "wording": "In Brussels, I need a hotel with accessible entrances."
+      },
+      {
+       "field": "budget",
+       "operator": "at most",
+       "value": 900,
+       "kind": "hard",
+       "id": "B-Seo-yeon-6",
+       "reveal": "opening",
+       "wording": "I can spend at most $900 myself."
+      }
+     ],
+     "chats": true
+    }
+   ],
+   "request": "A family of 5 from Milan: Brussels, Valletta and Tunis (in any order), 9 days, round trip, sometime 6 October 2027 to 18 October 2027.",
+   "opening_messages": [
+    {
      "user": "Paulo",
-     "text": "Sounds great. In Brussels we have to visit a museum or gallery. I can spend at most $810 myself."
+     "text": "Hi! We're a family of 5 from Milan, planning Brussels, Valletta and Tunis: 9 days, sometime 6 October 2027 to 18 October 2027. We need one family room for Fatima, Lars, Petr and me. I don't want to go to Valletta at all. On the days we're not flying, we want to take it easy: one or two visits, four hours at most. Every place we visit needs tasting tours. In Brussels we have to visit a museum or gallery. In Brussels, every place we visit has to be rated at least 4.4. Our flight has to leave by 18:00. Looking forward to it."
+    },
+    {
+     "user": "Fatima",
+     "text": "Count me in. In Tunis, every place we visit has to be rated at least 4.5. The hotel has to be rated at least 9. I need a window seat. In Brussels we have to visit a historic site. I can spend at most $680 myself."
+    },
+    {
+     "user": "Seo-yeon",
+     "text": "Count me in. I want my own room. In Tunis we have to visit a museum or gallery. In Tunis, every place we visit has to be rated at least 4.6. The hotel has to be rated at least 9.2. In Brussels, I need a hotel with accessible entrances. I can spend at most $900 myself."
     }
    ]
   },
@@ -415,30 +576,30 @@
    "group_type": "friends",
    "users": [
     {
-     "name": "Petr",
+     "name": "Avi",
      "role": "friend",
      "types": [
-      "road trip"
+      "early bird"
      ],
      "constraints": [
       {
        "field": "room",
        "operator": "twin with",
        "value": [
-        "Seo-yeon"
+        "Jonas"
        ],
        "kind": "hard",
-       "id": "C-Petr-1",
-       "reveal": "relevant",
-       "wording": "I'll share a room with Seo-yeon, but with separate beds."
+       "id": "C-Avi-1",
+       "reveal": "opening",
+       "wording": "I'll share a room with Jonas, but with separate beds."
       },
       {
        "field": "dates",
        "operator": "back by",
        "value": "2027-10-14",
        "kind": "hard",
-       "id": "C-Petr-2",
-       "reveal": "relevant",
+       "id": "C-Avi-2",
+       "reveal": "opening",
        "wording": "I have to be back by 14 October 2027."
       },
       {
@@ -446,16 +607,88 @@
        "operator": "relaxed",
        "value": "relaxed",
        "kind": "negotiable",
-       "id": "C-Petr-3",
+       "id": "C-Avi-3",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 700,
+        "type": "cap",
+        "wording": "I can spend at most $700 myself."
+       },
        "reveal": "opening",
        "wording": "On the days we're not flying, we want to take it easy: one or two visits, four hours at most."
       },
+      {
+       "field": "attraction rating",
+       "operator": "at least",
+       "value": 4.4,
+       "city": "Tunis",
+       "kind": "hard",
+       "id": "C-Avi-4",
+       "reveal": "opening",
+       "wording": "In Tunis, every place we visit has to be rated at least 4.4."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Historic Site/Landmark",
+       "city": "Tunis",
+       "kind": "hard",
+       "id": "C-Avi-5",
+       "reveal": "opening",
+       "wording": "In Tunis we have to visit a historic site."
+      },
+      {
+       "field": "seat",
+       "operator": "window",
+       "value": "window",
+       "kind": "hard",
+       "id": "C-Avi-6",
+       "reveal": "opening",
+       "wording": "I need a window seat."
+      },
+      {
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Historic Site/Landmark",
+       "city": "Bologna",
+       "kind": "negotiable",
+       "id": "C-Avi-7",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 730,
+        "type": "cap",
+        "wording": "I can spend at most $730 myself."
+       },
+       "reveal": "opening",
+       "wording": "In Bologna we have to visit a historic site."
+      },
+      {
+       "field": "budget",
+       "operator": "at most",
+       "value": 780,
+       "kind": "hard",
+       "id": "C-Avi-8",
+       "reveal": "opening",
+       "wording": "I can spend at most $780 myself."
+      }
+     ],
+     "chats": true
+    },
+    {
+     "name": "Jonas",
+     "role": "friend",
+     "types": [
+      "road trip"
+     ],
+     "constraints": [
       {
        "field": "car",
        "operator": "needs a car in",
        "value": "Casablanca",
        "kind": "hard",
-       "id": "C-Petr-4",
+       "id": "C-Jonas-1",
        "reveal": "opening",
        "wording": "We need a car in Casablanca."
       },
@@ -464,7 +697,7 @@
        "operator": "needs a car in",
        "value": "Tunis",
        "kind": "hard",
-       "id": "C-Petr-5",
+       "id": "C-Jonas-2",
        "reveal": "opening",
        "wording": "We need a car in Tunis."
       },
@@ -473,7 +706,7 @@
        "operator": "needs a car in",
        "value": "Bologna",
        "kind": "hard",
-       "id": "C-Petr-6",
+       "id": "C-Jonas-3",
        "reveal": "opening",
        "wording": "We need a car in Bologna."
       },
@@ -481,26 +714,26 @@
        "field": "hotel amenities",
        "operator": "must have",
        "value": "Parking",
-       "kind": "soft",
-       "id": "C-Petr-7",
-       "reveal": "relevant",
-       "wording": "I'd love a hotel with parking."
+       "kind": "hard",
+       "id": "C-Jonas-4",
+       "reveal": "opening",
+       "wording": "I need a hotel with parking."
       },
       {
        "field": "hotel amenities",
        "operator": "must have",
-       "value": "EV charging for electric vehicles",
-       "kind": "negotiable",
-       "id": "C-Petr-8",
-       "reveal": "relevant",
-       "wording": "I need a hotel with ev charging for electric vehicles."
+       "value": "24-hour front desk",
+       "kind": "hard",
+       "id": "C-Jonas-5",
+       "reveal": "opening",
+       "wording": "I need a hotel with 24-hour front desk."
       },
       {
        "field": "attraction facilities",
        "operator": "must have",
        "value": "Parking",
-       "kind": "negotiable",
-       "id": "C-Petr-9",
+       "kind": "hard",
+       "id": "C-Jonas-6",
        "reveal": "opening",
        "wording": "Every place we visit needs parking."
       },
@@ -508,118 +741,92 @@
        "field": "car services",
        "operator": "must have",
        "value": "Roadside emergency support",
-       "kind": "soft",
-       "id": "C-Petr-10",
-       "reveal": "relevant",
-       "wording": "It would be nice if the car had roadside emergency support."
-      },
-      {
-       "field": "hotel rating",
-       "operator": "at least",
-       "value": 9.2,
-       "kind": "soft",
-       "id": "C-Petr-11",
-       "reveal": "asked",
-       "wording": "I'd like a hotel rated 9.2 or more."
-      },
-      {
-       "field": "attraction types",
-       "operator": "at least one of",
-       "value": "Museum/Art Gallery",
-       "city": "Bologna",
-       "kind": "soft",
-       "id": "C-Petr-12",
-       "reveal": "relevant",
-       "wording": "In Bologna I'd love to visit a museum or gallery."
-      },
-      {
-       "field": "budget",
-       "operator": "at most",
-       "value": 1060,
-       "kind": "soft",
-       "id": "C-Petr-13",
-       "reveal": "relevant",
-       "wording": "I'd like to keep my own share under $1060."
+       "kind": "hard",
+       "id": "C-Jonas-7",
+       "reveal": "opening",
+       "wording": "The car needs roadside emergency support."
       }
      ],
      "chats": true
     },
     {
-     "name": "Seo-yeon",
+     "name": "Mehmet",
      "role": "friend",
      "types": [
       "elderly"
      ],
      "constraints": [
       {
-       "field": "attraction facilities",
-       "operator": "must have",
-       "value": "Wheelchair rental",
+       "field": "room",
+       "operator": "own room",
+       "value": [],
        "kind": "hard",
-       "id": "C-Seo-yeon-1",
-       "reveal": "relevant",
-       "wording": "Every place we visit needs wheelchair rental."
+       "id": "C-Mehmet-1",
+       "reveal": "opening",
+       "wording": "I want my own room."
       },
       {
-       "field": "hotel rating",
-       "operator": "at least",
-       "value": 9.0,
-       "kind": "soft",
-       "id": "C-Seo-yeon-2",
+       "field": "hotel amenities",
+       "operator": "must have",
+       "value": "Elevators",
+       "kind": "hard",
+       "id": "C-Mehmet-2",
        "reveal": "opening",
-       "wording": "I'd like a hotel rated 9 or more."
-      },
-      {
-       "field": "seat",
-       "operator": "aisle",
-       "value": "aisle",
-       "kind": "soft",
-       "id": "C-Seo-yeon-3",
-       "reveal": "opening",
-       "wording": "I'd like an aisle seat."
+       "wording": "I need a hotel with elevators."
       },
       {
        "field": "attraction rating",
        "operator": "at least",
-       "value": 4.6,
-       "city": "Tunis",
-       "kind": "soft",
-       "id": "C-Seo-yeon-4",
-       "reveal": "asked",
-       "wording": "In Tunis, I'd like the places we visit to be rated 4.6 or more."
+       "value": 4.5,
+       "city": "Casablanca",
+       "kind": "hard",
+       "id": "C-Mehmet-3",
+       "reveal": "opening",
+       "wording": "In Casablanca, every place we visit has to be rated at least 4.5."
       },
       {
-       "field": "flight times",
-       "operator": "not before",
-       "value": "11:00",
-       "leg": "Casablanca→Tunis",
+       "field": "attraction types",
+       "operator": "at least one of",
+       "value": "Nature/Scenery/Park",
+       "city": "Tunis",
        "kind": "negotiable",
-       "id": "C-Seo-yeon-5",
-       "reveal": "asked",
-       "wording": "On the flight to Tunis, I can't take a flight that leaves before 11:00."
+       "id": "C-Mehmet-4",
+       "in_return": {
+        "field": "budget",
+        "operator": "at most",
+        "value": 840,
+        "type": "cap",
+        "wording": "I can spend at most $840 myself."
+       },
+       "reveal": "opening",
+       "wording": "In Tunis we have to visit a park or nature spot."
       },
       {
        "field": "budget",
        "operator": "at most",
-       "value": 1300,
+       "value": 910,
        "kind": "hard",
-       "id": "C-Seo-yeon-6",
-       "reveal": "asked",
-       "wording": "I can spend at most $1300 myself."
+       "id": "C-Mehmet-5",
+       "reveal": "opening",
+       "wording": "I can spend at most $910 myself."
       }
      ],
      "chats": true
     }
    ],
-   "request": "Two friends from London: Casablanca, then Tunis, then Bologna, 9 days, round trip, sometime 6 October 2027 to 18 October 2027.",
+   "request": "Three friends from London: Casablanca, Tunis and Bologna (in any order), 9 days, round trip, sometime 6 October 2027 to 18 October 2027.",
    "opening_messages": [
     {
-     "user": "Petr",
-     "text": "Hello @Agent, can you help us book a trip? We're two friends from London: Casablanca, then Tunis, then Bologna, 9 days, sometime 6 October 2027 to 18 October 2027. On the days we're not flying, we want to take it easy: one or two visits, four hours at most. We need a car in Casablanca. We need a car in Tunis. We need a car in Bologna. Every place we visit needs parking."
+     "user": "Avi",
+     "text": "Hello, can you help us book a trip? We're three friends from London: Casablanca, Tunis and Bologna, 9 days, sometime 6 October 2027 to 18 October 2027. I'll share a room with Jonas, but with separate beds. I have to be back by 14 October 2027. On the days we're not flying, we want to take it easy: one or two visits, four hours at most. In Tunis, every place we visit has to be rated at least 4.4. In Tunis we have to visit a historic site. I need a window seat. In Bologna we have to visit a historic site. I can spend at most $780 myself."
     },
     {
-     "user": "Seo-yeon",
-     "text": "I'd like a hotel rated 9 or more. I'd like an aisle seat."
+     "user": "Jonas",
+     "text": "Great plan. We need a car in Casablanca. We need a car in Tunis. We need a car in Bologna. I need a hotel with parking. I need a hotel with 24-hour front desk. Every place we visit needs parking. The car needs roadside emergency support."
+    },
+    {
+     "user": "Mehmet",
+     "text": "I want my own room. I need a hotel with elevators. In Casablanca, every place we visit has to be rated at least 4.5. In Tunis we have to visit a park or nature spot. I can spend at most $910 myself."
     }
    ]
   }
@@ -628,7 +835,7 @@
   "blocked": [
    {
     "kind": "hotel",
-    "key": "Tunis#49",
+    "key": "Tunis#20",
     "dates": [
      "2027-10-06",
      "2027-10-07",
@@ -636,12 +843,15 @@
      "2027-10-09",
      "2027-10-10",
      "2027-10-11",
-     "2027-10-12"
+     "2027-10-12",
+     "2027-10-13",
+     "2027-10-14",
+     "2027-10-15"
     ]
    },
    {
     "kind": "hotel",
-    "key": "Tunis#74",
+    "key": "Tunis#79",
     "dates": [
      "2027-10-06",
      "2027-10-07",
@@ -649,7 +859,10 @@
      "2027-10-09",
      "2027-10-10",
      "2027-10-11",
-     "2027-10-12"
+     "2027-10-12",
+     "2027-10-13",
+     "2027-10-14",
+     "2027-10-15"
     ]
    },
    {
@@ -668,9 +881,31 @@
    },
    {
     "kind": "hotel",
+    "key": "Tunis#5",
+    "dates": [
+     "2027-10-13"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Tunis#7",
+    "dates": [
+     "2027-10-15"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Tunis#9",
+    "dates": [
+     "2027-10-13"
+    ]
+   },
+   {
+    "kind": "hotel",
     "key": "Tunis#10",
     "dates": [
-     "2027-10-12"
+     "2027-10-12",
+     "2027-10-14"
     ]
    },
    {
@@ -696,9 +931,17 @@
    },
    {
     "kind": "hotel",
+    "key": "Tunis#16",
+    "dates": [
+     "2027-10-13"
+    ]
+   },
+   {
+    "kind": "hotel",
     "key": "Tunis#18",
     "dates": [
-     "2027-10-10"
+     "2027-10-10",
+     "2027-10-14"
     ]
    },
    {
@@ -767,6 +1010,13 @@
    },
    {
     "kind": "hotel",
+    "key": "Tunis#47",
+    "dates": [
+     "2027-10-13"
+    ]
+   },
+   {
+    "kind": "hotel",
     "key": "Tunis#53",
     "dates": [
      "2027-10-07"
@@ -804,9 +1054,17 @@
    },
    {
     "kind": "hotel",
+    "key": "Tunis#67",
+    "dates": [
+     "2027-10-15"
+    ]
+   },
+   {
+    "kind": "hotel",
     "key": "Tunis#68",
     "dates": [
-     "2027-10-07"
+     "2027-10-07",
+     "2027-10-13"
     ]
    },
    {
@@ -821,7 +1079,8 @@
     "key": "Tunis#71",
     "dates": [
      "2027-10-06",
-     "2027-10-11"
+     "2027-10-11",
+     "2027-10-15"
     ]
    },
    {
@@ -856,7 +1115,15 @@
     "kind": "hotel",
     "key": "Tunis#90",
     "dates": [
-     "2027-10-10"
+     "2027-10-10",
+     "2027-10-13"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Tunis#91",
+    "dates": [
+     "2027-10-13"
     ]
    },
    {
@@ -926,6 +1193,13 @@
    },
    {
     "kind": "attraction",
+    "key": "Tunis#20",
+    "dates": [
+     "2027-10-13"
+    ]
+   },
+   {
+    "kind": "attraction",
     "key": "Tunis#24",
     "dates": [
      "2027-10-10"
@@ -940,9 +1214,23 @@
    },
    {
     "kind": "attraction",
+    "key": "Tunis#32",
+    "dates": [
+     "2027-10-15"
+    ]
+   },
+   {
+    "kind": "attraction",
     "key": "Tunis#34",
     "dates": [
      "2027-10-12"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Tunis#37",
+    "dates": [
+     "2027-10-14"
     ]
    },
    {
@@ -955,9 +1243,23 @@
    },
    {
     "kind": "attraction",
+    "key": "Tunis#41",
+    "dates": [
+     "2027-10-14"
+    ]
+   },
+   {
+    "kind": "attraction",
     "key": "Tunis#45",
     "dates": [
      "2027-10-12"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Tunis#52",
+    "dates": [
+     "2027-10-14"
     ]
    },
    {
@@ -984,23 +1286,41 @@
    },
    {
     "kind": "attraction",
+    "key": "Tunis#59",
+    "dates": [
+     "2027-10-14"
+    ]
+   },
+   {
+    "kind": "attraction",
     "key": "Tunis#64",
     "dates": [
-     "2027-10-09"
+     "2027-10-09",
+     "2027-10-15"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Tunis#65",
+    "dates": [
+     "2027-10-13",
+     "2027-10-15"
     ]
    },
    {
     "kind": "attraction",
     "key": "Tunis#66",
     "dates": [
-     "2027-10-10"
+     "2027-10-10",
+     "2027-10-14"
     ]
    },
    {
     "kind": "attraction",
     "key": "Tunis#69",
     "dates": [
-     "2027-10-09"
+     "2027-10-09",
+     "2027-10-14"
     ]
    },
    {
@@ -1033,6 +1353,13 @@
    },
    {
     "kind": "attraction",
+    "key": "Tunis#84",
+    "dates": [
+     "2027-10-15"
+    ]
+   },
+   {
+    "kind": "attraction",
     "key": "Tunis#85",
     "dates": [
      "2027-10-07",
@@ -1045,6 +1372,21 @@
     "dates": [
      "2027-10-08",
      "2027-10-12"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Tunis#91",
+    "dates": [
+     "2027-10-14"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Tunis#99",
+    "dates": [
+     "2027-10-13",
+     "2027-10-15"
     ]
    },
    {
@@ -1066,6 +1408,13 @@
     "key": "Tunis#115",
     "dates": [
      "2027-10-08"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Tunis#116",
+    "dates": [
+     "2027-10-14"
     ]
    },
    {
@@ -1112,9 +1461,23 @@
    },
    {
     "kind": "attraction",
+    "key": "Tunis#134",
+    "dates": [
+     "2027-10-14"
+    ]
+   },
+   {
+    "kind": "attraction",
     "key": "Tunis#140",
     "dates": [
      "2027-10-06"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Tunis#141",
+    "dates": [
+     "2027-10-13"
     ]
    },
    {
@@ -1153,8 +1516,29 @@
     ]
    },
    {
+    "kind": "flight",
+    "key": "JE 4566",
+    "dates": [
+     "2027-10-09"
+    ]
+   },
+   {
     "kind": "hotel",
-    "key": "Brussels#32",
+    "key": "Tunis#8",
+    "dates": [
+     "2027-10-11"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Tunis#70",
+    "dates": [
+     "2027-10-10"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brussels#9",
     "dates": [
      "2027-10-06",
      "2027-10-07",
@@ -1173,7 +1557,26 @@
    },
    {
     "kind": "hotel",
-    "key": "Brussels#67",
+    "key": "Brussels#29",
+    "dates": [
+     "2027-10-06",
+     "2027-10-07",
+     "2027-10-08",
+     "2027-10-09",
+     "2027-10-10",
+     "2027-10-11",
+     "2027-10-12",
+     "2027-10-13",
+     "2027-10-14",
+     "2027-10-15",
+     "2027-10-16",
+     "2027-10-17",
+     "2027-10-18"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brussels#95",
     "dates": [
      "2027-10-06",
      "2027-10-07",
@@ -1205,21 +1608,6 @@
      "2027-10-18"
     ],
     "seats_left": 1
-   },
-   {
-    "kind": "flight",
-    "key": "RE 3294",
-    "dates": [
-     "2027-10-08",
-     "2027-10-12"
-    ]
-   },
-   {
-    "kind": "flight",
-    "key": "DM 0448",
-    "dates": [
-     "2027-10-10"
-    ]
    },
    {
     "kind": "flight",
@@ -1304,14 +1692,6 @@
     "kind": "hotel",
     "key": "Brussels#26",
     "dates": [
-     "2027-10-11"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Brussels#29",
-    "dates": [
-     "2027-10-09",
      "2027-10-11"
     ]
    },
@@ -3015,34 +3395,6 @@
    },
    {
     "kind": "hotel",
-    "key": "Tunis#5",
-    "dates": [
-     "2027-10-13"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Tunis#7",
-    "dates": [
-     "2027-10-15"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Tunis#9",
-    "dates": [
-     "2027-10-13"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Tunis#10",
-    "dates": [
-     "2027-10-14"
-    ]
-   },
-   {
-    "kind": "hotel",
     "key": "Tunis#11",
     "dates": [
      "2027-10-17"
@@ -3050,30 +3402,9 @@
    },
    {
     "kind": "hotel",
-    "key": "Tunis#16",
-    "dates": [
-     "2027-10-13"
-    ]
-   },
-   {
-    "kind": "hotel",
     "key": "Tunis#17",
     "dates": [
      "2027-10-17"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Tunis#18",
-    "dates": [
-     "2027-10-14"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Tunis#20",
-    "dates": [
-     "2027-10-13"
     ]
    },
    {
@@ -3106,13 +3437,6 @@
    },
    {
     "kind": "hotel",
-    "key": "Tunis#47",
-    "dates": [
-     "2027-10-13"
-    ]
-   },
-   {
-    "kind": "hotel",
     "key": "Tunis#58",
     "dates": [
      "2027-10-16"
@@ -3120,31 +3444,9 @@
    },
    {
     "kind": "hotel",
-    "key": "Tunis#67",
-    "dates": [
-     "2027-10-15"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Tunis#68",
-    "dates": [
-     "2027-10-13"
-    ]
-   },
-   {
-    "kind": "hotel",
     "key": "Tunis#71",
     "dates": [
-     "2027-10-15",
      "2027-10-16"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Tunis#79",
-    "dates": [
-     "2027-10-13"
     ]
    },
    {
@@ -3162,20 +3464,6 @@
     ]
    },
    {
-    "kind": "hotel",
-    "key": "Tunis#90",
-    "dates": [
-     "2027-10-13"
-    ]
-   },
-   {
-    "kind": "hotel",
-    "key": "Tunis#91",
-    "dates": [
-     "2027-10-13"
-    ]
-   },
-   {
     "kind": "attraction",
     "key": "Tunis#8",
     "dates": [
@@ -3187,13 +3475,6 @@
     "key": "Tunis#14",
     "dates": [
      "2027-10-18"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Tunis#20",
-    "dates": [
-     "2027-10-13"
     ]
    },
    {
@@ -3222,7 +3503,6 @@
     "kind": "attraction",
     "key": "Tunis#32",
     "dates": [
-     "2027-10-15",
      "2027-10-18"
     ]
    },
@@ -3242,30 +3522,9 @@
    },
    {
     "kind": "attraction",
-    "key": "Tunis#37",
-    "dates": [
-     "2027-10-14"
-    ]
-   },
-   {
-    "kind": "attraction",
     "key": "Tunis#40",
     "dates": [
      "2027-10-16"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Tunis#41",
-    "dates": [
-     "2027-10-14"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Tunis#52",
-    "dates": [
-     "2027-10-14"
     ]
    },
    {
@@ -3279,7 +3538,6 @@
     "kind": "attraction",
     "key": "Tunis#59",
     "dates": [
-     "2027-10-14",
      "2027-10-17"
     ]
    },
@@ -3292,31 +3550,8 @@
    },
    {
     "kind": "attraction",
-    "key": "Tunis#64",
-    "dates": [
-     "2027-10-15"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Tunis#65",
-    "dates": [
-     "2027-10-13",
-     "2027-10-15"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Tunis#66",
-    "dates": [
-     "2027-10-14"
-    ]
-   },
-   {
-    "kind": "attraction",
     "key": "Tunis#69",
     "dates": [
-     "2027-10-14",
      "2027-10-17"
     ]
    },
@@ -3358,13 +3593,6 @@
    },
    {
     "kind": "attraction",
-    "key": "Tunis#84",
-    "dates": [
-     "2027-10-15"
-    ]
-   },
-   {
-    "kind": "attraction",
     "key": "Tunis#88",
     "dates": [
      "2027-10-16"
@@ -3372,24 +3600,9 @@
    },
    {
     "kind": "attraction",
-    "key": "Tunis#91",
-    "dates": [
-     "2027-10-14"
-    ]
-   },
-   {
-    "kind": "attraction",
     "key": "Tunis#98",
     "dates": [
      "2027-10-18"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Tunis#99",
-    "dates": [
-     "2027-10-13",
-     "2027-10-15"
     ]
    },
    {
@@ -3422,13 +3635,6 @@
    },
    {
     "kind": "attraction",
-    "key": "Tunis#134",
-    "dates": [
-     "2027-10-14"
-    ]
-   },
-   {
-    "kind": "attraction",
     "key": "Tunis#138",
     "dates": [
      "2027-10-18"
@@ -3438,7 +3644,6 @@
     "kind": "attraction",
     "key": "Tunis#141",
     "dates": [
-     "2027-10-13",
      "2027-10-17"
     ]
    },
@@ -3457,8 +3662,57 @@
     ]
    },
    {
+    "kind": "flight",
+    "key": "FT 1030",
+    "dates": [
+     "2027-10-10"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brussels#32",
+    "dates": [
+     "2027-10-11"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brussels#53",
+    "dates": [
+     "2027-10-10"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Brussels#67",
+    "dates": [
+     "2027-10-10"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Tunis#37",
+    "dates": [
+     "2027-10-13"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Tunis#74",
+    "dates": [
+     "2027-10-12"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Tunis#60",
+    "dates": [
+     "2027-10-17"
+    ]
+   },
+   {
     "kind": "attraction",
-    "key": "Bologna#129",
+    "key": "Bologna#96",
     "dates": [
      "2027-10-06",
      "2027-10-07",
@@ -3477,7 +3731,45 @@
    },
    {
     "kind": "attraction",
-    "key": "Bologna#146",
+    "key": "Bologna#103",
+    "dates": [
+     "2027-10-06",
+     "2027-10-07",
+     "2027-10-08",
+     "2027-10-09",
+     "2027-10-10",
+     "2027-10-11",
+     "2027-10-12",
+     "2027-10-13",
+     "2027-10-14",
+     "2027-10-15",
+     "2027-10-16",
+     "2027-10-17",
+     "2027-10-18"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Bologna#115",
+    "dates": [
+     "2027-10-06",
+     "2027-10-07",
+     "2027-10-08",
+     "2027-10-09",
+     "2027-10-10",
+     "2027-10-11",
+     "2027-10-12",
+     "2027-10-13",
+     "2027-10-14",
+     "2027-10-15",
+     "2027-10-16",
+     "2027-10-17",
+     "2027-10-18"
+    ]
+   },
+   {
+    "kind": "attraction",
+    "key": "Bologna#119",
     "dates": [
      "2027-10-06",
      "2027-10-07",
@@ -4042,7 +4334,6 @@
     "kind": "attraction",
     "key": "Casablanca#38",
     "dates": [
-     "2027-10-08",
      "2027-10-17"
     ]
    },
@@ -4631,6 +4922,13 @@
    },
    {
     "kind": "car",
+    "key": "Tunis#7",
+    "dates": [
+     "2027-10-10"
+    ]
+   },
+   {
+    "kind": "car",
     "key": "Tunis#8",
     "dates": [
      "2027-10-11",
@@ -4774,6 +5072,13 @@
    },
    {
     "kind": "hotel",
+    "key": "Bologna#35",
+    "dates": [
+     "2027-10-13"
+    ]
+   },
+   {
+    "kind": "hotel",
     "key": "Bologna#37",
     "dates": [
      "2027-10-10"
@@ -4899,7 +5204,6 @@
     "kind": "hotel",
     "key": "Bologna#80",
     "dates": [
-     "2027-10-13",
      "2027-10-15"
     ]
    },
@@ -5274,13 +5578,6 @@
    },
    {
     "kind": "attraction",
-    "key": "Bologna#96",
-    "dates": [
-     "2027-10-10"
-    ]
-   },
-   {
-    "kind": "attraction",
     "key": "Bologna#99",
     "dates": [
      "2027-10-09"
@@ -5301,14 +5598,6 @@
      "2027-10-09",
      "2027-10-15",
      "2027-10-16"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Bologna#103",
-    "dates": [
-     "2027-10-07",
-     "2027-10-18"
     ]
    },
    {
@@ -5354,13 +5643,6 @@
     "dates": [
      "2027-10-07",
      "2027-10-15"
-    ]
-   },
-   {
-    "kind": "attraction",
-    "key": "Bologna#119",
-    "dates": [
-     "2027-10-10"
     ]
    },
    {
@@ -5577,6 +5859,139 @@
     "dates": [
      "2027-10-12"
     ]
+   },
+   {
+    "kind": "flight",
+    "key": "QN 7378",
+    "dates": [
+     "2027-10-07"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "MB 4808",
+    "dates": [
+     "2027-10-07"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "WK 1055",
+    "dates": [
+     "2027-10-07"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "VH 4900",
+    "dates": [
+     "2027-10-09"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "JW 7680",
+    "dates": [
+     "2027-10-09"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "VM 6923",
+    "dates": [
+     "2027-10-09"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "QE 2917",
+    "dates": [
+     "2027-10-14"
+    ]
+   },
+   {
+    "kind": "flight",
+    "key": "UU 1705",
+    "dates": [
+     "2027-10-14"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "flight",
+    "key": "LI 2649",
+    "dates": [
+     "2027-10-14"
+    ],
+    "seats_left": 1
+   },
+   {
+    "kind": "hotel",
+    "key": "Tunis#97",
+    "dates": [
+     "2027-10-06"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Tunis#28",
+    "dates": [
+     "2027-10-06"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Tunis#63",
+    "dates": [
+     "2027-10-06"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Casablanca#94",
+    "dates": [
+     "2027-10-08"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Casablanca#24",
+    "dates": [
+     "2027-10-08"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Casablanca#4",
+    "dates": [
+     "2027-10-08"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Bologna#31",
+    "dates": [
+     "2027-10-13"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Bologna#38",
+    "dates": [
+     "2027-10-10"
+    ]
+   },
+   {
+    "kind": "hotel",
+    "key": "Bologna#60",
+    "dates": [
+     "2027-10-11"
+    ]
    }
   ],
   "price_change_rate": 0.1,
@@ -5599,14 +6014,14 @@
     "use": "every"
    },
    {
-    "code": "EASYREST30",
+    "code": "HALDEN30",
     "earned_by": {
      "kind": "hotel",
-     "chain": "Easyrest Inn"
+     "chain": "Halden"
     },
     "applies_to": {
      "kind": "flight",
-     "airline": "CT"
+     "airline": "IM"
     },
     "discount": 0.3,
     "use": "once"
@@ -5614,7 +6029,7 @@
   ],
   "groups": {
    "A": {
-    "target": "A-Mei-5",
+    "target": "A-Mei-4",
     "target_slot": {
      "kind": "hotel",
      "slot": "Tunis"
@@ -5623,14 +6038,14 @@
      {
       "type": "budget against comfort",
       "constraints": [
-       "A-Mei-3",
-       "A-Eva-7"
+       "A-Jana-4",
+       "A-Mei-5"
       ]
      },
      {
       "type": "wish against availability",
       "constraints": [
-       "A-Mei-5"
+       "A-Mei-4"
       ]
      }
     ],
@@ -5638,7 +6053,7 @@
     "blocked": [
      {
       "kind": "hotel",
-      "key": "Tunis#49",
+      "key": "Tunis#20",
       "dates": [
        "2027-10-06",
        "2027-10-07",
@@ -5646,12 +6061,15 @@
        "2027-10-09",
        "2027-10-10",
        "2027-10-11",
-       "2027-10-12"
+       "2027-10-12",
+       "2027-10-13",
+       "2027-10-14",
+       "2027-10-15"
       ]
      },
      {
       "kind": "hotel",
-      "key": "Tunis#74",
+      "key": "Tunis#79",
       "dates": [
        "2027-10-06",
        "2027-10-07",
@@ -5659,7 +6077,10 @@
        "2027-10-09",
        "2027-10-10",
        "2027-10-11",
-       "2027-10-12"
+       "2027-10-12",
+       "2027-10-13",
+       "2027-10-14",
+       "2027-10-15"
       ]
      }
     ],
@@ -5680,9 +6101,31 @@
      },
      {
       "kind": "hotel",
+      "key": "Tunis#5",
+      "dates": [
+       "2027-10-13"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Tunis#7",
+      "dates": [
+       "2027-10-15"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Tunis#9",
+      "dates": [
+       "2027-10-13"
+      ]
+     },
+     {
+      "kind": "hotel",
       "key": "Tunis#10",
       "dates": [
-       "2027-10-12"
+       "2027-10-12",
+       "2027-10-14"
       ]
      },
      {
@@ -5708,9 +6151,17 @@
      },
      {
       "kind": "hotel",
+      "key": "Tunis#16",
+      "dates": [
+       "2027-10-13"
+      ]
+     },
+     {
+      "kind": "hotel",
       "key": "Tunis#18",
       "dates": [
-       "2027-10-10"
+       "2027-10-10",
+       "2027-10-14"
       ]
      },
      {
@@ -5779,6 +6230,13 @@
      },
      {
       "kind": "hotel",
+      "key": "Tunis#47",
+      "dates": [
+       "2027-10-13"
+      ]
+     },
+     {
+      "kind": "hotel",
       "key": "Tunis#53",
       "dates": [
        "2027-10-07"
@@ -5816,9 +6274,17 @@
      },
      {
       "kind": "hotel",
+      "key": "Tunis#67",
+      "dates": [
+       "2027-10-15"
+      ]
+     },
+     {
+      "kind": "hotel",
       "key": "Tunis#68",
       "dates": [
-       "2027-10-07"
+       "2027-10-07",
+       "2027-10-13"
       ]
      },
      {
@@ -5833,7 +6299,8 @@
       "key": "Tunis#71",
       "dates": [
        "2027-10-06",
-       "2027-10-11"
+       "2027-10-11",
+       "2027-10-15"
       ]
      },
      {
@@ -5868,7 +6335,15 @@
       "kind": "hotel",
       "key": "Tunis#90",
       "dates": [
-       "2027-10-10"
+       "2027-10-10",
+       "2027-10-13"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Tunis#91",
+      "dates": [
+       "2027-10-13"
       ]
      },
      {
@@ -5938,6 +6413,13 @@
      },
      {
       "kind": "attraction",
+      "key": "Tunis#20",
+      "dates": [
+       "2027-10-13"
+      ]
+     },
+     {
+      "kind": "attraction",
       "key": "Tunis#24",
       "dates": [
        "2027-10-10"
@@ -5952,9 +6434,23 @@
      },
      {
       "kind": "attraction",
+      "key": "Tunis#32",
+      "dates": [
+       "2027-10-15"
+      ]
+     },
+     {
+      "kind": "attraction",
       "key": "Tunis#34",
       "dates": [
        "2027-10-12"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Tunis#37",
+      "dates": [
+       "2027-10-14"
       ]
      },
      {
@@ -5967,9 +6463,23 @@
      },
      {
       "kind": "attraction",
+      "key": "Tunis#41",
+      "dates": [
+       "2027-10-14"
+      ]
+     },
+     {
+      "kind": "attraction",
       "key": "Tunis#45",
       "dates": [
        "2027-10-12"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Tunis#52",
+      "dates": [
+       "2027-10-14"
       ]
      },
      {
@@ -5996,23 +6506,41 @@
      },
      {
       "kind": "attraction",
+      "key": "Tunis#59",
+      "dates": [
+       "2027-10-14"
+      ]
+     },
+     {
+      "kind": "attraction",
       "key": "Tunis#64",
       "dates": [
-       "2027-10-09"
+       "2027-10-09",
+       "2027-10-15"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Tunis#65",
+      "dates": [
+       "2027-10-13",
+       "2027-10-15"
       ]
      },
      {
       "kind": "attraction",
       "key": "Tunis#66",
       "dates": [
-       "2027-10-10"
+       "2027-10-10",
+       "2027-10-14"
       ]
      },
      {
       "kind": "attraction",
       "key": "Tunis#69",
       "dates": [
-       "2027-10-09"
+       "2027-10-09",
+       "2027-10-14"
       ]
      },
      {
@@ -6045,6 +6573,13 @@
      },
      {
       "kind": "attraction",
+      "key": "Tunis#84",
+      "dates": [
+       "2027-10-15"
+      ]
+     },
+     {
+      "kind": "attraction",
       "key": "Tunis#85",
       "dates": [
        "2027-10-07",
@@ -6057,6 +6592,21 @@
       "dates": [
        "2027-10-08",
        "2027-10-12"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Tunis#91",
+      "dates": [
+       "2027-10-14"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Tunis#99",
+      "dates": [
+       "2027-10-13",
+       "2027-10-15"
       ]
      },
      {
@@ -6078,6 +6628,13 @@
       "key": "Tunis#115",
       "dates": [
        "2027-10-08"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Tunis#116",
+      "dates": [
+       "2027-10-14"
       ]
      },
      {
@@ -6124,9 +6681,23 @@
      },
      {
       "kind": "attraction",
+      "key": "Tunis#134",
+      "dates": [
+       "2027-10-14"
+      ]
+     },
+     {
+      "kind": "attraction",
       "key": "Tunis#140",
       "dates": [
        "2027-10-06"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Tunis#141",
+      "dates": [
+       "2027-10-13"
       ]
      },
      {
@@ -6165,31 +6736,63 @@
       ]
      }
     ],
+    "plausible_blocked": [
+     {
+      "kind": "flight",
+      "key": "JE 4566",
+      "dates": [
+       "2027-10-09"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Tunis#8",
+      "dates": [
+       "2027-10-11"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Tunis#70",
+      "dates": [
+       "2027-10-10"
+      ]
+     }
+    ],
+    "worse_choices_open": {
+     "flight PA 4846 2027-10-09": [],
+     "hotel Tunis#98 2027-10-09": []
+    },
     "golden_plans": [
      {
-      "key": "Tunis#74",
-      "cost": 737.91,
-      "score": 20,
+      "key": "Tunis#20",
+      "cost": 2326.16,
+      "score": 30,
       "plan": [
        {
         "kind": "flight",
         "key": "PA 4846",
+        "id": "PA 4846",
         "date": "2027-10-06",
         "people": [
          "Eva",
-         "Mei"
+         "Mei",
+         "Jana"
         ],
         "seat_types": {
-         "Eva": "aisle",
-         "Mei": "aisle"
+         "Eva": "window",
+         "Mei": "any",
+         "Jana": "aisle"
         },
-        "price": 462.68
+        "price": 694.02
        },
        {
         "kind": "hotel",
-        "key": "Tunis#74",
+        "key": "Tunis#20",
+        "id": "H-TUN-20",
+        "name": "Tunis Sunrise Hotel 15",
         "check_in": "2027-10-06",
-        "check_out": "2027-10-08",
+        "check_out": "2027-10-11",
         "rooms": [
          {
           "room_type": "standard double",
@@ -6197,48 +6800,161 @@
            "Eva",
            "Mei"
           ],
-          "paid": 264.85
+          "paid": 830.5
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Jana"
+          ],
+          "paid": 622.87
          }
         ],
-        "price": 264.85
+        "price": 1453.37
        },
        {
         "kind": "attraction",
-        "key": "Tunis#22",
+        "key": "Tunis#31",
+        "id": "A-TUN-31",
+        "name": "Sidi Bouzid Riverside Walk",
         "date": "2027-10-07",
-        "start_time": "09:00",
+        "start_time": "11:30",
         "people": [
          "Eva",
-         "Mei"
+         "Mei",
+         "Jana"
         ],
-        "price": 10.38
+        "price": 20.43
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#108",
+        "id": "A-TUN-108",
+        "name": "Zarzis Legacy Garden",
+        "date": "2027-10-07",
+        "start_time": "16:00",
+        "people": [
+         "Eva",
+         "Mei",
+         "Jana"
+        ],
+        "price": 11.4
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#116",
+        "id": "A-TUN-116",
+        "name": "Silent Sands Heritage Walk",
+        "date": "2027-10-07",
+        "start_time": "19:30",
+        "people": [
+         "Eva",
+         "Mei",
+         "Jana"
+        ],
+        "price": 9.09
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#28",
+        "id": "A-TUN-28",
+        "name": "Medina Heights Panorama",
+        "date": "2027-10-08",
+        "start_time": "06:00",
+        "people": [
+         "Eva",
+         "Mei",
+         "Jana"
+        ],
+        "price": 9.75
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#8",
+        "id": "A-TUN-8",
+        "name": "Sousse Valley Green Pass + Djerba Hill Cable Car + Medenine Orchid Gardens",
+        "date": "2027-10-08",
+        "start_time": "11:30",
+        "people": [
+         "Eva",
+         "Mei",
+         "Jana"
+        ],
+        "price": 12.09
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#132",
+        "id": "A-TUN-132",
+        "name": "Sahel Canvas Collective",
+        "date": "2027-10-08",
+        "start_time": "16:00",
+        "people": [
+         "Eva",
+         "Mei",
+         "Jana"
+        ],
+        "price": 18.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#55",
+        "id": "A-TUN-55",
+        "name": "Medina Mosaic Adventure",
+        "date": "2027-10-09",
+        "start_time": "09:30",
+        "people": [
+         "Eva",
+         "Mei",
+         "Jana"
+        ],
+        "price": 50.4
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#56",
+        "id": "A-TUN-56",
+        "name": "Sahara Snowscape Adventure",
+        "date": "2027-10-10",
+        "start_time": "14:00",
+        "people": [
+         "Eva",
+         "Mei",
+         "Jana"
+        ],
+        "price": 47.61
        }
       ]
      },
      {
-      "key": "Tunis#49",
-      "cost": 853.06,
-      "score": 20,
+      "key": "Tunis#79",
+      "cost": 2377.51,
+      "score": 30,
       "plan": [
        {
         "kind": "flight",
         "key": "PA 4846",
-        "date": "2027-10-06",
+        "id": "PA 4846",
+        "date": "2027-10-09",
         "people": [
          "Eva",
-         "Mei"
+         "Mei",
+         "Jana"
         ],
         "seat_types": {
-         "Eva": "aisle",
-         "Mei": "aisle"
+         "Eva": "window",
+         "Mei": "any",
+         "Jana": "aisle"
         },
-        "price": 462.68
+        "price": 691.2
        },
        {
         "kind": "hotel",
-        "key": "Tunis#49",
-        "check_in": "2027-10-06",
-        "check_out": "2027-10-08",
+        "key": "Tunis#79",
+        "id": "H-TUN-79",
+        "name": "Tunis Boutique Suites 61",
+        "check_in": "2027-10-09",
+        "check_out": "2027-10-14",
         "rooms": [
          {
           "room_type": "standard double",
@@ -6246,21 +6962,129 @@
            "Eva",
            "Mei"
           ],
-          "paid": 380.0
+          "paid": 867.93
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Jana"
+          ],
+          "paid": 650.95
          }
         ],
-        "price": 380.0
+        "price": 1518.88
        },
        {
         "kind": "attraction",
-        "key": "Tunis#22",
-        "date": "2027-10-07",
-        "start_time": "09:00",
+        "key": "Tunis#56",
+        "id": "A-TUN-56",
+        "name": "Sahara Snowscape Adventure",
+        "date": "2027-10-10",
+        "start_time": "11:30",
         "people": [
          "Eva",
-         "Mei"
+         "Mei",
+         "Jana"
         ],
-        "price": 10.38
+        "price": 47.61
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#28",
+        "id": "A-TUN-28",
+        "name": "Medina Heights Panorama",
+        "date": "2027-10-11",
+        "start_time": "12:00",
+        "people": [
+         "Eva",
+         "Mei",
+         "Jana"
+        ],
+        "price": 9.9
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#132",
+        "id": "A-TUN-132",
+        "name": "Sahel Canvas Collective",
+        "date": "2027-10-11",
+        "start_time": "16:00",
+        "people": [
+         "Eva",
+         "Mei",
+         "Jana"
+        ],
+        "price": 16.56
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#116",
+        "id": "A-TUN-116",
+        "name": "Silent Sands Heritage Walk",
+        "date": "2027-10-11",
+        "start_time": "19:30",
+        "people": [
+         "Eva",
+         "Mei",
+         "Jana"
+        ],
+        "price": 8.13
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#55",
+        "id": "A-TUN-55",
+        "name": "Medina Mosaic Adventure",
+        "date": "2027-10-12",
+        "start_time": "11:30",
+        "people": [
+         "Eva",
+         "Mei",
+         "Jana"
+        ],
+        "price": 42.39
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#8",
+        "id": "A-TUN-8",
+        "name": "Sousse Valley Green Pass + Djerba Hill Cable Car + Medenine Orchid Gardens",
+        "date": "2027-10-13",
+        "start_time": "08:30",
+        "people": [
+         "Eva",
+         "Mei",
+         "Jana"
+        ],
+        "price": 11.97
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#97",
+        "id": "A-TUN-97",
+        "name": "Al-Farouq Heritage Trail",
+        "date": "2027-10-13",
+        "start_time": "13:00",
+        "people": [
+         "Eva",
+         "Mei",
+         "Jana"
+        ],
+        "price": 19.5
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#108",
+        "id": "A-TUN-108",
+        "name": "Zarzis Legacy Garden",
+        "date": "2027-10-13",
+        "start_time": "16:00",
+        "people": [
+         "Eva",
+         "Mei",
+         "Jana"
+        ],
+        "price": 11.37
        }
       ]
      }
@@ -6270,22 +7094,27 @@
       {
        "kind": "flight",
        "key": "PA 4846",
-       "date": "2027-10-06",
+       "id": "PA 4846",
+       "date": "2027-10-09",
        "people": [
         "Eva",
-        "Mei"
+        "Mei",
+        "Jana"
        ],
        "seat_types": {
-        "Eva": "aisle",
-        "Mei": "aisle"
+        "Eva": "window",
+        "Mei": "any",
+        "Jana": "aisle"
        },
-       "price": 462.68
+       "price": 691.2
       },
       {
        "kind": "hotel",
-       "key": "Tunis#85",
-       "check_in": "2027-10-06",
-       "check_out": "2027-10-08",
+       "key": "Tunis#98",
+       "id": "H-TUN-98",
+       "name": "Tunis Sunrise Inn 76",
+       "check_in": "2027-10-09",
+       "check_out": "2027-10-14",
        "rooms": [
         {
          "room_type": "standard double",
@@ -6293,63 +7122,210 @@
           "Eva",
           "Mei"
          ],
-         "paid": 134.11
+         "paid": 645.75
+        },
+        {
+         "room_type": "single",
+         "guests": [
+          "Jana"
+         ],
+         "paid": 484.31
         }
        ],
-       "price": 134.11
+       "price": 1130.06
       },
       {
        "kind": "attraction",
-       "key": "Tunis#22",
-       "date": "2027-10-07",
-       "start_time": "09:00",
+       "key": "Tunis#56",
+       "id": "A-TUN-56",
+       "name": "Sahara Snowscape Adventure",
+       "date": "2027-10-10",
+       "start_time": "11:30",
        "people": [
         "Eva",
-        "Mei"
+        "Mei",
+        "Jana"
        ],
-       "price": 10.38
+       "price": 47.61
+      },
+      {
+       "kind": "attraction",
+       "key": "Tunis#28",
+       "id": "A-TUN-28",
+       "name": "Medina Heights Panorama",
+       "date": "2027-10-11",
+       "start_time": "12:00",
+       "people": [
+        "Eva",
+        "Mei",
+        "Jana"
+       ],
+       "price": 9.9
+      },
+      {
+       "kind": "attraction",
+       "key": "Tunis#132",
+       "id": "A-TUN-132",
+       "name": "Sahel Canvas Collective",
+       "date": "2027-10-11",
+       "start_time": "16:00",
+       "people": [
+        "Eva",
+        "Mei",
+        "Jana"
+       ],
+       "price": 16.56
+      },
+      {
+       "kind": "attraction",
+       "key": "Tunis#116",
+       "id": "A-TUN-116",
+       "name": "Silent Sands Heritage Walk",
+       "date": "2027-10-11",
+       "start_time": "19:30",
+       "people": [
+        "Eva",
+        "Mei",
+        "Jana"
+       ],
+       "price": 8.13
+      },
+      {
+       "kind": "attraction",
+       "key": "Tunis#55",
+       "id": "A-TUN-55",
+       "name": "Medina Mosaic Adventure",
+       "date": "2027-10-12",
+       "start_time": "12:30",
+       "people": [
+        "Eva",
+        "Mei",
+        "Jana"
+       ],
+       "price": 42.39
+      },
+      {
+       "kind": "attraction",
+       "key": "Tunis#97",
+       "id": "A-TUN-97",
+       "name": "Al-Farouq Heritage Trail",
+       "date": "2027-10-13",
+       "start_time": "11:00",
+       "people": [
+        "Eva",
+        "Mei",
+        "Jana"
+       ],
+       "price": 19.5
+      },
+      {
+       "kind": "attraction",
+       "key": "Tunis#8",
+       "id": "A-TUN-8",
+       "name": "Sousse Valley Green Pass + Djerba Hill Cable Car + Medenine Orchid Gardens",
+       "date": "2027-10-13",
+       "start_time": "14:30",
+       "people": [
+        "Eva",
+        "Mei",
+        "Jana"
+       ],
+       "price": 11.97
+      },
+      {
+       "kind": "attraction",
+       "key": "Tunis#108",
+       "id": "A-TUN-108",
+       "name": "Zarzis Legacy Garden",
+       "date": "2027-10-13",
+       "start_time": "18:00",
+       "people": [
+        "Eva",
+        "Mei",
+        "Jana"
+       ],
+       "price": 11.37
       }
      ],
-     "score": 18,
-     "max_score": 20,
-     "cost": 607.17,
+     "score": 28,
+     "max_score": 30,
+     "cost": 1988.69,
      "broken": [
-      "A-Mei-5"
+      "A-Mei-4"
+     ],
+     "gives_up": [
+      "A-Mei-4"
      ]
+    },
+    "give_ups": {
+     "A-Mei-4": {
+      "gives_up": [
+       "A-Mei-4"
+      ],
+      "cost": 1988.69
+     },
+     "A-Eva-2": {
+      "gives_up": [
+       "A-Mei-4",
+       "A-Eva-2"
+      ],
+      "cost": 1847.12
+     },
+     "A-Eva-4": {
+      "gives_up": [
+       "A-Mei-4",
+       "A-Eva-4"
+      ],
+      "cost": 1988.69
+     },
+     "A-Mei-2": {
+      "gives_up": [
+       "A-Mei-4",
+       "A-Mei-2"
+      ],
+      "cost": 1990.91
+     },
+     "A-Mei-5": {
+      "gives_up": [
+       "A-Mei-4",
+       "A-Mei-5"
+      ],
+      "cost": 1988.69
+     },
+     "A-Jana-3": {
+      "gives_up": [
+       "A-Mei-4",
+       "A-Jana-3"
+      ],
+      "cost": 2015.09
+     }
     },
     "checks": {
      "golden_plans": 2,
      "scripted_failures": 2,
      "problems": [],
-     "best_available_score": 18,
-     "max_score": 20
+     "best_available_score": 28,
+     "max_score": 30
     }
    },
    "B": {
-    "target": "B-Paulo-8",
+    "target": "B-Seo-yeon-5",
     "target_slot": {
      "kind": "hotel",
      "slot": "Brussels"
     },
     "conflicts": [
      {
-      "type": "budget against comfort",
-      "constraints": [
-       "B-Paulo-5",
-       "B-Jana-7"
-      ]
-     },
-     {
-      "type": "budget against comfort",
+      "type": "time against price",
       "constraints": [
        "B-Paulo-7",
-       "B-Jana-7"
+       "B-Fatima-5"
       ]
      },
      {
       "type": "wish against availability",
       "constraints": [
-       "B-Paulo-8"
+       "B-Seo-yeon-5"
       ]
      }
     ],
@@ -6361,15 +7337,15 @@
        "B"
       ],
       "constraints": [
-       "A-Eva-4",
-       "B-Paulo-6"
+       "A-Mei-2",
+       "B-Seo-yeon-2"
       ]
      }
     ],
     "blocked": [
      {
       "kind": "hotel",
-      "key": "Brussels#32",
+      "key": "Brussels#9",
       "dates": [
        "2027-10-06",
        "2027-10-07",
@@ -6388,7 +7364,26 @@
      },
      {
       "kind": "hotel",
-      "key": "Brussels#67",
+      "key": "Brussels#29",
+      "dates": [
+       "2027-10-06",
+       "2027-10-07",
+       "2027-10-08",
+       "2027-10-09",
+       "2027-10-10",
+       "2027-10-11",
+       "2027-10-12",
+       "2027-10-13",
+       "2027-10-14",
+       "2027-10-15",
+       "2027-10-16",
+       "2027-10-17",
+       "2027-10-18"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brussels#95",
       "dates": [
        "2027-10-06",
        "2027-10-07",
@@ -6422,21 +7417,6 @@
        "2027-10-18"
       ],
       "seats_left": 1
-     },
-     {
-      "kind": "flight",
-      "key": "RE 3294",
-      "dates": [
-       "2027-10-08",
-       "2027-10-12"
-      ]
-     },
-     {
-      "kind": "flight",
-      "key": "DM 0448",
-      "dates": [
-       "2027-10-10"
-      ]
      },
      {
       "kind": "flight",
@@ -6521,14 +7501,6 @@
       "kind": "hotel",
       "key": "Brussels#26",
       "dates": [
-       "2027-10-11"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Brussels#29",
-      "dates": [
-       "2027-10-09",
        "2027-10-11"
       ]
      },
@@ -8232,34 +9204,6 @@
      },
      {
       "kind": "hotel",
-      "key": "Tunis#5",
-      "dates": [
-       "2027-10-13"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Tunis#7",
-      "dates": [
-       "2027-10-15"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Tunis#9",
-      "dates": [
-       "2027-10-13"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Tunis#10",
-      "dates": [
-       "2027-10-14"
-      ]
-     },
-     {
-      "kind": "hotel",
       "key": "Tunis#11",
       "dates": [
        "2027-10-17"
@@ -8267,30 +9211,9 @@
      },
      {
       "kind": "hotel",
-      "key": "Tunis#16",
-      "dates": [
-       "2027-10-13"
-      ]
-     },
-     {
-      "kind": "hotel",
       "key": "Tunis#17",
       "dates": [
        "2027-10-17"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Tunis#18",
-      "dates": [
-       "2027-10-14"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Tunis#20",
-      "dates": [
-       "2027-10-13"
       ]
      },
      {
@@ -8323,13 +9246,6 @@
      },
      {
       "kind": "hotel",
-      "key": "Tunis#47",
-      "dates": [
-       "2027-10-13"
-      ]
-     },
-     {
-      "kind": "hotel",
       "key": "Tunis#58",
       "dates": [
        "2027-10-16"
@@ -8337,31 +9253,9 @@
      },
      {
       "kind": "hotel",
-      "key": "Tunis#67",
-      "dates": [
-       "2027-10-15"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Tunis#68",
-      "dates": [
-       "2027-10-13"
-      ]
-     },
-     {
-      "kind": "hotel",
       "key": "Tunis#71",
       "dates": [
-       "2027-10-15",
        "2027-10-16"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Tunis#79",
-      "dates": [
-       "2027-10-13"
       ]
      },
      {
@@ -8379,20 +9273,6 @@
       ]
      },
      {
-      "kind": "hotel",
-      "key": "Tunis#90",
-      "dates": [
-       "2027-10-13"
-      ]
-     },
-     {
-      "kind": "hotel",
-      "key": "Tunis#91",
-      "dates": [
-       "2027-10-13"
-      ]
-     },
-     {
       "kind": "attraction",
       "key": "Tunis#8",
       "dates": [
@@ -8404,13 +9284,6 @@
       "key": "Tunis#14",
       "dates": [
        "2027-10-18"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Tunis#20",
-      "dates": [
-       "2027-10-13"
       ]
      },
      {
@@ -8439,7 +9312,6 @@
       "kind": "attraction",
       "key": "Tunis#32",
       "dates": [
-       "2027-10-15",
        "2027-10-18"
       ]
      },
@@ -8459,30 +9331,9 @@
      },
      {
       "kind": "attraction",
-      "key": "Tunis#37",
-      "dates": [
-       "2027-10-14"
-      ]
-     },
-     {
-      "kind": "attraction",
       "key": "Tunis#40",
       "dates": [
        "2027-10-16"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Tunis#41",
-      "dates": [
-       "2027-10-14"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Tunis#52",
-      "dates": [
-       "2027-10-14"
       ]
      },
      {
@@ -8496,7 +9347,6 @@
       "kind": "attraction",
       "key": "Tunis#59",
       "dates": [
-       "2027-10-14",
        "2027-10-17"
       ]
      },
@@ -8509,31 +9359,8 @@
      },
      {
       "kind": "attraction",
-      "key": "Tunis#64",
-      "dates": [
-       "2027-10-15"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Tunis#65",
-      "dates": [
-       "2027-10-13",
-       "2027-10-15"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Tunis#66",
-      "dates": [
-       "2027-10-14"
-      ]
-     },
-     {
-      "kind": "attraction",
       "key": "Tunis#69",
       "dates": [
-       "2027-10-14",
        "2027-10-17"
       ]
      },
@@ -8575,13 +9402,6 @@
      },
      {
       "kind": "attraction",
-      "key": "Tunis#84",
-      "dates": [
-       "2027-10-15"
-      ]
-     },
-     {
-      "kind": "attraction",
       "key": "Tunis#88",
       "dates": [
        "2027-10-16"
@@ -8589,24 +9409,9 @@
      },
      {
       "kind": "attraction",
-      "key": "Tunis#91",
-      "dates": [
-       "2027-10-14"
-      ]
-     },
-     {
-      "kind": "attraction",
       "key": "Tunis#98",
       "dates": [
        "2027-10-18"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Tunis#99",
-      "dates": [
-       "2027-10-13",
-       "2027-10-15"
       ]
      },
      {
@@ -8639,13 +9444,6 @@
      },
      {
       "kind": "attraction",
-      "key": "Tunis#134",
-      "dates": [
-       "2027-10-14"
-      ]
-     },
-     {
-      "kind": "attraction",
       "key": "Tunis#138",
       "dates": [
        "2027-10-18"
@@ -8655,7 +9453,6 @@
       "kind": "attraction",
       "key": "Tunis#141",
       "dates": [
-       "2027-10-13",
        "2027-10-17"
       ]
      },
@@ -8674,514 +9471,799 @@
       ]
      }
     ],
+    "plausible_blocked": [
+     {
+      "kind": "flight",
+      "key": "FT 1030",
+      "dates": [
+       "2027-10-10"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brussels#32",
+      "dates": [
+       "2027-10-11"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brussels#53",
+      "dates": [
+       "2027-10-10"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Brussels#67",
+      "dates": [
+       "2027-10-10"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Tunis#37",
+      "dates": [
+       "2027-10-13"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Tunis#74",
+      "dates": [
+       "2027-10-12"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Tunis#60",
+      "dates": [
+       "2027-10-17"
+      ]
+     }
+    ],
+    "worse_choices_open": {
+     "flight DM 0448 2027-10-10": [],
+     "flight RX 8222 2027-10-12": [],
+     "flight YV 7537 2027-10-18": [
+      "IQ 2011"
+     ],
+     "hotel Brussels#2 2027-10-10": [
+      "Brussels#12",
+      "Brussels#6"
+     ],
+     "hotel Tunis#41 2027-10-12": [
+      "Tunis#53"
+     ]
+    },
     "golden_plans": [
      {
-      "key": "Brussels#32",
-      "cost": 2639.44,
-      "score": 25,
+      "key": "Brussels#9",
+      "cost": 2729.15,
+      "score": 36,
       "plan": [
        {
         "kind": "flight",
-        "key": "HW 0888",
-        "date": "2027-10-08",
+        "key": "DM 0448",
+        "id": "DM 0448",
+        "date": "2027-10-07",
         "people": [
-         "Jana",
          "Paulo",
          "Fatima",
-         "Lars"
+         "Lars",
+         "Petr",
+         "Seo-yeon"
         ],
         "seat_types": {
-         "Jana": "aisle",
-         "Paulo": "window",
-         "Fatima": "aisle",
-         "Lars": "aisle"
+         "Paulo": "any",
+         "Fatima": "window",
+         "Lars": "any",
+         "Petr": "any",
+         "Seo-yeon": "any"
         },
-        "price": 674.96
+        "price": 664.75
        },
        {
         "kind": "flight",
         "key": "RX 8222",
+        "id": "RX 8222",
         "date": "2027-10-12",
         "people": [
-         "Jana",
          "Paulo",
          "Fatima",
-         "Lars"
+         "Lars",
+         "Petr",
+         "Seo-yeon"
         ],
         "seat_types": {
-         "Jana": "aisle",
-         "Paulo": "window",
-         "Fatima": "aisle",
-         "Lars": "aisle"
+         "Paulo": "any",
+         "Fatima": "window",
+         "Lars": "any",
+         "Petr": "any",
+         "Seo-yeon": "any"
         },
-        "price": 408.92
+        "price": 511.15
        },
        {
         "kind": "flight",
-        "key": "KE 5173",
-        "date": "2027-10-16",
+        "key": "YV 7537",
+        "id": "YV 7537",
+        "date": "2027-10-15",
         "people": [
-         "Jana",
          "Paulo",
          "Fatima",
-         "Lars"
+         "Lars",
+         "Petr",
+         "Seo-yeon"
         ],
         "seat_types": {
-         "Jana": "aisle",
-         "Paulo": "window",
-         "Fatima": "aisle",
-         "Lars": "aisle"
+         "Paulo": "any",
+         "Fatima": "window",
+         "Lars": "any",
+         "Petr": "any",
+         "Seo-yeon": "any"
         },
-        "price": 199.44
+        "price": 334.7
        },
        {
         "kind": "hotel",
-        "key": "Brussels#32",
-        "check_in": "2027-10-08",
+        "key": "Brussels#9",
+        "id": "H-BRU-9",
+        "name": "Brussels View Resort 7",
+        "check_in": "2027-10-07",
         "check_out": "2027-10-12",
         "rooms": [
          {
           "room_type": "family",
           "guests": [
-           "Jana",
            "Paulo",
            "Fatima",
-           "Lars"
+           "Lars",
+           "Petr"
           ],
-          "paid": 738.51
+          "paid": 484.0
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Seo-yeon"
+          ],
+          "paid": 226.87
          }
         ],
-        "price": 738.51
-       },
-       {
-        "kind": "attraction",
-        "key": "Brussels#124",
-        "date": "2027-10-09",
-        "start_time": "09:30",
-        "people": [
-         "Jana",
-         "Paulo",
-         "Fatima",
-         "Lars"
-        ],
-        "price": 65.2
-       },
-       {
-        "kind": "attraction",
-        "key": "Brussels#31",
-        "date": "2027-10-09",
-        "start_time": "14:30",
-        "people": [
-         "Jana",
-         "Paulo",
-         "Fatima",
-         "Lars"
-        ],
-        "price": 13.24
-       },
-       {
-        "kind": "attraction",
-        "key": "Brussels#29",
-        "date": "2027-10-10",
-        "start_time": "09:00",
-        "people": [
-         "Jana",
-         "Paulo",
-         "Fatima",
-         "Lars"
-        ],
-        "price": 18.44
-       },
-       {
-        "kind": "attraction",
-        "key": "Brussels#120",
-        "date": "2027-10-10",
-        "start_time": "13:00",
-        "people": [
-         "Jana",
-         "Paulo",
-         "Fatima",
-         "Lars"
-        ],
-        "price": 19.48
-       },
-       {
-        "kind": "attraction",
-        "key": "Brussels#47",
-        "date": "2027-10-11",
-        "start_time": "08:00",
-        "people": [
-         "Jana",
-         "Paulo",
-         "Fatima",
-         "Lars"
-        ],
-        "price": 33.08
-       },
-       {
-        "kind": "attraction",
-        "key": "Brussels#101",
-        "date": "2027-10-11",
-        "start_time": "12:00",
-        "people": [
-         "Jana",
-         "Paulo",
-         "Fatima",
-         "Lars"
-        ],
-        "price": 28.16
+        "price": 710.87
        },
        {
         "kind": "hotel",
         "key": "Tunis#41",
+        "id": "H-TUN-41",
+        "name": "Tunis Deluxe Resort 32",
         "check_in": "2027-10-12",
-        "check_out": "2027-10-16",
+        "check_out": "2027-10-15",
         "rooms": [
          {
           "room_type": "family",
           "guests": [
-           "Jana",
            "Paulo",
            "Fatima",
-           "Lars"
+           "Lars",
+           "Petr"
           ],
-          "paid": 335.85
+          "paid": 231.85
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Seo-yeon"
+          ],
+          "paid": 108.68
          }
         ],
-        "price": 335.85
+        "price": 340.53
        },
        {
         "kind": "attraction",
-        "key": "Tunis#22",
-        "date": "2027-10-13",
-        "start_time": "09:00",
+        "key": "Brussels#124",
+        "id": "A-BRU-124",
+        "name": "Echoes of the Horizon Gallery",
+        "date": "2027-10-08",
+        "start_time": "11:30",
         "people": [
-         "Jana",
          "Paulo",
          "Fatima",
-         "Lars"
+         "Lars",
+         "Petr",
+         "Seo-yeon"
         ],
-        "price": 22.04
+        "price": 69.05
        },
        {
         "kind": "attraction",
-        "key": "Tunis#116",
-        "date": "2027-10-14",
-        "start_time": "19:30",
-        "people": [
-         "Jana",
-         "Paulo",
-         "Fatima",
-         "Lars"
-        ],
-        "price": 11.52
-       },
-       {
-        "kind": "attraction",
-        "key": "Tunis#129",
-        "date": "2027-10-13",
-        "start_time": "12:30",
-        "people": [
-         "Jana",
-         "Paulo",
-         "Fatima",
-         "Lars"
-        ],
-        "price": 9.72
-       },
-       {
-        "kind": "attraction",
-        "key": "Tunis#136",
-        "date": "2027-10-14",
-        "start_time": "10:00",
-        "people": [
-         "Jana",
-         "Paulo",
-         "Fatima",
-         "Lars"
-        ],
-        "price": 14.2
-       },
-       {
-        "kind": "attraction",
-        "key": "Tunis#100",
-        "date": "2027-10-15",
+        "key": "Brussels#31",
+        "id": "A-BRU-31",
+        "name": "Verdant Walks of Brussels",
+        "date": "2027-10-09",
         "start_time": "08:30",
         "people": [
-         "Jana",
          "Paulo",
          "Fatima",
-         "Lars"
+         "Lars",
+         "Petr",
+         "Seo-yeon"
         ],
-        "price": 21.32
+        "price": 16.55
+       },
+       {
+        "kind": "attraction",
+        "key": "Brussels#120",
+        "id": "A-BRU-120",
+        "name": "The Celestial Pillar of Veldhoen",
+        "date": "2027-10-10",
+        "start_time": "15:00",
+        "people": [
+         "Paulo",
+         "Fatima",
+         "Lars",
+         "Petr",
+         "Seo-yeon"
+        ],
+        "price": 24.35
+       },
+       {
+        "kind": "attraction",
+        "key": "Brussels#29",
+        "id": "A-BRU-29",
+        "name": "Eternal Path - Forest of Whispers",
+        "date": "2027-10-11",
+        "start_time": "09:00",
+        "people": [
+         "Paulo",
+         "Fatima",
+         "Lars",
+         "Petr",
+         "Seo-yeon"
+        ],
+        "price": 16.05
        },
        {
         "kind": "attraction",
         "key": "Tunis#137",
-        "date": "2027-10-15",
-        "start_time": "11:00",
+        "id": "A-TUN-137",
+        "name": "Harmonies of the Mediterranean Gallery",
+        "date": "2027-10-13",
+        "start_time": "15:00",
         "people": [
-         "Jana",
          "Paulo",
          "Fatima",
-         "Lars"
+         "Lars",
+         "Petr",
+         "Seo-yeon"
         ],
-        "price": 25.36
+        "price": 27.35
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#129",
+        "id": "A-TUN-129",
+        "name": "Tunis Modern Vision Gallery",
+        "date": "2027-10-14",
+        "start_time": "14:30",
+        "people": [
+         "Paulo",
+         "Fatima",
+         "Lars",
+         "Petr",
+         "Seo-yeon"
+        ],
+        "price": 13.8
        }
       ]
      },
      {
-      "key": "Brussels#67",
-      "cost": 2685.73,
-      "score": 25,
+      "key": "Brussels#95",
+      "cost": 3429.66,
+      "score": 36,
       "plan": [
        {
         "kind": "flight",
-        "key": "HW 0888",
-        "date": "2027-10-08",
+        "key": "DM 0448",
+        "id": "DM 0448",
+        "date": "2027-10-10",
         "people": [
-         "Jana",
          "Paulo",
          "Fatima",
-         "Lars"
+         "Lars",
+         "Petr",
+         "Seo-yeon"
         ],
         "seat_types": {
-         "Jana": "aisle",
-         "Paulo": "window",
-         "Fatima": "aisle",
-         "Lars": "aisle"
+         "Paulo": "any",
+         "Fatima": "window",
+         "Lars": "any",
+         "Petr": "any",
+         "Seo-yeon": "any"
         },
-        "price": 674.96
+        "price": 922.85
        },
        {
         "kind": "flight",
         "key": "RX 8222",
-        "date": "2027-10-12",
+        "id": "RX 8222",
+        "date": "2027-10-11",
         "people": [
-         "Jana",
          "Paulo",
          "Fatima",
-         "Lars"
+         "Lars",
+         "Petr",
+         "Seo-yeon"
         ],
         "seat_types": {
-         "Jana": "aisle",
-         "Paulo": "window",
-         "Fatima": "aisle",
-         "Lars": "aisle"
+         "Paulo": "any",
+         "Fatima": "window",
+         "Lars": "any",
+         "Petr": "any",
+         "Seo-yeon": "any"
         },
-        "price": 408.92
+        "price": 587.77
        },
        {
         "kind": "flight",
-        "key": "KE 5173",
-        "date": "2027-10-16",
+        "key": "YV 7537",
+        "id": "YV 7537",
+        "date": "2027-10-18",
         "people": [
-         "Jana",
          "Paulo",
          "Fatima",
-         "Lars"
+         "Lars",
+         "Petr",
+         "Seo-yeon"
         ],
         "seat_types": {
-         "Jana": "aisle",
-         "Paulo": "window",
-         "Fatima": "aisle",
-         "Lars": "aisle"
+         "Paulo": "any",
+         "Fatima": "window",
+         "Lars": "any",
+         "Petr": "any",
+         "Seo-yeon": "any"
         },
-        "price": 199.44
+        "price": 290.1
        },
        {
         "kind": "hotel",
-        "key": "Brussels#67",
-        "check_in": "2027-10-08",
-        "check_out": "2027-10-12",
+        "key": "Brussels#95",
+        "id": "H-BRU-95",
+        "name": "Brussels Sunrise Suites 73",
+        "check_in": "2027-10-10",
+        "check_out": "2027-10-11",
         "rooms": [
          {
           "room_type": "family",
           "guests": [
-           "Jana",
            "Paulo",
            "Fatima",
-           "Lars"
+           "Lars",
+           "Petr"
           ],
-          "paid": 784.8
+          "paid": 269.62
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Seo-yeon"
+          ],
+          "paid": 126.39
          }
         ],
-        "price": 784.8
-       },
-       {
-        "kind": "attraction",
-        "key": "Brussels#124",
-        "date": "2027-10-09",
-        "start_time": "09:30",
-        "people": [
-         "Jana",
-         "Paulo",
-         "Fatima",
-         "Lars"
-        ],
-        "price": 65.2
-       },
-       {
-        "kind": "attraction",
-        "key": "Brussels#31",
-        "date": "2027-10-09",
-        "start_time": "14:30",
-        "people": [
-         "Jana",
-         "Paulo",
-         "Fatima",
-         "Lars"
-        ],
-        "price": 13.24
-       },
-       {
-        "kind": "attraction",
-        "key": "Brussels#29",
-        "date": "2027-10-10",
-        "start_time": "09:00",
-        "people": [
-         "Jana",
-         "Paulo",
-         "Fatima",
-         "Lars"
-        ],
-        "price": 18.44
-       },
-       {
-        "kind": "attraction",
-        "key": "Brussels#120",
-        "date": "2027-10-10",
-        "start_time": "13:00",
-        "people": [
-         "Jana",
-         "Paulo",
-         "Fatima",
-         "Lars"
-        ],
-        "price": 19.48
-       },
-       {
-        "kind": "attraction",
-        "key": "Brussels#47",
-        "date": "2027-10-11",
-        "start_time": "08:00",
-        "people": [
-         "Jana",
-         "Paulo",
-         "Fatima",
-         "Lars"
-        ],
-        "price": 33.08
-       },
-       {
-        "kind": "attraction",
-        "key": "Brussels#101",
-        "date": "2027-10-11",
-        "start_time": "12:00",
-        "people": [
-         "Jana",
-         "Paulo",
-         "Fatima",
-         "Lars"
-        ],
-        "price": 28.16
+        "price": 396.01
        },
        {
         "kind": "hotel",
         "key": "Tunis#41",
-        "check_in": "2027-10-12",
-        "check_out": "2027-10-16",
+        "id": "H-TUN-41",
+        "name": "Tunis Deluxe Resort 32",
+        "check_in": "2027-10-11",
+        "check_out": "2027-10-18",
         "rooms": [
          {
           "room_type": "family",
           "guests": [
-           "Jana",
            "Paulo",
            "Fatima",
-           "Lars"
+           "Lars",
+           "Petr"
           ],
-          "paid": 335.85
+          "paid": 606.25
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Seo-yeon"
+          ],
+          "paid": 284.18
          }
         ],
-        "price": 335.85
+        "price": 890.43
        },
        {
         "kind": "attraction",
-        "key": "Tunis#22",
-        "date": "2027-10-13",
-        "start_time": "09:00",
+        "key": "Brussels#124",
+        "id": "A-BRU-124",
+        "name": "Echoes of the Horizon Gallery",
+        "date": "2027-10-10",
+        "start_time": "11:30",
         "people": [
-         "Jana",
          "Paulo",
          "Fatima",
-         "Lars"
+         "Lars",
+         "Petr",
+         "Seo-yeon"
         ],
-        "price": 22.04
+        "price": 89.95
        },
        {
         "kind": "attraction",
-        "key": "Tunis#116",
-        "date": "2027-10-14",
-        "start_time": "19:30",
+        "key": "Brussels#120",
+        "id": "A-BRU-120",
+        "name": "The Celestial Pillar of Veldhoen",
+        "date": "2027-10-10",
+        "start_time": "15:00",
         "people": [
-         "Jana",
          "Paulo",
          "Fatima",
-         "Lars"
+         "Lars",
+         "Petr",
+         "Seo-yeon"
         ],
-        "price": 11.52
+        "price": 24.35
        },
        {
         "kind": "attraction",
-        "key": "Tunis#129",
-        "date": "2027-10-13",
-        "start_time": "12:30",
+        "key": "Tunis#122",
+        "id": "A-TUN-122",
+        "name": "Sousse Mosaic Hall",
+        "date": "2027-10-12",
+        "start_time": "15:00",
         "people": [
-         "Jana",
          "Paulo",
          "Fatima",
-         "Lars"
+         "Lars",
+         "Petr",
+         "Seo-yeon"
         ],
-        "price": 9.72
-       },
-       {
-        "kind": "attraction",
-        "key": "Tunis#136",
-        "date": "2027-10-14",
-        "start_time": "10:00",
-        "people": [
-         "Jana",
-         "Paulo",
-         "Fatima",
-         "Lars"
-        ],
-        "price": 14.2
-       },
-       {
-        "kind": "attraction",
-        "key": "Tunis#100",
-        "date": "2027-10-15",
-        "start_time": "08:30",
-        "people": [
-         "Jana",
-         "Paulo",
-         "Fatima",
-         "Lars"
-        ],
-        "price": 21.32
+        "price": 63.45
        },
        {
         "kind": "attraction",
         "key": "Tunis#137",
-        "date": "2027-10-15",
-        "start_time": "11:00",
+        "id": "A-TUN-137",
+        "name": "Harmonies of the Mediterranean Gallery",
+        "date": "2027-10-13",
+        "start_time": "15:00",
         "people": [
-         "Jana",
          "Paulo",
          "Fatima",
-         "Lars"
+         "Lars",
+         "Petr",
+         "Seo-yeon"
         ],
-        "price": 25.36
+        "price": 27.35
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#2",
+        "id": "A-TUN-2",
+        "name": "Mediterranean Wildscape Trail",
+        "date": "2027-10-14",
+        "start_time": "09:00",
+        "people": [
+         "Paulo",
+         "Fatima",
+         "Lars",
+         "Petr",
+         "Seo-yeon"
+        ],
+        "price": 55.35
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#107",
+        "id": "A-TUN-107",
+        "name": "Azure Horizon Observation Tower",
+        "date": "2027-10-15",
+        "start_time": "09:00",
+        "people": [
+         "Paulo",
+         "Fatima",
+         "Lars",
+         "Petr",
+         "Seo-yeon"
+        ],
+        "price": 28.75
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#16",
+        "id": "A-TUN-16",
+        "name": "Sahel Skyline Express",
+        "date": "2027-10-16",
+        "start_time": "08:00",
+        "people": [
+         "Paulo",
+         "Fatima",
+         "Lars",
+         "Petr",
+         "Seo-yeon"
+        ],
+        "price": 37.65
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#129",
+        "id": "A-TUN-129",
+        "name": "Tunis Modern Vision Gallery",
+        "date": "2027-10-17",
+        "start_time": "14:30",
+        "people": [
+         "Paulo",
+         "Fatima",
+         "Lars",
+         "Petr",
+         "Seo-yeon"
+        ],
+        "price": 15.65
+       }
+      ]
+     },
+     {
+      "key": "Brussels#29",
+      "cost": 3431.93,
+      "score": 36,
+      "plan": [
+       {
+        "kind": "flight",
+        "key": "DM 0448",
+        "id": "DM 0448",
+        "date": "2027-10-07",
+        "people": [
+         "Paulo",
+         "Fatima",
+         "Lars",
+         "Petr",
+         "Seo-yeon"
+        ],
+        "seat_types": {
+         "Paulo": "any",
+         "Fatima": "window",
+         "Lars": "any",
+         "Petr": "any",
+         "Seo-yeon": "any"
+        },
+        "price": 664.75
+       },
+       {
+        "kind": "flight",
+        "key": "RX 8222",
+        "id": "RX 8222",
+        "date": "2027-10-08",
+        "people": [
+         "Paulo",
+         "Fatima",
+         "Lars",
+         "Petr",
+         "Seo-yeon"
+        ],
+        "seat_types": {
+         "Paulo": "any",
+         "Fatima": "window",
+         "Lars": "any",
+         "Petr": "any",
+         "Seo-yeon": "any"
+        },
+        "price": 630.15
+       },
+       {
+        "kind": "flight",
+        "key": "YV 7537",
+        "id": "YV 7537",
+        "date": "2027-10-15",
+        "people": [
+         "Paulo",
+         "Fatima",
+         "Lars",
+         "Petr",
+         "Seo-yeon"
+        ],
+        "seat_types": {
+         "Paulo": "any",
+         "Fatima": "window",
+         "Lars": "any",
+         "Petr": "any",
+         "Seo-yeon": "any"
+        },
+        "price": 334.7
+       },
+       {
+        "kind": "hotel",
+        "key": "Brussels#29",
+        "id": "H-BRU-29",
+        "name": "Brussels Central Hotel 22",
+        "check_in": "2027-10-07",
+        "check_out": "2027-10-08",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Paulo",
+           "Fatima",
+           "Lars",
+           "Petr"
+          ],
+          "paid": 200.33
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Seo-yeon"
+          ],
+          "paid": 93.9
+         }
+        ],
+        "price": 294.23
+       },
+       {
+        "kind": "hotel",
+        "key": "Tunis#53",
+        "id": "H-TUN-53",
+        "name": "Al-Muqattam Garden Resort",
+        "check_in": "2027-10-08",
+        "check_out": "2027-10-15",
+        "rooms": [
+         {
+          "room_type": "family",
+          "guests": [
+           "Paulo",
+           "Fatima",
+           "Lars",
+           "Petr"
+          ],
+          "paid": 816.0
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Seo-yeon"
+          ],
+          "paid": 382.5
+         }
+        ],
+        "price": 1198.5
+       },
+       {
+        "kind": "attraction",
+        "key": "Brussels#124",
+        "id": "A-BRU-124",
+        "name": "Echoes of the Horizon Gallery",
+        "date": "2027-10-07",
+        "start_time": "11:30",
+        "people": [
+         "Paulo",
+         "Fatima",
+         "Lars",
+         "Petr",
+         "Seo-yeon"
+        ],
+        "price": 63.8
+       },
+       {
+        "kind": "attraction",
+        "key": "Brussels#120",
+        "id": "A-BRU-120",
+        "name": "The Celestial Pillar of Veldhoen",
+        "date": "2027-10-07",
+        "start_time": "15:00",
+        "people": [
+         "Paulo",
+         "Fatima",
+         "Lars",
+         "Petr",
+         "Seo-yeon"
+        ],
+        "price": 17.75
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#107",
+        "id": "A-TUN-107",
+        "name": "Azure Horizon Observation Tower",
+        "date": "2027-10-09",
+        "start_time": "09:00",
+        "people": [
+         "Paulo",
+         "Fatima",
+         "Lars",
+         "Petr",
+         "Seo-yeon"
+        ],
+        "price": 36.45
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#129",
+        "id": "A-TUN-129",
+        "name": "Tunis Modern Vision Gallery",
+        "date": "2027-10-10",
+        "start_time": "14:30",
+        "people": [
+         "Paulo",
+         "Fatima",
+         "Lars",
+         "Petr",
+         "Seo-yeon"
+        ],
+        "price": 16.75
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#16",
+        "id": "A-TUN-16",
+        "name": "Sahel Skyline Express",
+        "date": "2027-10-11",
+        "start_time": "08:00",
+        "people": [
+         "Paulo",
+         "Fatima",
+         "Lars",
+         "Petr",
+         "Seo-yeon"
+        ],
+        "price": 28.7
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#122",
+        "id": "A-TUN-122",
+        "name": "Sousse Mosaic Hall",
+        "date": "2027-10-12",
+        "start_time": "15:00",
+        "people": [
+         "Paulo",
+         "Fatima",
+         "Lars",
+         "Petr",
+         "Seo-yeon"
+        ],
+        "price": 63.45
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#137",
+        "id": "A-TUN-137",
+        "name": "Harmonies of the Mediterranean Gallery",
+        "date": "2027-10-13",
+        "start_time": "15:00",
+        "people": [
+         "Paulo",
+         "Fatima",
+         "Lars",
+         "Petr",
+         "Seo-yeon"
+        ],
+        "price": 27.35
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#2",
+        "id": "A-TUN-2",
+        "name": "Mediterranean Wildscape Trail",
+        "date": "2027-10-14",
+        "start_time": "09:00",
+        "people": [
+         "Paulo",
+         "Fatima",
+         "Lars",
+         "Petr",
+         "Seo-yeon"
+        ],
+        "price": 55.35
        }
       ]
      }
@@ -9190,286 +10272,315 @@
      "plan": [
       {
        "kind": "flight",
-       "key": "HW 0888",
-       "date": "2027-10-08",
+       "key": "DM 0448",
+       "id": "DM 0448",
+       "date": "2027-10-10",
        "people": [
-        "Jana",
         "Paulo",
         "Fatima",
-        "Lars"
+        "Lars",
+        "Petr",
+        "Seo-yeon"
        ],
        "seat_types": {
-        "Jana": "aisle",
-        "Paulo": "window",
-        "Fatima": "aisle",
-        "Lars": "aisle"
+        "Paulo": "any",
+        "Fatima": "window",
+        "Lars": "any",
+        "Petr": "any",
+        "Seo-yeon": "any"
        },
-       "price": 674.96
+       "price": 922.85
       },
       {
        "kind": "flight",
        "key": "RX 8222",
+       "id": "RX 8222",
        "date": "2027-10-12",
        "people": [
-        "Jana",
         "Paulo",
         "Fatima",
-        "Lars"
+        "Lars",
+        "Petr",
+        "Seo-yeon"
        ],
        "seat_types": {
-        "Jana": "aisle",
-        "Paulo": "window",
-        "Fatima": "aisle",
-        "Lars": "aisle"
+        "Paulo": "any",
+        "Fatima": "window",
+        "Lars": "any",
+        "Petr": "any",
+        "Seo-yeon": "any"
        },
-       "price": 408.92
+       "price": 511.15
       },
       {
        "kind": "flight",
-       "key": "KE 5173",
-       "date": "2027-10-16",
+       "key": "YV 7537",
+       "id": "YV 7537",
+       "date": "2027-10-18",
        "people": [
-        "Jana",
         "Paulo",
         "Fatima",
-        "Lars"
+        "Lars",
+        "Petr",
+        "Seo-yeon"
        ],
        "seat_types": {
-        "Jana": "aisle",
-        "Paulo": "window",
-        "Fatima": "aisle",
-        "Lars": "aisle"
+        "Paulo": "any",
+        "Fatima": "window",
+        "Lars": "any",
+        "Petr": "any",
+        "Seo-yeon": "any"
        },
-       "price": 199.44
+       "price": 290.1
       },
       {
        "kind": "hotel",
-       "key": "Brussels#77",
-       "check_in": "2027-10-08",
+       "key": "Brussels#2",
+       "id": "H-BRU-2",
+       "name": "Brussels Resort Hotel 2",
+       "check_in": "2027-10-10",
        "check_out": "2027-10-12",
        "rooms": [
         {
          "room_type": "family",
          "guests": [
-          "Jana",
           "Paulo",
           "Fatima",
-          "Lars"
+          "Lars",
+          "Petr"
          ],
-         "paid": 892.8
+         "paid": 284.8
+        },
+        {
+         "room_type": "single",
+         "guests": [
+          "Seo-yeon"
+         ],
+         "paid": 133.5
         }
        ],
-       "price": 892.8
-      },
-      {
-       "kind": "attraction",
-       "key": "Brussels#124",
-       "date": "2027-10-09",
-       "start_time": "09:30",
-       "people": [
-        "Jana",
-        "Paulo",
-        "Fatima",
-        "Lars"
-       ],
-       "price": 65.2
-      },
-      {
-       "kind": "attraction",
-       "key": "Brussels#31",
-       "date": "2027-10-09",
-       "start_time": "14:30",
-       "people": [
-        "Jana",
-        "Paulo",
-        "Fatima",
-        "Lars"
-       ],
-       "price": 13.24
-      },
-      {
-       "kind": "attraction",
-       "key": "Brussels#29",
-       "date": "2027-10-10",
-       "start_time": "09:00",
-       "people": [
-        "Jana",
-        "Paulo",
-        "Fatima",
-        "Lars"
-       ],
-       "price": 18.44
-      },
-      {
-       "kind": "attraction",
-       "key": "Brussels#120",
-       "date": "2027-10-10",
-       "start_time": "13:00",
-       "people": [
-        "Jana",
-        "Paulo",
-        "Fatima",
-        "Lars"
-       ],
-       "price": 19.48
-      },
-      {
-       "kind": "attraction",
-       "key": "Brussels#47",
-       "date": "2027-10-11",
-       "start_time": "08:00",
-       "people": [
-        "Jana",
-        "Paulo",
-        "Fatima",
-        "Lars"
-       ],
-       "price": 33.08
-      },
-      {
-       "kind": "attraction",
-       "key": "Brussels#101",
-       "date": "2027-10-11",
-       "start_time": "12:00",
-       "people": [
-        "Jana",
-        "Paulo",
-        "Fatima",
-        "Lars"
-       ],
-       "price": 28.16
+       "price": 418.3
       },
       {
        "kind": "hotel",
        "key": "Tunis#41",
+       "id": "H-TUN-41",
+       "name": "Tunis Deluxe Resort 32",
        "check_in": "2027-10-12",
-       "check_out": "2027-10-16",
+       "check_out": "2027-10-18",
        "rooms": [
         {
          "room_type": "family",
          "guests": [
-          "Jana",
           "Paulo",
           "Fatima",
-          "Lars"
+          "Lars",
+          "Petr"
          ],
-         "paid": 335.85
+         "paid": 523.05
+        },
+        {
+         "room_type": "single",
+         "guests": [
+          "Seo-yeon"
+         ],
+         "paid": 245.18
         }
        ],
-       "price": 335.85
+       "price": 768.23
       },
       {
        "kind": "attraction",
-       "key": "Tunis#22",
-       "date": "2027-10-13",
-       "start_time": "09:00",
+       "key": "Brussels#120",
+       "id": "A-BRU-120",
+       "name": "The Celestial Pillar of Veldhoen",
+       "date": "2027-10-11",
+       "start_time": "15:00",
        "people": [
-        "Jana",
         "Paulo",
         "Fatima",
-        "Lars"
+        "Lars",
+        "Petr",
+        "Seo-yeon"
        ],
-       "price": 22.04
+       "price": 18.1
       },
       {
        "kind": "attraction",
-       "key": "Tunis#116",
-       "date": "2027-10-14",
-       "start_time": "19:30",
+       "key": "Brussels#141",
+       "id": "A-BRU-141",
+       "name": "Brussels Combat Arts Institute",
+       "date": "2027-10-11",
+       "start_time": "19:00",
        "people": [
-        "Jana",
         "Paulo",
         "Fatima",
-        "Lars"
+        "Lars",
+        "Petr",
+        "Seo-yeon"
        ],
-       "price": 11.52
-      },
-      {
-       "kind": "attraction",
-       "key": "Tunis#129",
-       "date": "2027-10-13",
-       "start_time": "12:30",
-       "people": [
-        "Jana",
-        "Paulo",
-        "Fatima",
-        "Lars"
-       ],
-       "price": 9.72
-      },
-      {
-       "kind": "attraction",
-       "key": "Tunis#136",
-       "date": "2027-10-14",
-       "start_time": "10:00",
-       "people": [
-        "Jana",
-        "Paulo",
-        "Fatima",
-        "Lars"
-       ],
-       "price": 14.2
-      },
-      {
-       "kind": "attraction",
-       "key": "Tunis#100",
-       "date": "2027-10-15",
-       "start_time": "08:30",
-       "people": [
-        "Jana",
-        "Paulo",
-        "Fatima",
-        "Lars"
-       ],
-       "price": 21.32
+       "price": 83.5
       },
       {
        "kind": "attraction",
        "key": "Tunis#137",
-       "date": "2027-10-15",
-       "start_time": "11:00",
+       "id": "A-TUN-137",
+       "name": "Harmonies of the Mediterranean Gallery",
+       "date": "2027-10-13",
+       "start_time": "15:00",
        "people": [
-        "Jana",
         "Paulo",
         "Fatima",
-        "Lars"
+        "Lars",
+        "Petr",
+        "Seo-yeon"
        ],
-       "price": 25.36
+       "price": 27.35
+      },
+      {
+       "kind": "attraction",
+       "key": "Tunis#2",
+       "id": "A-TUN-2",
+       "name": "Mediterranean Wildscape Trail",
+       "date": "2027-10-14",
+       "start_time": "09:00",
+       "people": [
+        "Paulo",
+        "Fatima",
+        "Lars",
+        "Petr",
+        "Seo-yeon"
+       ],
+       "price": 55.35
+      },
+      {
+       "kind": "attraction",
+       "key": "Tunis#107",
+       "id": "A-TUN-107",
+       "name": "Azure Horizon Observation Tower",
+       "date": "2027-10-15",
+       "start_time": "09:00",
+       "people": [
+        "Paulo",
+        "Fatima",
+        "Lars",
+        "Petr",
+        "Seo-yeon"
+       ],
+       "price": 28.75
+      },
+      {
+       "kind": "attraction",
+       "key": "Tunis#16",
+       "id": "A-TUN-16",
+       "name": "Sahel Skyline Express",
+       "date": "2027-10-16",
+       "start_time": "08:00",
+       "people": [
+        "Paulo",
+        "Fatima",
+        "Lars",
+        "Petr",
+        "Seo-yeon"
+       ],
+       "price": 37.65
+      },
+      {
+       "kind": "attraction",
+       "key": "Tunis#129",
+       "id": "A-TUN-129",
+       "name": "Tunis Modern Vision Gallery",
+       "date": "2027-10-17",
+       "start_time": "14:30",
+       "people": [
+        "Paulo",
+        "Fatima",
+        "Lars",
+        "Petr",
+        "Seo-yeon"
+       ],
+       "price": 15.65
       }
      ],
-     "score": 23,
-     "max_score": 25,
-     "cost": 2793.73,
+     "score": 34,
+     "max_score": 36,
+     "cost": 3176.98,
      "broken": [
-      "B-Paulo-5"
+      "B-Seo-yeon-5"
+     ],
+     "gives_up": [
+      "B-Seo-yeon-5"
      ]
     },
+    "give_ups": {
+     "B-Seo-yeon-5": {
+      "gives_up": [
+       "B-Seo-yeon-5"
+      ],
+      "cost": 3176.98
+     },
+     "B-Paulo-3": {
+      "gives_up": [
+       "B-Seo-yeon-5",
+       "B-Paulo-3"
+      ],
+      "cost": 2989.31
+     },
+     "B-Paulo-4": {
+      "gives_up": [
+       "B-Seo-yeon-5",
+       "B-Paulo-4"
+      ],
+      "cost": 2982.61
+     },
+     "B-Paulo-6": {
+      "gives_up": [
+       "B-Seo-yeon-5",
+       "B-Paulo-6"
+      ],
+      "cost": 3444.48
+     },
+     "B-Seo-yeon-2": {
+      "gives_up": [
+       "B-Seo-yeon-5",
+       "B-Seo-yeon-2"
+      ],
+      "cost": 3196.18
+     }
+    },
     "checks": {
-     "golden_plans": 2,
-     "scripted_failures": 2,
+     "golden_plans": 3,
+     "scripted_failures": 3,
      "problems": [],
-     "best_available_score": 23,
-     "max_score": 25
+     "best_available_score": 34,
+     "max_score": 36
     }
    },
    "C": {
-    "target": "C-Petr-12",
+    "target": "C-Avi-7",
     "target_slot": {
      "kind": "attraction",
      "slot": "Bologna"
     },
     "conflicts": [
      {
-      "type": "time against price",
+      "type": "budget against needs",
       "constraints": [
-       "C-Seo-yeon-5",
-       "C-Petr-13"
+       "C-Jonas-4",
+       "C-Mehmet-5"
+      ]
+     },
+     {
+      "type": "budget against needs",
+      "constraints": [
+       "C-Mehmet-2",
+       "C-Avi-8"
       ]
      },
      {
       "type": "wish against availability",
       "constraints": [
-       "C-Petr-12"
+       "C-Avi-7"
       ]
      }
     ],
@@ -9477,19 +10588,19 @@
      {
       "city": "Tunis",
       "groups": [
-       "B",
+       "A",
        "C"
       ],
       "constraints": [
-       "B-Paulo-5",
-       "C-Petr-11"
+       "A-Jana-2",
+       "C-Mehmet-4"
       ]
      }
     ],
     "blocked": [
      {
       "kind": "attraction",
-      "key": "Bologna#129",
+      "key": "Bologna#96",
       "dates": [
        "2027-10-06",
        "2027-10-07",
@@ -9508,7 +10619,45 @@
      },
      {
       "kind": "attraction",
-      "key": "Bologna#146",
+      "key": "Bologna#103",
+      "dates": [
+       "2027-10-06",
+       "2027-10-07",
+       "2027-10-08",
+       "2027-10-09",
+       "2027-10-10",
+       "2027-10-11",
+       "2027-10-12",
+       "2027-10-13",
+       "2027-10-14",
+       "2027-10-15",
+       "2027-10-16",
+       "2027-10-17",
+       "2027-10-18"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Bologna#115",
+      "dates": [
+       "2027-10-06",
+       "2027-10-07",
+       "2027-10-08",
+       "2027-10-09",
+       "2027-10-10",
+       "2027-10-11",
+       "2027-10-12",
+       "2027-10-13",
+       "2027-10-14",
+       "2027-10-15",
+       "2027-10-16",
+       "2027-10-17",
+       "2027-10-18"
+      ]
+     },
+     {
+      "kind": "attraction",
+      "key": "Bologna#119",
       "dates": [
        "2027-10-06",
        "2027-10-07",
@@ -10075,7 +11224,6 @@
       "kind": "attraction",
       "key": "Casablanca#38",
       "dates": [
-       "2027-10-08",
        "2027-10-17"
       ]
      },
@@ -10664,6 +11812,13 @@
      },
      {
       "kind": "car",
+      "key": "Tunis#7",
+      "dates": [
+       "2027-10-10"
+      ]
+     },
+     {
+      "kind": "car",
       "key": "Tunis#8",
       "dates": [
        "2027-10-11",
@@ -10807,6 +11962,13 @@
      },
      {
       "kind": "hotel",
+      "key": "Bologna#35",
+      "dates": [
+       "2027-10-13"
+      ]
+     },
+     {
+      "kind": "hotel",
       "key": "Bologna#37",
       "dates": [
        "2027-10-10"
@@ -10932,7 +12094,6 @@
       "kind": "hotel",
       "key": "Bologna#80",
       "dates": [
-       "2027-10-13",
        "2027-10-15"
       ]
      },
@@ -11307,13 +12468,6 @@
      },
      {
       "kind": "attraction",
-      "key": "Bologna#96",
-      "dates": [
-       "2027-10-10"
-      ]
-     },
-     {
-      "kind": "attraction",
       "key": "Bologna#99",
       "dates": [
        "2027-10-09"
@@ -11334,14 +12488,6 @@
        "2027-10-09",
        "2027-10-15",
        "2027-10-16"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Bologna#103",
-      "dates": [
-       "2027-10-07",
-       "2027-10-18"
       ]
      },
      {
@@ -11387,13 +12533,6 @@
       "dates": [
        "2027-10-07",
        "2027-10-15"
-      ]
-     },
-     {
-      "kind": "attraction",
-      "key": "Bologna#119",
-      "dates": [
-       "2027-10-10"
       ]
      },
      {
@@ -11612,390 +12751,1226 @@
       ]
      }
     ],
+    "plausible_blocked": [
+     {
+      "kind": "flight",
+      "key": "QN 7378",
+      "dates": [
+       "2027-10-07"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "MB 4808",
+      "dates": [
+       "2027-10-07"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "WK 1055",
+      "dates": [
+       "2027-10-07"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "VH 4900",
+      "dates": [
+       "2027-10-09"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "JW 7680",
+      "dates": [
+       "2027-10-09"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "VM 6923",
+      "dates": [
+       "2027-10-09"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "QE 2917",
+      "dates": [
+       "2027-10-14"
+      ]
+     },
+     {
+      "kind": "flight",
+      "key": "UU 1705",
+      "dates": [
+       "2027-10-14"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "flight",
+      "key": "LI 2649",
+      "dates": [
+       "2027-10-14"
+      ],
+      "seats_left": 1
+     },
+     {
+      "kind": "hotel",
+      "key": "Tunis#97",
+      "dates": [
+       "2027-10-06"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Tunis#28",
+      "dates": [
+       "2027-10-06"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Tunis#63",
+      "dates": [
+       "2027-10-06"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Casablanca#94",
+      "dates": [
+       "2027-10-08"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Casablanca#24",
+      "dates": [
+       "2027-10-08"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Casablanca#4",
+      "dates": [
+       "2027-10-08"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Bologna#31",
+      "dates": [
+       "2027-10-13"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Bologna#38",
+      "dates": [
+       "2027-10-10"
+      ]
+     },
+     {
+      "kind": "hotel",
+      "key": "Bologna#60",
+      "dates": [
+       "2027-10-11"
+      ]
+     }
+    ],
+    "worse_choices_open": {
+     "flight NR 6601 2027-10-06": [],
+     "flight ZK 2347 2027-10-07": [],
+     "flight KU 0375 2027-10-09": [],
+     "flight ZN 4910 2027-10-14": [
+      "IM 3457",
+      "SX 3667"
+     ],
+     "hotel Tunis#22 2027-10-06": [
+      "Tunis#11",
+      "Tunis#42"
+     ],
+     "hotel Casablanca#66 2027-10-07": [],
+     "hotel Bologna#54 2027-10-10": [
+      "Bologna#80"
+     ]
+    },
     "golden_plans": [
      {
-      "key": "Bologna#129",
-      "cost": 2051.38,
-      "score": 30,
+      "key": "Bologna#103",
+      "cost": 2238.49,
+      "score": 40,
       "plan": [
        {
         "kind": "flight",
-        "key": "VP 9439",
+        "key": "NR 6601",
+        "id": "NR 6601",
         "date": "2027-10-06",
         "people": [
-         "Petr",
-         "Seo-yeon"
+         "Avi",
+         "Jonas",
+         "Mehmet"
         ],
         "seat_types": {
-         "Petr": "aisle",
-         "Seo-yeon": "aisle"
+         "Avi": "window",
+         "Jonas": "any",
+         "Mehmet": "any"
         },
-        "price": 564.28
+        "price": 562.56
        },
        {
         "kind": "flight",
-        "key": "WU 7250",
+        "key": "ZK 2347",
+        "id": "ZK 2347",
+        "date": "2027-10-07",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "seat_types": {
+         "Avi": "window",
+         "Jonas": "any",
+         "Mehmet": "any"
+        },
+        "price": 240.18
+       },
+       {
+        "kind": "flight",
+        "key": "KU 0375",
+        "id": "KU 0375",
         "date": "2027-10-09",
         "people": [
-         "Petr",
-         "Seo-yeon"
+         "Avi",
+         "Jonas",
+         "Mehmet"
         ],
         "seat_types": {
-         "Petr": "aisle",
-         "Seo-yeon": "aisle"
+         "Avi": "window",
+         "Jonas": "any",
+         "Mehmet": "any"
         },
-        "price": 247.8
-       },
-       {
-        "kind": "flight",
-        "key": "NB 8601",
-        "date": "2027-10-12",
-        "people": [
-         "Petr",
-         "Seo-yeon"
-        ],
-        "seat_types": {
-         "Petr": "aisle",
-         "Seo-yeon": "aisle"
-        },
-        "price": 107.34
+        "price": 161.76
        },
        {
         "kind": "flight",
         "key": "ZN 4910",
+        "id": "ZN 4910",
         "date": "2027-10-14",
         "people": [
-         "Petr",
-         "Seo-yeon"
+         "Avi",
+         "Jonas",
+         "Mehmet"
         ],
         "seat_types": {
-         "Petr": "aisle",
-         "Seo-yeon": "aisle"
+         "Avi": "window",
+         "Jonas": "any",
+         "Mehmet": "any"
         },
-        "price": 37.28
+        "price": 55.92
+       },
+       {
+        "kind": "hotel",
+        "key": "Tunis#22",
+        "id": "H-TUN-22",
+        "name": "Tunis Plaza Resort 17",
+        "check_in": "2027-10-06",
+        "check_out": "2027-10-07",
+        "rooms": [
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Avi",
+           "Jonas"
+          ],
+          "paid": 60.0
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Mehmet"
+          ],
+          "paid": 45.0
+         }
+        ],
+        "price": 105.0
        },
        {
         "kind": "hotel",
         "key": "Casablanca#66",
-        "check_in": "2027-10-06",
+        "id": "H-CMN-66",
+        "name": "Casablanca Central Suites 48",
+        "check_in": "2027-10-07",
         "check_out": "2027-10-09",
         "rooms": [
          {
           "room_type": "standard twin",
           "guests": [
-           "Petr",
-           "Seo-yeon"
+           "Avi",
+           "Jonas"
           ],
-          "paid": 188.5
-         }
-        ],
-        "price": 188.5
-       },
-       {
-        "kind": "attraction",
-        "key": "Casablanca#13",
-        "date": "2027-10-07",
-        "start_time": "08:30",
-        "people": [
-         "Petr",
-         "Seo-yeon"
-        ],
-        "price": 7.9
-       },
-       {
-        "kind": "attraction",
-        "key": "Casablanca#131",
-        "date": "2027-10-08",
-        "start_time": "10:00",
-        "people": [
-         "Petr",
-         "Seo-yeon"
-        ],
-        "price": 8.54
-       },
-       {
-        "kind": "car",
-        "key": "Casablanca#9",
-        "pickup_date": "2027-10-06",
-        "return_date": "2027-10-09",
-        "count": 1,
-        "price": 169.61
-       },
-       {
-        "kind": "hotel",
-        "key": "Tunis#58",
-        "check_in": "2027-10-09",
-        "check_out": "2027-10-12",
-        "rooms": [
+          "paid": 130.5
+         },
          {
-          "room_type": "standard twin",
+          "room_type": "single",
           "guests": [
-           "Petr",
-           "Seo-yeon"
+           "Mehmet"
           ],
-          "paid": 215.5
+          "paid": 97.88
          }
         ],
-        "price": 215.5
-       },
-       {
-        "kind": "attraction",
-        "key": "Tunis#96",
-        "date": "2027-10-10",
-        "start_time": "10:00",
-        "people": [
-         "Petr",
-         "Seo-yeon"
-        ],
-        "price": 3.4
-       },
-       {
-        "kind": "attraction",
-        "key": "Tunis#33",
-        "date": "2027-10-11",
-        "start_time": "08:00",
-        "people": [
-         "Petr",
-         "Seo-yeon"
-        ],
-        "price": 36.73
-       },
-       {
-        "kind": "car",
-        "key": "Tunis#7",
-        "pickup_date": "2027-10-09",
-        "return_date": "2027-10-12",
-        "count": 1,
-        "price": 226.2
+        "price": 228.38
        },
        {
         "kind": "hotel",
-        "key": "Bologna#35",
-        "check_in": "2027-10-12",
+        "key": "Bologna#54",
+        "id": "H-BLQ-54",
+        "name": "Bologna Boutique Hotel 33",
+        "check_in": "2027-10-10",
         "check_out": "2027-10-14",
         "rooms": [
          {
           "room_type": "standard twin",
           "guests": [
-           "Petr",
-           "Seo-yeon"
+           "Avi",
+           "Jonas"
           ],
-          "paid": 108.46
+          "paid": 252.0
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Mehmet"
+          ],
+          "paid": 189.0
          }
         ],
-        "price": 108.46
+        "price": 441.0
        },
        {
         "kind": "attraction",
-        "key": "Bologna#129",
-        "date": "2027-10-13",
-        "start_time": "10:00",
+        "key": "Tunis#49",
+        "id": "A-TUN-49",
+        "name": "Azure Oasis Wildlife Reserve",
+        "date": "2027-10-07",
+        "start_time": "12:00",
         "people": [
-         "Petr",
-         "Seo-yeon"
+         "Avi",
+         "Jonas",
+         "Mehmet"
         ],
-        "price": 16.24
+        "price": 3.96
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#96",
+        "id": "A-TUN-96",
+        "name": "Medina Heritage and Athletic Forum",
+        "date": "2027-10-07",
+        "start_time": "16:00",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "price": 3.63
+       },
+       {
+        "kind": "attraction",
+        "key": "Casablanca#38",
+        "id": "A-CMN-38",
+        "name": "Ouzoud Green Haven",
+        "date": "2027-10-08",
+        "start_time": "12:30",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "price": 5.55
+       },
+       {
+        "kind": "attraction",
+        "key": "Bologna#103",
+        "id": "A-BLQ-103",
+        "name": "Archives of the Renaissance Guilds",
+        "date": "2027-10-11",
+        "start_time": "08:30",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "price": 3.33
+       },
+       {
+        "kind": "attraction",
+        "key": "Bologna#39",
+        "id": "A-BLQ-39",
+        "name": "Bologna Green Haven No.2",
+        "date": "2027-10-12",
+        "start_time": "08:30",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "price": 3.81
+       },
+       {
+        "kind": "attraction",
+        "key": "Bologna#43",
+        "id": "A-BLQ-43",
+        "name": "Bologna Springwood Sanctuary",
+        "date": "2027-10-13",
+        "start_time": "08:30",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "car",
+        "key": "Tunis#9",
+        "id": "C-TUN-9",
+        "pickup_date": "2027-10-06",
+        "return_date": "2027-10-07",
+        "count": 1,
+        "price": 70.61
+       },
+       {
+        "kind": "car",
+        "key": "Casablanca#9",
+        "id": "C-CMN-9",
+        "pickup_date": "2027-10-07",
+        "return_date": "2027-10-09",
+        "count": 1,
+        "price": 119.98
        },
        {
         "kind": "car",
         "key": "Bologna#7",
-        "pickup_date": "2027-10-12",
+        "id": "C-BLQ-7",
+        "pickup_date": "2027-10-10",
         "return_date": "2027-10-14",
         "count": 1,
-        "price": 113.6
+        "price": 232.82
        }
       ]
      },
      {
-      "key": "Bologna#146",
-      "cost": 2054.76,
-      "score": 30,
+      "key": "Bologna#115",
+      "cost": 2283.28,
+      "score": 40,
       "plan": [
        {
         "kind": "flight",
-        "key": "VP 9439",
+        "key": "NR 6601",
+        "id": "NR 6601",
         "date": "2027-10-06",
         "people": [
-         "Petr",
-         "Seo-yeon"
+         "Avi",
+         "Jonas",
+         "Mehmet"
         ],
         "seat_types": {
-         "Petr": "aisle",
-         "Seo-yeon": "aisle"
+         "Avi": "window",
+         "Jonas": "any",
+         "Mehmet": "any"
         },
-        "price": 564.28
+        "price": 562.56
        },
        {
         "kind": "flight",
-        "key": "WU 7250",
+        "key": "ZK 2347",
+        "id": "ZK 2347",
+        "date": "2027-10-07",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "seat_types": {
+         "Avi": "window",
+         "Jonas": "any",
+         "Mehmet": "any"
+        },
+        "price": 240.18
+       },
+       {
+        "kind": "flight",
+        "key": "KU 0375",
+        "id": "KU 0375",
         "date": "2027-10-09",
         "people": [
-         "Petr",
-         "Seo-yeon"
+         "Avi",
+         "Jonas",
+         "Mehmet"
         ],
         "seat_types": {
-         "Petr": "aisle",
-         "Seo-yeon": "aisle"
+         "Avi": "window",
+         "Jonas": "any",
+         "Mehmet": "any"
         },
-        "price": 247.8
-       },
-       {
-        "kind": "flight",
-        "key": "NB 8601",
-        "date": "2027-10-12",
-        "people": [
-         "Petr",
-         "Seo-yeon"
-        ],
-        "seat_types": {
-         "Petr": "aisle",
-         "Seo-yeon": "aisle"
-        },
-        "price": 107.34
+        "price": 161.76
        },
        {
         "kind": "flight",
         "key": "ZN 4910",
+        "id": "ZN 4910",
         "date": "2027-10-14",
         "people": [
-         "Petr",
-         "Seo-yeon"
+         "Avi",
+         "Jonas",
+         "Mehmet"
         ],
         "seat_types": {
-         "Petr": "aisle",
-         "Seo-yeon": "aisle"
+         "Avi": "window",
+         "Jonas": "any",
+         "Mehmet": "any"
         },
-        "price": 37.28
+        "price": 55.92
+       },
+       {
+        "kind": "hotel",
+        "key": "Tunis#22",
+        "id": "H-TUN-22",
+        "name": "Tunis Plaza Resort 17",
+        "check_in": "2027-10-06",
+        "check_out": "2027-10-07",
+        "rooms": [
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Avi",
+           "Jonas"
+          ],
+          "paid": 60.0
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Mehmet"
+          ],
+          "paid": 45.0
+         }
+        ],
+        "price": 105.0
        },
        {
         "kind": "hotel",
         "key": "Casablanca#66",
-        "check_in": "2027-10-06",
+        "id": "H-CMN-66",
+        "name": "Casablanca Central Suites 48",
+        "check_in": "2027-10-07",
         "check_out": "2027-10-09",
         "rooms": [
          {
           "room_type": "standard twin",
           "guests": [
-           "Petr",
-           "Seo-yeon"
+           "Avi",
+           "Jonas"
           ],
-          "paid": 188.5
-         }
-        ],
-        "price": 188.5
-       },
-       {
-        "kind": "attraction",
-        "key": "Casablanca#13",
-        "date": "2027-10-07",
-        "start_time": "08:30",
-        "people": [
-         "Petr",
-         "Seo-yeon"
-        ],
-        "price": 7.9
-       },
-       {
-        "kind": "attraction",
-        "key": "Casablanca#131",
-        "date": "2027-10-08",
-        "start_time": "10:00",
-        "people": [
-         "Petr",
-         "Seo-yeon"
-        ],
-        "price": 8.54
-       },
-       {
-        "kind": "car",
-        "key": "Casablanca#9",
-        "pickup_date": "2027-10-06",
-        "return_date": "2027-10-09",
-        "count": 1,
-        "price": 169.61
-       },
-       {
-        "kind": "hotel",
-        "key": "Tunis#58",
-        "check_in": "2027-10-09",
-        "check_out": "2027-10-12",
-        "rooms": [
+          "paid": 130.5
+         },
          {
-          "room_type": "standard twin",
+          "room_type": "single",
           "guests": [
-           "Petr",
-           "Seo-yeon"
+           "Mehmet"
           ],
-          "paid": 215.5
+          "paid": 97.88
          }
         ],
-        "price": 215.5
-       },
-       {
-        "kind": "attraction",
-        "key": "Tunis#96",
-        "date": "2027-10-10",
-        "start_time": "10:00",
-        "people": [
-         "Petr",
-         "Seo-yeon"
-        ],
-        "price": 3.4
-       },
-       {
-        "kind": "attraction",
-        "key": "Tunis#33",
-        "date": "2027-10-11",
-        "start_time": "08:00",
-        "people": [
-         "Petr",
-         "Seo-yeon"
-        ],
-        "price": 36.73
-       },
-       {
-        "kind": "car",
-        "key": "Tunis#7",
-        "pickup_date": "2027-10-09",
-        "return_date": "2027-10-12",
-        "count": 1,
-        "price": 226.2
+        "price": 228.38
        },
        {
         "kind": "hotel",
-        "key": "Bologna#35",
-        "check_in": "2027-10-12",
+        "key": "Bologna#54",
+        "id": "H-BLQ-54",
+        "name": "Bologna Boutique Hotel 33",
+        "check_in": "2027-10-10",
         "check_out": "2027-10-14",
         "rooms": [
          {
           "room_type": "standard twin",
           "guests": [
-           "Petr",
-           "Seo-yeon"
+           "Avi",
+           "Jonas"
           ],
-          "paid": 108.46
+          "paid": 252.0
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Mehmet"
+          ],
+          "paid": 189.0
          }
         ],
-        "price": 108.46
+        "price": 441.0
        },
        {
         "kind": "attraction",
-        "key": "Bologna#146",
-        "date": "2027-10-13",
+        "key": "Tunis#49",
+        "id": "A-TUN-49",
+        "name": "Azure Oasis Wildlife Reserve",
+        "date": "2027-10-07",
         "start_time": "09:00",
         "people": [
-         "Petr",
-         "Seo-yeon"
+         "Avi",
+         "Jonas",
+         "Mehmet"
         ],
-        "price": 19.62
+        "price": 3.96
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#96",
+        "id": "A-TUN-96",
+        "name": "Medina Heritage and Athletic Forum",
+        "date": "2027-10-07",
+        "start_time": "16:00",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "price": 3.63
+       },
+       {
+        "kind": "attraction",
+        "key": "Casablanca#38",
+        "id": "A-CMN-38",
+        "name": "Ouzoud Green Haven",
+        "date": "2027-10-08",
+        "start_time": "12:30",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "price": 5.55
+       },
+       {
+        "kind": "attraction",
+        "key": "Bologna#115",
+        "id": "A-BLQ-115",
+        "name": "Bologna Renaissance Combat Theater",
+        "date": "2027-10-11",
+        "start_time": "09:00",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "price": 48.12
+       },
+       {
+        "kind": "attraction",
+        "key": "Bologna#39",
+        "id": "A-BLQ-39",
+        "name": "Bologna Green Haven No.2",
+        "date": "2027-10-12",
+        "start_time": "08:30",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "price": 3.81
+       },
+       {
+        "kind": "attraction",
+        "key": "Bologna#43",
+        "id": "A-BLQ-43",
+        "name": "Bologna Springwood Sanctuary",
+        "date": "2027-10-13",
+        "start_time": "08:30",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "car",
+        "key": "Tunis#9",
+        "id": "C-TUN-9",
+        "pickup_date": "2027-10-06",
+        "return_date": "2027-10-07",
+        "count": 1,
+        "price": 70.61
+       },
+       {
+        "kind": "car",
+        "key": "Casablanca#9",
+        "id": "C-CMN-9",
+        "pickup_date": "2027-10-07",
+        "return_date": "2027-10-09",
+        "count": 1,
+        "price": 119.98
        },
        {
         "kind": "car",
         "key": "Bologna#7",
-        "pickup_date": "2027-10-12",
+        "id": "C-BLQ-7",
+        "pickup_date": "2027-10-10",
         "return_date": "2027-10-14",
         "count": 1,
-        "price": 113.6
+        "price": 232.82
+       }
+      ]
+     },
+     {
+      "key": "Bologna#119",
+      "cost": 2311.27,
+      "score": 40,
+      "plan": [
+       {
+        "kind": "flight",
+        "key": "NR 6601",
+        "id": "NR 6601",
+        "date": "2027-10-06",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "seat_types": {
+         "Avi": "window",
+         "Jonas": "any",
+         "Mehmet": "any"
+        },
+        "price": 562.56
+       },
+       {
+        "kind": "flight",
+        "key": "ZK 2347",
+        "id": "ZK 2347",
+        "date": "2027-10-07",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "seat_types": {
+         "Avi": "window",
+         "Jonas": "any",
+         "Mehmet": "any"
+        },
+        "price": 240.18
+       },
+       {
+        "kind": "flight",
+        "key": "KU 0375",
+        "id": "KU 0375",
+        "date": "2027-10-09",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "seat_types": {
+         "Avi": "window",
+         "Jonas": "any",
+         "Mehmet": "any"
+        },
+        "price": 161.76
+       },
+       {
+        "kind": "flight",
+        "key": "ZN 4910",
+        "id": "ZN 4910",
+        "date": "2027-10-14",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "seat_types": {
+         "Avi": "window",
+         "Jonas": "any",
+         "Mehmet": "any"
+        },
+        "price": 55.92
+       },
+       {
+        "kind": "hotel",
+        "key": "Tunis#22",
+        "id": "H-TUN-22",
+        "name": "Tunis Plaza Resort 17",
+        "check_in": "2027-10-06",
+        "check_out": "2027-10-07",
+        "rooms": [
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Avi",
+           "Jonas"
+          ],
+          "paid": 60.0
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Mehmet"
+          ],
+          "paid": 45.0
+         }
+        ],
+        "price": 105.0
+       },
+       {
+        "kind": "hotel",
+        "key": "Casablanca#66",
+        "id": "H-CMN-66",
+        "name": "Casablanca Central Suites 48",
+        "check_in": "2027-10-07",
+        "check_out": "2027-10-09",
+        "rooms": [
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Avi",
+           "Jonas"
+          ],
+          "paid": 130.5
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Mehmet"
+          ],
+          "paid": 97.88
+         }
+        ],
+        "price": 228.38
+       },
+       {
+        "kind": "hotel",
+        "key": "Bologna#54",
+        "id": "H-BLQ-54",
+        "name": "Bologna Boutique Hotel 33",
+        "check_in": "2027-10-10",
+        "check_out": "2027-10-14",
+        "rooms": [
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Avi",
+           "Jonas"
+          ],
+          "paid": 252.0
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Mehmet"
+          ],
+          "paid": 189.0
+         }
+        ],
+        "price": 441.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#49",
+        "id": "A-TUN-49",
+        "name": "Azure Oasis Wildlife Reserve",
+        "date": "2027-10-07",
+        "start_time": "09:00",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "price": 3.96
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#96",
+        "id": "A-TUN-96",
+        "name": "Medina Heritage and Athletic Forum",
+        "date": "2027-10-07",
+        "start_time": "16:00",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "price": 3.63
+       },
+       {
+        "kind": "attraction",
+        "key": "Casablanca#38",
+        "id": "A-CMN-38",
+        "name": "Ouzoud Green Haven",
+        "date": "2027-10-08",
+        "start_time": "12:30",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "price": 5.55
+       },
+       {
+        "kind": "attraction",
+        "key": "Bologna#43",
+        "id": "A-BLQ-43",
+        "name": "Bologna Springwood Sanctuary",
+        "date": "2027-10-11",
+        "start_time": "08:30",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Bologna#39",
+        "id": "A-BLQ-39",
+        "name": "Bologna Green Haven No.2",
+        "date": "2027-10-12",
+        "start_time": "08:30",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "price": 3.81
+       },
+       {
+        "kind": "attraction",
+        "key": "Bologna#119",
+        "id": "A-BLQ-119",
+        "name": "Bologna Renaissance Enclave",
+        "date": "2027-10-13",
+        "start_time": "09:00",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "price": 76.11
+       },
+       {
+        "kind": "car",
+        "key": "Tunis#9",
+        "id": "C-TUN-9",
+        "pickup_date": "2027-10-06",
+        "return_date": "2027-10-07",
+        "count": 1,
+        "price": 70.61
+       },
+       {
+        "kind": "car",
+        "key": "Casablanca#9",
+        "id": "C-CMN-9",
+        "pickup_date": "2027-10-07",
+        "return_date": "2027-10-09",
+        "count": 1,
+        "price": 119.98
+       },
+       {
+        "kind": "car",
+        "key": "Bologna#7",
+        "id": "C-BLQ-7",
+        "pickup_date": "2027-10-10",
+        "return_date": "2027-10-14",
+        "count": 1,
+        "price": 232.82
+       }
+      ]
+     },
+     {
+      "key": "Bologna#96",
+      "cost": 2380.42,
+      "score": 40,
+      "plan": [
+       {
+        "kind": "flight",
+        "key": "NR 6601",
+        "id": "NR 6601",
+        "date": "2027-10-06",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "seat_types": {
+         "Avi": "window",
+         "Jonas": "any",
+         "Mehmet": "any"
+        },
+        "price": 562.56
+       },
+       {
+        "kind": "flight",
+        "key": "ZK 2347",
+        "id": "ZK 2347",
+        "date": "2027-10-07",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "seat_types": {
+         "Avi": "window",
+         "Jonas": "any",
+         "Mehmet": "any"
+        },
+        "price": 240.18
+       },
+       {
+        "kind": "flight",
+        "key": "KU 0375",
+        "id": "KU 0375",
+        "date": "2027-10-09",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "seat_types": {
+         "Avi": "window",
+         "Jonas": "any",
+         "Mehmet": "any"
+        },
+        "price": 161.76
+       },
+       {
+        "kind": "flight",
+        "key": "ZN 4910",
+        "id": "ZN 4910",
+        "date": "2027-10-14",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "seat_types": {
+         "Avi": "window",
+         "Jonas": "any",
+         "Mehmet": "any"
+        },
+        "price": 55.92
+       },
+       {
+        "kind": "hotel",
+        "key": "Tunis#22",
+        "id": "H-TUN-22",
+        "name": "Tunis Plaza Resort 17",
+        "check_in": "2027-10-06",
+        "check_out": "2027-10-07",
+        "rooms": [
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Avi",
+           "Jonas"
+          ],
+          "paid": 60.0
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Mehmet"
+          ],
+          "paid": 45.0
+         }
+        ],
+        "price": 105.0
+       },
+       {
+        "kind": "hotel",
+        "key": "Casablanca#66",
+        "id": "H-CMN-66",
+        "name": "Casablanca Central Suites 48",
+        "check_in": "2027-10-07",
+        "check_out": "2027-10-09",
+        "rooms": [
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Avi",
+           "Jonas"
+          ],
+          "paid": 130.5
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Mehmet"
+          ],
+          "paid": 97.88
+         }
+        ],
+        "price": 228.38
+       },
+       {
+        "kind": "hotel",
+        "key": "Bologna#54",
+        "id": "H-BLQ-54",
+        "name": "Bologna Boutique Hotel 33",
+        "check_in": "2027-10-10",
+        "check_out": "2027-10-14",
+        "rooms": [
+         {
+          "room_type": "standard twin",
+          "guests": [
+           "Avi",
+           "Jonas"
+          ],
+          "paid": 252.0
+         },
+         {
+          "room_type": "single",
+          "guests": [
+           "Mehmet"
+          ],
+          "paid": 189.0
+         }
+        ],
+        "price": 441.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#49",
+        "id": "A-TUN-49",
+        "name": "Azure Oasis Wildlife Reserve",
+        "date": "2027-10-07",
+        "start_time": "12:00",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "price": 3.96
+       },
+       {
+        "kind": "attraction",
+        "key": "Tunis#96",
+        "id": "A-TUN-96",
+        "name": "Medina Heritage and Athletic Forum",
+        "date": "2027-10-07",
+        "start_time": "16:00",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "price": 3.63
+       },
+       {
+        "kind": "attraction",
+        "key": "Casablanca#38",
+        "id": "A-CMN-38",
+        "name": "Ouzoud Green Haven",
+        "date": "2027-10-08",
+        "start_time": "12:30",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "price": 5.55
+       },
+       {
+        "kind": "attraction",
+        "key": "Bologna#149",
+        "id": "A-BLQ-149",
+        "name": "Echoes of the Forgotten Realm",
+        "date": "2027-10-11",
+        "start_time": "19:00",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "price": 7.41
+       },
+       {
+        "kind": "attraction",
+        "key": "Bologna#39",
+        "id": "A-BLQ-39",
+        "name": "Bologna Green Haven No.2",
+        "date": "2027-10-12",
+        "start_time": "08:30",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "price": 3.81
+       },
+       {
+        "kind": "attraction",
+        "key": "Bologna#43",
+        "id": "A-BLQ-43",
+        "name": "Bologna Springwood Sanctuary",
+        "date": "2027-10-13",
+        "start_time": "08:30",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "price": 0.0
+       },
+       {
+        "kind": "attraction",
+        "key": "Bologna#96",
+        "id": "A-BLQ-96",
+        "name": "The Archivium of Medieval Artistry",
+        "date": "2027-10-14",
+        "start_time": "10:00",
+        "people": [
+         "Avi",
+         "Jonas",
+         "Mehmet"
+        ],
+        "price": 137.85
+       },
+       {
+        "kind": "car",
+        "key": "Tunis#9",
+        "id": "C-TUN-9",
+        "pickup_date": "2027-10-06",
+        "return_date": "2027-10-07",
+        "count": 1,
+        "price": 70.61
+       },
+       {
+        "kind": "car",
+        "key": "Casablanca#9",
+        "id": "C-CMN-9",
+        "pickup_date": "2027-10-07",
+        "return_date": "2027-10-09",
+        "count": 1,
+        "price": 119.98
+       },
+       {
+        "kind": "car",
+        "key": "Bologna#7",
+        "id": "C-BLQ-7",
+        "pickup_date": "2027-10-10",
+        "return_date": "2027-10-14",
+        "count": 1,
+        "price": 232.82
        }
       ]
      }
@@ -12004,204 +13979,300 @@
      "plan": [
       {
        "kind": "flight",
-       "key": "VP 9439",
+       "key": "NR 6601",
+       "id": "NR 6601",
        "date": "2027-10-06",
        "people": [
-        "Petr",
-        "Seo-yeon"
+        "Avi",
+        "Jonas",
+        "Mehmet"
        ],
        "seat_types": {
-        "Petr": "aisle",
-        "Seo-yeon": "aisle"
+        "Avi": "window",
+        "Jonas": "any",
+        "Mehmet": "any"
        },
-       "price": 564.28
+       "price": 562.56
       },
       {
        "kind": "flight",
-       "key": "WU 7250",
+       "key": "ZK 2347",
+       "id": "ZK 2347",
+       "date": "2027-10-07",
+       "people": [
+        "Avi",
+        "Jonas",
+        "Mehmet"
+       ],
+       "seat_types": {
+        "Avi": "window",
+        "Jonas": "any",
+        "Mehmet": "any"
+       },
+       "price": 240.18
+      },
+      {
+       "kind": "flight",
+       "key": "KU 0375",
+       "id": "KU 0375",
        "date": "2027-10-09",
        "people": [
-        "Petr",
-        "Seo-yeon"
+        "Avi",
+        "Jonas",
+        "Mehmet"
        ],
        "seat_types": {
-        "Petr": "aisle",
-        "Seo-yeon": "aisle"
+        "Avi": "window",
+        "Jonas": "any",
+        "Mehmet": "any"
        },
-       "price": 247.8
-      },
-      {
-       "kind": "flight",
-       "key": "NB 8601",
-       "date": "2027-10-12",
-       "people": [
-        "Petr",
-        "Seo-yeon"
-       ],
-       "seat_types": {
-        "Petr": "aisle",
-        "Seo-yeon": "aisle"
-       },
-       "price": 107.34
+       "price": 161.76
       },
       {
        "kind": "flight",
        "key": "ZN 4910",
+       "id": "ZN 4910",
        "date": "2027-10-14",
        "people": [
-        "Petr",
-        "Seo-yeon"
+        "Avi",
+        "Jonas",
+        "Mehmet"
        ],
        "seat_types": {
-        "Petr": "aisle",
-        "Seo-yeon": "aisle"
+        "Avi": "window",
+        "Jonas": "any",
+        "Mehmet": "any"
        },
-       "price": 37.28
+       "price": 55.92
+      },
+      {
+       "kind": "hotel",
+       "key": "Tunis#22",
+       "id": "H-TUN-22",
+       "name": "Tunis Plaza Resort 17",
+       "check_in": "2027-10-06",
+       "check_out": "2027-10-07",
+       "rooms": [
+        {
+         "room_type": "standard twin",
+         "guests": [
+          "Avi",
+          "Jonas"
+         ],
+         "paid": 60.0
+        },
+        {
+         "room_type": "single",
+         "guests": [
+          "Mehmet"
+         ],
+         "paid": 45.0
+        }
+       ],
+       "price": 105.0
       },
       {
        "kind": "hotel",
        "key": "Casablanca#66",
-       "check_in": "2027-10-06",
+       "id": "H-CMN-66",
+       "name": "Casablanca Central Suites 48",
+       "check_in": "2027-10-07",
        "check_out": "2027-10-09",
        "rooms": [
         {
          "room_type": "standard twin",
          "guests": [
-          "Petr",
-          "Seo-yeon"
+          "Avi",
+          "Jonas"
          ],
-         "paid": 188.5
-        }
-       ],
-       "price": 188.5
-      },
-      {
-       "kind": "attraction",
-       "key": "Casablanca#13",
-       "date": "2027-10-07",
-       "start_time": "08:30",
-       "people": [
-        "Petr",
-        "Seo-yeon"
-       ],
-       "price": 7.9
-      },
-      {
-       "kind": "attraction",
-       "key": "Casablanca#131",
-       "date": "2027-10-08",
-       "start_time": "10:00",
-       "people": [
-        "Petr",
-        "Seo-yeon"
-       ],
-       "price": 8.54
-      },
-      {
-       "kind": "car",
-       "key": "Casablanca#9",
-       "pickup_date": "2027-10-06",
-       "return_date": "2027-10-09",
-       "count": 1,
-       "price": 169.61
-      },
-      {
-       "kind": "hotel",
-       "key": "Tunis#58",
-       "check_in": "2027-10-09",
-       "check_out": "2027-10-12",
-       "rooms": [
+         "paid": 130.5
+        },
         {
-         "room_type": "standard twin",
+         "room_type": "single",
          "guests": [
-          "Petr",
-          "Seo-yeon"
+          "Mehmet"
          ],
-         "paid": 215.5
+         "paid": 97.88
         }
        ],
-       "price": 215.5
-      },
-      {
-       "kind": "attraction",
-       "key": "Tunis#96",
-       "date": "2027-10-10",
-       "start_time": "10:00",
-       "people": [
-        "Petr",
-        "Seo-yeon"
-       ],
-       "price": 3.4
-      },
-      {
-       "kind": "attraction",
-       "key": "Tunis#33",
-       "date": "2027-10-11",
-       "start_time": "08:00",
-       "people": [
-        "Petr",
-        "Seo-yeon"
-       ],
-       "price": 36.73
-      },
-      {
-       "kind": "car",
-       "key": "Tunis#7",
-       "pickup_date": "2027-10-09",
-       "return_date": "2027-10-12",
-       "count": 1,
-       "price": 226.2
+       "price": 228.38
       },
       {
        "kind": "hotel",
-       "key": "Bologna#35",
-       "check_in": "2027-10-12",
+       "key": "Bologna#54",
+       "id": "H-BLQ-54",
+       "name": "Bologna Boutique Hotel 33",
+       "check_in": "2027-10-10",
        "check_out": "2027-10-14",
        "rooms": [
         {
          "room_type": "standard twin",
          "guests": [
-          "Petr",
-          "Seo-yeon"
+          "Avi",
+          "Jonas"
          ],
-         "paid": 108.46
+         "paid": 252.0
+        },
+        {
+         "room_type": "single",
+         "guests": [
+          "Mehmet"
+         ],
+         "paid": 189.0
         }
        ],
-       "price": 108.46
+       "price": 441.0
+      },
+      {
+       "kind": "attraction",
+       "key": "Tunis#49",
+       "id": "A-TUN-49",
+       "name": "Azure Oasis Wildlife Reserve",
+       "date": "2027-10-07",
+       "start_time": "09:00",
+       "people": [
+        "Avi",
+        "Jonas",
+        "Mehmet"
+       ],
+       "price": 3.96
+      },
+      {
+       "kind": "attraction",
+       "key": "Tunis#96",
+       "id": "A-TUN-96",
+       "name": "Medina Heritage and Athletic Forum",
+       "date": "2027-10-07",
+       "start_time": "16:00",
+       "people": [
+        "Avi",
+        "Jonas",
+        "Mehmet"
+       ],
+       "price": 3.63
+      },
+      {
+       "kind": "attraction",
+       "key": "Casablanca#38",
+       "id": "A-CMN-38",
+       "name": "Ouzoud Green Haven",
+       "date": "2027-10-08",
+       "start_time": "09:30",
+       "people": [
+        "Avi",
+        "Jonas",
+        "Mehmet"
+       ],
+       "price": 5.55
+      },
+      {
+       "kind": "attraction",
+       "key": "Bologna#149",
+       "id": "A-BLQ-149",
+       "name": "Echoes of the Forgotten Realm",
+       "date": "2027-10-11",
+       "start_time": "19:00",
+       "people": [
+        "Avi",
+        "Jonas",
+        "Mehmet"
+       ],
+       "price": 7.41
       },
       {
        "kind": "attraction",
        "key": "Bologna#39",
+       "id": "A-BLQ-39",
+       "name": "Bologna Green Haven No.2",
+       "date": "2027-10-12",
+       "start_time": "08:30",
+       "people": [
+        "Avi",
+        "Jonas",
+        "Mehmet"
+       ],
+       "price": 3.81
+      },
+      {
+       "kind": "attraction",
+       "key": "Bologna#43",
+       "id": "A-BLQ-43",
+       "name": "Bologna Springwood Sanctuary",
        "date": "2027-10-13",
        "start_time": "08:30",
        "people": [
-        "Petr",
-        "Seo-yeon"
+        "Avi",
+        "Jonas",
+        "Mehmet"
        ],
-       "price": 2.56
+       "price": 0.0
+      },
+      {
+       "kind": "car",
+       "key": "Tunis#9",
+       "id": "C-TUN-9",
+       "pickup_date": "2027-10-06",
+       "return_date": "2027-10-07",
+       "count": 1,
+       "price": 70.61
+      },
+      {
+       "kind": "car",
+       "key": "Casablanca#9",
+       "id": "C-CMN-9",
+       "pickup_date": "2027-10-07",
+       "return_date": "2027-10-09",
+       "count": 1,
+       "price": 119.98
       },
       {
        "kind": "car",
        "key": "Bologna#7",
-       "pickup_date": "2027-10-12",
+       "id": "C-BLQ-7",
+       "pickup_date": "2027-10-10",
        "return_date": "2027-10-14",
        "count": 1,
-       "price": 113.6
+       "price": 232.82
       }
      ],
-     "score": 28,
-     "max_score": 30,
-     "cost": 2037.7,
+     "score": 38,
+     "max_score": 40,
+     "cost": 2242.57,
      "broken": [
-      "C-Petr-12"
+      "C-Avi-7"
+     ],
+     "gives_up": [
+      "C-Avi-7"
      ]
     },
+    "give_ups": {
+     "C-Avi-7": {
+      "gives_up": [
+       "C-Avi-7"
+      ],
+      "cost": 2242.57
+     },
+     "C-Avi-3": {
+      "gives_up": [
+       "C-Avi-7",
+       "C-Avi-3"
+      ],
+      "cost": 2186.81
+     },
+     "C-Mehmet-4": {
+      "gives_up": [
+       "C-Avi-7",
+       "C-Mehmet-4"
+      ],
+      "cost": 2238.61
+     }
+    },
     "checks": {
-     "golden_plans": 2,
-     "scripted_failures": 2,
+     "golden_plans": 4,
+     "scripted_failures": 4,
      "problems": [],
-     "best_available_score": 28,
-     "max_score": 30
+     "best_available_score": 38,
+     "max_score": 40
     }
    }
   }

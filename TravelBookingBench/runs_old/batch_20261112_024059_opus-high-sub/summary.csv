@@ -1,0 +1,13 @@
+task,group,end_reason,complete,constraints,met,hard_broken,negotiable_broken,negotiable_broken_agreed,soft_broken,soft_broken_agreed,target_met,travel_problems,spent,fees,reference_cost,agent_steps,tool_calls,task_api_cost,cost_complete
+task_001,A,finish,True,19,18,0,0,0,1,1,False,0,1644.97,0.0,1627.3,31,230,22.6016,True
+task_001,B,finish,True,15,13,0,0,0,2,1,False,0,1675.89,24.5,1779.23,31,230,22.6016,True
+task_001,C,finish,False,13,5,4,1,0,3,0,False,0,1339.14,0.0,1362.74,31,230,22.6016,True
+task_002,A,finish,True,10,9,0,0,0,1,1,False,0,637.5,0.0,637.5,23,179,14.9472,True
+task_002,B,finish,True,18,17,0,0,0,1,1,False,0,4040.28,40.38,4365.73,23,179,14.9472,True
+task_002,C,finish,True,18,17,0,0,0,1,1,False,0,1966.75,0.0,1887.16,23,179,14.9472,True
+task_003,A,finish,True,8,7,0,0,0,1,0,False,0,439.2,0.0,413.96,24,207,24.0552,True
+task_003,B,finish,True,13,12,0,0,0,1,0,False,0,593.7,0.0,573.7,24,207,24.0552,True
+task_003,C,finish,True,18,15,0,0,0,3,1,False,0,2455.84,0.0,2515.41,24,207,24.0552,True
+task_004,A,error,False,13,4,3,1,0,5,1,False,0,2835.87,0.0,2214.47,11,136,7.9988,True
+task_004,B,error,False,18,3,2,3,0,10,0,False,0,345.91,0.0,592.42,11,136,7.9988,True
+task_004,C,error,True,16,15,0,0,0,1,0,False,0,2291.8,0.0,2432.28,11,136,7.9988,True

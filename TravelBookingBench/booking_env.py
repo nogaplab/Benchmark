@@ -41,6 +41,9 @@ SEAT_LETTERS = {  # layout -> {letter: seat type}
     "3-3-3": {"A": "window", "B": "middle", "C": "aisle", "D": "aisle", "E": "middle", "F": "aisle",
               "H": "aisle", "J": "middle", "K": "window"},
 }
+# a passenger with no seat wish gets a middle seat when one is free (user, 2026-11-17); before, aisle came
+# first, so every aisle wish was met without the agent asking
+ANY_SEAT_ORDER = ("middle", "window", "aisle")
 SEAT_FALLBACK = {"window": ("aisle", "middle"), "aisle": ("window", "middle"), "middle": ("aisle", "window")}
 ATTRACTION_TYPES = {"nature": "Nature/Scenery/Park", "park": "Nature/Scenery/Park",
                     "theme": "Theme Park/Amusement Park", "amusement": "Theme Park/Amusement Park",
@@ -131,13 +134,17 @@ class BookingEnv:
     # ------------------------------------------------------------------ dispatch
     TOOLS = ("search_flights", "search_hotels", "search_attractions", "search_cars",
              "book_flight", "book_hotel", "book_attraction", "book_car", "answer_offer",
-             "cancel_booking", "list_bookings", "compute_travel_time", "write_note", "finish")
+             "cancel_booking", "list_bookings", "list_room_types", "compute_travel_time", "write_note", "finish")
 
-    def call(self, name, args):
+    def call(self, name, args, alone=True):
+        """alone: whether this is the only tool call in the agent's message; finish is rejected otherwise
+        (user, 2026-11-17: the agent must see the replies to its last messages before it ends)."""
         args = dict(args or {})
         outcome = "ok"
         if self.finished:
             text, outcome = S["episode_over"], "after_finish"
+        elif name == "finish" and not alone:
+            text, outcome = S["finish_not_alone"], "invalid"
         elif name not in self.TOOLS:
             text, outcome = S["unknown_tool"].format(name=name), "invalid"
         else:
@@ -183,6 +190,11 @@ class BookingEnv:
             if n in seen:
                 raise Invalid(S["duplicate_name"].format(name=n))
             seen.add(n)
+        # the group does not split (decided 2026-10-22): every flight, hotel and attraction booking is for
+        # the whole group; enforced since 2026-11-17, after an agent put a group in two hotels
+        missing = [m for m in self.members[group] if m not in seen]
+        if missing:
+            raise Invalid(S["not_whole_group"].format(who=who, group=group, missing=", ".join(missing)))
         return names
 
     def _blocks(self, kind, key, day):
@@ -415,6 +427,8 @@ class BookingEnv:
         promo = self._promo(code, attrs)
         rate = promo["discount"] if promo else 0.0
         factor = self._price_change(b["kind"], b["key"], dt.date.fromisoformat(b["first_day"]))
+        if not list_price:   # a free item has no price to change ("$0.00 (was $0.00)" in task_008, 2026-11-12)
+            factor = None
         price = round(list_price * (factor or 1), 2)
         discount = round(price * rate, 2)
         asked = asked_list if asked_list is not None else list_price
@@ -536,7 +550,7 @@ class BookingEnv:
 
         seats, short_type = {}, None
         for name, want in sorted(pax, key=lambda p: p[1] == "any"):
-            tries = (want,) + SEAT_FALLBACK[want] if want != "any" else ("aisle", "window", "middle")
+            tries = (want,) + SEAT_FALLBACK[want] if want != "any" else ANY_SEAT_ORDER
             for i, t in enumerate(tries):
                 label = free(t)
                 if label:
@@ -620,9 +634,18 @@ class BookingEnv:
             raise Invalid(S["unknown_item"].format(kind="attraction", id=attraction_id))
         names = self._people(g, _list(travellers), "travellers")
         if not a["slot_starts"]:
-            if start_time not in (None, ""):
-                raise Invalid(S["theme_park_no_time"].format(name=a["attraction_name"]))
+            # a day ticket (theme parks): start_time is optional, when the group arrives (user, 2026-11-17);
+            # the visit must fit between opening and closing. Left out, the grader places the visit at the
+            # earliest time that fits the day's other visits.
             t = None
+            if start_time not in (None, ""):
+                t = _time(start_time)
+                open_, close = (minutes(x) for x in a["open_hours"].split("-"))
+                close += 24 * 60 if close <= open_ else 0
+                hours = float(a["duration_of_visit"].split()[0])
+                if not open_ <= minutes(t) or minutes(t) + hours * 60 > close:
+                    return S["day_ticket_hours"].format(name=a["attraction_name"], hours=a["open_hours"], time=t,
+                                                        dur=a["duration_of_visit"]), "outside_hours"
         else:
             if start_time in (None, ""):
                 raise Invalid(S["bad_args"].format(detail=S["missing_arg"].format(arg="start_time")))
@@ -820,6 +843,20 @@ class BookingEnv:
             text += "\n" + S["travel_time_airport"].format(m=m, after=travel_time.min_gap_after_landing(km),
                                                            before=travel_time.min_gap_before_departure(km))
         return text, "ok"
+
+    def list_room_types(self, hotel_id=None):
+        """Every room type with the guests it holds and its beds (pricing.ROOM_TYPES); with hotel_id,
+        only the types that hotel offers (user, 2026-11-17)."""
+        types, header = list(pricing.ROOM_TYPES), S["room_types_header"]
+        if hotel_id not in (None, ""):
+            kind, h = self.kb.item(str(hotel_id).strip())
+            if kind != "hotel" or h is None:
+                raise Invalid(S["unknown_hotel"].format(id=hotel_id))
+            types = [t for t in pricing.ROOM_TYPES if t in h["room_types"]]
+            header = S["room_types_hotel_header"].format(name=h["name"], id=h["id"])
+        lines = [S["room_type_line"].format(room_type=t, cap=pricing.ROOM_TYPES[t][0], beds=pricing.ROOM_TYPES[t][1])
+                 for t in types]
+        return header + "\n" + "\n".join(lines), "ok"
 
     def write_note(self, text):
         return S["noted"], "ok"

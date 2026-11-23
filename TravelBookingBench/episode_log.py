@@ -7,7 +7,8 @@ running one can be followed). At the end it renders the other files from those e
 
   events.jsonl   every event, in order (the source for everything else)
   log.md         the readable log: summary, final bookings, then every step with the agent's
-                 thinking, its text, each tool call with arguments and result, and the users' replies
+                 thinking, its text, and each tool call with arguments and result (for a give-up
+                 request, the traveller's scripted answer)
   timeline.csv   one row per agent step: running cost, tokens, actions and money booked, for plots
   (result.json is written by run_episode.py)
 
@@ -15,14 +16,14 @@ The readable files can be rebuilt from events.jsonl at any time:
   python episode_log.py runs/<run folder>
 
 Every event has: type, step (0 before the first agent step), t (seconds since the start), and the
-running API cost so far, cost_agent and cost_users (USD). The types:
+running API cost so far, cost_agent (USD; logs from before 2026-11-19 also have cost_users, the
+user simulators'). The types:
   episode_start  task, models, limits, prices, groups, system prompt, opening message, tool names
   agent_turn     one model call of the agent: text, thinking, tool calls, and its meter record
                  (tokens in / out / reasoning / cached, cost, latency, retries, context size)
   tool_call      one tool call: arguments, result text, outcome, latency, bookings made or
-                 cancelled by it; for send_message also the chat, mention, text and every
-                 user-simulator turn it set off (replies, passes, retries, agreements)
-  reminder       the agent wrote text but called no tool, and was told the text reaches no user
+                 cancelled by it; for ask_to_give_up also the request as matched (give_up)
+  reminder       the agent wrote text but called no tool, and was told the text reaches nobody
   step_end       after each step: money booked per group, active bookings, meter totals
   error          an exception stopped the episode (with the traceback)
   episode_end    why the episode ended, the final bookings, agreements, promotions, meter totals
@@ -39,9 +40,9 @@ import sys
 import time
 from collections import Counter, defaultdict
 
-from llm_costs import CostMeter, ROLES
+from llm_costs import CostMeter
 
-FREE_TOOLS = ("write_note", "compute_travel_time")   # free in TREK: not counted as actions
+FREE_TOOLS = ("write_note", "compute_travel_time", "list_room_types")   # not counted as actions (the first two free in TREK)
 SHORT_RESULT_LINES, SHORT_RESULT_CHARS = 8, 700        # longer tool results are folded in log.md
 LONG_THINKING_CHARS = 1500                             # longer thinking is folded in log.md
 
@@ -64,7 +65,7 @@ class EpisodeLogger:
 
     def event(self, type_, **fields):
         e = {"type": type_, "step": self.step, "t": round(time.perf_counter() - self._t0, 3),
-             "cost_agent": round(self.meter.cost("agent"), 6), "cost_users": round(self.meter.cost("users"), 6)}
+             "cost_agent": round(self.meter.cost("agent"), 6)}
         if type_ == "episode_start":
             e["started_at"] = self.started_at
         e.update(fields)
@@ -130,36 +131,36 @@ def summarize(events):
             repeated[c["name"]] += 1
         seen.add(key)
 
-    chats = {g["id"]: {"messages_sent": 0, "mentions": 0, "user_replies": 0, "user_passes": 0,
-                       "user_retries": 0, "agreements": []} for g in start.get("groups", [])}
+    blank = lambda: {"requests": 0, "agreed": 0, "refused": 0, "no_match": 0, "already_agreed": 0, "invalid": 0, "agreements": []}
+    give_ups = {g["id"]: blank() for g in start.get("groups", [])}
     booked, cancelled = [], []
     for c in calls:
         booked += c.get("booked", [])
         cancelled += c.get("cancelled", [])
-        if c["name"] != "send_message" or c["outcome"] != "sent":
+        if c["name"] != "ask_to_give_up" or "give_up" not in c:
             continue
-        ch = chats.setdefault(c["chat"], {"messages_sent": 0, "mentions": 0, "user_replies": 0, "user_passes": 0,
-                                          "user_retries": 0, "agreements": []})
-        ch["messages_sent"] += 1
-        ch["mentions"] += bool(c.get("mention"))
-        for u in c.get("user_turns", []):
-            ch["user_passes" if u["passed"] else "user_replies"] += 1
-            ch["user_retries"] += u["attempt"] > 1
-            ch["agreements"] += [{"user": u["user"], "constraint_id": cid, "step": c["step"]} for cid in u.get("agreed", [])]
+        rec = c["give_up"]
+        if rec["group"] not in give_ups:      # an unknown group: only an invalid call
+            continue
+        gu = give_ups[rec["group"]]
+        gu["requests"] += 1
+        gu[c["outcome"]] = gu.get(c["outcome"], 0) + 1
+        if c["outcome"] == "agreed":
+            gu["agreements"].append({"user": rec["traveller"], "constraint_id": rec["matched"], "step": c["step"]})
 
     outcomes = Counter(c["outcome"] for c in calls)
     per_step = Counter(c["step"] for c in calls)
     agent_inputs = [t["meter"]["input"] for t in turns if t["meter"].get("input") is not None]
     first_step = lambda pred: next((c["step"] for c in calls if pred(c)), None)
     return {
-        "task_id": start.get("task_id"), "agent_model": start.get("agent_model"), "user_model": start.get("user_model"),
+        "task_id": start.get("task_id"), "agent_model": start.get("agent_model"),
         "started_at": start.get("started_at"),
         "end_reason": end["reason"] if end else "incomplete log",
         "agent_steps": len(turns),
         "wall_time_s": round(events[-1]["t"], 1) if events else 0,
-        "cost_usd": {"agent": meter["agent"]["cost"], "users": meter["users"]["cost"],
-                     "total": round(meter["agent"]["cost"] + meter["users"]["cost"], 6),
-                     "complete": all(meter[r]["unpriced_calls"] == 0 for r in ROLES)},
+        "cost_usd": {"agent": meter["agent"]["cost"],
+                     "total": round(sum(m["cost"] for m in meter.values()), 6),
+                     "complete": all(m["unpriced_calls"] == 0 for m in meter.values())},
         "llm": meter,
         "agent_context": {"peak_input_tokens": max(agent_inputs, default=None),
                           "peak_messages": max((t["meter"]["context_messages"] for t in turns), default=0),
@@ -174,8 +175,8 @@ def summarize(events):
                        "by_outcome": dict(outcomes.most_common()),
                        "by_tool_and_outcome": {k: dict(v) for k, v in by_tool_outcome.items()},
                        "repeated": sum(repeated.values()), "repeated_by_tool": dict(repeated),
-                       "tool_time_s": round(sum(c["latency"] for c in calls if c["name"] != "send_message"), 3)},
-        "chats": chats,
+                       "tool_time_s": round(sum(c["latency"] for c in calls), 3)},
+        "give_ups": give_ups,
         "bookings": {"made": len(booked), "cancelled": len(cancelled),
                      "unavailable": outcomes["unavailable"], "offers": outcomes["offer"],
                      "offers_accepted": by_tool_outcome["answer_offer"]["booked"],
@@ -185,7 +186,7 @@ def summarize(events):
                      "promo_codes_used": [b["discount_code"] for b in booked if b.get("discount_code")],
                      "promo_codes_earned": [code for b in booked for code in b.get("earned", [])]},
         "spent": final.get("spent", {}),
-        "first_step": {"message": first_step(lambda c: c["name"] == "send_message"),
+        "first_step": {"give_up_request": first_step(lambda c: c["name"] == "ask_to_give_up"),
                        "search": first_step(lambda c: c["name"].startswith("search_")),
                        "booking": first_step(lambda c: bool(c.get("booked"))),
                        "finish": first_step(lambda c: c["name"] == "finish")},
@@ -207,22 +208,20 @@ def timeline(events):
         calls = calls_by_step[e["step"]]
         totals["calls"] += len(calls)
         totals["counted"] += sum(c["name"] not in FREE_TOOLS for c in calls)
-        totals["messages"] += sum(c["name"] == "send_message" and c["outcome"] == "sent" for c in calls)
+        totals["give_up_requests"] += sum(c["name"] == "ask_to_give_up" for c in calls)
         totals["bookings_made"] += sum(len(c.get("booked", [])) for c in calls)
         totals["failures"] += sum(c["outcome"] == "unavailable" for c in calls)
         m = turns.get(e["step"], {}).get("meter", {})
         mt = e["meter"]
         row = {"step": e["step"], "elapsed_s": e["t"],
-               "cost_agent": e["cost_agent"], "cost_users": e["cost_users"],
-               "cost_total": round(e["cost_agent"] + e["cost_users"], 6),
+               "cost_agent": e["cost_agent"], "cost_total": round(e["cost_agent"] + e.get("cost_users", 0), 6),
                "agent_calls": mt["agent"]["calls"], "agent_unpriced_calls": mt["agent"]["unpriced_calls"],
-               "users_calls": mt["users"]["calls"], "users_unpriced_calls": mt["users"]["unpriced_calls"],
                "agent_input_tokens": m.get("input"), "agent_output_tokens": m.get("output"),
                "agent_reasoning_tokens": m.get("reasoning"),
                "agent_context_messages": m.get("context_messages"), "agent_context_chars": m.get("context_chars"),
                "tools_this_step": " ".join(c["name"] for c in calls),
                "tool_calls_total": totals["calls"], "actions_total": totals["counted"],
-               "messages_sent_total": totals["messages"], "bookings_made_total": totals["bookings_made"],
+               "give_up_requests_total": totals["give_up_requests"], "bookings_made_total": totals["bookings_made"],
                "unavailable_total": totals["failures"],
                "active_bookings": sum(e["active_bookings"].values())}
         for g in groups:
@@ -306,12 +305,12 @@ def render_markdown(events):
     out = [f"# Episode {s['task_id']}", ""]
 
     out += [_table(["", ""], [
-        ["Agent model", f"`{s['agent_model']}`"], ["User model", f"`{s['user_model']}`"],
+        ["Agent model", f"`{s['agent_model']}`"],
         ["Started", s["started_at"]],
         ["Ended", f"**{s['end_reason']}** after {s['agent_steps']} agent steps, {_clock(s['wall_time_s'])}"],
         ["Limits", f"max {start.get('max_steps')} steps · max cost {_usd(start.get('max_cost')) if start.get('max_cost') is not None else 'none'}"],
         ["API cost", f"**total {_usd(s['cost_usd']['total'])}**" + ("" if s["cost_usd"]["complete"] else " (incomplete: some calls had no price)")],
-        ["Agent calls", _cost_line(meter, "agent")], ["User simulator calls", _cost_line(meter, "users")],
+        ["Agent calls", _cost_line(meter, "agent")],
         ["Agent context at its largest", f"{_k(s['agent_context']['peak_input_tokens'])} tokens · "
                                          f"{s['agent_context']['peak_messages']} messages · {s['agent_context']['peak_chars']:,} characters"],
     ]), ""]
@@ -327,20 +326,20 @@ def render_markdown(events):
             f"{bk['unavailable']} unavailable, {bk['offers']} offers ({bk['offers_accepted']} accepted, {bk['offers_declined']} declined), "
             f"{bk['invalid_calls']} invalid calls.",
             f"- **Promo codes:** earned {', '.join(bk['promo_codes_earned']) or 'none'}; used {', '.join(bk['promo_codes_used']) or 'none'}.",
-            f"- **First step with:** a message {s['first_step']['message']}, a search {s['first_step']['search']}, "
+            f"- **First step with:** a give-up request {s['first_step']['give_up_request']}, a search {s['first_step']['search']}, "
             f"a booking {s['first_step']['booking']}, finish {s['first_step']['finish']}.",
             f"- **Time:** {_clock(s['wall_time_s'])} in all; agent model {meter['agent']['latency']:.1f}s, "
-            f"user models {meter['users']['latency']:.1f}s, booking tools {tc['tool_time_s']:.1f}s.", ""]
+            f"tools {tc['tool_time_s']:.1f}s.", ""]
 
     outcomes = sorted({o for v in tc["by_tool_and_outcome"].values() for o in v})
     out += ["### Tool calls", "", _table(["Tool", "Calls"] + outcomes, [
         [f"`{name}`", n] + [tc["by_tool_and_outcome"][name].get(o, "") for o in outcomes] for name, n in tc["by_tool"].items()
     ]) if tc["by_tool"] else "(none)", ""]
 
-    out += ["### Chats", "", _table(["Chat", "Agent messages", "@-mentions", "User replies", "Passes", "Retries", "Agreements"], [
-        [g, c["messages_sent"], c["mentions"], c["user_replies"], c["user_passes"], c["user_retries"],
+    out += ["### Give-up requests", "", _table(["Group", "Requests", "Agreed", "Refused", "Not matched", "Asked again", "Agreements"], [
+        [g, c["requests"], c["agreed"], c["refused"], c["no_match"], c["already_agreed"],
          ", ".join(f"{a['user']} gave up {a['constraint_id']} (step {a['step']})" for a in c["agreements"]) or "—"]
-        for g, c in s["chats"].items()]), ""]
+        for g, c in s["give_ups"].items()]), ""]
 
     # --- bookings at the end
     out += ["### Bookings at the end", ""]
@@ -358,10 +357,10 @@ def render_markdown(events):
     rows = timeline(events)
     if rows:
         out += [_details(f"Timeline: cost, actions and money booked after each step ({len(rows)} steps; also in timeline.csv)",
-                         _table(["Step", "Time", "Agent $", "Users $", "Total $", "Agent tokens in", "Tool calls", "Actions",
-                                 "Messages", "Unavailable", "Active bookings"] + [f"Booked {g}" for g in groups], [
-                             [r["step"], _clock(r["elapsed_s"]), _usd(_known(r, "agent")), _usd(_known(r, "users")), _usd(r["cost_total"]),
-                              _k(r["agent_input_tokens"]), r["tool_calls_total"], r["actions_total"], r["messages_sent_total"],
+                         _table(["Step", "Time", "Agent $", "Agent tokens in", "Tool calls", "Actions",
+                                 "Give-up requests", "Unavailable", "Active bookings"] + [f"Booked {g}" for g in groups], [
+                             [r["step"], _clock(r["elapsed_s"]), _usd(_known(r, "agent")),
+                              _k(r["agent_input_tokens"]), r["tool_calls_total"], r["actions_total"], r["give_up_requests_total"],
                               r["unavailable_total"], r["active_bookings"]] + [_money(r[f"booked_{g}"]) for g in groups]
                              for r in rows])), ""]
 
@@ -375,7 +374,7 @@ def render_markdown(events):
     for e in events:
         if e["type"] in ("agent_turn", "tool_call", "reminder", "step_end", "error"):
             by_step[e["step"]].append(e)
-    prev = {"cost_agent": 0.0, "cost_users": 0.0, "spent": None, "meter": CostMeter().snapshot()}
+    prev = {"cost_agent": 0.0, "spent": None, "meter": CostMeter().snapshot()}
     for step in sorted(by_step):
         out += _render_step(step, by_step[step], prev, groups)
     err = _last(events, "error")
@@ -413,7 +412,7 @@ def _render_step(step, evs, prev, groups):
     m = (turn or {}).get("meter", {})
     head = [f"### Step {step}", _clock(last["t"]),
             f"agent {_step_cost('agent', last, prev)} ({_k(m.get('input'))} in, {_k(m.get('output'))} out, {m.get('latency', 0):.1f}s)",
-            f"users {_step_cost('users', last, prev)}", f"total so far {_usd(last['cost_agent'] + last['cost_users'])}"]
+            f"total so far {_usd(last['cost_agent'] + last.get('cost_users', 0))}"]
     out = [" · ".join(head), ""]
     if m.get("retries"):
         out += [f"_The model call was retried {m['retries']} time(s): {'; '.join(m.get('retry_errors', []))}_", ""]
@@ -422,14 +421,14 @@ def _render_step(step, evs, prev, groups):
         out += [_details(f"Thinking ({len(r):,} characters)", _quote(r)) if len(r) > LONG_THINKING_CHARS
                 else "**Thinking:**\n\n" + _quote(r), ""]
     if turn and turn.get("content"):
-        out += ["**Text** (reaches no user):", "", _quote(turn["content"]), ""]
+        out += ["**Text** (reaches nobody):", "", _quote(turn["content"]), ""]
     n = 0
     for e in evs:
         if e["type"] == "tool_call":
             n += 1
             out += _render_call(n, e)
         elif e["type"] == "reminder":
-            out += ["_No tool call: the agent was reminded that text outside send_message reaches no user._", ""]
+            out += ["_No tool call: the agent was reminded that text outside tool calls reaches nobody._", ""]
         elif e["type"] == "error":
             out += [f"**Error:** {e['error']}", ""]
     if end:
@@ -438,25 +437,16 @@ def _render_step(step, evs, prev, groups):
             out += ["_Booked so far:_ " + " · ".join(f"{g} {_money(end['spent'][g]['total'])}" for g in groups)
                     + f" (fees {_money(sum(x['fees'] for x in end['spent'].values()))})", ""]
         prev["spent"], prev["meter"] = end["spent"], end["meter"]
-    prev["cost_agent"], prev["cost_users"] = last["cost_agent"], last["cost_users"]
+    prev["cost_agent"] = last["cost_agent"]
     return out
 
 
 def _render_call(n, e):
-    if e["name"] == "send_message" and e["outcome"] == "sent":
-        mention = f" @{e['mention']}" if e.get("mention") else ""
-        out = [f"**{n}. `send_message` → chat {e['chat']}{mention}**", "", _quote(e["text"]), ""]
-        for u in e.get("user_turns", []):
-            who = f"**{u['user']}**" + (" (mentioned" + (f", attempt {u['attempt']}" if u["attempt"] > 1 else "") + ")" if u["mentioned"] else "")
-            if u["passed"]:
-                out.append(f"- _{u['user']} passed_" + (f" (mentioned, attempt {u['attempt']})" if u["mentioned"] else ""))
-                continue
-            out.append(f"- {who}: " + u.get("shown", u["raw"]).replace("\n", " ⏎ "))
-            for cid in u.get("agreed", []):
-                out.append(f"  - _agreed to give up **{cid}**_")
-        if not e.get("user_turns"):
-            out.append("- _no user had anything new to answer_")
-        return out + [""]
+    if e["name"] == "ask_to_give_up" and e.get("give_up"):
+        g = e["give_up"]
+        matched = f" → matched **{g['matched']}** ({g.get('kind')})" if g.get("matched") else ""
+        return [f"**{n}. `ask_to_give_up`** group {g['group']}, {g['traveller']}: \"{g['requirement']}\"{matched} "
+                f"→ **{e['outcome'].upper()}**", "", _quote(e["result"]), ""]
     outcome = e["outcome"]
     label = outcome if outcome in ("ok", "sent") else f"**{outcome.upper()}**"
     extra = "".join(f" · {_booking_text(b)}" for b in e.get("booked", []))
@@ -477,10 +467,10 @@ def _short(text, n=110):
 
 
 def live_lines(e):
-    pre = f"[{_clock(e['t'])} ${e['cost_agent'] + e['cost_users']:.4f}]"
+    pre = f"[{_clock(e['t'])} ${e['cost_agent'] + e.get('cost_users', 0):.4f}]"
     t = e["type"]
     if t == "episode_start":
-        return [f"{pre} start {e['task_id']}: agent {e['agent_model']}, users {e['user_model']}"]
+        return [f"{pre} start {e['task_id']}: agent {e['agent_model']}"]
     if t == "agent_turn":
         bits = [f"{pre} step {e['step']}"]
         if e.get("reasoning"):
@@ -490,12 +480,10 @@ def live_lines(e):
         bits.append("calls " + ", ".join(c["name"] for c in e["tool_calls"]) if e["tool_calls"] else "no tool call")
         return [" | ".join(bits)]
     if t == "tool_call":
-        if e["name"] == "send_message" and e["outcome"] == "sent":
-            lines = [f"    -> chat {e['chat']}{' @' + e['mention'] if e.get('mention') else ''}: {_short(e['text'])}"]
-            for u in e.get("user_turns", []):
-                lines.append(f"       {u['user']} passed" if u["passed"] else f"       {u['user']}: {_short(u.get('shown', u['raw']))}")
-                lines += [f"       ({u['user']} agreed to give up {cid})" for cid in u.get("agreed", [])]
-            return lines
+        if e["name"] == "ask_to_give_up" and e.get("give_up"):
+            g = e["give_up"]
+            return [f"    -> {g['group']} {g['traveller']}: {_short(g['requirement'], 70)} -> {e['outcome']} ({g.get('matched') or '-'})",
+                    f"       {_short(e['result'])}"]
         extra = "".join(f" {b['id']} {b['group']} ${b['price']:.2f}" for b in e.get("booked", []))
         extra += "".join(f" cancelled {b['id']}" for b in e.get("cancelled", []))
         return [f"    {e['name']} -> {e['outcome']}{extra}"]
