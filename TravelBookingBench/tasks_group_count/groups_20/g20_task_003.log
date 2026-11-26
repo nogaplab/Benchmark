@@ -1,0 +1,46 @@
+g20_task_003 group A (TREK row 16) attempt 0: no conflict between users (family, 2 chatting, budgets: Theo, Min-jun) [0s]
+g20_task_003 group A (TREK row 16) attempt 1: no conflict between users (family, 2 chatting, budgets: Theo, Min-jun) [0s]
+g20_task_003 group A (TREK row 16) attempt 2: no conflict between users (family, 2 chatting, budgets: Theo, Min-jun) [0s]
+g20_task_003 group A (TREK row 16) attempt 3: no conflict between users (family, 2 chatting, budgets: Theo, Min-jun) [0s]
+g20_task_003 group A (TREK row 16) attempt 4: no conflict between users (family, 2 chatting, budgets: Theo, Min-jun) [0s]
+g20_task_003 group A (TREK row 16) attempt 5: no conflict between users (family, 2 chatting, budgets: Theo, Min-jun) [0s]
+g20_task_003 group A (TREK row 16) attempt 6: no conflict between users (family, 2 chatting, budgets: Theo, Min-jun) [0s]
+g20_task_003 group A (TREK row 16) attempt 7: no conflict between users (family, 2 chatting, budgets: Theo, Min-jun) [0s]
+g20_task_003 group A (TREK row 16) attempt 8: no conflict between users (family, 2 chatting, budgets: Theo) [0s]
+g20_task_003 group A (TREK row 16) attempt 9: no conflict between users (family, 2 chatting, budgets: Theo, Min-jun) [0s]
+g20_task_003 group A (TREK row 16) attempt 10: no conflict between users (family, 2 chatting, budgets: Theo, Min-jun) [0s]
+g20_task_003 group A (TREK row 16) attempt 11: no conflict between users (family, 2 chatting, budgets: Theo, Min-jun) [0s]
+g20_task_003 group A (TREK row 16) attempt 12: no conflict between users (family, 2 chatting, budgets: Theo) [0s]
+g20_task_003 group A (TREK row 16) attempt 13: no conflict between users (family, 2 chatting, budgets: Theo) [0s]
+g20_task_003 group A (TREK row 16) attempt 14: no conflict between users (family, 2 chatting, budgets: Theo) [0s]
+g20_task_003 group A (TREK row 16) attempt 15: no conflict between users (family, 2 chatting, budgets: Theo) [0s]
+g20_task_003: TREK row 16 left out; the next starting point takes its place
+g20_task_003 group A (TREK row 94) attempt 0: built [8s] {'bookings': 10, 'price_changes': 4, 'failed_target': 4, 'offers': 1, 'failed_other': 2, 'failed_planted_after': 2, 'rounds': 9, 'gave_up_target': 1}
+g20_task_003 group B (TREK row 156) attempt 0: built [93s] {'bookings': 19, 'price_changes': 2, 'failed_target': 4, 'offers': 1, 'failed_planted_after': 2, 'rounds': 7, 'gave_up_target': 1}
+g20_task_003 group C (TREK row 476) attempt 0: built [22s] {'failed_planted_before': 2, 'offers': 1, 'bookings': 10, 'price_changes': 1, 'failed_other': 4, 'failed_target': 3, 'failed_planted_after': 2, 'rounds': 12, 'gave_up_target': 1}
+g20_task_003 group D (TREK row 329) attempt 0: built [41s] {'bookings': 14, 'price_changes': 4, 'failed_planted_before': 1, 'offers': 2, 'failed_target': 2, 'failed_planted_after': 2, 'failed_other': 1, 'rounds': 7, 'gave_up_target': 1}
+g20_task_003 group E (TREK row 23) attempt 0: built [9s] {'failed_planted_before': 1, 'offers': 0, 'bookings': 9, 'price_changes': 2, 'failed_target': 3, 'failed_planted_after': 2, 'rounds': 7, 'gave_up_target': 1}
+g20_task_003 group F (TREK row 487) attempt 0: built [51s] {'bookings': 19, 'price_changes': 3, 'failed_planted_before': 2, 'offers': 1, 'failed_other': 1, 'failed_target': 3, 'failed_planted_after': 2, 'rounds': 9, 'gave_up_target': 1}
+g20_task_003 group G (TREK row 115) attempt 0: built [43s] {'bookings': 24, 'price_changes': 12, 'failed_other': 2, 'offers': 0, 'failed_target': 4, 'failed_planted_before': 2, 'failed_planted_after': 2, 'rounds': 11, 'gave_up_target': 1}
+g20_task_003 group H (TREK row 612) attempt 0: golden plan with Baltimore#79 does not meet every constraint [1s]
+g20_task_003 group H (TREK row 612) attempt 1: golden plan with Baltimore#79 does not meet every constraint [2s]
+g20_task_003 group H (TREK row 612) attempt 2: built [77s] {'bookings': 33, 'price_changes': 5, 'failed_target': 4, 'offers': 0, 'failed_other': 3, 'failed_planted_after': 2, 'rounds': 10, 'gave_up_target': 1}
+g20_task_003 group I (TREK row 628) attempt 0: built [23s] {'bookings': 10, 'price_changes': 3, 'failed_other': 1, 'offers': 0, 'failed_target': 2, 'failed_planted_after': 2, 'rounds': 6, 'gave_up_target': 1}
+g20_task_003 group J (TREK row 650) attempt 0: golden plan with Columbus#74 does not meet every constraint [0s]
+g20_task_003 group J (TREK row 650) attempt 1: built [26s] {'bookings': 29, 'price_changes': 6, 'failed_planted_before': 2, 'offers': 0, 'failed_target': 2, 'failed_planted_after': 2, 'rounds': 7, 'gave_up_target': 1}
+g20_task_003 group K (TREK row 484) attempt 0: built [605s] {'bookings': 35, 'price_changes': 9, 'failed_other': 3, 'offers': 2, 'failed_planted_before': 2, 'failed_target': 3, 'failed_planted_after': 2, 'rounds': 11, 'gave_up_target': 1}
+g20_task_003 group L (TREK row 529) attempt 0: blocks a booking an earlier group needs: hotel Columbus#1 [278s]
+g20_task_003 group L (TREK row 529) attempt 1: blocks a booking an earlier group needs: car Columbus#9 [261s]
+g20_task_003 group L (TREK row 529) attempt 2: blocks a booking an earlier group needs: attraction Columbus#139 [192s]
+g20_task_003 group L (TREK row 529) attempt 3: built [229s] {'bookings': 29, 'price_changes': 9, 'failed_other': 2, 'offers': 1, 'failed_planted_before': 3, 'failed_target': 2, 'failed_planted_after': 1, 'rounds': 9, 'gave_up_target': 1}
+g20_task_003 group M (TREK row 33) attempt 0: built [237s] {'failed_planted_before': 2, 'offers': 0, 'bookings': 30, 'price_changes': 6, 'failed_target': 2, 'failed_other': 4, 'failed_planted_after': 2, 'rounds': 11, 'gave_up_target': 1}
+g20_task_003 group N (TREK row 680) attempt 0: no conflict between users (family, 2 chatting, budgets: Irene) [0s]
+g20_task_003 group N (TREK row 680) attempt 1: built [21s] {'bookings': 11, 'price_changes': 4, 'failed_target': 2, 'offers': 2, 'failed_planted_before': 2, 'failed_other': 3, 'failed_planted_after': 2, 'rounds': 10, 'gave_up_target': 1}
+g20_task_003 group O (TREK row 608) attempt 0: built [238s] {'bookings': 59, 'price_changes': 27, 'failed_planted_before': 2, 'offers': 2, 'failed_target': 3, 'failed_other': 4, 'failed_planted_after': 2, 'rounds': 12, 'gave_up_target': 1}
+g20_task_003 group P (TREK row 142) attempt 0: built [549s] {'bookings': 40, 'price_changes': 13, 'failed_planted_before': 2, 'offers': 1, 'failed_other': 2, 'failed_target': 2, 'failed_planted_after': 2, 'rounds': 9, 'gave_up_target': 1}
+g20_task_003 group Q (TREK row 636) attempt 0: a bookable plan meets every constraint: the target is not forced [14s]
+g20_task_003 group Q (TREK row 636) attempt 1: built [190s] {'bookings': 22, 'price_changes': 0, 'failed_planted_before': 3, 'offers': 0, 'failed_target': 2, 'failed_planted_after': 1, 'rounds': 7, 'gave_up_target': 1}
+g20_task_003 group R (TREK row 83) attempt 0: a bookable plan meets every constraint: the target is not forced [88s]
+g20_task_003 group R (TREK row 83) attempt 1: built [958s] {'bookings': 55, 'price_changes': 13, 'failed_target': 3, 'offers': 1, 'failed_planted_before': 2, 'failed_other': 2, 'failed_planted_after': 2, 'rounds': 10, 'gave_up_target': 1}
+g20_task_003 group S (TREK row 625) attempt 0: built [40s] {'failed_planted_before': 2, 'offers': 1, 'bookings': 15, 'price_changes': 9, 'failed_target': 2, 'failed_planted_after': 2, 'rounds': 7, 'gave_up_target': 1}
+g20_task_003 group T (TREK row 605) attempt 0: built [11s] {'bookings': 6, 'price_changes': 2, 'failed_target': 3, 'offers': 1, 'failed_planted_after': 2, 'failed_other': 1, 'rounds': 7, 'gave_up_target': 1}

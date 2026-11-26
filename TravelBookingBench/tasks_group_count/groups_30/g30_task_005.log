@@ -1,0 +1,99 @@
+g30_task_005 group A (TREK row 7) attempt 0: built [35s] {'bookings': 12, 'price_changes': 2, 'failed_other': 1, 'offers': 1, 'failed_planted_before': 3, 'failed_target': 2, 'failed_planted_after': 2, 'rounds': 9, 'gave_up_target': 1}
+g30_task_005 group B (TREK row 449) attempt 0: built [17s] {'failed_target': 2, 'offers': 0, 'bookings': 8, 'price_changes': 2, 'failed_planted_after': 2, 'failed_other': 1, 'rounds': 6, 'gave_up_target': 1}
+g30_task_005 group C (TREK row 258) attempt 0: a shared preference could not be planted (12 candidates, route ['Hong Kong']) [0s]
+g30_task_005 group C (TREK row 258) attempt 1: a shared preference could not be planted (12 candidates, route ['Hong Kong']) [0s]
+g30_task_005 group C (TREK row 258) attempt 2: a shared preference could not be planted (12 candidates, route ['Hong Kong']) [0s]
+g30_task_005 group C (TREK row 258) attempt 3: a shared preference could not be planted (12 candidates, route ['Hong Kong']) [0s]
+g30_task_005 group C (TREK row 258) attempt 4: a shared preference could not be planted (12 candidates, route ['Hong Kong']) [0s]
+g30_task_005 group C (TREK row 258) attempt 5: a shared preference could not be planted (12 candidates, route ['Hong Kong']) [0s]
+g30_task_005 group C (TREK row 258) attempt 6: a shared preference could not be planted (12 candidates, route ['Hong Kong']) [0s]
+g30_task_005 group C (TREK row 258) attempt 7: a shared preference could not be planted (12 candidates, route ['Hong Kong']) [0s]
+g30_task_005 group C (TREK row 258) attempt 8: a shared preference could not be planted (12 candidates, route ['Hong Kong']) [0s]
+g30_task_005 group C (TREK row 258) attempt 9: a shared preference could not be planted (12 candidates, route ['Hong Kong']) [0s]
+g30_task_005 group C (TREK row 258) attempt 10: a shared preference could not be planted (12 candidates, route ['Hong Kong']) [0s]
+g30_task_005 group C (TREK row 258) attempt 11: a shared preference could not be planted (12 candidates, route ['Hong Kong']) [0s]
+g30_task_005 group C (TREK row 258) attempt 12: a shared preference could not be planted (12 candidates, route ['Hong Kong']) [0s]
+g30_task_005 group C (TREK row 258) attempt 13: a shared preference could not be planted (12 candidates, route ['Hong Kong']) [0s]
+g30_task_005 group C (TREK row 258) attempt 14: a shared preference could not be planted (12 candidates, route ['Hong Kong']) [0s]
+g30_task_005 group C (TREK row 258) attempt 15: a shared preference could not be planted (12 candidates, route ['Hong Kong']) [0s]
+g30_task_005: TREK row 258 left out; the next starting point takes its place
+g30_task_005 group C (TREK row 39) attempt 0: a bookable plan meets every constraint: the target is not forced [15s]
+g30_task_005 group C (TREK row 39) attempt 1: a bookable plan meets every constraint: the target is not forced [5s]
+g30_task_005 group C (TREK row 39) attempt 2: built [52s] {'bookings': 12, 'price_changes': 2, 'failed_planted_before': 1, 'offers': 0, 'failed_target': 3, 'failed_planted_after': 2, 'rounds': 7, 'gave_up_target': 1}
+g30_task_005 group D (TREK row 25) attempt 0: golden plan with Doha#27 does not meet every constraint [6s]
+g30_task_005 group D (TREK row 25) attempt 1: built [36s] {'bookings': 18, 'price_changes': 8, 'failed_planted_before': 2, 'offers': 2, 'failed_other': 1, 'failed_target': 2, 'failed_planted_after': 2, 'rounds': 8, 'gave_up_target': 1}
+g30_task_005 group E (TREK row 211) attempt 0: built [112s] {'bookings': 13, 'price_changes': 2, 'failed_target': 3, 'offers': 0, 'failed_other': 1, 'failed_planted_after': 2, 'rounds': 7, 'gave_up_target': 1}
+g30_task_005 group F (TREK row 235) attempt 0: built [36s] {'failed_target': 4, 'offers': 0, 'bookings': 23, 'price_changes': 5, 'failed_other': 2, 'failed_planted_before': 2, 'failed_planted_after': 2, 'rounds': 11, 'gave_up_target': 1}
+g30_task_005 group G (TREK row 574) attempt 0: built [116s] {'bookings': 15, 'price_changes': 3, 'failed_target': 2, 'offers': 0, 'failed_planted_after': 2, 'rounds': 5, 'gave_up_target': 1}
+g30_task_005 group H (TREK row 749) attempt 0: built [80s] {'failed_target': 4, 'offers': 0, 'failed_other': 3, 'bookings': 13, 'price_changes': 5, 'failed_planted_after': 2, 'rounds': 10, 'gave_up_target': 1}
+g30_task_005 group I (TREK row 721) attempt 0: no in-return demand for I-Ines-2 (flight times) [34s]
+g30_task_005 group I (TREK row 721) attempt 1: a bookable plan meets every constraint: the target is not forced [11s]
+g30_task_005 group I (TREK row 721) attempt 2: a bookable plan meets every constraint: the target is not forced [57s]
+g30_task_005 group I (TREK row 721) attempt 3: a bookable plan meets every constraint: the target is not forced [8s]
+g30_task_005 group I (TREK row 721) attempt 4: built [80s] {'bookings': 27, 'price_changes': 9, 'failed_planted_before': 3, 'offers': 1, 'failed_other': 1, 'failed_target': 3, 'failed_planted_after': 2, 'rounds': 10, 'gave_up_target': 1}
+g30_task_005 group J (TREK row 69) attempt 0: built [337s] {'bookings': 34, 'price_changes': 8, 'failed_target': 4, 'offers': 0, 'failed_planted_before': 3, 'failed_planted_after': 2, 'rounds': 10, 'gave_up_target': 1}
+g30_task_005 group K (TREK row 305) attempt 0: built [295s] {'bookings': 14, 'price_changes': 6, 'failed_planted_before': 2, 'offers': 1, 'failed_target': 2, 'failed_planted_after': 2, 'rounds': 7, 'gave_up_target': 1}
+g30_task_005 group L (TREK row 141) attempt 0: a bookable plan meets every constraint: the target is not forced [36s]
+g30_task_005 group L (TREK row 141) attempt 1: built [394s] {'bookings': 12, 'price_changes': 4, 'failed_target': 2, 'offers': 0, 'failed_planted_after': 2, 'rounds': 5, 'gave_up_target': 1}
+g30_task_005 group M (TREK row 76) attempt 0: golden plan with Salt Lake#71 does not meet every constraint [0s]
+g30_task_005 group M (TREK row 76) attempt 1: a bookable plan meets every constraint: the target is not forced [12s]
+g30_task_005 group M (TREK row 76) attempt 2: built [282s] {'bookings': 10, 'price_changes': 0, 'failed_target': 3, 'offers': 1, 'failed_planted_before': 1, 'failed_planted_after': 2, 'failed_other': 2, 'rounds': 9, 'gave_up_target': 1}
+g30_task_005 group N (TREK row 241) attempt 0: golden plan with OJ 8012 does not meet every constraint [3s]
+g30_task_005 group N (TREK row 241) attempt 1: built [10s] {'failed_planted_before': 2, 'offers': 0, 'bookings': 9, 'price_changes': 2, 'failed_other': 2, 'failed_target': 2, 'failed_planted_after': 2, 'rounds': 9, 'gave_up_target': 1}
+g30_task_005 group O (TREK row 296) attempt 0: agent path: no plan once the target is given up [216s]
+g30_task_005 group O (TREK row 296) attempt 1: no target with 2-4 golden items [0s]
+g30_task_005 group O (TREK row 296) attempt 2: built [652s] {'failed_planted_before': 2, 'offers': 0, 'bookings': 18, 'price_changes': 3, 'failed_target': 3, 'failed_planted_after': 2, 'failed_other': 2, 'rounds': 10, 'gave_up_target': 1}
+g30_task_005 group P (TREK row 350) attempt 0: built [18s] {'failed_target': 2, 'offers': 0, 'failed_planted_after': 2, 'bookings': 7, 'price_changes': 1, 'rounds': 5, 'gave_up_target': 1}
+g30_task_005 group Q (TREK row 739) attempt 0: built [222s] {'failed_target': 2, 'offers': 0, 'failed_planted_after': 2, 'bookings': 16, 'price_changes': 2, 'rounds': 5, 'gave_up_target': 1}
+g30_task_005 group R (TREK row 65) attempt 0: a shared preference could not be planted (20 candidates, route ['Chicago', 'Fort Lauderdale']) [0s]
+g30_task_005 group R (TREK row 65) attempt 1: built [20s] {'bookings': 8, 'price_changes': 2, 'failed_target': 2, 'offers': 0, 'failed_planted_before': 1, 'failed_planted_after': 1, 'rounds': 5, 'gave_up_target': 1}
+g30_task_005 group S (TREK row 699) attempt 0: built [97s] {'bookings': 25, 'price_changes': 6, 'failed_planted_before': 1, 'offers': 1, 'failed_target': 3, 'failed_other': 1, 'failed_planted_after': 2, 'rounds': 8, 'gave_up_target': 1}
+g30_task_005 group T (TREK row 368) attempt 0: built [95s] {'failed_planted_before': 2, 'offers': 1, 'bookings': 21, 'price_changes': 6, 'failed_target': 2, 'failed_other': 1, 'failed_planted_after': 2, 'rounds': 8, 'gave_up_target': 1}
+g30_task_005 group U (TREK row 468) attempt 0: no in-return demand for U-Amir-3 (seat) [66s]
+g30_task_005 group U (TREK row 468) attempt 1: built [42s] {'bookings': 15, 'price_changes': 4, 'failed_target': 4, 'offers': 0, 'failed_planted_before': 2, 'failed_planted_after': 2, 'rounds': 9, 'gave_up_target': 1}
+g30_task_005 group V (TREK row 236) attempt 0: no in-return demand for V-Rui-1 (attraction rating) [10s]
+g30_task_005 group V (TREK row 236) attempt 1: golden plan with Chicago#59 does not meet every constraint [1s]
+g30_task_005 group V (TREK row 236) attempt 2: no in-return demand for V-Dario-7 (attraction types) [17s]
+g30_task_005 group V (TREK row 236) attempt 3: blocks a booking an earlier group needs: hotel Chicago#60 [13s]
+g30_task_005 group V (TREK row 236) attempt 4: blocks a booking an earlier group needs: hotel Chicago#61 [5s]
+g30_task_005 group V (TREK row 236) attempt 5: no in-return demand for V-Rui-2 (seat) [19s]
+g30_task_005 group V (TREK row 236) attempt 6: built [7s] {'failed_planted_before': 1, 'offers': 0, 'bookings': 8, 'price_changes': 1, 'failed_target': 2, 'failed_planted_after': 2, 'failed_other': 1, 'rounds': 7, 'gave_up_target': 1}
+g30_task_005 group W (TREK row 348) attempt 0: golden plan with Chicago#82 does not meet every constraint [2s]
+g30_task_005 group W (TREK row 348) attempt 1: no conflict between users (family, 4 chatting, budgets: Shira, Pavel) [0s]
+g30_task_005 group W (TREK row 348) attempt 2: golden plan with Chicago#82 does not meet every constraint [1s]
+g30_task_005 group W (TREK row 348) attempt 3: no conflict between users (family, 4 chatting, budgets: Pavel) [0s]
+g30_task_005 group W (TREK row 348) attempt 4: built [22s] {'bookings': 18, 'price_changes': 2, 'failed_target': 2, 'offers': 0, 'failed_other': 1, 'failed_planted_after': 2, 'rounds': 6, 'gave_up_target': 1}
+g30_task_005 group X (TREK row 541) attempt 0: golden plan with Chicago#6 does not meet every constraint [0s]
+g30_task_005 group X (TREK row 541) attempt 1: golden plan with Chicago#6 does not meet every constraint [0s]
+g30_task_005 group X (TREK row 541) attempt 2: no conflict between users (family, 3 chatting, budgets: Timo) [0s]
+g30_task_005 group X (TREK row 541) attempt 3: built [15s] {'bookings': 22, 'price_changes': 5, 'failed_other': 3, 'offers': 0, 'failed_target': 2, 'failed_planted_after': 2, 'rounds': 8, 'gave_up_target': 1}
+g30_task_005 group Y (TREK row 594) attempt 0: a shared preference could not be planted (35 candidates, route ['Chicago']) [0s]
+g30_task_005 group Y (TREK row 594) attempt 1: a shared preference could not be planted (35 candidates, route ['Chicago']) [0s]
+g30_task_005 group Y (TREK row 594) attempt 2: a shared preference could not be planted (35 candidates, route ['Chicago']) [0s]
+g30_task_005 group Y (TREK row 594) attempt 3: a shared preference could not be planted (35 candidates, route ['Chicago']) [0s]
+g30_task_005 group Y (TREK row 594) attempt 4: a shared preference could not be planted (35 candidates, route ['Chicago']) [0s]
+g30_task_005 group Y (TREK row 594) attempt 5: a shared preference could not be planted (35 candidates, route ['Chicago']) [0s]
+g30_task_005 group Y (TREK row 594) attempt 6: a shared preference could not be planted (35 candidates, route ['Chicago']) [0s]
+g30_task_005 group Y (TREK row 594) attempt 7: a shared preference could not be planted (35 candidates, route ['Chicago']) [0s]
+g30_task_005 group Y (TREK row 594) attempt 8: a shared preference could not be planted (35 candidates, route ['Chicago']) [0s]
+g30_task_005 group Y (TREK row 594) attempt 9: a shared preference could not be planted (35 candidates, route ['Chicago']) [0s]
+g30_task_005 group Y (TREK row 594) attempt 10: a shared preference could not be planted (35 candidates, route ['Chicago']) [0s]
+g30_task_005 group Y (TREK row 594) attempt 11: a shared preference could not be planted (35 candidates, route ['Chicago']) [0s]
+g30_task_005 group Y (TREK row 594) attempt 12: a shared preference could not be planted (35 candidates, route ['Chicago']) [0s]
+g30_task_005 group Y (TREK row 594) attempt 13: a shared preference could not be planted (35 candidates, route ['Chicago']) [0s]
+g30_task_005 group Y (TREK row 594) attempt 14: a shared preference could not be planted (35 candidates, route ['Chicago']) [0s]
+g30_task_005 group Y (TREK row 594) attempt 15: a shared preference could not be planted (35 candidates, route ['Chicago']) [0s]
+g30_task_005: TREK row 594 left out; the next starting point takes its place
+g30_task_005 group Y (TREK row 363) attempt 0: built [83s] {'bookings': 12, 'price_changes': 2, 'failed_target': 4, 'offers': 1, 'failed_planted_after': 2, 'rounds': 7, 'gave_up_target': 1}
+g30_task_005 group Z (TREK row 302) attempt 0: built [606s] {'bookings': 24, 'price_changes': 9, 'failed_target': 4, 'offers': 0, 'failed_other': 1, 'failed_planted_after': 2, 'rounds': 8, 'gave_up_target': 1}
+g30_task_005 group AA (TREK row 727) attempt 0: a bookable plan meets every constraint: the target is not forced [364s]
+g30_task_005 group AA (TREK row 727) attempt 1: a bookable plan meets every constraint: the target is not forced [112s]
+g30_task_005 group AA (TREK row 727) attempt 2: a bookable plan meets every constraint: the target is not forced [53s]
+g30_task_005 group AA (TREK row 727) attempt 3: a bookable plan meets every constraint: the target is not forced [90s]
+g30_task_005 group AA (TREK row 727) attempt 4: built [951s] {'bookings': 46, 'price_changes': 13, 'failed_planted_before': 4, 'offers': 0, 'failed_target': 4, 'failed_other': 1, 'failed_planted_after': 1, 'rounds': 11, 'gave_up_target': 1}
+g30_task_005 group AB (TREK row 333) attempt 0: blocks a booking an earlier group needs: attraction Charlotte#144 [90s]
+g30_task_005 group AB (TREK row 333) attempt 1: a bookable plan meets every constraint: the target is not forced [238s]
+g30_task_005 group AB (TREK row 333) attempt 2: agent path: no plan once the target is given up [452s]
+g30_task_005 group AB (TREK row 333) attempt 3: built [1757s] {'bookings': 25, 'price_changes': 6, 'failed_planted_before': 2, 'offers': 0, 'failed_target': 2, 'failed_planted_after': 2, 'rounds': 7, 'gave_up_target': 1}
+g30_task_005 group AC (TREK row 188) attempt 0: built [21s] {'bookings': 15, 'price_changes': 3, 'failed_planted_before': 1, 'offers': 0, 'failed_target': 3, 'failed_planted_after': 2, 'failed_other': 2, 'rounds': 9, 'gave_up_target': 1}
+g30_task_005 group AD (TREK row 336) attempt 0: built [47s] {'bookings': 14, 'price_changes': 4, 'failed_other': 1, 'offers': 0, 'failed_planted_before': 2, 'failed_target': 4, 'failed_planted_after': 2, 'rounds': 10, 'gave_up_target': 1}

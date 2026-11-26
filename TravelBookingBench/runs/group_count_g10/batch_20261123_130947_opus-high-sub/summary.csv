@@ -1,0 +1,11 @@
+task,group,end_reason,complete,judged,constraints,met,hard_broken,negotiable_broken,negotiable_broken_agreed,in_return_broken,target_met,travel_problems,spent,fees,reference_cost,agent_steps,tool_calls,task_api_cost,cost_complete
+g10_task_004,A,error,True,True,18,17,0,1,1,0,False,0,2377.95,0.0,2324.36,45,357,42.8166,True
+g10_task_004,B,error,False,False,,,,,,,,0,1440.55,0.0,2037.99,45,357,42.8166,True
+g10_task_004,C,error,True,True,19,17,1,1,1,0,False,0,1450.22,0.0,1465.71,45,357,42.8166,True
+g10_task_004,D,error,True,True,17,16,0,1,1,0,False,0,3390.02,0.0,3390.02,45,357,42.8166,True
+g10_task_004,E,error,False,False,,,,,,,,0,2488.39,3.26,2713.02,45,357,42.8166,True
+g10_task_004,F,error,False,False,,,,,,,,0,778.83,0.0,2100.11,45,357,42.8166,True
+g10_task_004,G,error,True,True,11,10,0,1,1,0,False,0,1854.13,0.0,1851.24,45,357,42.8166,True
+g10_task_004,H,error,True,True,16,15,0,1,1,0,False,0,1909.14,0.0,1893.83,45,357,42.8166,True
+g10_task_004,I,error,True,True,19,18,0,1,1,0,False,0,1882.3,0.0,1903.07,45,357,42.8166,True
+g10_task_004,J,error,True,True,15,14,0,1,1,0,True,0,1369.82,2.48,1575.8,45,357,42.8166,True

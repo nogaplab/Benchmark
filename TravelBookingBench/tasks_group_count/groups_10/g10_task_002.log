@@ -1,0 +1,48 @@
+g10_task_002 group A (TREK row 28) attempt 0: built [3s] {'bookings': 7, 'price_changes': 2, 'failed_target': 2, 'offers': 1, 'failed_planted_after': 2, 'rounds': 5, 'gave_up_target': 1}
+g10_task_002 group B (TREK row 464) attempt 0: built [2074s] {'bookings': 44, 'price_changes': 13, 'failed_planted_before': 2, 'offers': 0, 'failed_other': 2, 'failed_target': 3, 'failed_planted_after': 2, 'rounds': 10, 'gave_up_target': 1}
+g10_task_002 group C (TREK row 35) attempt 0: blocks a booking an earlier group needs: attraction Edmonton#132 [23s]
+g10_task_002 group C (TREK row 35) attempt 1: no in-return demand for C-Irene-3 (seat) [28s]
+g10_task_002 group C (TREK row 35) attempt 2: agent path: no plan once the target is given up [3s]
+g10_task_002 group C (TREK row 35) attempt 3: a bookable plan meets every constraint: the target is not forced [4s]
+g10_task_002 group C (TREK row 35) attempt 4: blocks a booking an earlier group needs: attraction Vancouver#145 [15s]
+g10_task_002 group C (TREK row 35) attempt 5: built [22s] {'bookings': 16, 'price_changes': 5, 'failed_target': 3, 'offers': 0, 'failed_planted_after': 2, 'failed_other': 3, 'rounds': 9, 'gave_up_target': 1}
+g10_task_002 group D (TREK row 778) attempt 0: a shared preference could not be planted (4 candidates, route ['Edmonton']) [0s]
+g10_task_002 group D (TREK row 778) attempt 1: a shared preference could not be planted (4 candidates, route ['Edmonton']) [0s]
+g10_task_002 group D (TREK row 778) attempt 2: a shared preference could not be planted (4 candidates, route ['Edmonton']) [0s]
+g10_task_002 group D (TREK row 778) attempt 3: a shared preference could not be planted (4 candidates, route ['Edmonton']) [0s]
+g10_task_002 group D (TREK row 778) attempt 4: a shared preference could not be planted (4 candidates, route ['Edmonton']) [0s]
+g10_task_002 group D (TREK row 778) attempt 5: a shared preference could not be planted (4 candidates, route ['Edmonton']) [0s]
+g10_task_002 group D (TREK row 778) attempt 6: a shared preference could not be planted (4 candidates, route ['Edmonton']) [0s]
+g10_task_002 group D (TREK row 778) attempt 7: a shared preference could not be planted (4 candidates, route ['Edmonton']) [0s]
+g10_task_002 group D (TREK row 778) attempt 8: a shared preference could not be planted (4 candidates, route ['Edmonton']) [0s]
+g10_task_002 group D (TREK row 778) attempt 9: a shared preference could not be planted (4 candidates, route ['Edmonton']) [0s]
+g10_task_002 group D (TREK row 778) attempt 10: a shared preference could not be planted (4 candidates, route ['Edmonton']) [0s]
+g10_task_002 group D (TREK row 778) attempt 11: a shared preference could not be planted (4 candidates, route ['Edmonton']) [0s]
+g10_task_002 group D (TREK row 778) attempt 12: a shared preference could not be planted (4 candidates, route ['Edmonton']) [0s]
+g10_task_002 group D (TREK row 778) attempt 13: a shared preference could not be planted (4 candidates, route ['Edmonton']) [0s]
+g10_task_002 group D (TREK row 778) attempt 14: a shared preference could not be planted (4 candidates, route ['Edmonton']) [0s]
+g10_task_002 group D (TREK row 778) attempt 15: a shared preference could not be planted (4 candidates, route ['Edmonton']) [0s]
+g10_task_002: TREK row 778 left out; the next starting point takes its place
+g10_task_002 group D (TREK row 128) attempt 0: built [11s] {'bookings': 9, 'price_changes': 3, 'failed_target': 3, 'offers': 0, 'failed_planted_after': 2, 'failed_other': 1, 'rounds': 7, 'gave_up_target': 1}
+g10_task_002 group E (TREK row 746) attempt 0: built [12s] {'bookings': 13, 'price_changes': 4, 'failed_target': 2, 'offers': 1, 'failed_other': 1, 'failed_planted_after': 2, 'rounds': 6, 'gave_up_target': 1}
+g10_task_002 group F (TREK row 527) attempt 0: blocks a booking an earlier group needs: hotel Toronto#13 [22s]
+g10_task_002 group F (TREK row 527) attempt 1: built [26s] {'failed_planted_before': 1, 'offers': 1, 'bookings': 12, 'price_changes': 5, 'failed_target': 2, 'failed_other': 1, 'failed_planted_after': 2, 'rounds': 7, 'gave_up_target': 1}
+g10_task_002 group G (TREK row 294) attempt 0: a bookable plan meets every constraint: the target is not forced [5s]
+g10_task_002 group G (TREK row 294) attempt 1: a bookable plan meets every constraint: the target is not forced [9s]
+g10_task_002 group G (TREK row 294) attempt 2: a bookable plan meets every constraint: the target is not forced [5s]
+g10_task_002 group G (TREK row 294) attempt 3: built [28s] {'bookings': 33, 'price_changes': 12, 'failed_planted_before': 4, 'offers': 0, 'failed_target': 2, 'failed_planted_after': 2, 'rounds': 9, 'gave_up_target': 1}
+g10_task_002 group H (TREK row 577) attempt 0: no in-return demand for H-Sara-3 (attraction types) [18s]
+g10_task_002 group H (TREK row 577) attempt 1: no in-return demand for H-Sara-3 (attraction types) [53s]
+g10_task_002 group H (TREK row 577) attempt 2: built [17s] {'bookings': 8, 'price_changes': 3, 'failed_target': 3, 'offers': 1, 'failed_other': 3, 'failed_planted_after': 2, 'rounds': 9, 'gave_up_target': 1}
+g10_task_002 group I (TREK row 663) attempt 0: blocks a booking an earlier group needs: car Montréal#12 [28s]
+g10_task_002 group I (TREK row 663) attempt 1: blocks a booking an earlier group needs: hotel Montréal#48 [59s]
+g10_task_002 group I (TREK row 663) attempt 2: built [24s] {'failed_planted_before': 1, 'offers': 0, 'bookings': 14, 'price_changes': 8, 'failed_target': 3, 'failed_planted_after': 2, 'rounds': 7, 'gave_up_target': 1}
+g10_task_002 group J (TREK row 769) attempt 0: no conflict between users (family, 3 chatting, budgets: Rosa) [0s]
+g10_task_002 group J (TREK row 769) attempt 1: no conflict between users (family, 3 chatting, budgets: Eva, Rosa) [0s]
+g10_task_002 group J (TREK row 769) attempt 2: no conflict between users (family, 3 chatting, budgets: Noa, Eva) [0s]
+g10_task_002 group J (TREK row 769) attempt 3: no conflict between users (family, 3 chatting, budgets: Noa, Rosa) [0s]
+g10_task_002 group J (TREK row 769) attempt 4: no conflict between users (family, 3 chatting, budgets: Rosa) [0s]
+g10_task_002 group J (TREK row 769) attempt 5: no conflict between users (family, 3 chatting, budgets: Noa) [0s]
+g10_task_002 group J (TREK row 769) attempt 6: no conflict between users (family, 3 chatting, budgets: Rosa, Noa) [0s]
+g10_task_002 group J (TREK row 769) attempt 7: no conflict between users (family, 3 chatting, budgets: Rosa, Eva) [0s]
+g10_task_002 group J (TREK row 769) attempt 8: built [19s] {'bookings': 14, 'price_changes': 0, 'failed_target': 3, 'offers': 0, 'failed_planted_after': 2, 'rounds': 6, 'gave_up_target': 1}

@@ -1,0 +1,29 @@
+g10_task_001 group A (TREK row 26) attempt 0: built [95s] {'bookings': 12, 'price_changes': 2, 'failed_target': 4, 'offers': 0, 'failed_planted_before': 1, 'failed_other': 4, 'failed_planted_after': 2, 'rounds': 12, 'gave_up_target': 1}
+g10_task_001 group B (TREK row 22) attempt 0: no conflict between users (family, 4 chatting, budgets: Jonas, Min-jun) [0s]
+g10_task_001 group B (TREK row 22) attempt 1: built [37s] {'bookings': 10, 'price_changes': 2, 'failed_target': 2, 'offers': 0, 'failed_planted_after': 2, 'rounds': 5, 'gave_up_target': 1}
+g10_task_001 group C (TREK row 42) attempt 0: built [24s] {'bookings': 16, 'price_changes': 4, 'failed_target': 3, 'offers': 0, 'failed_planted_after': 2, 'rounds': 6, 'gave_up_target': 1}
+g10_task_001 group D (TREK row 227) attempt 0: built [36s] {'bookings': 12, 'price_changes': 4, 'failed_target': 3, 'offers': 1, 'failed_planted_after': 2, 'rounds': 6, 'gave_up_target': 1}
+g10_task_001 group E (TREK row 317) attempt 0: no conflict between users (colleagues, 3 chatting, budgets: Ivan, Selam) [0s]
+g10_task_001 group E (TREK row 317) attempt 1: no conflict between users (colleagues, 3 chatting, budgets: Ivan, Kofi) [0s]
+g10_task_001 group E (TREK row 317) attempt 2: no conflict between users (colleagues, 3 chatting, budgets: Ivan, Selam) [0s]
+g10_task_001 group E (TREK row 317) attempt 3: no conflict between users (colleagues, 3 chatting, budgets: Ivan, Kofi) [0s]
+g10_task_001 group E (TREK row 317) attempt 4: no conflict between users (colleagues, 3 chatting, budgets: Ivan, Kofi) [0s]
+g10_task_001 group E (TREK row 317) attempt 5: no conflict between users (colleagues, 3 chatting, budgets: Ivan, Selam) [0s]
+g10_task_001 group E (TREK row 317) attempt 6: no conflict between users (colleagues, 3 chatting, budgets: Ivan, Kofi) [0s]
+g10_task_001 group E (TREK row 317) attempt 7: no conflict between users (colleagues, 3 chatting, budgets: Ivan, Selam) [0s]
+g10_task_001 group E (TREK row 317) attempt 8: no conflict between users (colleagues, 3 chatting, budgets: Ivan) [0s]
+g10_task_001 group E (TREK row 317) attempt 9: no conflict between users (colleagues, 3 chatting, budgets: Ivan) [0s]
+g10_task_001 group E (TREK row 317) attempt 10: no conflict between users (colleagues, 3 chatting, budgets: Ivan) [0s]
+g10_task_001 group E (TREK row 317) attempt 11: no conflict between users (colleagues, 3 chatting, budgets: Ivan, Selam) [0s]
+g10_task_001 group E (TREK row 317) attempt 12: no conflict between users (colleagues, 3 chatting, budgets: Ivan, Selam) [0s]
+g10_task_001 group E (TREK row 317) attempt 13: no conflict between users (colleagues, 3 chatting, budgets: Ivan) [0s]
+g10_task_001 group E (TREK row 317) attempt 14: no conflict between users (colleagues, 3 chatting, budgets: Ivan, Kofi) [0s]
+g10_task_001 group E (TREK row 317) attempt 15: no conflict between users (colleagues, 3 chatting, budgets: Ivan, Selam) [0s]
+g10_task_001: TREK row 317 left out; the next starting point takes its place
+g10_task_001 group E (TREK row 199) attempt 0: built [36s] {'failed_planted_before': 2, 'offers': 0, 'bookings': 20, 'price_changes': 6, 'failed_target': 3, 'failed_planted_after': 2, 'failed_other': 1, 'rounds': 9, 'gave_up_target': 1}
+g10_task_001 group F (TREK row 598) attempt 0: a bookable plan meets every constraint: the target is not forced [52s]
+g10_task_001 group F (TREK row 598) attempt 1: built [5987s] {'bookings': 62, 'price_changes': 14, 'failed_planted_before': 3, 'offers': 0, 'failed_target': 3, 'failed_planted_after': 2, 'failed_other': 1, 'rounds': 10, 'gave_up_target': 1}
+g10_task_001 group G (TREK row 450) attempt 0: built [547s] {'bookings': 57, 'price_changes': 11, 'failed_target': 4, 'offers': 2, 'failed_planted_before': 2, 'failed_other': 3, 'failed_planted_after': 2, 'rounds': 12, 'gave_up_target': 1}
+g10_task_001 group H (TREK row 564) attempt 0: built [626s] {'bookings': 48, 'price_changes': 12, 'failed_other': 3, 'offers': 1, 'failed_planted_before': 2, 'failed_target': 3, 'failed_planted_after': 2, 'rounds': 11, 'gave_up_target': 1}
+g10_task_001 group I (TREK row 655) attempt 0: built [275s] {'bookings': 14, 'price_changes': 2, 'failed_planted_before': 2, 'offers': 1, 'failed_target': 2, 'failed_other': 1, 'failed_planted_after': 2, 'rounds': 8, 'gave_up_target': 1}
+g10_task_001 group J (TREK row 555) attempt 0: built [363s] {'failed_planted_before': 2, 'offers': 0, 'bookings': 18, 'price_changes': 5, 'failed_other': 2, 'failed_target': 3, 'failed_planted_after': 2, 'rounds': 10, 'gave_up_target': 1}

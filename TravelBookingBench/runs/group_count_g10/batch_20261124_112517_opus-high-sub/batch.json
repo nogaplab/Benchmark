@@ -1,0 +1,14 @@
+{
+ "agent": "opus-high-sub",
+ "users": "scripted",
+ "max_cost": 150.0,
+ "max_steps": 300,
+ "started": "2026-11-24 11:25",
+ "tasks": [
+  "tasks_group_count/groups_10/g10_task_001.json",
+  "tasks_group_count/groups_10/g10_task_002.json",
+  "tasks_group_count/groups_10/g10_task_003.json",
+  "tasks_group_count/groups_10/g10_task_004.json",
+  "tasks_group_count/groups_10/g10_task_005.json"
+ ]
+}

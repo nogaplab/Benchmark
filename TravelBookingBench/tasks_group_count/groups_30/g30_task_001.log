@@ -1,0 +1,128 @@
+g30_task_001 group A (TREK row 0) attempt 0: built [242s] {'bookings': 20, 'price_changes': 11, 'failed_target': 3, 'offers': 0, 'failed_planted_after': 2, 'rounds': 6, 'gave_up_target': 1}
+g30_task_001 group B (TREK row 50) attempt 0: no in-return demand for B-Kenji-2 (attraction types) [32s]
+g30_task_001 group B (TREK row 50) attempt 1: built [110s] {'bookings': 16, 'price_changes': 2, 'failed_target': 4, 'offers': 0, 'failed_other': 1, 'failed_planted_after': 2, 'rounds': 8, 'gave_up_target': 1}
+g30_task_001 group C (TREK row 535) attempt 0: a shared preference could not be planted (16 candidates, route ['Shenzhen', 'Wuhan', 'Hohhot']) [0s]
+g30_task_001 group C (TREK row 535) attempt 1: built [542s] {'bookings': 48, 'price_changes': 13, 'failed_planted_before': 2, 'offers': 0, 'failed_other': 2, 'failed_target': 2, 'failed_planted_after': 2, 'rounds': 9, 'gave_up_target': 1}
+g30_task_001 group D (TREK row 166) attempt 0: built [26s] {'bookings': 15, 'price_changes': 2, 'failed_other': 2, 'offers': 1, 'failed_planted_before': 2, 'failed_target': 3, 'failed_planted_after': 2, 'rounds': 10, 'gave_up_target': 1}
+g30_task_001 group E (TREK row 377) attempt 0: golden plan with Wuhan#27 does not meet every constraint [2s]
+g30_task_001 group E (TREK row 377) attempt 1: golden plan with Wuhan#79 does not meet every constraint [1s]
+g30_task_001 group E (TREK row 377) attempt 2: golden plan with Wuhan#3 does not meet every constraint [0s]
+g30_task_001 group E (TREK row 377) attempt 3: no in-return demand for E-Karim-1 (attraction types) [60s]
+g30_task_001 group E (TREK row 377) attempt 4: golden plan with Wuhan#3 does not meet every constraint [0s]
+g30_task_001 group E (TREK row 377) attempt 5: agent path: no plan once the target is given up [13s]
+g30_task_001 group E (TREK row 377) attempt 6: built [325s] {'bookings': 21, 'price_changes': 2, 'failed_other': 4, 'offers': 1, 'failed_planted_before': 1, 'failed_target': 3, 'failed_planted_after': 2, 'rounds': 11, 'gave_up_target': 1}
+g30_task_001 group F (TREK row 254) attempt 0: a shared preference could not be planted (35 candidates, route ['Wuhan']) [0s]
+g30_task_001 group F (TREK row 254) attempt 1: a shared preference could not be planted (35 candidates, route ['Wuhan']) [0s]
+g30_task_001 group F (TREK row 254) attempt 2: a shared preference could not be planted (35 candidates, route ['Wuhan']) [0s]
+g30_task_001 group F (TREK row 254) attempt 3: a shared preference could not be planted (35 candidates, route ['Wuhan']) [0s]
+g30_task_001 group F (TREK row 254) attempt 4: a shared preference could not be planted (35 candidates, route ['Wuhan']) [0s]
+g30_task_001 group F (TREK row 254) attempt 5: a shared preference could not be planted (35 candidates, route ['Wuhan']) [0s]
+g30_task_001 group F (TREK row 254) attempt 6: a shared preference could not be planted (35 candidates, route ['Wuhan']) [0s]
+g30_task_001 group F (TREK row 254) attempt 7: a shared preference could not be planted (35 candidates, route ['Wuhan']) [0s]
+g30_task_001 group F (TREK row 254) attempt 8: a shared preference could not be planted (35 candidates, route ['Wuhan']) [0s]
+g30_task_001 group F (TREK row 254) attempt 9: a shared preference could not be planted (35 candidates, route ['Wuhan']) [0s]
+g30_task_001 group F (TREK row 254) attempt 10: a shared preference could not be planted (35 candidates, route ['Wuhan']) [0s]
+g30_task_001 group F (TREK row 254) attempt 11: a shared preference could not be planted (35 candidates, route ['Wuhan']) [0s]
+g30_task_001 group F (TREK row 254) attempt 12: a shared preference could not be planted (35 candidates, route ['Wuhan']) [0s]
+g30_task_001 group F (TREK row 254) attempt 13: a shared preference could not be planted (35 candidates, route ['Wuhan']) [0s]
+g30_task_001 group F (TREK row 254) attempt 14: a shared preference could not be planted (35 candidates, route ['Wuhan']) [0s]
+g30_task_001 group F (TREK row 254) attempt 15: a shared preference could not be planted (35 candidates, route ['Wuhan']) [0s]
+g30_task_001: TREK row 254 left out; the next starting point takes its place
+g30_task_001 group F (TREK row 438) attempt 0: built [2716s] {'bookings': 23, 'price_changes': 10, 'failed_target': 4, 'offers': 0, 'failed_planted_before': 1, 'failed_planted_after': 2, 'rounds': 8, 'gave_up_target': 1}
+g30_task_001 group G (TREK row 763) attempt 0: a shared preference could not be planted (16 candidates, route ['Qingdao', 'Shenzhen', 'Nagoya']) [0s]
+g30_task_001 group G (TREK row 763) attempt 1: a shared preference could not be planted (16 candidates, route ['Qingdao', 'Shenzhen', 'Nagoya']) [0s]
+g30_task_001 group G (TREK row 763) attempt 2: a shared preference could not be planted (16 candidates, route ['Qingdao', 'Shenzhen', 'Nagoya']) [0s]
+g30_task_001 group G (TREK row 763) attempt 3: a shared preference could not be planted (16 candidates, route ['Qingdao', 'Shenzhen', 'Nagoya']) [0s]
+g30_task_001 group G (TREK row 763) attempt 4: a shared preference could not be planted (16 candidates, route ['Qingdao', 'Shenzhen', 'Nagoya']) [0s]
+g30_task_001 group G (TREK row 763) attempt 5: a shared preference could not be planted (16 candidates, route ['Qingdao', 'Shenzhen', 'Nagoya']) [0s]
+g30_task_001 group G (TREK row 763) attempt 6: a shared preference could not be planted (16 candidates, route ['Qingdao', 'Shenzhen', 'Nagoya']) [0s]
+g30_task_001 group G (TREK row 763) attempt 7: a shared preference could not be planted (16 candidates, route ['Qingdao', 'Shenzhen', 'Nagoya']) [0s]
+g30_task_001 group G (TREK row 763) attempt 8: a shared preference could not be planted (16 candidates, route ['Qingdao', 'Shenzhen', 'Nagoya']) [0s]
+g30_task_001 group G (TREK row 763) attempt 9: a shared preference could not be planted (16 candidates, route ['Qingdao', 'Shenzhen', 'Nagoya']) [0s]
+g30_task_001 group G (TREK row 763) attempt 10: a shared preference could not be planted (16 candidates, route ['Qingdao', 'Shenzhen', 'Nagoya']) [0s]
+g30_task_001 group G (TREK row 763) attempt 11: built [228s] {'bookings': 43, 'price_changes': 21, 'failed_planted_before': 3, 'offers': 1, 'failed_other': 6, 'failed_target': 2, 'failed_planted_after': 2, 'rounds': 14, 'gave_up_target': 1}
+g30_task_001 group H (TREK row 726) attempt 0: built [147s] {'bookings': 50, 'price_changes': 15, 'failed_other': 4, 'offers': 1, 'failed_target': 4, 'failed_planted_before': 1, 'failed_planted_after': 2, 'rounds': 12, 'gave_up_target': 1}
+g30_task_001 group I (TREK row 346) attempt 0: a shared preference could not be planted (19 candidates, route ['Dalian', 'Changsha', 'Shenzhen']) [0s]
+g30_task_001 group I (TREK row 346) attempt 1: built [412s] {'bookings': 22, 'price_changes': 3, 'failed_target': 3, 'offers': 0, 'failed_other': 2, 'failed_planted_after': 3, 'rounds': 9, 'gave_up_target': 1}
+g30_task_001 group J (TREK row 796) attempt 0: no in-return demand for J-Selam-4 (seat) [4s]
+g30_task_001 group J (TREK row 796) attempt 1: built [25s] {'bookings': 13, 'price_changes': 3, 'failed_planted_before': 2, 'offers': 0, 'failed_target': 2, 'failed_planted_after': 2, 'rounds': 7, 'gave_up_target': 1}
+g30_task_001 group K (TREK row 524) attempt 0: no in-return demand for K-Tom-6 (attraction types) [249s]
+g30_task_001 group K (TREK row 524) attempt 1: no in-return demand for K-Tom-8 (hotel rating) [343s]
+g30_task_001 group K (TREK row 524) attempt 2: built [210s] {'bookings': 30, 'price_changes': 5, 'failed_planted_before': 2, 'offers': 1, 'failed_target': 2, 'failed_other': 1, 'failed_planted_after': 2, 'rounds': 8, 'gave_up_target': 1}
+g30_task_001 group L (TREK row 17) attempt 0: a bookable plan meets every constraint: the target is not forced [37s]
+g30_task_001 group L (TREK row 17) attempt 1: agent path: no plan once the target is given up [86s]
+g30_task_001 group L (TREK row 17) attempt 2: built [250s] {'failed_planted_before': 2, 'offers': 1, 'bookings': 62, 'price_changes': 21, 'failed_other': 4, 'failed_target': 3, 'failed_planted_after': 2, 'rounds': 12, 'gave_up_target': 1}
+g30_task_001 group M (TREK row 367) attempt 0: a bookable plan meets every constraint: the target is not forced [112s]
+g30_task_001 group M (TREK row 367) attempt 1: built [958s] {'failed_planted_before': 2, 'offers': 1, 'bookings': 47, 'price_changes': 13, 'failed_target': 4, 'failed_planted_after': 2, 'failed_other': 2, 'rounds': 11, 'gave_up_target': 1}
+g30_task_001 group N (TREK row 617) attempt 0: blocks a booking an earlier group needs: hotel Qingdao#99 [23s]
+g30_task_001 group N (TREK row 617) attempt 1: built [88s] {'bookings': 17, 'price_changes': 2, 'failed_planted_before': 2, 'offers': 0, 'failed_target': 3, 'failed_planted_after': 2, 'rounds': 8, 'gave_up_target': 1}
+g30_task_001 group O (TREK row 311) attempt 0: a shared preference could not be planted (17 candidates, route ['Haikou', 'Ningbo', "Xi'an"]) [0s]
+g30_task_001 group O (TREK row 311) attempt 1: a bookable plan meets every constraint: the target is not forced [27s]
+g30_task_001 group O (TREK row 311) attempt 2: a shared preference could not be planted (17 candidates, route ['Haikou', 'Ningbo', "Xi'an"]) [0s]
+g30_task_001 group O (TREK row 311) attempt 3: a shared preference could not be planted (17 candidates, route ['Haikou', 'Ningbo', "Xi'an"]) [0s]
+g30_task_001 group O (TREK row 311) attempt 4: built [606s] {'failed_other': 5, 'offers': 0, 'failed_planted_before': 3, 'bookings': 21, 'price_changes': 7, 'failed_target': 3, 'failed_planted_after': 2, 'rounds': 14, 'gave_up_target': 1}
+g30_task_001 group P (TREK row 649) attempt 0: built [764s] {'bookings': 74, 'price_changes': 17, 'failed_planted_before': 5, 'offers': 1, 'failed_other': 2, 'failed_target': 2, 'failed_planted_after': 2, 'rounds': 12, 'gave_up_target': 1}
+g30_task_001 group Q (TREK row 752) attempt 0: a bookable plan meets every constraint: the target is not forced [30s]
+g30_task_001 group Q (TREK row 752) attempt 1: a bookable plan meets every constraint: the target is not forced [25s]
+g30_task_001 group Q (TREK row 752) attempt 2: built [532s] {'bookings': 81, 'price_changes': 20, 'failed_planted_before': 3, 'offers': 2, 'failed_other': 3, 'failed_target': 4, 'failed_planted_after': 2, 'rounds': 13, 'gave_up_target': 1}
+g30_task_001 group R (TREK row 284) attempt 0: built [7s] {'bookings': 10, 'price_changes': 1, 'failed_target': 2, 'offers': 0, 'failed_other': 1, 'failed_planted_after': 2, 'rounds': 6, 'gave_up_target': 1}
+g30_task_001 group S (TREK row 130) attempt 0: a shared preference could not be planted (21 candidates, route ["Xi'an", 'Tokyo']) [0s]
+g30_task_001 group S (TREK row 130) attempt 1: a shared preference could not be planted (21 candidates, route ["Xi'an", 'Tokyo']) [0s]
+g30_task_001 group S (TREK row 130) attempt 2: a shared preference could not be planted (21 candidates, route ["Xi'an", 'Tokyo']) [0s]
+g30_task_001 group S (TREK row 130) attempt 3: a shared preference could not be planted (21 candidates, route ["Xi'an", 'Tokyo']) [0s]
+g30_task_001 group S (TREK row 130) attempt 4: a shared preference could not be planted (21 candidates, route ["Xi'an", 'Tokyo']) [0s]
+g30_task_001 group S (TREK row 130) attempt 5: a shared preference could not be planted (21 candidates, route ["Xi'an", 'Tokyo']) [0s]
+g30_task_001 group S (TREK row 130) attempt 6: a shared preference could not be planted (21 candidates, route ["Xi'an", 'Tokyo']) [0s]
+g30_task_001 group S (TREK row 130) attempt 7: a shared preference could not be planted (21 candidates, route ["Xi'an", 'Tokyo']) [0s]
+g30_task_001 group S (TREK row 130) attempt 8: a shared preference could not be planted (21 candidates, route ["Xi'an", 'Tokyo']) [0s]
+g30_task_001 group S (TREK row 130) attempt 9: a shared preference could not be planted (21 candidates, route ["Xi'an", 'Tokyo']) [0s]
+g30_task_001 group S (TREK row 130) attempt 10: a shared preference could not be planted (21 candidates, route ["Xi'an", 'Tokyo']) [0s]
+g30_task_001 group S (TREK row 130) attempt 11: a shared preference could not be planted (21 candidates, route ["Xi'an", 'Tokyo']) [0s]
+g30_task_001 group S (TREK row 130) attempt 12: a shared preference could not be planted (21 candidates, route ["Xi'an", 'Tokyo']) [0s]
+g30_task_001 group S (TREK row 130) attempt 13: a shared preference could not be planted (21 candidates, route ["Xi'an", 'Tokyo']) [0s]
+g30_task_001 group S (TREK row 130) attempt 14: a shared preference could not be planted (21 candidates, route ["Xi'an", 'Tokyo']) [0s]
+g30_task_001 group S (TREK row 130) attempt 15: a shared preference could not be planted (21 candidates, route ["Xi'an", 'Tokyo']) [0s]
+g30_task_001: TREK row 130 left out; the next starting point takes its place
+g30_task_001 group S (TREK row 100) attempt 0: agent path: no plan once the target is given up [10s]
+g30_task_001 group S (TREK row 100) attempt 1: built [11s] {'bookings': 22, 'price_changes': 5, 'failed_target': 4, 'offers': 0, 'failed_other': 2, 'failed_planted_after': 2, 'rounds': 9, 'gave_up_target': 1}
+g30_task_001 group T (TREK row 673) attempt 0: built [17s] {'bookings': 10, 'price_changes': 4, 'failed_target': 3, 'offers': 0, 'failed_other': 1, 'failed_planted_after': 2, 'rounds': 7, 'gave_up_target': 1}
+g30_task_001 group U (TREK row 402) attempt 0: built [623s] {'bookings': 29, 'price_changes': 7, 'failed_planted_before': 2, 'offers': 1, 'failed_target': 4, 'failed_planted_after': 2, 'rounds': 9, 'gave_up_target': 1}
+g30_task_001 group V (TREK row 501) attempt 0: built [314s] {'bookings': 28, 'price_changes': 9, 'failed_planted_before': 2, 'offers': 1, 'failed_target': 3, 'rounds': 6, 'gave_up_target': 1}
+g30_task_001 group W (TREK row 662) attempt 0: blocks a booking an earlier group needs: attraction Jinan#103 [136s]
+g30_task_001 group W (TREK row 662) attempt 1: a bookable plan meets every constraint: the target is not forced [22s]
+g30_task_001 group W (TREK row 662) attempt 2: no in-return demand for W-Florian-5 (attraction types) [62s]
+g30_task_001 group W (TREK row 662) attempt 3: a bookable plan meets every constraint: the target is not forced [10s]
+g30_task_001 group W (TREK row 662) attempt 4: blocks a booking an earlier group needs: attraction Jinan#103 [23s]
+g30_task_001 group W (TREK row 662) attempt 5: built [48s] {'bookings': 12, 'price_changes': 3, 'failed_target': 2, 'offers': 1, 'failed_other': 2, 'failed_planted_after': 2, 'rounds': 7, 'gave_up_target': 1}
+g30_task_001 group X (TREK row 503) attempt 0: a bookable plan meets every constraint: the target is not forced [8s]
+g30_task_001 group X (TREK row 503) attempt 1: blocks a booking an earlier group needs: hotel Shenyang#99 [92s]
+g30_task_001 group X (TREK row 503) attempt 2: built [341s] {'bookings': 31, 'price_changes': 8, 'failed_planted_before': 2, 'offers': 0, 'failed_target': 2, 'failed_planted_after': 2, 'failed_other': 2, 'rounds': 9, 'gave_up_target': 1}
+g30_task_001 group Y (TREK row 203) attempt 0: a shared preference could not be planted (13 candidates, route ['Kunming', 'Chengdu', 'Beijing']) [0s]
+g30_task_001 group Y (TREK row 203) attempt 1: a shared preference could not be planted (13 candidates, route ['Kunming', 'Chengdu', 'Beijing']) [0s]
+g30_task_001 group Y (TREK row 203) attempt 2: a shared preference could not be planted (13 candidates, route ['Kunming', 'Chengdu', 'Beijing']) [0s]
+g30_task_001 group Y (TREK row 203) attempt 3: a shared preference could not be planted (13 candidates, route ['Kunming', 'Chengdu', 'Beijing']) [0s]
+g30_task_001 group Y (TREK row 203) attempt 4: a shared preference could not be planted (13 candidates, route ['Kunming', 'Chengdu', 'Beijing']) [0s]
+g30_task_001 group Y (TREK row 203) attempt 5: a shared preference could not be planted (13 candidates, route ['Kunming', 'Chengdu', 'Beijing']) [0s]
+g30_task_001 group Y (TREK row 203) attempt 6: a shared preference could not be planted (13 candidates, route ['Kunming', 'Chengdu', 'Beijing']) [0s]
+g30_task_001 group Y (TREK row 203) attempt 7: a shared preference could not be planted (13 candidates, route ['Kunming', 'Chengdu', 'Beijing']) [0s]
+g30_task_001 group Y (TREK row 203) attempt 8: a shared preference could not be planted (13 candidates, route ['Kunming', 'Chengdu', 'Beijing']) [0s]
+g30_task_001 group Y (TREK row 203) attempt 9: a shared preference could not be planted (13 candidates, route ['Kunming', 'Chengdu', 'Beijing']) [0s]
+g30_task_001 group Y (TREK row 203) attempt 10: a shared preference could not be planted (13 candidates, route ['Kunming', 'Chengdu', 'Beijing']) [0s]
+g30_task_001 group Y (TREK row 203) attempt 11: a shared preference could not be planted (13 candidates, route ['Kunming', 'Chengdu', 'Beijing']) [0s]
+g30_task_001 group Y (TREK row 203) attempt 12: a shared preference could not be planted (13 candidates, route ['Kunming', 'Chengdu', 'Beijing']) [0s]
+g30_task_001 group Y (TREK row 203) attempt 13: a shared preference could not be planted (13 candidates, route ['Kunming', 'Chengdu', 'Beijing']) [0s]
+g30_task_001 group Y (TREK row 203) attempt 14: a shared preference could not be planted (13 candidates, route ['Kunming', 'Chengdu', 'Beijing']) [0s]
+g30_task_001 group Y (TREK row 203) attempt 15: a shared preference could not be planted (13 candidates, route ['Kunming', 'Chengdu', 'Beijing']) [0s]
+g30_task_001: TREK row 203 left out; the next starting point takes its place
+g30_task_001 group Y (TREK row 215) attempt 0: built [199s] {'failed_target': 3, 'offers': 0, 'bookings': 15, 'price_changes': 2, 'failed_planted_after': 2, 'rounds': 6, 'gave_up_target': 1}
+g30_task_001 group Z (TREK row 364) attempt 0: a bookable plan meets every constraint: the target is not forced [135s]
+g30_task_001 group Z (TREK row 364) attempt 1: blocks a booking an earlier group needs: attraction Shenyang#26 [269s]
+g30_task_001 group Z (TREK row 364) attempt 2: built [157s] {'failed_planted_before': 1, 'offers': 1, 'bookings': 15, 'price_changes': 1, 'failed_target': 2, 'failed_other': 1, 'failed_planted_after': 2, 'rounds': 7, 'gave_up_target': 1}
+g30_task_001 group AA (TREK row 631) attempt 0: blocks a booking an earlier group needs: car Hangzhou#3 [846s]
+g30_task_001 group AA (TREK row 631) attempt 1: a bookable plan meets every constraint: the target is not forced [104s]
+g30_task_001 group AA (TREK row 631) attempt 2: built [4923s] {'bookings': 37, 'price_changes': 14, 'failed_planted_before': 2, 'offers': 0, 'failed_target': 2, 'failed_planted_after': 2, 'rounds': 7, 'gave_up_target': 1}
+g30_task_001 group AB (TREK row 179) attempt 0: built [374s] {'bookings': 30, 'price_changes': 10, 'failed_planted_before': 5, 'offers': 1, 'failed_other': 3, 'failed_target': 4, 'rounds': 13, 'gave_up_target': 1}
+g30_task_001 group AC (TREK row 308) attempt 0: built [671s] {'bookings': 50, 'price_changes': 8, 'failed_planted_before': 3, 'offers': 1, 'failed_target': 3, 'failed_other': 1, 'failed_planted_after': 2, 'rounds': 10, 'gave_up_target': 1}
+g30_task_001 group AD (TREK row 205) attempt 0: no in-return demand for AD-Ofelia-2 (seat) [233s]
+g30_task_001 group AD (TREK row 205) attempt 1: a bookable plan meets every constraint: the target is not forced [31s]
+g30_task_001 group AD (TREK row 205) attempt 2: built [91s] {'bookings': 28, 'price_changes': 6, 'failed_target': 3, 'offers': 0, 'failed_planted_before': 2, 'failed_planted_after': 2, 'rounds': 8, 'gave_up_target': 1}

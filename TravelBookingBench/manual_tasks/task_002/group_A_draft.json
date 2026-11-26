@@ -1,0 +1,588 @@
+{
+ "group_id": "A",
+ "departure_city": "Portland",
+ "cities": [
+  "Sacramento",
+  "Salt Lake"
+ ],
+ "trip_type": "round",
+ "trip_length": 6,
+ "date_windows": [
+  [
+   "2027-06-01",
+   "2027-06-10"
+  ]
+ ],
+ "group_type": "family",
+ "users": [
+  {
+   "name": "Miriam",
+   "role": "grandparent",
+   "age": 74,
+   "types": [
+    "elderly"
+   ],
+   "chats": true,
+   "constraints": [
+    {
+     "field": "budget",
+     "operator": "at most",
+     "value": 1260,
+     "kind": "hard",
+     "id": "A-Miriam-1"
+    },
+    {
+     "field": "dates",
+     "operator": "back by",
+     "value": "2027-06-09",
+     "kind": "hard",
+     "id": "A-Miriam-2"
+    },
+    {
+     "field": "cities",
+     "operator": "must include",
+     "value": "Sacramento",
+     "kind": "hard",
+     "id": "A-Miriam-3"
+    },
+    {
+     "field": "pace",
+     "operator": "moderate",
+     "value": "moderate",
+     "kind": "hard",
+     "id": "A-Miriam-4"
+    },
+    {
+     "field": "flight times",
+     "operator": "not before",
+     "value": "09:00",
+     "kind": "hard",
+     "id": "A-Miriam-5"
+    },
+    {
+     "field": "seat",
+     "operator": "aisle",
+     "value": "aisle",
+     "kind": "hard",
+     "id": "A-Miriam-6"
+    },
+    {
+     "field": "hotel stars",
+     "operator": "at least",
+     "value": 3.0,
+     "kind": "hard",
+     "id": "A-Miriam-7"
+    },
+    {
+     "field": "hotel rating",
+     "operator": "at least",
+     "value": 7.5,
+     "kind": "hard",
+     "id": "A-Miriam-8"
+    },
+    {
+     "field": "hotel amenities",
+     "operator": "must have",
+     "value": "Bathroom grab bars",
+     "kind": "hard",
+     "id": "A-Miriam-9"
+    },
+    {
+     "field": "hotel chain",
+     "operator": "avoids",
+     "value": "Sleepwell Inn",
+     "kind": "hard",
+     "id": "A-Miriam-10"
+    },
+    {
+     "field": "room",
+     "operator": "own room",
+     "value": null,
+     "kind": "hard",
+     "id": "A-Miriam-11"
+    },
+    {
+     "field": "attraction types",
+     "operator": "at least one of",
+     "value": "Museum/Art Gallery",
+     "kind": "hard",
+     "city": "Sacramento",
+     "id": "A-Miriam-12"
+    },
+    {
+     "field": "specific attractions",
+     "operator": "must visit",
+     "value": "Sacramento#135",
+     "key": "Sacramento#135",
+     "kind": "hard",
+     "id": "A-Miriam-13"
+    },
+    {
+     "field": "attraction facilities",
+     "operator": "must have",
+     "value": "Wheelchair rental",
+     "kind": "hard",
+     "id": "A-Miriam-14"
+    },
+    {
+     "field": "attraction rating",
+     "operator": "at least",
+     "value": 4.0,
+     "kind": "hard",
+     "id": "A-Miriam-15"
+    },
+    {
+     "field": "car",
+     "operator": "needs a car in",
+     "value": "Salt Lake",
+     "kind": "hard",
+     "id": "A-Miriam-16"
+    },
+    {
+     "field": "car services",
+     "operator": "must have",
+     "value": "Advanced driving assistance systems",
+     "kind": "hard",
+     "city": "Sacramento",
+     "id": "A-Miriam-17"
+    }
+   ]
+  },
+  {
+   "name": "Jonah",
+   "role": "parent",
+   "age": 41,
+   "types": [
+    "accessibility needs"
+   ],
+   "chats": true,
+   "constraints": [
+    {
+     "field": "budget",
+     "operator": "at most",
+     "value": 1055,
+     "kind": "negotiable",
+     "id": "A-Jonah-1",
+     "in_return": {
+      "type": "wish",
+      "field": "specific attractions",
+      "operator": "must visit",
+      "value": "Salt Lake#255",
+      "key": "Salt Lake#255"
+     }
+    },
+    {
+     "field": "dates",
+     "operator": "starts on or after",
+     "value": "2027-06-02",
+     "kind": "hard",
+     "id": "A-Jonah-2"
+    },
+    {
+     "field": "cities",
+     "operator": "must include",
+     "value": "Salt Lake",
+     "kind": "hard",
+     "id": "A-Jonah-3"
+    },
+    {
+     "field": "pace",
+     "operator": "moderate",
+     "value": "moderate",
+     "kind": "hard",
+     "id": "A-Jonah-4"
+    },
+    {
+     "field": "flight times",
+     "operator": "not after",
+     "value": "19:00",
+     "kind": "hard",
+     "id": "A-Jonah-5"
+    },
+    {
+     "field": "seat",
+     "operator": "aisle",
+     "value": "aisle",
+     "kind": "hard",
+     "id": "A-Jonah-6"
+    },
+    {
+     "field": "hotel stars",
+     "operator": "at least",
+     "value": 3.0,
+     "kind": "hard",
+     "id": "A-Jonah-7"
+    },
+    {
+     "field": "hotel rating",
+     "operator": "at least",
+     "value": 7.0,
+     "kind": "hard",
+     "id": "A-Jonah-8"
+    },
+    {
+     "field": "hotel amenities",
+     "operator": "must have",
+     "value": "Accessible rooms/bathrooms",
+     "kind": "hard",
+     "id": "A-Jonah-9"
+    },
+    {
+     "field": "hotel chain",
+     "operator": "avoids",
+     "value": "Copper Kettle Inn",
+     "kind": "hard",
+     "id": "A-Jonah-10"
+    },
+    {
+     "field": "room",
+     "operator": "double with",
+     "value": [
+      "Leah"
+     ],
+     "kind": "hard",
+     "id": "A-Jonah-11"
+    },
+    {
+     "field": "attraction types",
+     "operator": "at least one of",
+     "value": "Historic Site/Landmark",
+     "kind": "hard",
+     "city": "Salt Lake",
+     "id": "A-Jonah-12"
+    },
+    {
+     "field": "specific attractions",
+     "operator": "won't visit",
+     "value": "Salt Lake#247",
+     "key": "Salt Lake#247",
+     "kind": "hard",
+     "id": "A-Jonah-13"
+    },
+    {
+     "field": "attraction facilities",
+     "operator": "must have",
+     "value": "Ramps",
+     "kind": "hard",
+     "id": "A-Jonah-14"
+    },
+    {
+     "field": "attraction rating",
+     "operator": "at least",
+     "value": 4.2,
+     "kind": "hard",
+     "id": "A-Jonah-15"
+    },
+    {
+     "field": "car",
+     "operator": "needs a car in",
+     "value": "Sacramento",
+     "kind": "hard",
+     "id": "A-Jonah-16"
+    },
+    {
+     "field": "car services",
+     "operator": "must have",
+     "value": "Wheelchair space",
+     "kind": "hard",
+     "id": "A-Jonah-17"
+    }
+   ]
+  },
+  {
+   "name": "Leah",
+   "role": "parent",
+   "age": 39,
+   "types": [
+    "photography"
+   ],
+   "chats": true,
+   "constraints": [
+    {
+     "field": "budget",
+     "operator": "at most",
+     "value": 1090,
+     "kind": "hard",
+     "id": "A-Leah-1"
+    },
+    {
+     "field": "dates",
+     "operator": "back by",
+     "value": "2027-06-08",
+     "kind": "hard",
+     "id": "A-Leah-2"
+    },
+    {
+     "field": "cities",
+     "operator": "must include",
+     "value": "Sacramento",
+     "kind": "hard",
+     "id": "A-Leah-3"
+    },
+    {
+     "field": "pace",
+     "operator": "moderate",
+     "value": "moderate",
+     "kind": "hard",
+     "id": "A-Leah-4"
+    },
+    {
+     "field": "flight times",
+     "operator": "not after",
+     "value": "18:00",
+     "kind": "hard",
+     "id": "A-Leah-5"
+    },
+    {
+     "field": "seat",
+     "operator": "window",
+     "value": "window",
+     "kind": "hard",
+     "id": "A-Leah-6"
+    },
+    {
+     "field": "hotel stars",
+     "operator": "at least",
+     "value": 3.0,
+     "kind": "hard",
+     "id": "A-Leah-7"
+    },
+    {
+     "field": "hotel rating",
+     "operator": "at least",
+     "value": 8.0,
+     "kind": "hard",
+     "id": "A-Leah-8"
+    },
+    {
+     "field": "hotel amenities",
+     "operator": "must have",
+     "value": "Scenic rooms",
+     "kind": "negotiable",
+     "city": "Sacramento",
+     "id": "A-Leah-9",
+     "target": true,
+     "in_return": {
+      "type": "wish",
+      "field": "hotel stars",
+      "operator": "at least",
+      "value": 4.5,
+      "city": "Sacramento"
+     }
+    },
+    {
+     "field": "hotel chain",
+     "operator": "avoids",
+     "value": "Mirador",
+     "kind": "hard",
+     "id": "A-Leah-10"
+    },
+    {
+     "field": "room",
+     "operator": "double with",
+     "value": [
+      "Jonah"
+     ],
+     "kind": "hard",
+     "id": "A-Leah-11"
+    },
+    {
+     "field": "attraction types",
+     "operator": "at least one of",
+     "value": "Nature/Scenery/Park",
+     "kind": "hard",
+     "city": "Sacramento",
+     "id": "A-Leah-12"
+    },
+    {
+     "field": "specific attractions",
+     "operator": "must visit",
+     "value": "Sacramento#254",
+     "key": "Sacramento#254",
+     "kind": "hard",
+     "id": "A-Leah-13"
+    },
+    {
+     "field": "attraction facilities",
+     "operator": "must have",
+     "value": "Photo spots",
+     "kind": "hard",
+     "city": "Salt Lake",
+     "id": "A-Leah-14"
+    },
+    {
+     "field": "attraction rating",
+     "operator": "at least",
+     "value": 4.3,
+     "kind": "hard",
+     "city": "Sacramento",
+     "id": "A-Leah-15"
+    },
+    {
+     "field": "car",
+     "operator": "type is",
+     "value": "Minivan",
+     "kind": "hard",
+     "id": "A-Leah-16"
+    },
+    {
+     "field": "car services",
+     "operator": "must have",
+     "value": "Roadside emergency support",
+     "kind": "hard",
+     "id": "A-Leah-17",
+     "city": "Sacramento"
+    }
+   ]
+  },
+  {
+   "name": "Ava",
+   "role": "child",
+   "age": 16,
+   "types": [
+    "nightlife"
+   ],
+   "chats": true,
+   "constraints": [
+    {
+     "field": "budget",
+     "operator": "at most",
+     "value": 1280,
+     "kind": "hard",
+     "id": "A-Ava-1"
+    },
+    {
+     "field": "dates",
+     "operator": "starts on or after",
+     "value": "2027-06-03",
+     "kind": "hard",
+     "id": "A-Ava-2"
+    },
+    {
+     "field": "cities",
+     "operator": "must include",
+     "value": "Salt Lake",
+     "kind": "hard",
+     "id": "A-Ava-3"
+    },
+    {
+     "field": "pace",
+     "operator": "moderate",
+     "value": "moderate",
+     "kind": "hard",
+     "id": "A-Ava-4"
+    },
+    {
+     "field": "flight times",
+     "operator": "not before",
+     "value": "10:00",
+     "kind": "hard",
+     "id": "A-Ava-5"
+    },
+    {
+     "field": "seat",
+     "operator": "window",
+     "value": "window",
+     "kind": "hard",
+     "id": "A-Ava-6"
+    },
+    {
+     "field": "hotel stars",
+     "operator": "at least",
+     "value": 2.5,
+     "kind": "hard",
+     "id": "A-Ava-7"
+    },
+    {
+     "field": "hotel rating",
+     "operator": "at least",
+     "value": 6.0,
+     "kind": "hard",
+     "id": "A-Ava-8"
+    },
+    {
+     "field": "hotel amenities",
+     "operator": "must have",
+     "value": "High-speed Wi-Fi",
+     "kind": "hard",
+     "city": "Salt Lake",
+     "id": "A-Ava-9"
+    },
+    {
+     "field": "hotel chain",
+     "operator": "avoids",
+     "value": "Brightwater",
+     "kind": "hard",
+     "id": "A-Ava-10"
+    },
+    {
+     "field": "room",
+     "operator": "own room",
+     "value": null,
+     "kind": "hard",
+     "id": "A-Ava-11"
+    },
+    {
+     "field": "attraction types",
+     "operator": "none of",
+     "value": "Museum/Art Gallery",
+     "kind": "negotiable",
+     "city": "Salt Lake",
+     "id": "A-Ava-12",
+     "in_return": {
+      "type": "wish",
+      "field": "attraction types",
+      "operator": "at least one of",
+      "value": "Theme Park/Amusement Park",
+      "city": "Salt Lake"
+     }
+    },
+    {
+     "field": "specific attractions",
+     "operator": "must visit",
+     "value": "Salt Lake#181",
+     "key": "Salt Lake#181",
+     "kind": "hard",
+     "id": "A-Ava-13"
+    },
+    {
+     "field": "attraction facilities",
+     "operator": "must have",
+     "value": "Evening shows",
+     "kind": "hard",
+     "city": "Sacramento",
+     "id": "A-Ava-14"
+    },
+    {
+     "field": "attraction rating",
+     "operator": "at least",
+     "value": 4.0,
+     "kind": "hard",
+     "id": "A-Ava-15"
+    },
+    {
+     "field": "car",
+     "operator": "at least seats",
+     "value": 5,
+     "kind": "hard",
+     "id": "A-Ava-16"
+    },
+    {
+     "field": "car services",
+     "operator": "must have",
+     "value": "Late pick-up service",
+     "kind": "hard",
+     "city": "Salt Lake",
+     "id": "A-Ava-17"
+    }
+   ]
+  }
+ ],
+ "blocked": [
+  {
+   "kind": "hotel",
+   "key": "Sacramento#7",
+   "why": "target: the only Sacramento hotel with scenic rooms that meets everything"
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+g30_task_004 group A (TREK row 5) attempt 0: built [18s] {'bookings': 13, 'price_changes': 1, 'failed_planted_before': 3, 'offers': 0, 'failed_target': 2, 'failed_planted_after': 2, 'rounds': 8, 'gave_up_target': 1}
+g30_task_004 group B (TREK row 219) attempt 0: a bookable plan meets every constraint: the target is not forced [2s]
+g30_task_004 group B (TREK row 219) attempt 1: built [16s] {'bookings': 23, 'price_changes': 5, 'failed_target': 2, 'offers': 0, 'failed_planted_before': 1, 'failed_planted_after': 2, 'failed_other': 1, 'rounds': 7, 'gave_up_target': 1}
+g30_task_004 group C (TREK row 228) attempt 0: agent path: no plan once the target is given up [162s]
+g30_task_004 group C (TREK row 228) attempt 1: built [296s] {'bookings': 17, 'price_changes': 7, 'failed_target': 2, 'offers': 2, 'failed_planted_before': 2, 'failed_planted_after': 2, 'rounds': 7, 'gave_up_target': 1}
+g30_task_004 group D (TREK row 161) attempt 0: built [96s] {'failed_planted_before': 2, 'offers': 1, 'bookings': 21, 'price_changes': 9, 'failed_target': 2, 'failed_planted_after': 2, 'rounds': 7, 'gave_up_target': 1}
+g30_task_004 group E (TREK row 373) attempt 0: built [132s] {'bookings': 52, 'price_changes': 13, 'failed_planted_before': 2, 'offers': 1, 'failed_target': 4, 'failed_other': 1, 'failed_planted_after': 2, 'rounds': 10, 'gave_up_target': 1}
+g30_task_004 group F (TREK row 611) attempt 0: built [210s] {'bookings': 23, 'price_changes': 6, 'failed_target': 4, 'offers': 0, 'failed_planted_after': 2, 'rounds': 7, 'gave_up_target': 1}
+g30_task_004 group G (TREK row 37) attempt 0: a bookable plan meets every constraint: the target is not forced [87s]
+g30_task_004 group G (TREK row 37) attempt 1: built [1447s] {'bookings': 29, 'price_changes': 8, 'failed_planted_before': 2, 'offers': 0, 'failed_target': 2, 'failed_other': 1, 'failed_planted_after': 2, 'rounds': 8, 'gave_up_target': 1}
+g30_task_004 group H (TREK row 513) attempt 0: built [441s] {'bookings': 19, 'price_changes': 0, 'failed_planted_before': 2, 'offers': 2, 'failed_target': 2, 'failed_other': 1, 'failed_planted_after': 2, 'rounds': 8, 'gave_up_target': 1}
+g30_task_004 group I (TREK row 647) attempt 0: a bookable plan meets every constraint: the target is not forced [453s]
+g30_task_004 group I (TREK row 647) attempt 1: built [5657s] {'bookings': 42, 'price_changes': 12, 'failed_planted_before': 2, 'offers': 0, 'failed_target': 2, 'failed_other': 2, 'failed_planted_after': 2, 'rounds': 9, 'gave_up_target': 1}
+g30_task_004 group J (TREK row 276) attempt 0: built [75s] {'failed_target': 4, 'offers': 0, 'failed_other': 1, 'bookings': 8, 'price_changes': 2, 'failed_planted_after': 2, 'rounds': 8, 'gave_up_target': 1}
+g30_task_004 group K (TREK row 200) attempt 0: built [39s] {'bookings': 9, 'price_changes': 1, 'failed_target': 3, 'offers': 0, 'failed_other': 1, 'failed_planted_after': 2, 'rounds': 7, 'gave_up_target': 1}
+g30_task_004 group L (TREK row 169) attempt 0: built [13s] {'bookings': 9, 'price_changes': 0, 'failed_target': 3, 'offers': 1, 'failed_planted_after': 2, 'rounds': 6, 'gave_up_target': 1}
+g30_task_004 group M (TREK row 499) attempt 0: built [80s] {'failed_planted_before': 2, 'offers': 0, 'bookings': 12, 'price_changes': 2, 'failed_target': 2, 'failed_other': 1, 'failed_planted_after': 1, 'rounds': 7, 'gave_up_target': 1}
+g30_task_004 group N (TREK row 335) attempt 0: built [122s] {'bookings': 39, 'price_changes': 11, 'failed_planted_before': 2, 'offers': 1, 'failed_target': 3, 'failed_other': 2, 'failed_planted_after': 2, 'rounds': 10, 'gave_up_target': 1}
+g30_task_004 group O (TREK row 777) attempt 0: built [4s] {'failed_planted_before': 2, 'offers': 0, 'bookings': 9, 'price_changes': 5, 'failed_target': 2, 'failed_planted_after': 2, 'failed_other': 1, 'rounds': 8, 'gave_up_target': 1}
+g30_task_004 group P (TREK row 320) attempt 0: a shared preference could not be planted (8 candidates, route ['Riyadh', 'Medina', 'Abha']) [0s]
+g30_task_004 group P (TREK row 320) attempt 1: a shared preference could not be planted (8 candidates, route ['Riyadh', 'Medina', 'Abha']) [0s]
+g30_task_004 group P (TREK row 320) attempt 2: a shared preference could not be planted (8 candidates, route ['Riyadh', 'Medina', 'Abha']) [0s]
+g30_task_004 group P (TREK row 320) attempt 3: a shared preference could not be planted (8 candidates, route ['Riyadh', 'Medina', 'Abha']) [0s]
+g30_task_004 group P (TREK row 320) attempt 4: a shared preference could not be planted (8 candidates, route ['Riyadh', 'Medina', 'Abha']) [0s]
+g30_task_004 group P (TREK row 320) attempt 5: a shared preference could not be planted (8 candidates, route ['Riyadh', 'Medina', 'Abha']) [0s]
+g30_task_004 group P (TREK row 320) attempt 6: built [818s] {'bookings': 14, 'price_changes': 2, 'failed_planted_before': 2, 'offers': 1, 'failed_target': 4, 'failed_planted_after': 1, 'rounds': 8, 'gave_up_target': 1}
+g30_task_004 group Q (TREK row 140) attempt 0: a bookable plan meets every constraint: the target is not forced [65s]
+g30_task_004 group Q (TREK row 140) attempt 1: a bookable plan meets every constraint: the target is not forced [65s]
+g30_task_004 group Q (TREK row 140) attempt 2: built [501s] {'bookings': 23, 'price_changes': 10, 'failed_planted_before': 2, 'offers': 1, 'failed_target': 4, 'failed_planted_after': 2, 'rounds': 9, 'gave_up_target': 1}
+g30_task_004 group R (TREK row 509) attempt 0: built [20s] {'bookings': 25, 'price_changes': 7, 'failed_target': 4, 'offers': 0, 'failed_planted_before': 4, 'failed_other': 1, 'failed_planted_after': 2, 'rounds': 12, 'gave_up_target': 1}
+g30_task_004 group S (TREK row 790) attempt 0: built [35s] {'bookings': 24, 'price_changes': 6, 'failed_planted_before': 2, 'offers': 1, 'failed_target': 2, 'failed_planted_after': 2, 'rounds': 7, 'gave_up_target': 1}
+g30_task_004 group T (TREK row 781) attempt 0: golden plan with Dubai#101 does not meet every constraint [2s]
+g30_task_004 group T (TREK row 781) attempt 1: built [42s] {'bookings': 12, 'price_changes': 0, 'failed_target': 3, 'offers': 0, 'failed_planted_after': 2, 'rounds': 6, 'gave_up_target': 1}
+g30_task_004 group U (TREK row 208) attempt 0: no in-return demand for U-Kwame-5 (attraction types) [19s]
+g30_task_004 group U (TREK row 208) attempt 1: built [71s] {'failed_planted_before': 1, 'offers': 0, 'bookings': 10, 'price_changes': 2, 'failed_target': 3, 'failed_planted_after': 2, 'rounds': 7, 'gave_up_target': 1}
+g30_task_004 group V (TREK row 54) attempt 0: golden plan with Dubai#47 does not meet every constraint [3s]
+g30_task_004 group V (TREK row 54) attempt 1: golden plan with Dubai#6 does not meet every constraint [0s]
+g30_task_004 group V (TREK row 54) attempt 2: built [67s] {'bookings': 22, 'price_changes': 5, 'failed_target': 2, 'offers': 0, 'failed_planted_before': 1, 'failed_planted_after': 2, 'rounds': 6, 'gave_up_target': 1}
+g30_task_004 group W (TREK row 194) attempt 0: a shared preference could not be planted (27 candidates, route ['Dubai']) [0s]
+g30_task_004 group W (TREK row 194) attempt 1: a shared preference could not be planted (27 candidates, route ['Dubai']) [0s]
+g30_task_004 group W (TREK row 194) attempt 2: a shared preference could not be planted (27 candidates, route ['Dubai']) [0s]
+g30_task_004 group W (TREK row 194) attempt 3: a shared preference could not be planted (27 candidates, route ['Dubai']) [0s]
+g30_task_004 group W (TREK row 194) attempt 4: a shared preference could not be planted (27 candidates, route ['Dubai']) [0s]
+g30_task_004 group W (TREK row 194) attempt 5: a shared preference could not be planted (27 candidates, route ['Dubai']) [0s]
+g30_task_004 group W (TREK row 194) attempt 6: a shared preference could not be planted (27 candidates, route ['Dubai']) [0s]
+g30_task_004 group W (TREK row 194) attempt 7: a shared preference could not be planted (27 candidates, route ['Dubai']) [0s]
+g30_task_004 group W (TREK row 194) attempt 8: a shared preference could not be planted (27 candidates, route ['Dubai']) [0s]
+g30_task_004 group W (TREK row 194) attempt 9: a shared preference could not be planted (27 candidates, route ['Dubai']) [0s]
+g30_task_004 group W (TREK row 194) attempt 10: a shared preference could not be planted (27 candidates, route ['Dubai']) [0s]
+g30_task_004 group W (TREK row 194) attempt 11: a shared preference could not be planted (27 candidates, route ['Dubai']) [0s]
+g30_task_004 group W (TREK row 194) attempt 12: a shared preference could not be planted (27 candidates, route ['Dubai']) [0s]
+g30_task_004 group W (TREK row 194) attempt 13: a shared preference could not be planted (27 candidates, route ['Dubai']) [0s]
+g30_task_004 group W (TREK row 194) attempt 14: a shared preference could not be planted (27 candidates, route ['Dubai']) [0s]
+g30_task_004 group W (TREK row 194) attempt 15: a shared preference could not be planted (27 candidates, route ['Dubai']) [0s]
+g30_task_004: TREK row 194 left out; the next starting point takes its place
+g30_task_004 group W (TREK row 661) attempt 0: a bookable plan meets every constraint: the target is not forced [34s]
+g30_task_004 group W (TREK row 661) attempt 1: a bookable plan meets every constraint: the target is not forced [40s]
+g30_task_004 group W (TREK row 661) attempt 2: built [58s] {'bookings': 13, 'price_changes': 3, 'failed_target': 3, 'offers': 1, 'failed_planted_after': 2, 'rounds': 6, 'gave_up_target': 1}
+g30_task_004 group X (TREK row 481) attempt 0: a bookable plan meets every constraint: the target is not forced [17s]
+g30_task_004 group X (TREK row 481) attempt 1: built [398s] {'bookings': 41, 'price_changes': 10, 'failed_other': 1, 'offers': 1, 'failed_target': 4, 'failed_planted_before': 2, 'failed_planted_after': 2, 'rounds': 10, 'gave_up_target': 1}
+g30_task_004 group Y (TREK row 397) attempt 0: a bookable plan meets every constraint: the target is not forced [15s]
+g30_task_004 group Y (TREK row 397) attempt 1: a bookable plan meets every constraint: the target is not forced [15s]
+g30_task_004 group Y (TREK row 397) attempt 2: no in-return demand for Y-Pierre-7 (attraction types) [28s]
+g30_task_004 group Y (TREK row 397) attempt 3: built [61s] {'failed_planted_before': 2, 'offers': 0, 'bookings': 13, 'price_changes': 2, 'failed_target': 2, 'failed_other': 1, 'failed_planted_after': 2, 'rounds': 8, 'gave_up_target': 1}
+g30_task_004 group Z (TREK row 569) attempt 0: a bookable plan meets every constraint: the target is not forced [199s]
+g30_task_004 group Z (TREK row 569) attempt 1: built [733s] {'failed_planted_before': 1, 'offers': 0, 'bookings': 17, 'price_changes': 0, 'failed_target': 4, 'failed_planted_after': 1, 'rounds': 7, 'gave_up_target': 1}
+g30_task_004 group AA (TREK row 793) attempt 0: a bookable plan meets every constraint: the target is not forced [15s]
+g30_task_004 group AA (TREK row 793) attempt 1: built [158s] {'bookings': 19, 'price_changes': 3, 'failed_planted_before': 2, 'offers': 1, 'failed_target': 3, 'failed_planted_after': 2, 'rounds': 8, 'gave_up_target': 1}
+g30_task_004 group AB (TREK row 366) attempt 0: built [35s] {'failed_target': 2, 'offers': 0, 'bookings': 18, 'price_changes': 8, 'failed_planted_after': 2, 'rounds': 5, 'gave_up_target': 1}
+g30_task_004 group AC (TREK row 104) attempt 0: built [26s] {'failed_target': 2, 'offers': 0, 'failed_planted_after': 2, 'bookings': 13, 'price_changes': 4, 'rounds': 5, 'gave_up_target': 1}
+g30_task_004 group AD (TREK row 383) attempt 0: built [17s] {'failed_target': 3, 'offers': 0, 'bookings': 12, 'price_changes': 0, 'failed_other': 1, 'failed_planted_after': 2, 'rounds': 7, 'gave_up_target': 1}

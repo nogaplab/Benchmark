@@ -143,3 +143,4 @@ flights: cancellation terms set at random: {'fee: 10% of the price': 42852, 'non
 attractions: cancellation fee of 20% of the ticket price everywhere
 attractions: theme parks (15253) are day tickets without a slot; the rest have time slots every visit length (whole hours) from opening; 0 of them are open for less than one visit and have no slot
 attractions: rating invented, 1-5: min 2.9, deciles [4.0, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8], max 5.0
+added items (step 11): Sacramento attraction +150, Sacramento car +54, Sacramento hotel +100, Salt Lake attraction +150, Salt Lake car +54, Salt Lake hotel +100
