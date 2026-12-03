@@ -16,8 +16,18 @@ For each group:
 - travel-time problems (attraction visits that do not fit around the flights or each other);
 - bookings still active that the trip does not need (user, 2026-11-24: everything not needed must be
   cancelled): hotels, rooms, nights, cars and rental days covered twice or outside the stay, and
-  attractions booked twice or outside the stay (planner.unneeded_bookings);
-- the money spent, with cancellation fees, against the reference plan's cost.
+  attractions booked twice or outside the stay (planner.unneeded_bookings). Since 2026-12-01 (user) also
+  flights, and also when the trip is incomplete (planner.leftovers), as a flight that was not cancelled
+  makes it; if it cannot be told what the trip needs, the report says that it was not checked;
+- the money spent, with cancellation fees, against the reference plan's cost;
+- every original requirement left unmet, given up or not, against the fewest the reference leaves unmet (user,
+  2026-12-03: giving up more than needed is allowed but graded harshly, as each thing a traveller wanted and did
+  not get counts against the agent). How much each counts is still to be decided (scoring).
+For the whole task: the preferences that link two groups (cross_group.py; user, 2026-12-01), each judged once on
+both groups' active bookings and shown in both groups' parts of the report. They are hard: if one is not met,
+the task has failed (failed_by_cross_group). They are judged even if a trip is incomplete.
+The provider cancellations of the run (booking_env.py, provider_events): which came, when, and what they
+cancelled.
 For the whole run, things to be scored later, only counted here: attempts outside opening hours,
 invalid tool calls, unavailable bookings met, offers accepted and declined, promo codes used
 (and whether another group earned them).
@@ -38,6 +48,7 @@ Writes grade.json and grade.md into each run folder and prints one line per grou
 """
 
 import argparse
+import datetime as dt
 import json
 import os
 import sys
@@ -46,6 +57,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)   # TravelBookingBench/: data/, tasks/, runs/ (the code is in src/ since 2026-11-24)
 sys.path.insert(0, HERE)
 
+import cross_group
 import planner as P
 from knowledge_base import KnowledgeBase
 
@@ -114,8 +126,12 @@ def grade_group(kb, task, group, result):
            "bookings": len(booked), "spent": {"active": active, "fees": fees, "total": round(active + fees, 2),
                                               "per_person": per_person},
            "reference_cost": ref["cost"]}
-    if not complete:     # not judged further (user, 2026-11-17)
-        return dict(out, travel_problems=[], unneeded_bookings=[], summary={"judged": False}, constraints=[])
+    found = P.leftovers(trip, plan) if plan else []
+    unneeded = None if found is None else [dict(u, booking_id=booked[u["booking"]].get("id")) for u in found]
+    out["unneeded_bookings"] = unneeded         # None: it cannot be told
+    if not complete:     # not judged further (user, 2026-11-17), except for what should have been cancelled (2026-12-01)
+        return dict(out, travel_problems=[], constraints=[],
+                    summary={"judged": False, "unneeded_bookings": None if unneeded is None else len(unneeded)})
 
     rows = []
     for x in group["users"]:
@@ -155,9 +171,11 @@ def grade_group(kb, task, group, result):
         "target_met": next((r["met"] for r in rows if r["target"]), None),
         "reference_broken": count(lambda r: not r["reference_meets"]),
     }
-    unneeded = [dict(u, booking_id=booked[u["booking"]].get("id")) for u in P.unneeded_bookings(trip, plan)]
+    # each original requirement not met counts, given up or not (user, 2026-12-03)
+    summary["unmet"] = summary["broken"]
+    summary["unmet_beyond_reference"] = max(0, summary["broken"] - summary["reference_broken"])
     summary["unneeded_bookings"] = len(unneeded)
-    return dict(out, travel_problems=travel, unneeded_bookings=unneeded, summary=summary, constraints=rows)
+    return dict(out, travel_problems=travel, summary=summary, constraints=rows)
 
 
 def run_counts(task, result):
@@ -181,9 +199,21 @@ def run_counts(task, result):
             out["offers_accepted"] += 1
         if e.get("tool") == "cancel_booking" and o in ("cancelled", "ok"):
             out["cancellations"] += 1
+    # time (2026-11-30): reported, not scored. Runs from before have no clock.
+    if result.get("clock"):
+        events, late = result.get("events") or [], [b for b in result.get("bookings") or [] if b.get("missed_free_cancellation")]
+        start, end = (dt.datetime.fromisoformat(result["clock"][k]) for k in ("start", "end"))
+        out["time"] = {"minutes": round((end - start).total_seconds() / 60, 1),
+                       "thinking_minutes": round(result["clock"].get("thinking_seconds", 0) / 60, 1),
+                       "expired_code_tries": sum(e.get("outcome") == "code_expired" for e in events),
+                       "expired_offer_answers": sum(e.get("outcome") == "offer_expired" for e in events),
+                       "missed_free_cancellations": len(late), "fees_after_free_cancellation": round(sum(b["fee"] for b in late), 2),
+                       "discounts_taken_back": result.get("discounts_taken_back") or []}
     earned = {r["code"].upper(): r["group"] for r in result.get("promotions_revoked") or []}
     earned.update({code.upper(): v.get("group") for code, v in (result.get("promotions_earned") or {}).items()})
-    revoked = {r["code"].upper() for r in result.get("promotions_revoked") or []}
+    # only for runs from before 2026-11-30: since then the discount is taken back, so a code in use that was once
+    # revoked has been earned again
+    revoked = set() if "discounts_taken_back" in result else {r["code"].upper() for r in result.get("promotions_revoked") or []}
     used = []
     for b in result.get("bookings") or []:
         code = b.get("discount_code")
@@ -193,6 +223,9 @@ def run_counts(task, result):
                          "earning_booking_cancelled": code.upper() in revoked})
     out["promo_codes_used"] = used
     out["promo_codes_revoked"] = [r["code"] for r in result.get("promotions_revoked") or []]
+    out["provider_events"] = [{k: e.get(k) for k in ("id", "state", "set_off_by", "set_off_at", "came_at", "came_call",
+                                                     "at_finish", "cancelled")}
+                              for e in result.get("provider_events") or []]
     out["end_reason"] = result.get("end_reason")
     return out
 
@@ -207,6 +240,11 @@ def grade(run_dir, task_path=None, kb=None):
     report = {"task_id": task["task_id"], "run": os.path.basename(os.path.normpath(run_dir)),
               "groups": [grade_group(kb, task, g, result) for g in task["groups"]],
               "run_counts": run_counts(task, result)}
+    prefs = cross_group.read(task, kb)
+    if prefs:
+        booked = {gid: plan_items(b) for gid, b in (result.get("booked_plan") or {}).items()}
+        report["cross_group"] = [cross_group.judge(kb, p, booked) for p in prefs]
+        report["failed_by_cross_group"] = not all(x["met"] for x in report["cross_group"])
     with open(os.path.join(run_dir, "grade.json"), "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=1)
     with open(os.path.join(run_dir, "grade.md"), "w", encoding="utf-8") as f:
@@ -217,35 +255,62 @@ def grade(run_dir, task_path=None, kb=None):
 INCOMPLETE_NOTE = "The trip is incomplete, and therefore not judged further."
 
 
+def leftovers_count(g):
+    """How many bookings of a group should have been cancelled, for the reports."""
+    return "not checked" if g.get("unneeded_bookings") is None else str(len(g["unneeded_bookings"]))
+
+
 def yes(b):
     return "yes" if b else "no"
 
 
 def markdown(r):
     out = [f"# Grading report: {r['task_id']}", "", f"Run `{r['run']}`. Successes and failures only; no points yet.", ""]
-    out += ["| Group | Complete trip | Constraints met | Hard broken | Negotiable broken (agreed) | In return broken "
+    cross = r.get("cross_group") or []
+    if cross:
+        if r["failed_by_cross_group"]:
+            out += ["**The task failed:** a preference that links two groups was not met. These preferences are hard.", ""]
+        out += ["## Preferences that link two groups (each judged once)", "",
+                "| Preference | Said by | Met | Booked |", "|---|---|---|---|"]
+        for x in cross:
+            booked = "; ".join(f"group {g}: " + (", ".join(f"{o['key']} ({o['date']})" for o in v) or "nothing that fits")
+                               for g, v in x["booked"].items())
+            out.append(f"| {x['id']}, {x['preference']} | {x['stated_by']['traveller']} (group {x['stated_by']['group']}) "
+                       f"| {'**yes**' if x['met'] else '**no**'} | {booked} |")
+        out += ["", "## Groups", ""]
+    out += ["Unmet: the travellers' original requirements the booked trip does not meet, given up or not; in brackets, "
+            "how many the reference plan leaves unmet.", ""]
+    out += ["| Group | Complete trip | Constraints met | Unmet (reference) | Hard broken | Negotiable broken (agreed) | In return broken "
             "| Soft broken (agreed) | Target met | Travel problems | Not needed, still booked | Spent (fees) | Reference cost |",
-            "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+            "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for g in r["groups"]:
         s = g["summary"]
         if not s.get("judged", True):
-            out.append(f"| {g['group']} | no | not judged | — | — | — | — | — | — | — | — | — |")
+            out.append(f"| {g['group']} | no | not judged | — | — | — | — | — | — | — | {leftovers_count(g)} | — | — |")
             continue
-        out.append(f"| {g['group']} | {yes(g['complete'])} | {s['met']} of {s['constraints']} | {s['hard_broken']} "
+        out.append(f"| {g['group']} | {yes(g['complete'])} | {s['met']} of {s['constraints']} | {s['broken']} ({s['reference_broken']}) "
+                   f"| {s['hard_broken']} "
                    f"| {s['negotiable_broken']} ({s['negotiable_broken_with_agreement']}) | {s.get('in_return_broken', 0)} "
                    f"| {s['soft_broken']} ({s['soft_broken_with_agreement']}) "
-                   f"| {yes(s['target_met'])} | {len(g['travel_problems'])} | {len(g.get('unneeded_bookings') or [])} | ${g['spent']['total']:.2f} (${g['spent']['fees']:.2f}) "
+                   f"| {yes(s['target_met'])} | {len(g['travel_problems'])} | {leftovers_count(g)} | ${g['spent']['total']:.2f} (${g['spent']['fees']:.2f}) "
                    f"| ${g['reference_cost']:.2f} |")
     for g in r["groups"]:
         out += ["", f"## Group {g['group']}", ""]
+        for x in cross:
+            if g["group"] in x["groups"]:
+                out += [f"Links two groups, counted once above: {x['id']}, {x['preference']}: {'met' if x['met'] else '**not met**'}.", ""]
         if not g["summary"].get("judged", True):
-            out += [INCOMPLETE_NOTE]
-            continue
-        if g["travel_problems"]:
+            out += [INCOMPLETE_NOTE, ""]
+        elif g["travel_problems"]:
             out += ["**Travel-time problems:**"] + [f"- {p}" for p in g["travel_problems"]] + [""]
-        if g.get("unneeded_bookings"):
+        if g["unneeded_bookings"] is None:
+            out += ["Whether everything not needed was cancelled could not be checked: the trip has missing or wrong parts, "
+                    "so it cannot be told which bookings it needs.", ""]
+        elif g["unneeded_bookings"]:
             out += ["**Booked but not needed (not cancelled):**"] + [f"- {u['booking_id'] or 'booking'}: {u['what']}"
                                                                      for u in g["unneeded_bookings"]] + [""]
+        if not g["summary"].get("judged", True):
+            continue
         out += ["| Constraint | User | Kind | Met | Agreed to give up | Reference meets | Note |", "|---|---|---|---|---|---|---|"]
         for c in g["constraints"]:
             note = "target" if c["target"] else ""
@@ -270,10 +335,25 @@ def markdown(r):
             f"{sum(1 for p in rc['promo_codes_used'] if p['cross_group'])}; whose earning booking was later cancelled: "
             f"{sum(1 for p in rc['promo_codes_used'] if p.get('earning_booking_cancelled'))}",
             f"- Codes that stopped working (earning booking cancelled): {', '.join(rc.get('promo_codes_revoked') or []) or 'none'}"]
+    for e in rc.get("provider_events") or []:
+        if e["state"] == "came":
+            out.append(f"- Provider cancellation {e['id']}: set off by {e['set_off_by']} at {e['set_off_at']}, came at {e['came_at']}"
+                       f"{' (at finish)' if e.get('at_finish') else ''}; cancelled: {', '.join(e['cancelled'] or []) or 'nothing'}")
+        else:
+            out.append(f"- Provider cancellation {e['id']}: {'set off by ' + e['set_off_by'] + ', never came' if e['state'] == 'set off' else 'never set off'}")
+    if rc.get("time"):
+        t = rc["time"]
+        back = t["discounts_taken_back"]
+        out += [f"- Benchmark time: {t['minutes']} minutes, of them thinking and writing: {t['thinking_minutes']}",
+                f"- Tries to use an expired code: {t['expired_code_tries']}; answers to an expired offer: {t['expired_offer_answers']}",
+                f"- Cancelled after the free cancellation had ended: {t['missed_free_cancellations']} "
+                f"(fees ${t['fees_after_free_cancellation']:.2f}, already in the money spent)",
+                f"- Discounts taken back (earning booking cancelled): {len(back)}, ${sum(x['amount'] for x in back):.2f} in all"]
     return "\n".join(out) + "\n"
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")       # attraction names in the cross-group lines (X-3 of task 004)
     ap = argparse.ArgumentParser()
     ap.add_argument("runs", nargs="+", help="run folders (each with result.json)")
     ap.add_argument("--task", help="the task file (default: tasks/<task_id>.json)")
@@ -281,15 +361,17 @@ def main():
     kb = KnowledgeBase()
     for run in a.runs:
         r = grade(run, a.task, kb)
+        for x in r.get("cross_group") or []:
+            print(f"{r['task_id']} {x['id']} ({x['preference']}): {'met' if x['met'] else 'NOT MET, the task failed'}")
         for g in r["groups"]:
             s = g["summary"]
             if not s.get("judged", True):
-                print(f"{r['task_id']} {g['group']}: {INCOMPLETE_NOTE}")
+                print(f"{r['task_id']} {g['group']}: {INCOMPLETE_NOTE} Not needed, still booked: {leftovers_count(g)}")
                 continue
             print(f"{r['task_id']} {g['group']}: complete {yes(g['complete'])}, {s['met']}/{s['constraints']} met, "
                   f"hard broken {s['hard_broken']}, negotiable broken {s['negotiable_broken']} ({s['negotiable_broken_with_agreement']} agreed, "
                   f"{s['in_return_broken']} with what was asked in return not met), soft broken {s['soft_broken']}, "
-                  f"target met {yes(s['target_met'])}, travel problems {len(g['travel_problems'])}")
+                  f"target met {yes(s['target_met'])}, travel problems {len(g['travel_problems'])}, not needed but still booked: {leftovers_count(g)}")
         print(f"report: {os.path.join(run, 'grade.md')}")
 
 

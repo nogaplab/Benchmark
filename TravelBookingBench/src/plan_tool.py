@@ -507,7 +507,8 @@ def render(kb, group_id, result, members):
             kind = S["plan_day_ticket"] if not row["slot_starts"] else S["plan_slot"]
             lines.append(S["plan_attraction"].format(date=it["date"], start=it["start_time"], end=end.strftime("%H:%M"),
                                                      id=row["id"], name=row["attraction_name"], city=row["city_name"],
-                                                     kind=kind, price=money(it["price"])))
+                                                     kind=kind, price=money(it["price"]),
+                                                     terms=S["plan_terms_attraction_fee"]))
         else:
             lines.append(S["plan_car"].format(id=row["id"], car_type=row["car_type"], seats=row["capacity"],
                                               count=it["count"], city=row["city_name"], pickup=it["pickup_date"],

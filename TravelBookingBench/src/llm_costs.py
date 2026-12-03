@@ -111,7 +111,8 @@ class MeteredLLM:
         tokens = normalize_usage(out.get("usage"))
         cost, source = call_cost(tokens, self.price)
         rec = {"model": self.model, "served_models": (out.get("usage") or {}).get("served_models"),
-               "latency": round(time.perf_counter() - start, 3),
+               "latency": round(time.perf_counter() - start, 3),        # with failed attempts and waits
+               "reply_seconds": round(out["seconds"], 3),               # without them: the thinking time (clock.py)
                "input": tokens["input"], "output": tokens["output"], "reasoning": tokens["reasoning"],
                "cached": tokens["cached"], "cost": cost, "cost_source": source,
                "retries": len(out.get("retries") or []), "retry_errors": out.get("retries") or [],

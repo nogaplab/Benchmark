@@ -12,6 +12,10 @@ Both return a dict:
               ("reasoning_content" for DeepSeek and some providers, "reasoning" for vLLM and OpenRouter)
   usage       the API's usage record as a dict, or None
   retries     failed attempts before this reply, and their errors
+  seconds     how long the model took to reply, in real seconds: the agent's thinking and writing time in the
+              benchmark (clock.py). Only the attempt that gave the reply counts, not failed attempts or the
+              waiting between them. It includes the time to send the request and read the input, which the
+              APIs do not report apart from hidden thinking.
 Messages are in the OpenAI format (role / content / tool_calls / tool_call_id).
 """
 
@@ -37,7 +41,9 @@ class ChatLLM:
         from openai import OpenAI  # imported here so tests run without the package
         self.model = model
         base_url = base_url or os.environ.get("OPENAI_BASE_URL")
-        self.client = OpenAI(api_key=api_key or os.environ.get("OPENAI_API_KEY"), base_url=base_url)
+        # max_retries=0: the package would retry inside one call (twice by default), and the failed attempts
+        # and waits would count as thinking; chat() does the retrying
+        self.client = OpenAI(api_key=api_key or os.environ.get("OPENAI_API_KEY"), base_url=base_url, max_retries=0)
         self.temperature, self.max_tokens = temperature, max_tokens
         self.extra_body, self.max_retries = dict(extra_body or {}), max_retries
         self.params = dict(params or {})   # sent as they are, e.g. {"reasoning_effort": "low"}
@@ -58,7 +64,9 @@ class ChatLLM:
         errors = []
         for attempt in range(1, self.max_retries + 1):
             try:
+                started = time.perf_counter()
                 r = self.client.chat.completions.create(**params)
+                seconds = time.perf_counter() - started
                 m = r.choices[0].message
                 calls = []
                 for tc in m.tool_calls or []:
@@ -69,7 +77,7 @@ class ChatLLM:
                     calls.append({"id": tc.id, "name": tc.function.name, "arguments": args})
                 return {"content": (m.content or "").strip() or None, "tool_calls": calls,
                         "reasoning": _reasoning(m), "usage": r.usage.model_dump() if r.usage else None,
-                        "retries": errors}
+                        "retries": errors, "seconds": seconds}
             except Exception as e:
                 errors.append(f"{type(e).__name__}: {e}"[:500])
                 if attempt == self.max_retries:
@@ -80,15 +88,17 @@ class ChatLLM:
 CLI_PROTOCOL = """
 
 [How you call tools here]
-The tools listed below are not called directly: the only thing you can call is StructuredOutput, once, to give your reply. To use the tools, write the calls into the "tool_calls" list of that reply: each call is {{"name": tool name, "arguments": {{...}}}}, with the arguments the tool's parameters describe. The system then carries them out in order, and their results come back to you in the next message. "content" is optional text that reaches nobody (use send_message to write to a chat). Only the listed tools exist.
+The tools listed below are not called directly: the only thing you can call is StructuredOutput, once, to give your reply. To use the tools, write the calls into the "tool_calls" list of that reply: each call is {{"name": tool name, "arguments": {{...}}}}, with the arguments the tool's parameters describe. The system then carries them out, as described above, and all their results come back to you in the next message. "content" is optional text that reaches nobody. Only the listed tools exist.
 
 [Tools]
 {tools}"""
 
-# added to every call (agent and users), as the user chose on 2026-11-12: the CLI adds the real date
+# added to every call (agent and users), as the user chose on 2026-11-12: the CLI adds the real date. Since
+# 2026-11-30 it covers the time too, and names the tool results, where the benchmark's clock is shown; since
+# 2026-12-01 also the messages (the reply to a message with no tool call shows it too).
 CLI_DATE_NOTE = """
 
-The date that counts is the one given in these instructions; ignore any other date or environment information you may see."""
+The date and time that count are the ones given in these instructions, in the tool results and in the messages you get; ignore any other date, time or environment information you may see."""
 
 CLI_SCHEMA = {"type": "object", "properties": {
     "content": {"type": ["string", "null"]},
@@ -135,6 +145,9 @@ class ClaudeCodeLLM:
     subscription login: a short environment block (the empty folder's path, the OS, the real
     date) and the account's email. (`--bare` removes them but needs an API key.)
     usage["cost"] is the CLI's own estimate at API list prices; a subscription is not billed per call.
+    "seconds" is the time the CLI reports for its model requests (duration_api_ms), without starting the
+    program (about 1.5 s in a check on 2026-12-01); if it is not reported, the whole run's time. Requests the
+    CLI retries by itself may be in it.
     """
 
     def __init__(self, model, effort=None, exe=None, timeout=1800, max_retries=4):
@@ -169,9 +182,13 @@ class ClaudeCodeLLM:
                 with open(os.path.join(work, "..", os.path.basename(work) + "_system.txt"), "w", encoding="utf-8") as f:
                     sys_path = f.name
                     f.write(system)
+                started = time.perf_counter()
                 p = subprocess.run(args + ["--system-prompt-file", sys_path], input=prompt, cwd=work, env=env,
                                    capture_output=True, text=True, encoding="utf-8", timeout=self.timeout)
+                seconds = time.perf_counter() - started
                 d = json.loads(p.stdout)
+                if d.get("duration_api_ms"):
+                    seconds = min(seconds, d["duration_api_ms"] / 1000)     # side requests can overlap: never more than the run
                 if d.get("is_error"):
                     raise RuntimeError(f"claude -p: {d.get('result') or d.get('subtype')}")
                 u = d.get("usage") or {}
@@ -194,7 +211,8 @@ class ClaudeCodeLLM:
                     content = (so.get("content") or "").strip() or None
                 else:
                     calls, content = [], (d.get("result") or "").strip() or None
-                return {"content": content, "tool_calls": calls, "reasoning": None, "usage": usage, "retries": errors}
+                return {"content": content, "tool_calls": calls, "reasoning": None, "usage": usage, "retries": errors,
+                        "seconds": seconds}
             except Exception as e:
                 errors.append(f"{type(e).__name__}: {e}"[:500])
                 if attempt == self.max_retries:
@@ -224,7 +242,8 @@ def _find_claude_cli():
 
 
 class ScriptedLLM:
-    """policy(messages, tools) -> str (a text reply) or dict (content / tool_calls / reasoning / usage)."""
+    """policy(messages, tools) -> str (a text reply) or dict (content / tool_calls / reasoning / usage / seconds).
+    seconds, the thinking and writing time, is 0 if left out, so a scripted run always takes the same time."""
 
     def __init__(self, policy, model="scripted"):
         self.policy = policy
@@ -238,4 +257,4 @@ class ScriptedLLM:
             out = {"content": out}
         calls = [dict(c, id=c.get("id", f"call_{self.calls}_{i}")) for i, c in enumerate(out.get("tool_calls", []))]
         return {"content": out.get("content"), "tool_calls": calls, "reasoning": out.get("reasoning"),
-                "usage": out.get("usage"), "retries": []}
+                "usage": out.get("usage"), "retries": [], "seconds": out.get("seconds", 0)}

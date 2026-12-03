@@ -215,6 +215,8 @@ It does not show availability. Filters: car type, minimum seats, extras (exact n
 
 ## What the agent never sees in a search
 
+Also never in a search: free cancellation periods, which a task sets for its own bookings. They are not part of the data (user, 2026-12-01). Built on 2026-12-01: the periods that the first version of the time code gave to many items are gone.
+
 - **Availability:** what is sold out, which room types, seats or slots are gone. The agent finds out only by booking.
 - **Price changes at booking:** they come as an offer.
 - **Promotions:** a promo code appears only in the confirmation of a booking that earns it.

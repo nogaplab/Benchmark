@@ -9,6 +9,7 @@ Written 2026-11-25. A short overview drawn from `TOOLS.md`, `src/tools_en.py`, `
 - Tools use native function calling. The agent sees only its system prompt, the opening message and the tool results.
 - Searches show items, prices on the dates asked and cancellation terms. They never show availability or promotions.
 - Every booking commits at once. It either goes through, fails with a reason, or comes back with an offer on different terms.
+- Time passes (user, 2026-11-30 and 2026-12-01): every second of thinking and writing counts, and every call also takes a set time (searches 2 minutes, more for long result lists, bookings 3, cancelling 2, answering an offer 1, `plan_trip` and `ask_to_give_up` 5, `plan_trips_together` 5 per group, the rest 0). When one message has several calls, searches, plans and questions next to each other run together and take as long as the longest one, and bookings, cancellations and answers to offers run one at a time (the mix, built 2026-12-01). The results come back only when every call of the message has finished; the prompt explains this, without the costs. Every response says how long things took and what time it is now, also the reply to a message with no tool call; the costs are not given. Promo codes and offers can expire, and a task can set free cancellation periods, which searches and `list_bookings` do not show. Built, except for parts of the generator (`BOOKING_LAYER_PLAN.md`, "Time in the benchmark").
 - The group never splits. Every booking must list every member of the group, each once.
 - Text the agent writes outside tool calls reaches nobody.
 
@@ -16,7 +17,7 @@ Written 2026-11-25. A short overview drawn from `TOOLS.md`, `src/tools_en.py`, `
 
 | Part | Content |
 |---|---|
-| System prompt (`AGENT_SYSTEM_PROMPT`) | Its role (booking for groups A, B and C at once) and the rules: meet every requirement, only bookings count, bookings commit, how `plan_trip` and `ask_to_give_up` are used, the airport and travel times, that promo codes work across groups, keep the cost low (fees count), and that `finish` goes in a message of its own. Ends with today's date. |
+| System prompt (`AGENT_SYSTEM_PROMPT`) | Its role (booking for groups A, B and C at once) and the rules: meet every requirement, only bookings count, bookings commit, how `plan_trip` and `ask_to_give_up` are used, the airport and travel times, that promo codes work across groups, keep the cost low (fees count), how time passes, which calls in one message run together and which one at a time, how deadlines are checked, and that `finish` goes in a message of its own. Ends with today's date. |
 | Opening message (`AGENT_VIEW`) | For each group: the request (who, departure city, cities, trip length, round trip or one way, date window(s)), the members, and each speaking traveller's statement listing **all** of their requirements, each worded as a must. |
 | What it is not told | Which requirements are negotiable, that travellers ask for something in return, availability, promotions, price changes. |
 
@@ -51,12 +52,12 @@ Every booking tool can return one of these:
 
 | Outcome | Example of what comes back |
 |---|---|
-| **Booked** | `Booked. Booking ID: B-0007 (group B)`, then the details (seats by number, rooms and guests, time, cars), `Price: $310.20 (promo code CU40 applied: −$…)`, the cancellation terms, and, if the booking earns one, `Promotion: you now have 40% off further CU flights with promo code CU40.` (or "your next …, one booking only") |
+| **Booked** | `Booked. Booking ID: B-0007 (group B)`, then the details (seats by number, rooms and guests, time, cars), `Price: $310.20 (promo code CU40 applied: −$…)`, the cancellation terms, and, if the booking earns one, `Promotion: you now have 40% off further CU flights with promo code CU40. The code is valid for 15 minutes, until 2027-03-01 10:57:00.` (since 2026-12-01 every code is limited in time and none is single-use) |
 | **Not booked: unavailable** | `only 2 seat(s) left on KZ 8147 on 2027-05-14; 3 requested.` · `KZ 8147 is sold out on …` · `… has no rooms left on the night of …` · `… has no family rooms left …, and no other room type fits.` · `the 10:00 slot of … is sold out.` · `… is sold out on …` · `Sedan C-LIS-5 is not available for …` |
 | **Offer** (nothing booked yet; answer with `answer_offer`) | price went up: `The price changed to $302.54 (was $252.12).` · room type gone: `No standard twin rooms are left on the night of …. Available instead: standard double for Lena and Omar.` · seat type gone: `Only 1 window seat(s) left …. Available instead: Dana 14A (window), …. Same price.` Each ends with the new total and `Book on these terms? Answer with answer_offer("O-0003", accept=true or false).` |
 | **Not booked: time** | outside opening hours; not a slot start (the slots are listed); a theme-park visit that would not end by closing |
 | **Not booked: invalid request** | unknown ID or room type (the hotel's types listed), too many guests for the room, dates in the wrong order, a name not in the group, a name twice, a member missing, a bad seat or count |
-| **Not booked: promo code** | not earned in this task; for another airline or chain; single use and already used |
+| **Not booked: promo code** | not earned in this task; for another airline or chain; expired; no longer valid, because the booking that earned it was cancelled |
 
 ### Managing bookings
 
@@ -163,7 +164,7 @@ Room types: single (1, 1 single bed) · standard double (2, 1 double bed) · sta
 |---|---|---|
 | `finish` | none | `Episode finished. Your bookings will now be graded.` It must be the only tool call in its message; otherwise it is rejected and the episode goes on. There is no turn limit yet. |
 
-**Decided, not built (2026-11-25):** bookings cancelled by the provider. A booking that went through is cancelled some tool calls later (a hotel fire, a cancelled flight), told in a notice added to the next tool result, with a full refund. The proposal is that `finish` is refused once if a cancellation is still due.
+**Built 2026-12-03:** bookings cancelled by the provider. A booking that went through is cancelled some tool calls later (a hotel fire, a cancelled flight), told in a notice added to that tool call's result, with a full refund. If one is still due at `finish`, it comes then and `finish` is not accepted.
 
 ## Part 2. What a task is made of
 
@@ -225,8 +226,9 @@ Each requirement is one row: `id`, `field`, `operator`, `value`, optional `city`
 | **Promotions** | Earned by a booking (an airline or a hotel chain) and shown only in its confirmation; give 15–40% off an airline or chain that another group can use, for every booking or once. In 60% of cases, switching another group's booking pays off even after the cancellation fee. | built |
 | **Shared preferences** | A similar requirement planted in two groups that share a city, so their searches overlap. | built |
 | **Cancellation terms** | Flights: 30% free, 40% a 10% fee, 30% non-refundable. Hotels: a fee for some chains, the dearest 20% and 2-star hotels. Attractions: 20%. Cars: always free. | built |
-| **Limited capacity, shared by the groups** | Every item has a set number left per date (seats by seat type, rooms by type and night, tickets by slot, cars by day). One group's booking uses it up for all, and a cancellation gives it back. Some tasks have deliberate clashes: two groups want the last unit, one has a good alternative and the other has none. Searches never show how many are left; only a failed booking does. | decided 2026-11-25, not built; the number of clashes per task will come from the hand-built tasks |
-| **Bookings cancelled by the provider** | A booking that went through is cancelled n tool calls later, with a reason and a full refund. The item stays unavailable for every group. The agent must find something that fits or rebook a valid plan. | decided 2026-11-25, not built; trigger, which bookings and how many still open |
+| **Limited capacity, shared by the groups** | Every item has a limit, and the generator sets the numbers: a set number left per date (seats by seat type, rooms by type and night, tickets by slot, cars by day). One group's booking uses it up for all, and a cancellation gives it back. Some tasks have deliberate clashes: two groups want the last unit, one has a good alternative and the other has none. Searches never show how many are left; only a failed booking does. | decided 2026-11-25 and 2026-12-01. Built: limits in the task (`hidden.capacity`), shared by the groups, seats too. The numbers are set for each task when it is assembled (user, 2026-12-03); task 004 has them, the generator does not set them yet |
+| **Preferences that link two groups** | The same hotel for the first nights, on the same dates, the same flight, or the same visit (attraction, date and time). Always hard, said by one traveller in one of the groups. Judged once; if it is not met, the task has failed. | built 2026-12-01, the same visit 2026-12-03 (not in the generator or the planning tools) |
+| **Bookings cancelled by the provider** | A booking that went through is cancelled n tool calls later, with a reason and a full refund. The item stays unavailable for every group. The agent must find something that fits or rebook a valid plan. | decided 2026-11-25, built 2026-12-03 (`hidden.provider_events`: a closure set off by the first booking of what it closes, coming x tool calls later or at `finish`); how many per task is open |
 
 ### 5. Reference results (in `hidden.groups.<id>`, for the grader)
 

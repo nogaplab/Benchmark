@@ -41,7 +41,7 @@ task = {
         ],
         "promotions": [
             {"code": "AIR30", "earned_by": {"kind": "flight", "airline": flight["airline_code"]},
-             "applies_to": {"kind": "hotel", "chain": chain_hotel["chain"]}, "discount": 0.30, "use": "once"},
+             "applies_to": {"kind": "hotel", "chain": chain_hotel["chain"]}, "discount": 0.30, "valid_minutes": 240},
         ],
         "price_change_rate": 0.0,
     },
@@ -84,11 +84,12 @@ check(e, "offer")
 offer = e["result"].split('answer_offer("')[1].split('"')[0]
 check(show("answer_offer", offer_id=offer, accept=True), "booked")
 assert "AIR30" in env.earned
-# groups do not compete: group B still gets the one window seat left, although group A took one
+# the groups share the seats (user, 2026-11-25): group A took the one window seat left, so group B is offered another
 e = show("book_flight", group="B", flight_number=flight["flight_number"], date="2027-06-02",
          passengers=[{"name": "Noa", "seat": "window"}, {"name": "Avi"}])
-check(e, "booked")
-assert "window" in e["result"]
+check(e, "offer")
+assert "Only 0 window seat(s) left" in e["result"], e["result"]
+check(show("answer_offer", offer_id=e["result"].split('answer_offer("')[1].split('"')[0], accept=True), "booked")
 # too few seats left
 check(show("book_flight", group="A", flight_number=flight["flight_number"], date="2027-06-03",
            passengers=["Jana", "Petr", "Marie"]), "unavailable")
@@ -101,9 +102,9 @@ e = show("book_hotel", group="C", hotel_id=chain_hotel["id"], check_in="2027-06-
 check(e, "offer")
 offer = e["result"].split('answer_offer("')[1].split('"')[0]
 check(show("answer_offer", offer_id=offer, accept="true"), "booked")
-# single-use code already used
+# a code can be used any number of times in its time (user, 2026-12-01)
 check(show("book_hotel", group="B", hotel_id=chain_hotel["id"], check_in="2027-06-02", check_out="2027-06-03",
-           rooms=[{"room_type": "standard double", "guests": ["Noa", "Avi"]}], discount_code="AIR30"), "invalid")
+           rooms=[{"room_type": "standard double", "guests": ["Noa", "Avi"]}], discount_code="AIR30"), "booked")
 # hotel with no rooms on one night
 check(show("book_hotel", group="B", hotel_id=other_hotel["id"], check_in="2027-06-03", check_out="2027-06-05",
            rooms=[{"room_type": "standard twin", "guests": ["Noa", "Avi"]}]), "unavailable")
@@ -125,20 +126,22 @@ check(show("book_attraction", group="B", attraction_id=theme_park["id"], date="2
 # car
 check(show("book_car", group="A", car_id=car["id"], pickup_date="2027-06-04", return_date="2027-06-06"), "unavailable")
 check(show("book_car", group="A", car_id=car["id"], pickup_date="2027-06-02", return_date="2027-06-05", count=2), "booked")
-# cancel the hotel that used the single-use code: the code is free again
+# cancel a hotel that used the code: the code still works
 hotel_booking = next(b for b in env.bookings if b["kind"] == "hotel")
 check(show("cancel_booking", booking_id=hotel_booking["id"]), "cancelled")
-assert "AIR30" not in env.used_once
-# cancel group B's flight booking first (another matching flight): AIR30 moves to it and keeps working
+assert "AIR30" in env.earned and not env.revoked
+# cancel the flight that earned AIR30: the code stops working, although another active flight would have earned
+# it too (user, 2026-12-01; before, the code moved to that booking)
 flight_bookings = [b for b in env.bookings if b["kind"] == "flight" and b["status"] == "active"]
 earner = next(b for b in flight_bookings if "AIR30" in b["earned"])
 other = next(b for b in flight_bookings if b is not earner)
-check(show("cancel_booking", booking_id=earner["id"]), "cancelled")
-assert env.earned["AIR30"]["booking_id"] == other["id"] and not env.revoked
-# cancel the last flight that earns it: the code stops working
-e = show("cancel_booking", booking_id=other["id"])
+e = show("cancel_booking", booking_id=earner["id"])
 check(e, "cancelled")
 assert "AIR30" in e["result"] and "AIR30" not in env.earned and env.revoked[0]["code"] == "AIR30"
+assert [x["group"] for x in env.taken_back] == ["B"]        # the other booking that used it loses its discount
+e = show("cancel_booking", booking_id=other["id"])
+check(e, "cancelled")
+assert "AIR30" not in e["result"] and len(env.revoked) == 1
 check(show("book_hotel", group="C", hotel_id=chain_hotel["id"], check_in="2027-06-02", check_out="2027-06-05",
            rooms=[{"room_type": "standard double", "guests": ["Lena", "Omar"]}], discount_code="AIR30"), "invalid")
 show("list_bookings")

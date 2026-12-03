@@ -7,7 +7,8 @@ request: the agent calls ask_to_give_up(group, traveller, requirement), quoting 
 the traveller stated it, and the traveller answers at once, from a script:
 - the quote is matched to the traveller's own requirements by its words (match_requirement); if it
   matches none, or two equally well, the traveller asks which one is meant;
-- a hard requirement is refused;
+- a hard requirement is refused, and so is a preference that links two groups, which is always hard
+  (cross_group.py; user, 2026-12-01): only the one traveller who states it knows about it;
 - a negotiable one is given up, and the traveller asks for something in return (the constraint's
   `in_return`, set by the task generator): a cap on their own share or another wish; for a budget,
   a higher cap. The agreement is recorded, and the demand is then a requirement too (grade.py);
@@ -19,6 +20,7 @@ Before 2026-11-19 this was group_chat.py: three group chats with language-model 
 
 import re
 
+import cross_group
 from strings_en import GIVE_UP
 
 STOP = {"i", "me", "my", "we", "us", "our", "the", "a", "an", "to", "of", "and", "or", "in", "on", "at", "for",
@@ -66,6 +68,7 @@ def _demand(c):
 class Travellers:
     def __init__(self, task):
         self.groups = {g["group_id"]: g for g in task["groups"]}
+        self.cross = cross_group.read(task)
         self.agreements = {gid: [] for gid in self.groups}   # {"user", "constraint_id", "step", "in_return"}
         self.requests = []                                    # every ask_to_give_up, for the log
         self.step = 0
@@ -87,7 +90,7 @@ class Travellers:
             return GIVE_UP["child"].format(name=user["name"]), "invalid", rec
         if not quote:
             return GIVE_UP["empty"], "invalid", rec
-        c = match_requirement(quote, user.get("constraints", []))
+        c = match_requirement(quote, user.get("constraints", []) + cross_group.requirements(self.cross, gid, user["name"]))
         if c is None:
             text, outcome = GIVE_UP["no_match"], "no_match"
         elif c["kind"] != "negotiable":

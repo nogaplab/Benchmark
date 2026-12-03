@@ -2,3 +2,6 @@
 openai>=1.40
 # The planner tool's solver (plan_solver.py): HiGHS, an exact MILP solver (MIT licence).
 highspy>=1.16
+# SciPy ships the same HiGHS bindings (scipy.optimize._highspy); plan_solver.py uses them when highspy cannot be
+# loaded (2026-12-03: Windows' Smart App Control blocked highspy's unsigned DLL on this machine), with the same calls.
+scipy>=1.14

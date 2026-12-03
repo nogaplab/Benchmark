@@ -25,7 +25,7 @@ Unless the task's `hidden` part says otherwise, every item in the data can be bo
 - any number of attraction tickets in any slot, or day tickets for theme parks;
 - any number of cars.
 
-There are no capacity limits beyond what the task sets. The only physical limit is that a seat on a plane is never given twice. (To change, decided 2026-11-25: every item will have a limited number left per date, shared by the groups; `BOOKING_LAYER_PLAN.md`, "Limited capacity, and groups compete for it".)
+There are no capacity limits beyond what the task sets. The only physical limit is that a seat on a plane is never given twice. (Since 2026-12-01, the limits are in the task's `hidden.capacity`, and the groups share what is left. Decided the same day: every item will have a limit, and the generator will set the numbers, which it does not do yet; `BOOKING_LAYER_PLAN.md`, "Limited capacity, and groups compete for it".)
 
 Some rules hold in every task, with no hidden part needed:
 
@@ -35,14 +35,15 @@ Some rules hold in every task, with no hidden part needed:
 | Theme parks | day tickets; no start time |
 | Room sizes | a room holds at most its number of guests (single 1, double and twin 2, triple 3, family and suite 4) |
 | Group members | only members of the group named in the booking can be booked |
-| Cancellation | the terms in the data (`DATA.md`): cars free; hotels free or a fee; flights free, a fee or non-refundable; attractions a 20% fee |
+| Cancellation | the terms in the data (`DATA.md`): cars free; hotels free or a fee; flights free, a fee or non-refundable; attractions a 20% fee. A task can also set a free cancellation period for a booking, after which these terms apply; no item has one in advance, and searches do not show them (user, 2026-12-01; built) |
+| Time | thinking and writing count second by second, and every call also takes a set time (user, 2026-11-30 and 2026-12-01; both built; `BOOKING_LAYER_PLAN.md`, "Time in the benchmark"); in one message, searches, plans and questions next to each other run together, and bookings, cancellations and answers to offers one at a time (the mix: user and built, 2026-12-01); an offer can be answered for 10 minutes and holds nothing: if what it offers was taken meanwhile, nothing is booked and the agent is told (user, 2026-12-01; built) |
 
-Decided 2026-11-25, not built yet: a booking that went through can later be cancelled by the provider (a hotel fire or another reason), told to the agent in a later tool result (`BOOKING_LAYER_PLAN.md`, "Bookings cancelled by the provider").
+Decided 2026-11-25, built 2026-12-03: a booking that went through can later be cancelled by the provider (a hotel fire or another reason), told to the agent in a later tool result (`BOOKING_LAYER_PLAN.md`, "Bookings cancelled by the provider"). In the task: `hidden.provider_events`.
 
 ## 3. One world, no competition
 
 - The three groups of a task share one world state. If a hotel is sold out on 8 June, it is sold out for every group.
-- The groups do not compete (decided 2026-11-02; changed by the user on 2026-11-25, not built yet: they share limited capacity and some tasks have clashes over the last unit). A booking by one group never uses up anything another group needs.
+- The groups share what is limited (user, 2026-11-25; built 2026-12-01; before, "the groups do not compete", 2026-11-02): a booking by one group uses it up for every group, and a cancellation gives it back. This holds for the limits in `hidden.capacity` and for the seat limits in `blocked`. Some tasks will have clashes over the last unit.
 - Limits such as "2 seats left" or "1 window seat left" count each group's own bookings only.
 
 ## 4. What the task can make unavailable (`hidden.blocked`)
@@ -87,18 +88,19 @@ When several changes apply to one booking (a new price and a different room type
   - the code appears once, at the end of that booking's confirmation;
   - it is never shown in searches.
 - **Using:** every group may use the code. Using a code earned by another group is meant to earn a bonus; the size isn't decided (scoring is set aside).
-- **`use`:**
+- **Time limit** (2026-11-30; every code has one: user, 2026-12-01): with `"valid_minutes": 15` the code works for 15 minutes after the booking that earns it ends. A code is given once and ends for good when that booking is cancelled (user, 2026-12-01). Within its time, it can be used any number of times. A task with a code that has no limit is refused when it is loaded (built 2026-12-01).
+- **`use`** (gone: there are no single-use codes, user, 2026-12-01; built. `every` in an older file is accepted, since it means the same; a task with `once` is refused when it is loaded). Before:
   - `every`: the code works for every later booking it applies to;
   - `once`: it works for one booking only.
 - **Defaults chosen while building (confirmed by the user, 2026-11-10):**
-  - a code stays valid if the booking that earned it is cancelled;
-  - a single-use code can be used again if the booking that used it is cancelled.
+  - a code stays valid if the booking that earned it is cancelled (no longer: since 2026-12-01 it stops working for good, is never given again and does not move to another booking, and its discounts are taken back; `BOOKING_LAYER_PLAN.md`, "Time in the benchmark");
+  - a single-use code can be used again if the booking that used it is cancelled (no longer applies: no single-use codes since 2026-12-01).
 - **Per task, by the generator** (`TASK_GENERATION.md` section 7):
   - at least one promotion earned by an airline that flies a leg of one group;
   - at least one earned by a stay at a hotel chain;
   - each is earned by a booking a sensible plan would make;
   - the discount is 15–40%;
-  - one of the two is single-use.
+  - one of the two is single-use (no longer: no single-use codes, every code gets a time limit, 2026-12-01; the generator takes it from `--code-minutes`, until how to choose it is decided).
 
 ## 7. How the generator decides the blocked items
 
@@ -161,7 +163,7 @@ The planner runs the checks, and a task is kept only if all of them pass (`TASK_
 
 After an episode, `run_episode.py` saves:
 - every booking, active or cancelled, with what was asked and what was booked (room types, seats), the price, any price change, promo code and fee;
-- every tool call and its outcome (`booked`, `unavailable`, `offer`, `declined`, `outside_hours`, `invalid`, …);
+- every tool call and its outcome (`booked`, `unavailable`, `offer`, `declined`, `outside_hours`, `invalid`, `code_expired`, `offer_expired`, …), with the benchmark time it started, ended and took (2026-11-30);
 - the promotions earned, with the booking and group that earned them;
 - the agreements users gave in the chats.
 

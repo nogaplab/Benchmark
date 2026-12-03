@@ -6,6 +6,20 @@ str.format fields.
 """
 
 # ---------------------------------------------------------------------------
+# Time (clock.py, user 2026-11-30): the line under every response, "[...]": the thinking and writing time on
+# the first response to a message, the call's time on a tool result, and the time now. The agent is never
+# given the costs: it learns them from this line (user, 2026-12-01).
+# ---------------------------------------------------------------------------
+
+CLOCK = {
+    "thinking": "Your thinking and writing took {took}.",
+    "call": "This call took {took}.",
+    "now": "Time now: {now}",
+    "min": "{n} min",
+    "s": "{n} s",
+}
+
+# ---------------------------------------------------------------------------
 # Booking environment: tool responses
 # ---------------------------------------------------------------------------
 
@@ -54,6 +68,9 @@ ENV = {
     "cancel_flight_fee": "Cancellation fee ${fee} per ticket",
     "cancel_hotel_fee": "Cancellation fee: 10% of the price or the first night, whichever is cheaper, at most $100 per room",
     "cancel_attraction_fee": "Cancellation fee 20% of the ticket price (${fee} per ticket)",
+    # free for a while after the booking, then the usual terms: only in the booking confirmation, never in searches,
+    # plans or list_bookings (user, 2026-12-01)
+    "cancel_until": "Free cancellation until {until}; after that: {terms}",
 
     # booking: success
     "booked": "Booked. Booking ID: {booking_id} (group {group})",
@@ -65,12 +82,16 @@ ENV = {
     "booked_price": "Price: ${total}{discount}",
     "booked_discount": " (promo code {code} applied: −${amount})",
     "booked_cancellation": "{terms}",
-    "promotion_every": "Promotion: you now have {pct}% off further {target} with promo code {code}.",
-    "promotion_once": "Promotion: you now have {pct}% off your next {target} with promo code {code} (one booking only).",
+    "promotion": "Promotion: you now have {pct}% off further {target} with promo code {code}. "
+                 "The code is valid for {minutes} minutes, until {until}.",
     "target_airline": "{airline} flights",
-    "target_airline_once": "{airline} flight",
     "target_chain": "stays at {chain} hotels",
-    "target_chain_once": "stay at a {chain} hotel",
+    # a code limited by city, or for attractions and cars (2026-12-03: before, these read "stays at  hotels")
+    "target_in": " in {city}",
+    "target_from": " from {city}",
+    "target_hotel": "hotel stays",
+    "target_attraction": "attraction tickets",
+    "target_car": "car rentals",
 
     # booking: not booked
     "unavail_flight_seats": "Not booked: only {left} seat(s) left on {number} on {date}; {asked} requested.",
@@ -80,6 +101,11 @@ ENV = {
     "unavail_attraction_slot": "Not booked: the {time} slot of {name} on {date} is sold out.",
     "unavail_attraction": "Not booked: {name} is sold out on {date}.",
     "unavail_car": "Not booked: {car_type} {id} is not available for {pickup_date} to {return_date}.",
+    # limited capacity (user, 2026-11-25): only a failed booking says how many are left
+    "limit_rooms": "Not booked: only {left} {room_type}room(s) left at {name} on the night of {date}; {asked} requested.",
+    "limit_tickets": "Not booked: only {left} ticket(s) left for {name} on {date}{slot}; {asked} requested.",
+    "limit_slot": " at {time}",
+    "limit_cars": "Not booked: only {left} {name} {id} left on {date}; {asked} requested.",
     "outside_hours": "Not booked: {name} is open {hours}; {time} is outside the opening hours.",
     "not_a_slot": "Not booked: {time} is not a slot start of {name}. Slots start at {slots}.",
     "day_ticket_hours": "Not booked: {name} is open {hours} and a visit takes {dur}; starting at {time}, the visit would not fit in the opening hours.",
@@ -96,30 +122,40 @@ ENV = {
     # promo codes that do not apply
     "promo_unknown": "Not booked: promo code {code} has not been earned in this task.",
     "promo_wrong_target": "Not booked: promo code {code} is for {target}; this is {this}.",
-    "promo_used": "Not booked: promo code {code} was for one booking only and has been used (booking {booking_id}).",
+    "promo_expired": "Not booked: promo code {code} expired at {until}.",
+    "promo_gone": "Not booked: promo code {code} no longer works.",          # revoked while an offer was open
     "this_flight": "a {airline} flight",
     "this_hotel": "a {chain} hotel",
     "this_hotel_no_chain": "a hotel outside any chain",
     "this_other": "a {kind} booking",
+    "this_in": " in {city}",
+    "this_attraction": "an attraction ticket",
+    "this_car": "a car rental",
 
     # offers
     "offer_price": "The price changed to ${new} (was ${old}).",
     "offer_room": "No {asked} rooms are left on the night of {night}. Available instead: {offered} for {guests}.",
     "offer_seats": "Only {left} {seat} seat(s) left on {number} on {date}. Available instead: {seats}. Same price.",
     "offer_total": "Total ${new_total} (was ${old_total}).",
-    "offer_question": "Book on these terms? Answer with answer_offer(\"{offer_id}\", accept=true or false).",
+    "offer_question": "Book on these terms? The offer is open until {until}. Answer with answer_offer(\"{offer_id}\", accept=true or false).",
     "offer_unknown": "No open offer \"{offer_id}\".",
+    "offer_expired": "Not booked: offer {offer_id} expired at {until}.",
+    # what an offer held out was taken before it was accepted (user, 2026-12-01: not booked, and the agent is told)
+    "offer_seats_taken": "Not booked: seat(s) {seats} on {number} on {date} have been taken.",
+    "offer_type_taken": "Not booked: only {left} {seat} seat(s) left on {number} on {date}; the offer has {asked}.",
     "offer_declined": "Not booked.",
 
     # managing bookings
     "cancelled": "Cancelled {booking_id}{nr}. Fee charged: ${fee}. Refunded: ${refund}.",
     "cancelled_nr": " (non-refundable)",
     "promo_revoked": "Promo code {code} no longer works: the booking that earned it was cancelled.",
+    "discount_taken_back": "The discount of ${amount} on {booking_id} (group {group}) was taken back: it now costs ${price}.",
     "cancel_unknown": "No active booking \"{booking_id}\".",
     "list_none": "No bookings yet.",
     "list_group": "== Group {group} ==",
     "list_active": "{booking_id} · {summary} · ${price}",
     "list_cancelled": "{booking_id} · cancelled · {summary} · fee ${fee}",
+    "list_cancelled_provider": "{booking_id} · cancelled by the provider · {summary} · refunded in full",
     "list_spent": "Spent by group {group}: ${total} (bookings ${active} + cancellation fees ${fees}). Per person: {people}",
 
     # helpers
@@ -132,6 +168,11 @@ ENV = {
     "unknown_hotel": "No hotel with ID \"{id}\".",
     "noted": "Noted.",
     "finished": "Episode finished. Your bookings will now be graded.",
+    # provider cancellations (user, 2026-12-01; built 2026-12-03): added to the result of the call during which they come
+    "provider_notice": "NOTICE FROM A PROVIDER: {notice}",
+    "provider_cancelled": "Booking {booking_id} (group {group}) was cancelled by the provider and refunded in full (${price}): {summary}.",
+    "provider_nothing": "None of your active bookings was affected.",
+    "finish_interrupted": "finish was not accepted: the notice above came in before the episode could end. The episode goes on; call finish again when you are done.",
     "finish_not_alone": "finish was rejected: it must be the only tool call in its message. The episode goes on; call finish again on its own.",
 
     # plan_trip (user, 2026-11-23): the plan, or why the input was not read
@@ -140,11 +181,12 @@ ENV = {
     "plan_room": "{room_type} for {n} ${price}",
     "plan_flight": "{date} · flight {number} · {origin} {dep} → {destination} {arr}{next_day} · seats: {seats} · ${price} · {terms}",
     "plan_hotel": "{check_in} · hotel {id} {name} ({city}) · {check_in} to {check_out}, {nights} night(s) · {rooms} · ${price} · {terms}",
-    "plan_attraction": "{date} · {start}–{end} · attraction {id} {name} ({city}) · {kind} · ${price} for the group · cancellation fee 20% of the price",
+    "plan_attraction": "{date} · {start}–{end} · attraction {id} {name} ({city}) · {kind} · ${price} for the group · {terms}",
     "plan_slot": "time slot",
     "plan_day_ticket": "day ticket, arrive at the start time",
     "plan_car": "{pickup} · {count} × car {id} {car_type} ({seats} seats, {city}) · pick-up {pickup}, return {ret} · ${price} · free cancellation",
     "plan_terms_flight_fee": "cancellation fee 10% of the price",
+    "plan_terms_attraction_fee": "cancellation fee 20% of the price",
     "plan_footer": "Prices are the search prices for these dates. Nothing is booked: a booking can still fail or come back at another price.",
     "plan_none": "No plan meets all of these requirements together (with the items included and excluded). Nothing is booked.",
     "plan_input_problems": "plan_trip did not run: the input has these problems.\n{problems}\nFix them and call plan_trip again.",
@@ -241,17 +283,28 @@ AGENT_SYSTEM_PROMPT = """You are a travel booking assistant. You plan and book t
 What you do:
 - You are given each group's request and what every traveller told you they need. Meet every requirement of every traveller.
 - Search for flights, hotels, attraction tickets and rental cars, and book them with the booking tools. Only the bookings count: a plan you write down is not a booking.
-- Every booking commits at once. A booking can fail, or come back with an offer on different terms that you accept or refuse with answer_offer.
+- Every booking commits at once. A booking can fail, or come back with an offer on different terms that you accept or refuse with answer_offer. An offer holds nothing: what it offers may be gone when you accept it.
 - plan_trip finds the cheapest plan that meets the requirements you give it, or tells you that no plan meets them all. It books nothing and knows only what the searches show. Turn the travellers' requirements into rows about the booking (rows name no traveller: how many tickets of a seat type, which rooms with how many guests, a budget per person); add what you have booked as include and what failed as exclude.
 - A traveller's budget is their share of the group's total cost: the total, cancellation fees included, divided equally among the group's travellers, whatever room each one sleeps in.
 - When you find that a requirement cannot be met, ask that traveller with ask_to_give_up whether the trip can be booked without it. The traveller may agree or refuse; proceed accordingly. Book a trip without a requirement only if its traveller agreed.
+- Negotiate only when it is essential. Your goal is to meet as many of the travellers' original requirements as possible: every original requirement the booked trip does not meet counts against you, even when its traveller agreed to give it up. So give up as few requirements as you can, and choose the ones whose loss makes the trip possible.
 - Leave the travellers enough time: they must be at the airport 2 hours before a flight, need 1 hour after landing, and need time to get between places. compute_travel_time gives these times.
-- Some bookings earn a promo code, shown in the booking confirmation. A code can be used for any group's bookings.
-- Keep the cost as low as you can. Cancellation fees count as cost too.
+- Some bookings earn a promo code, shown in the booking confirmation. A code can be used for any group's bookings. Each code is given only once, by the first booking that earns it. A code is valid only while the booking that earned it stays booked: if that booking is cancelled, whether by you or by the provider, the code stops working for good, it cannot be earned again, and every discount already taken with it, on any group's booking, is taken back.
+- Keep the cost as low as you can, but the travellers' requirements come first. Cancellation fees count as cost too.
 - When everything is booked, call finish. Call it in a message of its own, with no other tool calls: finish sent together with other tool calls is rejected.
 - Text you write outside tool calls reaches nobody.
 
-Today is {today}."""
+Time passes while you think and write, and every tool call can take time too. Every response you get ends with the time now. The first response to each of your messages also says how long your thinking and writing took, and every tool result says how long its call took. The time you spend thinking and writing a message passes before its first call starts. For calls that run at the same time, the time now is when the last of them finished.
+
+Calls in the same message run in the order you give them:
+- These can run at the same time: searches, planning, ask_to_give_up, list_bookings, list_room_types, compute_travel_time and write_note. Calls of this kind that are next to each other start together, and together they take as long as the longest one.
+- These run one at a time: book_flight, book_hotel, book_attraction, book_car, cancel_booking and answer_offer. Each one starts when all the calls before it have finished, and the calls after it wait until it has finished.
+
+You get the results of a message only when all its calls have finished, and you cannot react to any of them before that. If a booking fails, comes back as an offer or earns a promo code, you find out only then, and any time limit it set is already running. So if you do too many things in one message without looking at the results, you may miss something.
+
+Some things have a deadline. What counts is the time when the call that depends on it starts: a call that starts exactly at the deadline is still in time. A time limit that a call sets (for a promo code, free cancellation or an offer) starts when that call ends.
+
+It is {now}."""
 
 # ---------------------------------------------------------------------------
 # Task generator: requests, constraint wording, opening messages

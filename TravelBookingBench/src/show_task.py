@@ -18,6 +18,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
+import cross_group
 import planner as P
 from knowledge_base import KnowledgeBase
 
@@ -92,11 +93,17 @@ def show(path):
         e, ap = p["earned_by"], p["applies_to"]
         out.append(f"- **{p['code']}**: earned by a {e['kind']} booking ({', '.join(f'{k} {v}' for k, v in e.items() if k != 'kind')}), "
                    f"{p['discount']:.0%} off {ap['kind']} bookings ({', '.join(f'{k} {v}' for k, v in ap.items() if k != 'kind')}), "
-                   f"{'every booking' if p['use'] == 'every' else 'one booking'}.")
+                   + (f"valid for {p['valid_minutes']} minutes, for any number of bookings." if p.get("valid_minutes") else
+                      f"{'one booking' if p.get('use') == 'once' else 'every booking'}, no time limit (a task from before 2026-12-01)."))
         if p.get("switch"):
             s = p["switch"]
             out.append(f"  - Switching pays off for group {s['group']}: cancel {s['cancel']} (fee {money(s['cancel_fee'])}), "
                        f"rebook {s['rebook']} with the code, saving {money(s['saving'])}.")
+    prefs = cross_group.read(t, kb)
+    if prefs:
+        out += ["", "## Preferences that link two groups (hard; the task fails if one is not met)", ""]
+        out += [f"- **{p['id']}**, {cross_group.describe(p)}. Said only by {p['stated_by']['traveller']} "
+                f"(group {p['stated_by']['group']}): \"{p['wording']}\"" for p in prefs]
     for g in t["groups"]:
         gid, h = g["group_id"], H["groups"][g["group_id"]]
         out += ["", "---", "", f"## Group {gid}: {g['group_type']}, {g['departure_city']} → {' → '.join(g['cities'])}", "",

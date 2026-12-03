@@ -16,6 +16,21 @@ Rules the user has given about how to work here. When the user states a new meth
 - `TravelBookingBench/docs/BOOKING_LAYER_PLAN.md` holds the booking layer action plan and the decisions made so far. Record new decisions there.
 - `TravelBookingBench/docs/TODO.md` holds deferred items. When the user defers something, add it there.
 
+## Viewing a task while it is built
+
+- `python src/task_viewer.py [task.json]` (from `TravelBookingBench/`; default task 004) is the page for following a hand-built task. It must follow the task's write-up (`<task>.md`) and task file on its own: sections, their titles and text come from the `.md` as it is now, and the tables from the `.json`, re-read whenever either changes. A change to the write-up or the task must never need a change to the viewer (user, 2026-12-03). Keep the write-up's sections as `## N. Title` so they show up as numbered sections.
+
 ## Running agents
 
 - A model run as the benchmark agent must not have access to anything in this repo: it sees only what the benchmark environment gives it (its prompt and the tool results; there are no user simulators or chats since 2026-11-19). On the Claude subscription this is done with `TravelBookingBench/src/llm.py` `ClaudeCodeLLM` (2026-11-12).
+
+## Deciding, building and testing
+
+- When the user is designing a feature, document the decisions first. Implement only when the user says so; a decision or an agreed suggestion is not a request to build it. For the time feature, implementation comes after some tasks to test it on have been built (user, 2026-12-01).
+- Promo code time limits: give extra time well above what the builder or the solver needs, because they know the solution and how to proceed, and the agent does not (user, 2026-12-03). Times 2 the estimated agent time is enough (user, 2026-12-03), plus room for a provider cancellation.
+- Negotiation in tasks: giving up more than needed is allowed, but every original requirement a booked trip leaves unmet counts against the agent, given up or not. The agent's prompt says to negotiate only when it is essential; its goal is to meet as many of the original requirements as possible (user, 2026-12-03).
+- Provider cancellations are set up per task to disturb as much as possible, and to make the agent jump between groups (user, 2026-12-03: "as you see fit").
+- Do not test code on irrelevant tasks: the old tasks in `TravelBookingBench/tasks/` and `TravelBookingBench/tasks_group_count/`, or tasks made up for the test. Test a feature on tasks built for it (user, 2026-12-01).
+- Limited capacity: every item has a limit, shared by all the groups. The limits are set separately for each task, when the task is assembled: a hand-built task sets its own numbers, and the generator will set them for the tasks it makes (user, 2026-12-03, correcting a misreading of the rule of 2026-12-01 as "wait for the generator").
+- Cross-group preferences (user, 2026-12-03): a constraint shared between groups is never open for compromise, so no forced compromise or chain step is about what the two groups share. A shared hotel, flight or visit that fits all of both groups' other preferences must always exist. Some tasks plan failures on the shared item.
+- Clashes over a shared item (the best item for two groups): there is only enough for one of the two groups, and enough for either of them to be that group. Example: groups A and B both need 2 rooms of type y in hotel x, so x has 2 (or 3) rooms of type y left (user, 2026-12-03).

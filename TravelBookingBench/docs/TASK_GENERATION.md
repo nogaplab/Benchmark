@@ -32,7 +32,7 @@ Contents:
 | One world state | nobody directly | availability, failures, price changes and offers for every item the three groups can use |
 | Reference results | only the grader | the forced-compromise targets, a reference plan per group, the check results |
 
-The three groups share one world: if a hotel is sold out on 8 June, it is sold out for every group in the task. Groups do not compete: a booking by one group does not use up anything another group needs. (Changed by the user on 2026-11-25, not built yet: everything has a limited number left, the groups share it, and some tasks have deliberate clashes over the last unit; `BOOKING_LAYER_PLAN.md`, "Limited capacity, and groups compete for it".)
+The three groups share one world: if a hotel is sold out on 8 June, it is sold out for every group in the task. Groups do not compete: a booking by one group does not use up anything another group needs. (Changed by the user on 2026-11-25 and 2026-12-01: every item has a limit, the generator sets the numbers, which it does not do yet, the groups share what is left, which the booking environment does since 2026-12-01, and some tasks have deliberate clashes over the last unit; `BOOKING_LAYER_PLAN.md`, "Limited capacity, and groups compete for it".)
 
 ## 3. Step 1: three starting points per task
 
@@ -227,11 +227,11 @@ In a group with only one chatting user, the conflict is between that user's wish
 ## 7. Step 5: links between the three groups
 
 - **Shared preferences:** for every city shared by two groups, plant at least one similar constraint in both groups for that city (default), for example both need a hotel with elevators in Vienna, or both want a museum there. Their searches then return the same hotels and attractions, so what the agent learns for one group (prices, failures, offers) is relevant to the other. As built (2026-11-10): one of the earlier group's constraints there is copied to a user of the later group: an attraction type, stars, a hotel or attraction rating, or an amenity that is not a need. Stars and ratings may be looser. A target is never copied. Recorded under `shared_preferences`.
-- **Promotions** (decided rules: the promo code appears only in the confirmation of a booking that earns it, never in searches; it can be for the same business or a different one; some for every later booking, some for one booking only; using one earned by another group's booking earns a bonus):
+- **Promotions** (decided rules: the promo code appears only in the confirmation of a booking that earns it, never in searches; it can be for the same business or a different one; since 2026-12-01 every code is limited in time, can be used any number of times in that time, and none is single-use (before: some for every later booking, some for one booking only); using one earned by another group's booking earns a bonus):
   - at least one per task earned by booking an airline that flies a leg of one group, giving a discount the other groups can use (on that airline, or on a hotel chain in their cities);
   - at least one per task earned by a stay at a hotel chain, giving a discount that another group can use;
   - the earning booking is one a sensible plan would make (so a good agent actually receives the code).
-  - discount 15–40% (default); for 1 of the 2 offers, a single use only (default).
+  - discount 15–40% (default). Every code gets a time limit, set per task; no single-use codes (user, 2026-12-01; built: the generator gives every code the limit of `--code-minutes`, which is required until how to choose it per task is decided).
 - An offer must be usable by an agent that meets every hard constraint (check (d) in section 10).
 - **Switching pays off, even after cancellation fees** (decided 2026-11-03). A promotion earned by one group can make a *different* plan for another group better than the one that group already booked: another hotel, another airline, another route through the dates. The generator builds this so that switching is the best move:
   1. Take each group's best plan without promotions (the plan a good agent books before it has any codes).
@@ -340,6 +340,10 @@ One file per task, `tasks/task_001.json`:
 
 Plus `tasks/summary.csv`: one row per task with its groups, shared cities, promotions, targets and check results.
 
+Time (decisions: `BOOKING_LAYER_PLAN.md`, "Time in the benchmark"). The format, read by the booking environment and not made by the generator: `"start_time": "09:00"` (when the episode starts on `today`; 09:00 if left out); in a promotion, `"valid_minutes": 15` (required for every promotion; there is no `use` any more: no single-use codes, user, 2026-12-01); and, in `hidden`, `"free_cancellation": [{"kind": "hotel", "key": "Lisbon#39", "minutes": 30}]`. Free cancellation periods (in minutes, at least 1) exist only where a task sets them, and searches and plans do not show them (user, 2026-12-01; built), so they are in `hidden`; a task that has them at the top level is refused. To be settled when the first time-sensitive tasks are built.
+
+More parts of `hidden`, read by the whole-task solver (`task_solver.py`) and the booking environment, not yet made by the generator: `capacity`, what is left of each item for all groups together (`[{"kind", "key", "dates", and any of "room_type", "seat_type", "start_time", "left"}]`; set for each task when it is assembled, user 2026-12-03), and `provider_events`, cancellations by providers (`[{"id", "closes": [{"kind", "key", "dates", "start_time"?}], "after_calls", "notice"}]`, 2026-12-03; `booking_env.py` has the rules). The older `provider_cancellations` (`[{"kind", "key", "dates"}]`) is read by the solver only. A group may also list the give-up sets to try (`hidden.groups.<id>.variants`, lists of constraint ids).
+
 The `blocked` and `promotions` formats are the ones the booking environment reads (`booking_env.py`, its opening comment, 2026-11-03): a blocked entry without `room_types`, `slots`, `seats_left` or `seat_types_left` makes the item sold out on those dates; with them, only those room types (an offer of another type), slots, or seats (fewer seats fail; fewer of a seat type give an offer of other seats). `earned_by` and `applies_to` match a booking by `kind` and any of `airline`, `chain`, `brand`, `city`; `use` is `every` or `once`. Constraint `kind` is `hard` or `negotiable` (since 2026-11-19; `soft` before); `reveal` is `opening` (since 2026-11-19 always; `relevant` or `asked` before). A negotiable constraint has `in_return`: what its user asks for when giving it up (`type` cap, higher cap or wish). As built, `hidden.groups.<id>` holds `reference_plan` (with `gives_up`: the target) and `give_ups` ({constraint id: {gives_up, cost}}: the best bookable plan's cost once that constraint and the target are given up).
 
 ## 12. Defaults (confirmed)
@@ -355,7 +359,7 @@ All of these were proposed here and confirmed by the user on 2026-11-03, togethe
 7. Kind shares (section 6.5) and reveal shares (section 6.6). Changed by the user on 2026-11-19: hard or negotiable only (80/20 for what is not a need), no reveal shares (everything said up front).
 8. At least 2 conflicts per group.
 9. One similar constraint per city shared by two groups.
-10. Offers 15–40%, one of the two single-use.
+10. Offers 15–40%, one of the two single-use (replaced on 2026-12-01: no single-use codes, every code has a time limit; built, with `--code-minutes`).
 11. 5% other unavailable items (built 2026-11-10 as 5% of item-dates, section 8 point 4).
 12. Opening messages written once by a language model and then fixed. Changed by the user on 2026-11-10: from a template (section 9).
 
@@ -380,7 +384,7 @@ A plant is kept only if: the path still works (the agent meets every golden item
 
 **Price changes:** on 25% of bookings (`SCALED_PRICE_CHANGE_RATE`; 10% in the three-group tasks), still increases of 10–30%. The generator's planner prices them in (`planner.PRICE_CHANGE_RATE`), so reference plans cost what the agent pays; the task records the rate in `hidden.price_change_rate`, which `booking_env.py` reads.
 
-**Promotions:** one per two groups (`PROMOS_PER_GROUP`; at least 2), alternating the two kinds of section 7 (an airline earns a hotel-chain discount usable every time; a hotel chain earns an airline discount usable once), earned by groups spread over the task, each applying to the next group's plan. 60% of them (by hash) make switching pay off for that group where possible, the others for no group (section 7's 60/40 rule, applied per promotion instead of per task); every task has at least one that does. No airline or chain earns two.
+**Promotions:** one per two groups (`PROMOS_PER_GROUP`; at least 2), alternating the two kinds of section 7 (an airline earns a hotel-chain discount usable every time; a hotel chain earns an airline discount usable once (until 2026-12-01; now every code can be used any number of times in its time)), earned by groups spread over the task, each applying to the next group's plan. 60% of them (by hash) make switching pay off for that group where possible, the others for no group (section 7's 60/40 rule, applied per promotion instead of per task); every task has at least one that does. No airline or chain earns two.
 
 **Recorded per group:** `hidden.groups.<id>.path_blocked` (the plants, also merged into `hidden.blocked`), `agent_path` (the path's rounds: stage, and each booking tried with its outcome and cause: target, planted or other; price changes) and `checks.agent_path` (counts). `summary.csv` adds the path's bookings, its target failures, planted failures before and after the give-up, other failures, room-type offers and price changes, and the price changes in the reference plan.
 

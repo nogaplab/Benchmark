@@ -11,6 +11,7 @@ notepad is the write_note tool, whose note stays in the conversation like any to
 The episode loop (run_episode.py) drives it with three calls:
   agent.start(task_text)               once, the opening message
   out = agent.act()                    one model call; out has content, reasoning, tool_calls, meter
+                                       (meter["reply_seconds"] is the thinking time, clock.py)
   agent.observe(results, incoming)     the results of those tool calls, then any user messages
   agent.remind(text)                   when the model wrote text but called no tool
 A different agent (with a harness) can replace this one by offering the same calls.

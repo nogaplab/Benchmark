@@ -28,7 +28,7 @@ LIST = {"type": "array", "items": {"type": "string"}, "description": "Exact name
 TOOL_SCHEMAS = [
     _fn("ask_to_give_up",
         "Ask one traveller whether the trip can be booked without one of their requirements. Quote the requirement "
-        "as the traveller stated it. The traveller answers at once. This is the only way to reach the travellers.",
+        "as the traveller stated it. The result is the traveller's answer. This is the only way to reach the travellers.",
         {"group": dict(GROUP, description="The traveller's group."), "traveller": {"type": "string", "description": "The traveller's name."},
          "requirement": {"type": "string", "description": "The requirement, quoted as the traveller stated it."}},
         ("group", "traveller", "requirement")),
@@ -101,13 +101,15 @@ TOOL_SCHEMAS = [
          "discount_code": CODE},
         ("group", "car_id", "pickup_date", "return_date")),
     _fn("answer_offer",
-        "Accept or refuse an offer returned by a booking tool. accept=true books on the offered terms; false books nothing.",
+        "Accept or refuse an offer returned by a booking tool, before the offer expires. accept=true books on the offered "
+        "terms; false books nothing.",
         {"offer_id": S, "accept": {"type": "boolean"}}, ("offer_id", "accept")),
     _fn("cancel_booking",
-        "Cancel a booking. The cancellation fee shown when it was booked is charged; non-refundable bookings refund nothing.",
+        "Cancel a booking, on the terms shown when it was booked: free until its free cancellation ends, if it has one; "
+        "after that the cancellation fee is charged, and non-refundable bookings refund nothing.",
         {"booking_id": S}, ("booking_id",)),
     _fn("list_bookings",
-        "Every booking (active and cancelled, with fees) and the amount spent per group and per person.",
+        "Every booking (active, and cancelled, with fees) and the amount spent per group and per person.",
         {"group": {"type": "string", "enum": ["A", "B", "C"], "description": "Optional: one group."}}),
 
     _fn("plan_trip",

@@ -51,9 +51,22 @@ import datetime as dt
 import itertools
 import math
 
-import highspy
 import numpy as np
 
+# HiGHS. Windows' Smart App Control blocked highspy's unsigned DLL on this machine (2026-12-03); SciPy ships the same
+# bindings (scipy.optimize._highspy, a private module), which Windows allows, so they are used then, with the same
+# calls. Only if neither loads is scipy.optimize.milp used (slower: Milp._run_scipy).
+try:
+    import highspy
+    Highs = highspy.Highs
+except ImportError:
+    try:
+        from scipy.optimize._highspy import _core as highspy
+        Highs = highspy._Highs
+    except ImportError:
+        highspy = Highs = None
+
+import cross_group
 import planner as P
 import pricing
 import travel_time as TT
@@ -63,7 +76,7 @@ DAY_TICKET_STEP = 30           # minutes between the start times tried for a day
 # among room types of the same price, the one taken: separate beds before a shared bed
 ROOM_PREFERENCE = ["single", "standard twin", "standard double", "triple", "family", "deluxe twin", "deluxe double", "suite"]
 EPOCH = dt.datetime(2000, 1, 1)
-INF = highspy.kHighsInf
+INF = highspy.kHighsInf if highspy else np.inf
 
 
 def cents(x):
@@ -201,7 +214,10 @@ class Milp:
         self.rows.append((lo, hi, terms))
 
     def start(self):
-        h = highspy.Highs()
+        if highspy is None:     # SciPy: the model is built again at every run
+            self.h = None
+            return
+        h = Highs()
         for k, v in (("output_flag", False), ("threads", 1), ("random_seed", 0),
                      ("mip_rel_gap", 0.0), ("mip_abs_gap", 0.99)):   # costs are whole cents: a gap below 1 is optimal
             h.setOptionValue(k, v)
@@ -227,11 +243,16 @@ class Milp:
         self.h = h
 
     def add_row(self, terms, lo=-INF, hi=INF):
+        if self.h is None:
+            self.rows.append((lo, hi, terms))
+            return
         self.h.addRow(lo, hi, len(terms), np.array([v for v, _ in terms], dtype=np.int32),
                       np.array([c for _, c in terms], dtype=float))
 
     def run(self):
         """The value of every variable in a proven optimum, or None if proven infeasible."""
+        if self.h is None:
+            return self._run_scipy()
         self.h.run()
         st = self.h.getModelStatus()
         if st == highspy.HighsModelStatus.kOptimal:
@@ -240,21 +261,59 @@ class Milp:
             return None   # every variable is bounded and every cost >= 0, so never unbounded
         raise RuntimeError(f"HiGHS stopped without a proof: {self.h.modelStatusToString(st)}")
 
+    def _run_scipy(self):
+        """The same, with the HiGHS inside SciPy (scipy.optimize.milp), when highspy cannot be loaded. It has no
+        absolute gap, so it stops only at a gap of 0: the same optimal cost, though a tie may be broken otherwise."""
+        from scipy.optimize import Bounds, LinearConstraint, milp
+        from scipy.sparse import csr_array
+        n = len(self.cost)
+        rows, cols, vals = [], [], []
+        for i, (_, _, terms) in enumerate(self.rows):
+            for v, c in terms:
+                rows.append(i)
+                cols.append(v)
+                vals.append(c)
+        cons = []
+        if self.rows:
+            a = csr_array((np.array(vals, dtype=float), (np.array(rows), np.array(cols))), shape=(len(self.rows), n))
+            cons = [LinearConstraint(a, np.array([r[0] for r in self.rows], dtype=float),
+                                     np.array([r[1] for r in self.rows], dtype=float))]
+        res = milp(np.array(self.cost, dtype=float), integrality=np.ones(n), bounds=Bounds(np.zeros(n), np.array(self.ub, dtype=float)),
+                   constraints=cons, options={"mip_rel_gap": 0.0})
+        if res.status == 0:
+            return [int(round(x)) for x in res.x]
+        if res.status in (2, 3):    # infeasible (every variable is bounded and every cost >= 0, so never unbounded)
+            return None
+        raise RuntimeError(f"HiGHS (SciPy) stopped without a proof: {res.message}")
+
 
 # ---------------------------------------------------------------------------
 # the solver
 # ---------------------------------------------------------------------------
 
 class PlanSolver:
-    def __init__(self, kb, group, include=(), exclude=(), city_order="any", price_factor=None, limits=()):
+    def __init__(self, kb, group, include=(), exclude=(), city_order="any", price_factor=None, limits=(),
+                 discounts=(), requires=(), counts=(), links=()):
         """group: a group in the task format (departure_city, cities, trip_type, trip_length, date_windows,
         users with their constraints). Every constraint given is required. city_order: "any" lets the solver
         choose the order of the cities, "given" keeps the order of the group. price_factor(kind, key, day):
         a factor on the search price (the generator's hidden price changes); None for the search prices.
         limits: "at most n" specs (user, 2026-11-26), each a spec as for exclude plus "left": how many are left
         to book (seats, of a seat type if given; rooms, of a room type if given, on each night; tickets, of a
-        time slot if given; cars, on each day). What the plan includes (what is booked) is not limited."""
+        time slot if given; cars, on each day). What the plan includes (what is booked) is not limited.
+        discounts (the whole-task solver, 2026-11-26): promo codes the plan may use, each {"code", "applies_to"
+        (a rule as in a task's promotions), "rate", and optionally "max_uses"}; at most one code per booking,
+        a code with "max_uses" on at most that many. requires: [{"rule": a promotion's earned_by, "allowed": codes the earning booking may use, or
+        None for any}]: the plan must have a booking that earns it, using no other code.
+        counts: how many bookings of a type the plan has (code_schedule.job_type), each {"rules": {code: its
+        promotion's earned_by} for the codes looked at, "code", "earns", "offer": the type, "lo", "hi": the
+        fewest and the most, or None}.
+        links: the preferences that link this group to another one (cross_group.links, 2026-12-01). This
+        solver sees one group only, so it keeps this group's part: a first stay that is long enough in one
+        hotel, a flight on the route, or a visit to the attraction (a same visit, 2026-12-03), with the dates,
+        hotels, flights and visit times that the links allow."""
         self.kb = kb
+        self.links = [dict(x) for x in links]
         users = [dict(u, constraints=[dict(c, kind="hard") for c in u.get("constraints", [])]) for u in group["users"]]
         self.group = dict(group, users=users)
         self.trip = P.Trip(kb, self.group, "plan-solver")
@@ -262,6 +321,9 @@ class PlanSolver:
         self.members, self.n = self.trip.members, self.trip.n
         self.include, self.exclude = [dict(s) for s in include], [dict(s) for s in exclude]
         self.limits = [dict(s) for s in limits]
+        self.discounts = [dict(x, rate=float(x["rate"])) for x in discounts]
+        self.requires = [dict(x) for x in requires]
+        self.counts = [dict(x) for x in counts]
         self.city_order = city_order
         self.factor = price_factor or (lambda kind, key, day: 1.0)
         self.fixed_rooms, self.free = self._rooms()
@@ -336,6 +398,28 @@ class PlanSolver:
         """The limits on this item that hit these days, as [(spec, left)]."""
         return [(s, int(s["left"])) for s in self.limits if item_matches(s, kind, row) and hits(s, days)]
 
+    @staticmethod
+    def attrs(kind, row):
+        """A booking's attributes, as the booking environment matches promotions against them (key: a code earned
+        by one item only, 2026-12-03)."""
+        if kind == "flight":
+            return {"kind": "flight", "airline": row["airline_code"], "city": row["departure_city"], "key": row["flight_number"]}
+        if kind == "hotel":
+            return {"kind": "hotel", "chain": row["chain"] or None, "brand": row["brand"] or None, "city": row["city_name"],
+                    "key": row["key"]}
+        return {"kind": kind, "city": row["city_name"], "key": row["key"]}
+
+    def codes(self, kind, row):
+        """The discounts that apply to a booking of this item (none for an item already booked)."""
+        if not self.discounts or self._booked(kind, row):
+            return []
+        a = self.attrs(kind, row)
+        return [x for x in self.discounts if all(a.get(k) == v for k, v in x["applies_to"].items())]
+
+    def saving(self, kind, row, price):
+        """The most a code can take off this price, in cents (for the lower bounds)."""
+        return max((round(price * x["rate"]) for x in self.codes(kind, row)), default=0)
+
     def _price_override(self, kind, row, **when):
         """The price a "must include" gives this item (in cents), or None."""
         for s in self.include:
@@ -367,7 +451,8 @@ class PlanSolver:
                 if price is None:
                     price = cents(round(pricing.flight_ticket(row, day, lat) * self.n
                                         * self.factor("flight", row["flight_number"], day), 2))
-                out.append({"row": row, "price": price, "dep": dep, "arr": arr, "offset": (arr.date() - day).days,
+                out.append({"row": row, "price": price, "save": self.saving("flight", row, price),
+                            "dep": dep, "arr": arr, "offset": (arr.date() - day).days,
                             "arr_ap": row["arrival_airport_iata_code"], "dep_ap": row["departure_airport_iata_code"],
                             "arr_pos": (float(row["arrival_airport_latitude"]), float(row["arrival_airport_longitude"])),
                             "dep_pos": (float(row["departure_airport_latitude"]), float(row["departure_airport_longitude"]))})
@@ -427,7 +512,7 @@ class PlanSolver:
                     if over is not None and sum(paid):
                         paid = [round(c * over / sum(paid)) for c in paid]
                         paid[-1] += over - sum(paid)
-                    out.append({"row": row, "ci": ci, "co": co, "price": sum(paid),
+                    out.append({"row": row, "ci": ci, "co": co, "price": sum(paid), "save": self.saving("hotel", row, sum(paid)),
                                 "rooms": [{"guests": g, "type": t, "paid": c} for (g, t), c in zip(alloc, paid)]})
             self._ho[key] = out
         return self._ho[key]
@@ -457,7 +542,8 @@ class PlanSolver:
                 for s in self.include:
                     if s.get("price") is not None and item_matches(s, "car", row):
                         price = round(cents(s["price"]) / int(s.get("count", 1)))
-                out.append({"row": row, "ci": ci, "co": co, "price": price, "cap": int(row["capacity"]), "most": most})
+                out.append({"row": row, "ci": ci, "co": co, "price": price, "cap": int(row["capacity"]), "most": most,
+                            "save": self.saving("car", row, price)})
             self._ca[key] = out
         return self._ca[key]
 
@@ -495,7 +581,8 @@ class PlanSolver:
                 if price is None:
                     price = cents(round(pricing.attraction_ticket(row, day, lat) * self.n
                                         * self.factor("attraction", row["key"], day), 2))
-                out.append({"row": row, "price": price, "starts": starts, "opens": opens, "closes": closes, "dur": dur,
+                out.append({"row": row, "price": price, "save": self.saving("attraction", row, price),
+                            "starts": starts, "opens": opens, "closes": closes, "dur": dur,
                             "pos": P.att_pos(row), "minutes": int(round(P.visit_hours(row) * 60)), "gone": gone})
             self._at[key] = out
         return self._at[key]
@@ -522,8 +609,8 @@ class PlanSolver:
                 if h > hi:
                     continue
                 for x in range(hi, h - 1, -1):
-                    if best[x - h] + a["price"] < best[x]:
-                        best[x] = best[x - h] + a["price"]
+                    if best[x - h] + a["price"] - a["save"] < best[x]:
+                        best[x] = best[x - h] + a["price"] - a["save"]
             v = min(best[lo:hi + 1])
             self._cover[key] = None if v == math.inf else v
         return self._cover[key]
@@ -565,8 +652,16 @@ class PlanSolver:
         """Per leg, the flights that leave every city a night with a hotel (and cars if needed); per stay,
         {offset: (hotels, cars)} for each day the group can land on. None if some part has no option."""
         opts, variants = [], []
+        if any(x["kind"] == "same flight" and (x["from"], x["to"]) not in [leg[:2] for leg in legs] for x in self.links):
+            return None, None
+        if any(x["kind"] == "same visit" and self.kb.row("attraction", x["attraction"])["city_name"] not in [s[0] for s in stays]
+               for x in self.links):
+            return None, None
         for i, (a, b, day) in enumerate(legs):
             fl = self.flights(a, b, day)
+            for x in self.links:
+                if x["kind"] == "same flight" and (x["from"], x["to"]) == (a, b):
+                    fl = [f for f in fl if cross_group.allows(x, day.isoformat(), f["row"]["flight_number"])]
             if i < len(stays):
                 city, _, co = stays[i]
                 var = {}
@@ -575,6 +670,10 @@ class PlanSolver:
                     if ci >= co:
                         continue
                     ho = self.hotels(city, ci, co)
+                    for x in self.links if i == 0 else ():      # the first stay: one hotel for all the nights that count
+                        if x["kind"] == "same hotel":
+                            ho = [h for h in ho if (co - ci).days >= x["nights"]
+                                  and cross_group.allows(x, ci.isoformat(), h["row"]["key"])]
                     ca = self.cars(city, ci, co) if city in self.car_cities else []
                     if ho and (city not in self.car_cities or ca):
                         var[o] = (ho, ca)
@@ -599,15 +698,15 @@ class PlanSolver:
         opts, variants = self.leg_options(legs, stays)
         if opts is None:
             return None
-        total = sum(min(f["price"] for f in fl) for fl in opts)
-        share = {p: sum(min(f["price"] for f in fl) for fl in opts) * self.L // self.n for p in self.budgets}
+        total = sum(min(f["price"] - f["save"] for f in fl) for fl in opts)
+        share = {p: total * self.L // self.n for p in self.budgets}
         for (city, day, co), var in zip(stays, variants):
             best, best_share = math.inf, {p: math.inf for p in self.budgets}
             for o, (ho, ca) in var.items():
-                car = min(math.ceil(c["price"] * self.n / c["cap"]) for c in ca) if ca else 0
-                best = min(best, min(h["price"] for h in ho) + car)
+                car = min(math.ceil((c["price"] - c["save"]) * self.n / c["cap"]) for c in ca) if ca else 0
+                best = min(best, min(h["price"] - h["save"] for h in ho) + car)
                 for p in self.budgets:
-                    mine = min(self.share_of(h, p) for h in ho)
+                    mine = min((h["price"] - h["save"]) * self.L // self.n for h in ho)
                     best_share[p] = min(best_share[p], mine + car * self.L // self.n)
             always, _ = self.full_days((city, day, co), list(var))
             att = 0
@@ -639,12 +738,31 @@ class PlanSolver:
                 if c:
                     share_terms[p].append((v, c))
 
+        savings, capped = [], {}    # (saving var, option var, code, saving in cents); code -> (most uses, its saving vars)
+
+        def discount(v, kind, row, price):
+            mine = []
+            for x in self.codes(kind, row):
+                amount = round(price * x["rate"])
+                if amount <= 0:
+                    continue
+                sv = m.var(-amount)
+                pay(sv, -amount)
+                m.row([(sv, 1), (v, -1)], -INF, 0)          # only on a booking that is made
+                mine.append(sv)
+                savings.append((sv, v, x["code"], amount))
+                if x.get("max_uses") is not None:
+                    capped.setdefault(x["code"], (x["max_uses"], []))[1].append(sv)
+            if len(mine) > 1:
+                m.row([(sv, 1) for sv in mine], -INF, 1)     # one code per booking
+
         F = []
         for fl in opts:
             vs = []
             for f in fl:
                 v = m.var(f["price"])
                 pay(v, f["price"])
+                discount(v, "flight", f["row"], f["price"])
                 vs.append((v, f))
             m.row([(v, 1) for v, _ in vs], 1, 1)
             F.append(vs)
@@ -659,6 +777,7 @@ class PlanSolver:
                     v = m.var(h["price"])
                     per = {p: self.share_of(h, p) for p in self.budgets}
                     pay(v, h["price"], per)
+                    discount(v, "hotel", h["row"], h["price"])
                     hv.append(v)
                     H.append((v, city, h))
                     for j, s in enumerate(self.include):
@@ -673,6 +792,7 @@ class PlanSolver:
                         ub = math.ceil(self.n / c["cap"])
                         v = m.var(c["price"], ub=ub if c["most"] is None else min(ub, c["most"]))
                         pay(v, c["price"])
+                        discount(v, "car", c["row"], c["price"])
                         cv.append((v, c))
                         C.append((v, city, c))
                         for j, s in enumerate(self.include):
@@ -713,6 +833,7 @@ class PlanSolver:
                                 continue
                         v = m.var(a["price"])
                         pay(v, a["price"])
+                        discount(v, "attraction", a["row"], a["price"])
                         if len(ok_arr) < len(arr_f):
                             m.row([(v, 1)] + [(w, -1) for w in ok_arr], -INF, 0)
                         if dep_f and len(ok_dep) < len(dep_f):
@@ -746,6 +867,14 @@ class PlanSolver:
             if not terms:
                 return None
             m.row(terms, 1, INF)
+        for x in self.links:        # a same visit: the group visits the attraction, when the facts allow
+            if x["kind"] == "same visit":
+                terms = [(w["var"], 1) for w in by_key.get(x["attraction"], [])
+                         if cross_group.allows(x, cross_group.visit_when(w["day"].isoformat(), w["start"].strftime("%H:%M"),
+                                                                         bool(w["a"]["row"]["slot_starts"])), x["attraction"])]
+                if not terms:
+                    return None
+                m.row(terms, 1, INF)
         for j, s in enumerate(self.include):
             if s.get("kind") == "flight":
                 include_terms[j] = [(v, 1) for vs in F for v, f in vs if item_matches(s, "flight", f["row"])
@@ -756,6 +885,53 @@ class PlanSolver:
             if not include_terms[j]:
                 return None
             m.row(include_terms[j], max(1, int(s.get("count", 1))) if s.get("kind") == "car" else 1, INF)
+
+        for most, svs in capped.values():
+            if len(svs) > most:
+                m.row([(sv, 1) for sv in svs], -INF, most)    # max_uses: a code on at most that many bookings
+        if self.requires or self.counts:
+            options = [(v, v, "flight", f["row"], f["price"], f["dep"].date()) for vs in F for v, f in vs] + \
+                      [(v, v, "hotel", h["row"], h["price"], h["ci"]) for v, _, h in H] + \
+                      [(w["var"], w["var"], "attraction", w["a"]["row"], w["a"]["price"], w["day"]) for w in visits]
+            for v, _, c in C:               # a booking of several cars is one booking
+                made = v
+                if m.ub[v] > 1:
+                    made = m.var(0)
+                    m.row([(made, 1), (v, -1)], -INF, 0)
+                    m.row([(v, 1), (made, -m.ub[v])], -INF, 0)
+                options.append((v, made, "car", c["row"], c["price"], c["ci"]))
+            codes_on = {}                   # option var -> [(saving var, code)]
+            for sv, ov, code, _ in savings:
+                codes_on.setdefault(ov, []).append((sv, code))
+            for req in self.requires:
+                terms = []
+                for v, made, kind, row, _, _ in options:
+                    a = self.attrs(kind, row)
+                    if all(a.get(k) == x for k, x in req["rule"].items()):
+                        terms.append((made, 1))
+                        if req.get("allowed") is not None:
+                            terms += [(sv, -1) for sv, code in codes_on.get(v, ()) if code not in req["allowed"]]
+                if not terms:
+                    return None
+                m.row(terms, 1, INF)
+            for spec in self.counts:
+                want, terms = frozenset(spec["earns"]), []
+                for v, made, kind, row, price, day in options:
+                    a = self.attrs(kind, row)
+                    earns = frozenset(c for c, rule in spec["rules"].items() if all(a.get(k) == x for k, x in rule.items()))
+                    if earns - {spec["code"]} != want:
+                        continue
+                    key = row["flight_number"] if kind == "flight" else row["key"]
+                    if (price > 0 and self.factor(kind, key, day) > 1) != spec["offer"]:
+                        continue
+                    if spec["code"] is None:
+                        terms += [(made, 1)] + [(sv, -1) for sv, code in codes_on.get(v, ()) if code in spec["rules"]]
+                    else:
+                        terms += [(sv, 1) for sv, code in codes_on.get(v, ()) if code == spec["code"]]
+                if terms:
+                    m.row(terms, -INF if spec["lo"] is None else spec["lo"], INF if spec["hi"] is None else spec["hi"])
+                elif spec["lo"]:
+                    return None
 
         if self.pace:
             lo, hi = self.pace[0] * 60, self.pace[1] * 60
@@ -791,33 +967,46 @@ class PlanSolver:
             for c in cuts:
                 m.add_row(c, -INF, 1)
             self.stats["cuts"] += len(cuts)
-        return self._plan(route, x, F, H, C, chosen, sum(x[v] * c for v, c in cost_terms))
+        used = {ov: (code, amount) for sv, ov, code, amount in savings if x[sv]}
+        return self._plan(route, x, F, H, C, chosen, sum(x[v] * c for v, c in cost_terms), used)
 
-    def _plan(self, route, x, F, H, C, chosen, cost):
-        plan = []
+    def _plan(self, route, x, F, H, C, chosen, cost, used=None):
+        plan, used = [], used or {}
         for vs in F:
             for v, f in vs:
                 if x[v]:
-                    plan.append({"kind": "flight", "key": f["row"]["flight_number"], "id": f["row"]["flight_number"],
+                    plan.append({"_var": v, "kind": "flight", "key": f["row"]["flight_number"], "id": f["row"]["flight_number"],
                                  "date": f["dep"].date().isoformat(), "people": list(self.members),
                                  "seat_types": dict(self.seats), "price": f["price"] / 100})
         for v, city, h in H:
             if x[v]:
-                plan.append({"kind": "hotel", "key": h["row"]["key"], "id": h["row"]["id"], "name": h["row"]["name"],
+                plan.append({"_var": v, "kind": "hotel", "key": h["row"]["key"], "id": h["row"]["id"], "name": h["row"]["name"],
                              "check_in": h["ci"].isoformat(), "check_out": h["co"].isoformat(),
                              "rooms": [{"room_type": r["type"], "guests": list(r["guests"]), "paid": r["paid"] / 100}
                                        for r in h["rooms"]],
                              "price": h["price"] / 100})
         for w in chosen:
             row = w["a"]["row"]
-            plan.append({"kind": "attraction", "key": row["key"], "id": row["id"], "name": row["attraction_name"],
+            plan.append({"_var": w["var"], "kind": "attraction", "key": row["key"], "id": row["id"], "name": row["attraction_name"],
                          "date": w["day"].isoformat(), "start_time": w["start"].strftime("%H:%M"),
                          "people": list(self.members), "price": w["a"]["price"] / 100})
         for v, city, c in C:
             if x[v]:
-                plan.append({"kind": "car", "key": c["row"]["key"], "id": c["row"]["id"],
+                plan.append({"_var": v, "kind": "car", "key": c["row"]["key"], "id": c["row"]["id"],
                              "pickup_date": c["ci"].isoformat(), "return_date": c["co"].isoformat(),
                              "count": x[v], "price": x[v] * c["price"] / 100})
+        for it in plan:
+            if it.get("_var") in used:
+                code, amount = used[it["_var"]]
+                full = round(it["price"] * 100)
+                it.update(discount_code=code, list_price=it["price"], discount=amount / 100, price=(full - amount) / 100)
+                if it["kind"] == "hotel":      # each room pays its part of the discount
+                    paid = [round(r["paid"] * 100) for r in it["rooms"]]
+                    cut = [round(c * amount / full) if full else 0 for c in paid]
+                    cut[-1] += amount - sum(cut)
+                    for r, c, k in zip(it["rooms"], paid, cut):
+                        r["paid"] = (c - k) / 100
+            it.pop("_var", None)
         return {"route": route, "plan": plan, "cost_cents": cost}
 
     # -- the whole search ------------------------------------------------------------
@@ -856,5 +1045,6 @@ class PlanSolver:
                 "stats": dict(self.stats)}
 
 
-def solve(kb, group, include=(), exclude=(), city_order="any", price_factor=None, limits=()):
-    return PlanSolver(kb, group, include, exclude, city_order, price_factor, limits).solve()
+def solve(kb, group, include=(), exclude=(), city_order="any", price_factor=None, limits=(), discounts=(), requires=(),
+          counts=(), links=()):
+    return PlanSolver(kb, group, include, exclude, city_order, price_factor, limits, discounts, requires, counts, links).solve()

@@ -84,7 +84,9 @@ def total_of(text):
 
 
 def call(env, args):
-    text = env.call("plan_trip", args)
+    """The tool's answer without its last line, the time (2026-11-30): it depends on the calls made before."""
+    text, time_line = env.call("plan_trip", args).rsplit("\n", 1)
+    assert time_line.startswith("[This call took 5 min. Time now: "), time_line
     return text, env.events[-1]["outcome"]
 
 

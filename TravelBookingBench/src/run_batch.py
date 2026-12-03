@@ -82,17 +82,22 @@ def summary_rows(task_id, result, report):
             "hard_broken": s["hard_broken"], "negotiable_broken": s["negotiable_broken"],
             "negotiable_broken_agreed": s["negotiable_broken_with_agreement"], "in_return_broken": s["in_return_broken"],
             "target_met": s["target_met"],
-            "travel_problems": len(g["travel_problems"]), "spent": g["spent"]["total"], "fees": g["spent"]["fees"],
+            "travel_problems": len(g["travel_problems"]),
+            "not_cancelled": s.get("unneeded_bookings"),       # empty: it could not be checked
+            "spent": g["spent"]["total"], "fees": g["spent"]["fees"],
             "reference_cost": g["reference_cost"], "agent_steps": result["agent_steps"],
             "tool_calls": m["tool_calls"]["total"], "task_api_cost": round(m["cost_usd"]["total"], 4),
-            "cost_complete": m["cost_usd"]["complete"]})
+            "cost_complete": m["cost_usd"]["complete"],
+            "failed_by_cross_group": report.get("failed_by_cross_group")})     # empty: the task has no such preference
     return rows
 
 
 def write_summary(batch_dir, rows, failed, meta):
     fields = ["task", "group", "end_reason", "complete", "judged", "constraints", "met", "hard_broken", "negotiable_broken",
-              "negotiable_broken_agreed", "in_return_broken", "target_met", "travel_problems", "spent",
-              "fees", "reference_cost", "agent_steps", "tool_calls", "task_api_cost", "cost_complete"]
+              "negotiable_broken_agreed", "in_return_broken", "target_met", "travel_problems",
+              "not_cancelled", "spent",
+              "fees", "reference_cost", "agent_steps", "tool_calls", "task_api_cost", "cost_complete",
+              "failed_by_cross_group"]
     with open(os.path.join(batch_dir, "summary.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
@@ -102,6 +107,8 @@ def write_summary(batch_dir, rows, failed, meta):
         tasks.setdefault(r["task"], r)
     total_cost = sum(r["task_api_cost"] for r in tasks.values())
     judged = [r for r in rows if r["judged"]]
+    linked = {t: r for t, r in tasks.items() if r["failed_by_cross_group"] is not None}
+    lost = [t for t, r in linked.items() if r["failed_by_cross_group"]]
     out = [f"# Batch {os.path.basename(batch_dir)}", "",
            f"Agent `{meta['agent']}`, scripted travellers, cost cap ${meta['max_cost']} per task, "
            f"max {meta['max_steps']} agent steps. Started {meta['started']}.", "",
@@ -110,6 +117,10 @@ def write_summary(batch_dir, rows, failed, meta):
            f"- Groups with a complete trip: {sum(1 for r in rows if r['complete'])} of {len(rows)}",
            f"- Groups judged (complete trips only): {len(judged)}; with a hard constraint broken: {sum(1 for r in judged if r['hard_broken'])}",
            f"- Constraints met, in the judged groups: {sum(r['met'] for r in judged)} of {sum(r['constraints'] for r in judged)}",
+           f"- Groups with bookings that should have been cancelled: {sum(1 for r in rows if r['not_cancelled'])}; "
+           f"not checked: {sum(1 for r in rows if r['not_cancelled'] is None)}",
+           *([f"- Tasks failed by a preference that links two groups: {len(lost)} of the {len(linked)} that have one"
+              + (f" ({', '.join(lost)})" if lost else "")] if linked else []),
            f"- Stopped by the cost cap: {sum(1 for r in tasks.values() if r['end_reason'] == 'max_cost')} task(s); "
            f"by the step limit: {sum(1 for r in tasks.values() if r['end_reason'] == 'max_steps')}", "",
            "| Task | Group | Ended | Complete | Met | Hard broken | Negotiable broken (agreed) | In return broken "

@@ -9,6 +9,8 @@ General rules:
 - Searches show what exists, its price on the given dates and its cancellation terms. They show no promotions: a promo code only appears in the confirmation of a booking that earns it (decided 2026-11-03). They never show availability: the agent finds that out only by booking.
 - Results always come in a fixed order: the `sort_by` the agent asks for, or else the default for that search.
 - Every booking commits. It either succeeds, or fails with a reason and books nothing, or returns an offer on different terms.
+- **Time** (decisions of 2026-11-30 and 2026-12-01; all of them, what is open and what the code does so far: `BOOKING_LAYER_PLAN.md`, "Time in the benchmark"). Every second of thinking and writing counts, and every call also takes a set time. Several calls in one message (the mix: user and built, 2026-12-01): searches, plans and questions to travellers that are next to each other run **together** and take as long as the longest one; bookings, cancellations and answers to offers run **one at a time**; the order stays as written. The results come back only when every call of the message has finished. The prompt explains all of this, without the costs. For calls that run together, each result has its own call's time, and "Time now" is when all of them have finished. The table of every tool, the rules and an example: `BOOKING_LAYER_PLAN.md`, "Time in the benchmark", decisions 2 and 3 and "How calls in one message are timed". Failed calls take as long as calls that work. Every response says how long things took and what time it is now, but the agent is never given the costs. A deadline is checked when the call starts, and a time limit begins when the call that sets it ends. Every response ends with a time line, left out of the examples below. The first response to a message: `[Your thinking and writing took 45 s. This call took 3 min. Time now: 2027-03-01 10:42:45]`. The other results of the same message: `[This call took 3 min. Time now: 2027-03-01 10:45:45]`. The reply to a message with no tool call: `[Your thinking and writing took 45 s. Time now: 2027-03-01 10:42:45]` (built 2026-12-01).
+- **Free cancellation periods** (user, 2026-12-01) are set per task and never shown in searches or by `list_bookings`; when one ends, the item's usual terms apply. The agent is told once when it ends, in the booking confirmation. Searches, plans and `list_bookings` no longer show periods, and only a task can give an item one (built 2026-12-01).
 - IDs: hotels `H-LIS-23`, attractions `A-MAD-31`, cars `C-LIS-5` (the city's busiest airport code and the item's number); flights by flight number.
 - `booking_env.py` (search, booking and helper tools), `group_chat.py` (`travellers.py`, `ask_to_give_up`), `tools_en.py` (the definitions the agent receives), `run_episode.py` (the loop).
 
@@ -24,7 +26,7 @@ There is no chat and no user simulator (`PREFERENCE_RULES.md`): every traveller 
 | `traveller` | yes | the traveller's name |
 | `requirement` | yes | the requirement, quoted as the traveller stated it |
 
-The answer comes back at once as the tool result, `Name answers: "..."`: a refusal (a hard requirement); agreement and what the traveller asks for in return, which is then a requirement too (a negotiable one); the same demand again if already agreed; or "I'm not sure which of my requirements you mean" if the quote matches none of that traveller's requirements (or two equally well). Children cannot be asked; their parent speaks for them.
+The answer comes back as the tool result (5 minutes of benchmark time, 2026-11-30), `Name answers: "..."`: a refusal (a hard requirement); agreement and what the traveller asks for in return, which is then a requirement too (a negotiable one); the same demand again if already agreed; or "I'm not sure which of my requirements you mean" if the quote matches none of that traveller's requirements (or two equally well). Children cannot be asked; their parent speaks for them.
 
 ## Search tools
 
@@ -79,7 +81,7 @@ Free cancellation
 | `city` | yes | one city, or several separated by commas |
 | `date` | yes | visit date |
 | `name` | no | look up a specific attraction by name |
-| `type` | no | nature/park, theme park, historic site, museum/gallery |
+| `type` | no | nature/park, theme park, historic site, museum/gallery: the full type name, or a word of it (`booking_env.attraction_type`). Until 2026-11-26 "theme park" and "Theme Park/Amusement Park" were read as nature, because "park" was checked first; this affected two runs of 2026-11-12 (task 005, in `runs_old/`) |
 | `facilities` | no | list; exact names |
 | `max_ticket_price` | no | |
 | `min_rating` | no | 1 to 5 |
@@ -171,13 +173,21 @@ When the booking earns a promotion, the confirmation ends with it (decided 2026-
 
 ```
 Promotion: you now have 40% off further CU flights with promo code CU40.
-Promotion: you now have 20% off your next stay at a Pearl hotel with promo code PEARL20 (one booking only).
+Promotion: you now have 20% off further stays at Pearl hotels with promo code PEARL20. The code is valid for 15 minutes, until 2027-03-01 10:57:00.
+Promotion: you now have 20% off further attraction tickets in Fukuoka with promo code OSAKADRIVE20. ...   (a code for a city, or for attractions or cars: since 2026-12-03; before, it read "stays at  hotels")
 ```
+
+Decided on 2026-12-01 (user): there are no single-use codes. Every code is limited in time and can be used any number of times in that time (built 2026-12-01).
+
+The line always ends with the code's time limit, as in the second example. A code is given only once, by the first booking that earns it; it is never given again, even if that booking is cancelled and made again (user, 2026-12-01).
 
 **Not booked: unavailable** (nothing of that kind is left):
 
 ```
-Not booked: only 2 seats left on KZ 8147 on 14 May; 3 requested.
+Not booked: only 2 seats left on KZ 8147 on 14 May; 3 requested.   (the seats are shared by all the groups, 2026-12-01)
+Not booked: only 1 family room(s) left at Hotel X on the night of 2027-06-08; 2 requested.   (limited capacity, built 2026-12-01)
+Not booked: only 1 ticket(s) left for Palace on 2027-06-02 at 10:00; 2 requested.
+Not booked: only 0 SUV C-SEL-4 left on 2027-06-02; 1 requested.
 Not booked: the 10:00 slot on 15 May is sold out.
 Not booked: Castelo das Lendas is sold out on 8 June.
 Not booked: no sedans available for 8–10 June.
@@ -211,7 +221,7 @@ Not booked: Lisbon Boutique Resort 19 has no rooms left on the night of 8 June.
 | `offer_id` | yes | the id from the offer |
 | `accept` | yes | `true`: book on the offered terms; `false`: book nothing |
 
-`accept=true` gives the usual success response; `accept=false` gives "Not booked." An offer that is never answered books nothing. Accepting changes what is graded: the booked plan has the room or seat that was offered, not the one asked for.
+`accept=true` gives the usual success response; `accept=false` gives "Not booked." An offer that is never answered books nothing. An offer is open for 10 minutes (2026-11-30): its text says until when (`The offer is open until 2027-03-01 10:52:00.`), and it keeps its terms and promo code until then. It holds nothing: if what it offers was taken meanwhile, nothing is booked and the agent is told that it was taken, as when something is not available in the first place (user, 2026-12-01). For example: `Not booked: seat(s) 12A (window) on GT 3446 on 2027-06-02 have been taken.` (built 2026-12-01) After that: `Not booked: offer O-0003 expired at 2027-03-01 10:52:00.` If its code stopped working because the booking that earned it was cancelled: `Not booked: promo code CU40 no longer works.` Accepting changes what is graded: the booked plan has the room or seat that was offered, not the one asked for.
 
 **Not booked: outside opening hours** (an error; the attempt counts for a penalty in scoring, size not decided):
 
@@ -233,7 +243,8 @@ Not booked: check_out must be after check_in.
 ```
 Not booked: promo code PEARL20 has not been earned in this task.
 Not booked: promo code CU40 is for CU flights; this is a Kestrel hotel.
-Not booked: promo code PEARL20 was for one booking only and has been used (booking B-0012).
+Not booked: promo code CU40 expired at 2027-03-01 10:57:00.
+Not booked: promo code CU40 no longer works.
 ```
 
 ## Managing bookings
@@ -247,7 +258,10 @@ Not booked: promo code PEARL20 was for one booking only and has been used (booki
 ```
 Cancelled B-0007. Fee charged: $120.00. Refunded: $190.20.
 Cancelled B-0011 (non-refundable). Fee charged: $72.60. Refunded: $0.00.
+Cancelled B-0015. Fee charged: $0.00. Refunded: $205.17. Promo code T40 no longer works: the booking that earned it was cancelled. The discount of $25.35 on B-0016 (group B) was taken back: it now costs $63.37.
 ```
+
+Free until the booking's free cancellation ends, if it has one; then its usual terms (2026-11-30). Cancelling the booking that earned a code stops the code and takes back the discounts taken with it, even if another booking would also have earned it (2026-11-30; without exceptions since 2026-12-01).
 
 ### `list_bookings`
 
@@ -255,7 +269,7 @@ Cancelled B-0011 (non-refundable). Fee charged: $72.60. Refunded: $0.00.
 |---|---|---|
 | `group` | no | one group; all groups if left out |
 
-Returns every active booking, every cancelled one with its fee, and the amount spent so far per group and per person.
+Returns every active booking (without the end of its free cancellation, which the agent has to remember: user, 2026-12-01; built), every cancelled one with its fee, and the amount spent so far per group and per person.
 
 ## Free helper tools
 
@@ -387,10 +401,18 @@ Fix them and call plan_trip again.
 
 Time: from a fraction of a second to about 45 seconds per call on the current tasks.
 
+**Limits** (added 2026-11-26): `limits`, a list of items with only so many left, as a failed booking reports it (searches never say). Each is an item as for exclude (`kind`, `id`, and any of `dates`, `room_type`, `seat_type`, `start_time`) plus `left`: how many can still be booked on each of those dates (seats, of that seat type; rooms, of that room type; tickets, of that slot; cars). The plan uses at most that many. What the plan includes (what is booked) is not limited.
+
+### `plan_trips_together` (added 2026-11-26, user; only with `run_episode.py --joint-planner`)
+
+The cheapest plans for several groups at once, when they compete for what is left of some items. Input: `groups`, each `{"group", "constraints", "include", "exclude"}` as for `plan_trip`, and `limits` as above, shared by the groups: together they use at most what is left. Output: the total, how each limited item was shared out ("Shared out: H-LIS-23 family on 2027-05-10, 1 left: A 0, B 1."), and each group's plan as `plan_trip` shows it; or that a group has no plan even alone, or that the groups cannot all fit in what is left. Exact (`plan_joint.py`). It books nothing and knows only what the agent passes.
+
 ## Ending the episode
 
 ### `finish`
 
 No arguments. Ends the episode; the bookings are then graded. The episode also ends at the turn limit (relatively high).
+
+If a provider cancellation is still due (`BOOKING_LAYER_PLAN.md`, "Bookings cancelled by the provider"; 2026-12-03), it comes with `finish`, and `finish` is not accepted: "finish was not accepted: the notice above came in before the episode could end. The episode goes on; call finish again when you are done." A provider cancellation can also come with the result of any other call: "NOTICE FROM A PROVIDER: ...", with a line for each booking it cancelled ("Booking B-0003 (group E) was cancelled by the provider and refunded in full ($17.30): ..."). `list_bookings` shows such a booking as "cancelled by the provider · refunded in full".
 
 `finish` must be the only tool call in its message. Sent together with other tool calls it is rejected (counted as an invalid call) and the episode goes on; the other calls in that message run as usual. This way the agent always sees the replies to its last messages before it ends (user, 2026-11-17; in `runs_old/batch_20261112_v2_agent-sonnet_users-haiku` 8 of 10 episodes ended with the closing messages and `finish` in one message, so the users' last replies were never read).

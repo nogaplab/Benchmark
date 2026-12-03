@@ -12,6 +12,7 @@ Steps (each explained in CHANGES_FROM_TREK.md):
 9. Attraction time slots.
 10. Attraction ratings (TREK has none): 1-5, one decimal, like review sites.
 11. Added items (2026-11-24): more hotels, attractions and cars in some cities (EXTRA), made like TREK's.
+12. Flight renames (2026-11-26): flights moved to another airline for hand-built tasks (FLIGHT_RENAMES).
 
 Everything is deterministic: random choices come from a hash of a fixed seed and the item, so a
 rebuild gives the same files.
@@ -489,6 +490,22 @@ for city, counts in EXTRA.items():
             new_rows.append(t)
         rows.extend(new_rows); added[(city, kind)] = len(new_rows)
 log.append('added items (step 11): ' + ', '.join(f'{c} {k} +{n}' for (c, k), n in sorted(added.items())))
+
+# ---------------------------------------------------------------- step 12: flight renames
+# Flights moved to another airline for hand-built tasks (old number -> new number). Done last, after the
+# cancellation terms (step 8b), which are drawn from the flight number: the flight keeps its terms.
+# pricing.py hashes the flight number, so its price on each date moves within +-10% of the base price.
+FLIGHT_RENAMES = {
+    'FL 6857': 'DA 6857',   # Chongqing -> Xi'an 21:51, to airline DA, for manual task 003 (user, 2026-11-26)
+}
+numbers = {r['flight_number'] for r in flights}
+for r in flights:
+    new = FLIGHT_RENAMES.get(r['flight_number'])
+    if new:
+        assert new not in numbers, new
+        r['flight_number'], r['airline_code'] = new, new.split()[0]
+        log.append(f'flight renamed (step 12): {[k for k, v in FLIGHT_RENAMES.items() if v == new][0]} -> {new}')
+assert sum(r['flight_number'] in FLIGHT_RENAMES.values() for r in flights) == len(FLIGHT_RENAMES)
 
 # ---------------------------------------------------------------- keys for pricing.py, then write
 for kind, key in (('attraction', 'attraction_key'), ('car', 'car_key')):

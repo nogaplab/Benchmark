@@ -1831,10 +1831,10 @@ def switch_task(task_no):
     return pos in shuffled(range(10), "switch-tasks", block)[:round(SWITCH_SHARE * 10)]
 
 
-def add_promotions(kb, task, hiddens, want_switch=True):
-    """Two promotions (section 7): an airline flown by one group earns a discount at a hotel chain,
-    for every later booking; a hotel chain stayed at by one group earns a discount on an airline,
-    once. With want_switch, each applies to the next group's plan so that, if that group has already
+def add_promotions(kb, task, hiddens, code_minutes, want_switch=True):
+    """Two promotions (section 7): an airline flown by one group earns a discount at a hotel chain; a
+    hotel chain stayed at by one group earns a discount on an airline. Every code works for code_minutes
+    after it is earned, for any number of bookings (user, 2026-12-01). With want_switch, each applies to the next group's plan so that, if that group has already
     booked, switching pays off; at least one of the two must have such a switch (checked by
     build_task). Without it (40% of tasks, user 2026-11-12), the promotions are still earned, but
     neither makes switching pay off for any group: the codes can only help bookings not yet made."""
@@ -1879,10 +1879,10 @@ def add_promotions(kb, task, hiddens, want_switch=True):
     if options:
         airline, chain, sw, pct = first_choice(options)[0]
         promos.append({"code": f"{airline}{pct}", "earned_by": {"kind": "flight", "airline": airline},
-                       "applies_to": {"kind": "hotel", "chain": chain}, "discount": pct / 100, "use": "every",
+                       "applies_to": {"kind": "hotel", "chain": chain}, "discount": pct / 100, "valid_minutes": code_minutes,
                        **({"switch": sw} if sw else {})})
 
-    # promotion 2: hotel chain -> airline, single use
+    # promotion 2: hotel chain -> airline
     base = 15 + 5 * int(u(key, "promo2") * 6)
     options = []
     for gi, g in enumerate(groups):
@@ -1912,7 +1912,7 @@ def add_promotions(kb, task, hiddens, want_switch=True):
     if options:
         chain, airline, sw, pct = first_choice(options)[0]
         promos.append({"code": f"{chain.upper().replace(' ', '')[:8]}{pct}", "earned_by": {"kind": "hotel", "chain": chain},
-                       "applies_to": {"kind": "flight", "airline": airline}, "discount": pct / 100, "use": "once",
+                       "applies_to": {"kind": "flight", "airline": airline}, "discount": pct / 100, "valid_minutes": code_minutes,
                        **({"switch": sw} if sw else {})})
     return promos
 
@@ -1978,7 +1978,7 @@ def check_opening(g):
 # the whole task
 # ---------------------------------------------------------------------------
 
-def build_task(kb, task_no, points):
+def build_task(kb, task_no, points, code_minutes):
     task_id = f"task_{task_no:03d}"
     names = shuffled(NAMES, task_id, "names")
     groups, hiddens, log, used = [], {}, [], 0
@@ -2022,7 +2022,7 @@ def build_task(kb, task_no, points):
             log.append(f"{task_id} group {g['group_id']}: {why}")
             return None, log
     want_switch = switch_task(task_no)
-    task["hidden"]["promotions"] = add_promotions(kb, task, hiddens, want_switch)
+    task["hidden"]["promotions"] = add_promotions(kb, task, hiddens, code_minutes, want_switch)
     if want_switch and not any("switch" in p for p in task["hidden"]["promotions"]):
         log.append(f"{task_id}: no promotion makes switching pay off")
         return None, log
@@ -2059,10 +2059,11 @@ def build_task(kb, task_no, points):
 # task sets with many groups and many booking surprises (user, 2026-11-23)
 # ---------------------------------------------------------------------------
 
-def add_promotions_scaled(kb, task, hiddens):
+def add_promotions_scaled(kb, task, hiddens, code_minutes):
     """round(PROMOS_PER_GROUP x groups) promotions, at least two, alternating the two kinds of
-    add_promotions: an airline flown by one group earns a discount at a hotel chain, for every later
-    booking; a stay at a hotel chain earns a discount on an airline, once. The earning groups are
+    add_promotions: an airline flown by one group earns a discount at a hotel chain; a stay at a hotel
+    chain earns a discount on an airline. Every code works for code_minutes after it is earned, for any
+    number of bookings (user, 2026-12-01). The earning groups are
     spread over the task, and each promotion applies to the next group's plan. SWITCH_SHARE of them
     (chosen by hash) make switching pay off for that group if any group can be found for it; the
     others make it pay off for no group (user, 2026-11-12, there per task). No airline or chain earns
@@ -2124,10 +2125,10 @@ def add_promotions_scaled(kb, task, hiddens):
         codes.add(code)
         if to_hotel:
             p = {"code": code, "earned_by": {"kind": "flight", "airline": earner},
-                 "applies_to": {"kind": "hotel", "chain": value}, "discount": pct / 100, "use": "every"}
+                 "applies_to": {"kind": "hotel", "chain": value}, "discount": pct / 100, "valid_minutes": code_minutes}
         else:
             p = {"code": code, "earned_by": {"kind": "hotel", "chain": earner},
-                 "applies_to": {"kind": "flight", "airline": value}, "discount": pct / 100, "use": "once"}
+                 "applies_to": {"kind": "flight", "airline": value}, "discount": pct / 100, "valid_minutes": code_minutes}
         promos.append(p | ({"switch": sw} if sw else {}))
     return promos
 
@@ -2139,7 +2140,7 @@ def write_log(path, log):
             f.write("\n".join(log) + "\n")
 
 
-def build_scaled_task(kb, task_no, task_id, candidates, n_groups, log_path=None):
+def build_scaled_task(kb, task_no, task_id, candidates, n_groups, code_minutes, log_path=None):
     """A task of n_groups groups from the related starting points `candidates` (in build order, with
     spares): each point gets SCALED_ATTEMPTS attempts, then the next point takes its place. What a
     group's agent path booked, its reference plan and its give-up plans stay open for every later
@@ -2207,7 +2208,7 @@ def build_scaled_task(kb, task_no, task_id, candidates, n_groups, log_path=None)
         if why:
             log.append(f"{task_id} group {g['group_id']}: {why}")
             return None, log
-    task["hidden"]["promotions"] = add_promotions_scaled(kb, task, hiddens)
+    task["hidden"]["promotions"] = add_promotions_scaled(kb, task, hiddens, code_minutes)
     if not any("switch" in p for p in task["hidden"]["promotions"]):
         log.append(f"{task_id}: no promotion makes switching pay off")
         return None, log
@@ -2285,7 +2286,8 @@ def scaled_worker(job):
     P.PRICE_CHANGE_RATE = SCALED_PRICE_CHANGE_RATE
     kb = KnowledgeBase()
     t0 = time.time()
-    task, log = build_scaled_task(kb, job["task_no"], job["task_id"], job["points"], job["groups"], job["path"][:-5] + ".log")
+    task, log = build_scaled_task(kb, job["task_no"], job["task_id"], job["points"], job["groups"], job["code_minutes"],
+                                  job["path"][:-5] + ".log")
     rows = []
     if task:
         with open(job["path"], "w", encoding="utf-8") as f:
@@ -2320,7 +2322,7 @@ def main_scaled(a):
         if only and tid not in only:
             continue
         jobs.append({"task_id": tid, "task_no": number[(n, k)], "groups": n, "points": cl,
-                     "path": os.path.join(folder, f"{tid}.json")})
+                     "code_minutes": a.code_minutes, "path": os.path.join(folder, f"{tid}.json")})
         print(f"{tid}: {len(cl)} starting points for {n} groups", flush=True)
     jobs.sort(key=lambda j: -j["groups"])
     log = []
@@ -2367,9 +2369,14 @@ def main():
                     help="set every group's reference plan to its best single give-up in these task files (2026-11-23)")
     ap.add_argument("--only", help="with --group-counts: rebuild only these tasks (e.g. g10_task_002,g20_task_003), "
                                    "with extra spare starting points")
+    ap.add_argument("--code-minutes", type=int,
+                    help="how many minutes every promo code works after it is earned; required to build tasks: every code "
+                         "has a time limit (user, 2026-12-01), and how the generator should choose one is not decided yet")
     a = ap.parse_args()
     if a.recompute_references:
         return recompute_references(a.recompute_references, a.jobs)
+    if a.code_minutes is None or a.code_minutes < 1:
+        ap.error("--code-minutes is required (1 or more): every promo code has a time limit")
     if a.group_counts:
         a.out = a.out or os.path.join(ROOT, "tasks_group_count")
         return main_scaled(a)
@@ -2382,7 +2389,7 @@ def main():
     for triple in triples:
         if made == a.tasks:
             break
-        task, tlog = build_task(kb, made + 1, triple)
+        task, tlog = build_task(kb, made + 1, triple, a.code_minutes)
         log += tlog
         if task is None:
             continue

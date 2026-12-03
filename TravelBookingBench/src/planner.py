@@ -402,7 +402,7 @@ def unneeded_bookings(trip, plan):
     - a car in a city where no one needs a car, or whose days other cars there cover with enough seats;
       rental days outside the stay in that city;
     - an attraction booked again (the same attraction twice), or a visit outside the stay in its city.
-    Extra flights already make the trip incomplete. Attraction visits are otherwise needed: the pace
+    Extra flights make the trip incomplete: leftovers() finds them. Attraction visits are otherwise needed: the pace
     allows a range of hours, so a visit is not judged unneeded because a day would still meet it without."""
     kb = trip.kb
     stays = city_stays(trip, plan)
@@ -489,6 +489,29 @@ def unneeded_bookings(trip, plan):
             out.append({"booking": i, "what": f"attraction {aid} on {it['date']}: outside the stay in {city}"})
         seen.add(it["key"])
     return sorted(out, key=lambda x: x["booking"])
+
+
+def leftovers(trip, plan):
+    """Everything a plan has booked but does not need, flights too, also if it is not a complete trip (user,
+    2026-12-01: grading must check that what had to be cancelled was). As unneeded_bookings, or None if it
+    cannot be told what is needed, because the trip is incomplete whatever flights are left out.
+
+    A flight that was not cancelled makes the trip incomplete, although nothing is missing. So the fewest
+    flights are looked for that leave a complete trip when they are taken out (of equal choices, the ones
+    booked last, as for hotels). These are leftovers, and the rest is then checked as a complete trip."""
+    if not completeness(trip, plan):
+        return unneeded_bookings(trip, plan)
+    flights = [i for i, it in enumerate(plan) if it["kind"] == "flight"]
+    for k in range(1, len(flights)):
+        for extra in itertools.combinations(reversed(flights), k):
+            kept = [i for i in range(len(plan)) if i not in extra]
+            rest = [plan[i] for i in kept]
+            if not completeness(trip, rest):
+                out = [{"booking": i, "what": f"flight {plan[i]['key']} on {plan[i]['date']}: the trip is complete without it"}
+                       for i in extra]
+                out += [dict(u, booking=kept[u["booking"]]) for u in unneeded_bookings(trip, rest)]
+                return sorted(out, key=lambda x: x["booking"])
+    return None
 
 
 def evaluate(trip, plan):

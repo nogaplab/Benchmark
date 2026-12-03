@@ -52,7 +52,7 @@ This is what the change tests: whether the agent notices a booking opportunity i
 How discounts work (decided 2026-10-25):
 
 - **Where the agent learns about them** (changed 2026-11-03): only after booking. Searches show no offers. When a booking qualifies for a promotion, its confirmation says so, with the code: "You now have 20% off further stays at Pearl hotels with promo code PEARL20." The promotion can be for the same business (an airline, a hotel chain) or a different one (a booking with an airline giving a discount at a hotel chain). (Before: a "special offer" field in the search results.)
-- **How long an offer lasts** depends on the offer (decided 2026-10-27): some apply to every booking after the first ("further Pearl stays are 20% off"), some to a single booking only ("your next CU booking is 40% off"). With a single-use offer, the agent has to choose which group gets it.
+- **How long an offer lasts** depends on the offer (decided 2026-10-27): some apply to every booking after the first ("further Pearl stays are 20% off"), some to a single booking only ("your next CU booking is 40% off"). With a single-use offer, the agent has to choose which group gets it. **Replaced on 2026-12-01 (user):** there are no single-use codes. Every code is limited in time, and can be used any number of times in that time ("Time in the benchmark").
 - **How they are applied:** with the promo code in a later booking request, so grading can see that the agent used that specific discount.
 - **Scoring:** using a discount that came from one group's trip while booking for another group earns a bonus, so it raises the score. The size of the bonus is not decided.
 - **Switching pays off** (decided 2026-11-03): a promotion earned by one group can make a different plan for another group better than the one already booked, even after paying the cancellation fees of the bookings that have to be cancelled. The task generator builds such cases on purpose (`TravelBookingBench/docs/TASK_GENERATION.md`, step 5).
@@ -140,7 +140,8 @@ Building tasks from the availability instead was considered and not chosen, beca
 | What is graded | The booked plan: the bookings confirmed at the end of the episode, on the terms they were confirmed with (the seat, room type, date and price the booking tool gave), not a plan the agent writes. Something planned but not booked does not count. A booked plan missing a needed piece (for example no hotel for a night, or no flight home) fails. Cancellation fees and bookings left unused still count toward the budget. |
 | A good plan | Meets every constraint left after the compromises, including each user's hidden constraints that nobody raised. |
 | Points | A plan that breaks any hard constraint of any user fails. Otherwise each hard constraint met earns 2 points, each soft constraint kept earns 1, each soft constraint broken costs 1, and an empty field counts 0. |
-| Everything not needed must be cancelled (decided 2026-11-24, user; built the same day) | The checks verify that every booking still active at the end is needed, and report each one that is not: a hotel booking whose nights other bookings already cover, nights outside the stay in that city, a room whose guests have another room that night; a car in a city where no one needs one, a car whose days other cars already cover with enough seats, rental days outside the stay; the same attraction booked twice, a visit outside the stay in its city (extra flights already make the trip incomplete). Built in `TravelBookingBench/src/planner.py` (`unneeded_bookings`), reported by `TravelBookingBench/src/grade.py` per group (`unneeded_bookings` in grade.json, a column and a list in grade.md), tested by `TravelBookingBench/src/tests/test_unneeded.py` (every reference plan clean; each kind of leftover reported). What it costs in the score is not decided (`TODO.md`). |
+| Everything not needed must be cancelled (decided 2026-11-24, user; built the same day) | The checks verify that every booking still active at the end is needed, and report each one that is not: a hotel booking whose nights other bookings already cover, nights outside the stay in that city, a room whose guests have another room that night; a car in a city where no one needs one, a car whose days other cars already cover with enough seats, rental days outside the stay; the same attraction booked twice, a visit outside the stay in its city. **Since 2026-12-01 (user: grading must check that what had to be cancelled was), also flights, and also when the trip is incomplete** (`planner.leftovers`). Before, a flight that was not cancelled made the trip "incomplete", and then nothing was reported. Now the fewest flights are looked for that leave a complete trip when they are taken out (of equal choices, the ones booked last). They are reported, and the rest is checked as a complete trip. If no such flights are found, the report says that leftovers could not be checked, instead of showing none. A trip that is incomplete is still not judged on its preferences (2026-11-17), also when only an extra flight makes it incomplete. Built in `TravelBookingBench/src/planner.py` (`unneeded_bookings`), reported by `TravelBookingBench/src/grade.py` per group (`unneeded_bookings` in grade.json, a column and a list in grade.md), tested by `TravelBookingBench/src/tests/test_unneeded.py` (every reference plan clean; each kind of leftover reported). What it costs in the score is not decided (`TODO.md`). |
+| Giving up more than needed (user, 2026-12-03) | Allowed, but graded harshly: every original requirement the booked trip leaves unmet counts against the agent, whether its traveller agreed to give it up or not. The agent's prompt says to negotiate only when it is essential, and that its goal is to meet as many of the travellers' original requirements as possible. So the reference is the plan with the fewest unmet requirements, and the cheapest of those: a plan with more give-ups that costs less is worse. Built: `grade.py` reports, per group, the original requirements left unmet and how many the reference leaves unmet. How much each one counts is still to be found (a method to grade each attempt). |
 | Only the final plan counts, for now | How the agent found things out, which compromises the users agreed to, and how many messages it sent do not count yet. Ideas on hold in `TODO.md`. |
 | Bonus for cross-group discounts (decided 2026-10-25) | Using a discount code that came from one group's trip while booking for another group earns a bonus. The size is not decided. Grading sees it through the code in the booking. |
 | Optimal score | There is an optimal score per task. It needs a computed best plan, which is postponed (`TODO.md`); until then raw points are reported. |
@@ -167,7 +168,7 @@ Documents (2026-11-05):
 - `TravelBookingBench/docs/DATA.md` describes every column of the data and what each search shows.
 - `TravelBookingBench/docs/WORLD_STATE.md` describes what is known behind the scenes about what can and cannot be booked in a task.
 
-Fixed on 2026-11-05 (to be undone, 2026-11-25: groups now share the capacity): flight seat limits ("2 seats left", "1 window seat left") now count only the booking group's own seats. Before, they counted all groups' seats, which went against "groups do not compete".
+Fixed on 2026-11-05 (undone in the code on 2026-12-01: the groups share the seats, as decided on 2026-11-25): flight seat limits ("2 seats left", "1 window seat left") now count only the booking group's own seats. Before, they counted all groups' seats, which went against "groups do not compete".
 
 Defaults chosen while building (confirmed by the user, 2026-11-10):
 
@@ -180,7 +181,7 @@ Defaults chosen while building (confirmed by the user, 2026-11-10):
 - **Safety stop:** the loop stops after 300 model calls of the agent. This guards against runaway costs and is not the turn limit; there is still none.
 - **Promotions:**
   - a code stays valid if the booking that earned it is cancelled;
-  - a single-use code becomes usable again if the booking that used it is cancelled;
+  - a single-use code becomes usable again if the booking that used it is cancelled (no longer applies: no single-use codes since 2026-12-01);
   - a promo discount applies to the changed price when there is a price change.
 - **Seats:**
   - the airline assigns seats starting from a row chosen per flight and date;
@@ -240,7 +241,7 @@ The search is plain Python: one choice per part of the plan, for every start dat
 
   In a group with only one chatting user (a parent with a young child), the conflict is between that user's wish and their own budget. Left out, chosen while building: a plain clash of tastes ("a theme park" against "no theme parks"). No golden plan could meet both, which would break the golden-plan rule.
 - **Shared preferences** (section 7). For every city a group shares with an earlier group, one of the earlier group's constraints there is copied to a user of the later group: an attraction type, stars, rating, or an amenity that is not a need. Stars and rating may be copied with a looser value. A target is never copied.
-- **Switching pays off** (section 7). Decided by the user, 2026-11-10: the discount only has to be larger than the cancellation fee; this replaces the 5% margin. A promotion earned by one group applies to an item another group's best plan would book, or to an item as good in the same slot (same constraints met, and for flights the same timing). Cancelling that booking and rebooking with the code then costs less, fee included. The cancelled booking is never non-refundable. There is at least one such promotion per task, recorded under the promotion's `switch`. Changed by the user on 2026-11-12: only 60% of tasks have such a switch (exactly 6 of every 10 task numbers, chosen at random). The other 40% still have their promotions, but none makes switching pay off for any group: a discount does not always make the trip better. Decided by the user on 2026-11-12: a code stops working when the booking that earned it is cancelled, unless another active booking would have earned it too (the code then moves to that booking). Bookings already made with the code keep their price; the grading report flags them ("earning booking later cancelled") and lists the codes that stopped working. In task_001 and task_010 one group's switch cancels the booking that earns another group's code, so the agent has to use that code before making the switch.
+- **Switching pays off** (section 7). Decided by the user, 2026-11-10: the discount only has to be larger than the cancellation fee; this replaces the 5% margin. A promotion earned by one group applies to an item another group's best plan would book, or to an item as good in the same slot (same constraints met, and for flights the same timing). Cancelling that booking and rebooking with the code then costs less, fee included. The cancelled booking is never non-refundable. There is at least one such promotion per task, recorded under the promotion's `switch`. Changed by the user on 2026-11-12: only 60% of tasks have such a switch (exactly 6 of every 10 task numbers, chosen at random). The other 40% still have their promotions, but none makes switching pay off for any group: a discount does not always make the trip better. Decided by the user on 2026-11-12: a code stops working when the booking that earned it is cancelled, unless another active booking would have earned it too (the code then moves to that booking). (Changed on 2026-11-30 and 2026-12-01: the code no longer moves to another booking, it is never given again, and the discounts already taken with it are taken back; see "Time in the benchmark".) Bookings already made with the code keep their price; the grading report flags them ("earning booking later cancelled") and lists the codes that stopped working. In task_001 and task_010 one group's switch cancels the booking that earns another group's code, so the agent has to use that code before making the switch.
 - **Travel time between the bookings of a day.** `planner.travel_problems` checks every attraction visit against the flights: 1 hour after landing plus the travel from the airport, and the travel to the airport plus 2 hours before departure. Two visits on the same day need the travel time between them. `evaluate` reports it, and the planner never makes a plan that breaks it. Attractions may now also be placed on arrival and departure days when the timing allows. What a violation costs in scoring is still open.
 - **Opening messages from a template** (decided by the user, 2026-11-10; replaces "written by a language model"). The template is `strings_en.OPENING`. The first chatting user opens with the trip, then up to two more users follow, each giving their `opening` constraints (since 2026-11-17: every chatting user with an `opening` constraint follows, user). A check makes sure every `opening` constraint is in its user's message and no other constraint is.
 - **Other failures**, sprinkled at random (above).
@@ -415,6 +416,20 @@ Asked by the user on 2026-11-23: the agent's tool, with the field catalogue as t
 - **Code:** `plan_tool.py` reads and checks the agent's input (every mistake reported at once, nothing guessed) and shows the plan item by item in time order, in the terms the booking tools take (IDs, dates, times, rooms, seats, search prices, cancellation terms, the total and each traveller's share). `BookingEnv.plan_trip` passes the solver only the group's trip frame and the agent's input, never the hidden world state. Outcomes in the log: `planned`, `no_plan`, or `invalid`. Counted as an action.
 - **Test:** `src/tests/test_plan_tool.py`, on every task: a scripted agent writes every requirement as a row; the tool's plan costs what the solver finds; the answer is the same with the task's hidden data removed; with every unavailable item passed as an exclude there is no plan (the forced compromise); an include with a price is kept at that price; input mistakes are all reported together.
 
+### Built: limits, the joint planner and the whole-task solver (2026-11-26)
+
+Asked by the user on 2026-11-25 and 2026-11-26.
+
+- **"At most n" limits** (`plan_solver.py`, `limits`): what a failed booking said is left of an item (seats, of a seat type; rooms, of a room type, on each night; tickets, of a time slot; cars, on each day). `plan_trip` takes them as a new input, `limits`, next to include and exclude (an item as for exclude, plus `"left"`). What the plan includes (what is already booked) is never limited. Hotel rooms under a limit take the cheapest room types that fit it (`capped_rooms`). The tool still plans one group at a time.
+- **The joint planner, a separate tool** (`plan_joint.py`; tool `plan_trips_together` in `booking_env.py`, `tools_en.py`): the cheapest plans for several groups at once, sharing the limits passed (what is left is for all of them together). Exact: each group is planned alone; where their plans together use more of something on a date than is left, the search branches on every way of sharing it out and plans those groups again, cheapest branch first. It uses only what the agent passes, like `plan_trip`. Given to the agent only when a run asks for it (`run_episode.py --joint-planner`); the default tools are unchanged. On two copies of task_001's group A with one family room left: the copy that keeps the room pays $2,351.55, the other moves hotel ($2,624.55); 2 branches, 3 s.
+- **The whole-task solver** (`task_solver.py`; the reference, not a tool for the agent): the cheapest plan for a whole task, all groups at once, knowing everything hidden: the failures, what is left of everything (`hidden.capacity`), the bookings the provider will cancel (`hidden.provider_cancellations`, never booked), the promotions and the price changes. It chooses each group's give-up among none and each negotiable constraint on its own (or the sets a task lists in `hidden.groups.<id>.variants`, such as negotiation chains), the promo codes each booking uses, the booking that earns each code, and an order to book in. Exact branch and bound on the one-group solver: a relaxation with every code as if earned and the shared capacity for each group alone, then branching on what breaks (capacity used beyond what is left; a code used but not earned; a single-use code used twice; codes that could only be earned in a circle). The one-group solver now prices codes inside its model (`discounts`, with one code per booking and a single-use code once, and lower bounds that include the savings) and can require a booking that earns a code (`requires`). The seat-type limits in `blocked` (`seat_types_left`) are now applied too. "It is OK that it takes a long time" (user): on the current tasks 2 to 175 seconds each. Run: `python src/task_solver.py tasks/task_001.json [--out answer.json]`.
+  **Changed on 2026-12-03:**
+  - **Bug fixed:** a branch left out because a waiting branch held all its plans was also marked as seen, so when that waiting branch made it again, it was left out for good and its plans were never searched. `test_task_solver_codes.py` (brute force on 2,000 small tasks) found 4 answers 2 to 6% too dear; none after the fix. It had not been run since the changes of 2026-12-01. Two of these tasks need more than the test's 5,000 branches, which the test reports as a search that does not end: run to the end, they took 6,282 and 11,782 branches and gave the brute-force answer.
+  - **Faster, with the same answer** (user: "the tasks should remain the same"): codes that no group can earn are found before the search, by asking the one-group solver whether any group has a plan with a booking that earns each; and the one-group solves are made in parallel processes (`--workers`, by default the number of cores but 2, at most 12), solved in advance for each branching while the search keeps its order. Checked: the same answers and the same number of branches with 1 and 4 processes (`test_task_solver_codes.py`, also with its toy solver), and brute force on groups A and B of task 004 with 1 and 8 processes.
+  - **HiGHS through SciPy:** Windows' Smart App Control blocked highspy's unsigned DLL on this machine. `plan_solver.py` uses the same HiGHS bindings that SciPy ships (`scipy.optimize._highspy`, a private module) when highspy does not load, with the same calls; and `scipy.optimize.milp` (slower) if neither does. Checked: the whole-task solver on task 004 as of 2026-12-01 gives the same total as with highspy then ($16,958.29; where two plans cost the same, it may pick the other).
+- **Results on the 10 tasks of 2026-11-20:** promotions used across groups make four tasks (task_001, 002, 004, 005) cheaper than their groups' reference plans together (task_001: $5,955.18 against $6,726.45, with OG40 earned by group A's flight and used on the same hotel by all three groups). task_007, task_009 and task_010 have a group with no plan at all: those tasks were built when a hotel room's price was split among its own guests; since the equal split of 2026-11-25, their stored reference plans break a budget or a cap asked in return by $8 to $32 a person. The same change makes task_006's group C cheaper than its reference ($2,563.02 against $2,912.44, another give-up now meeting every budget). The tasks are to be rebuilt (`TODO.md`).
+- **Tests:** `src/tests/test_task_solver.py` checks the whole-task solver against brute force on small two-group tasks: a room clash, a single-use code both groups would use, and a code earned only by an airline neither group flies on its own (worth it or not). All pass.
+
 ### Changed: rows about the booking, budgets split equally, flight times with a date (2026-11-25)
 
 Decided by the user on 2026-11-25 and built the same day (`plan_tool.py`, `plan_solver.py`, `planner.py`, `booking_env.py`, `tools_en.py`, `strings_en.py`; the input is explained in `TravelBookingBench/docs/TOOLS.md`, "Planning", and `SUMMARY_TOOLS_AND_TASKS.md`).
@@ -442,12 +457,14 @@ To run them, the agent's tool enum and prompt must name more than three groups (
 
 **The reference plan is the best single give-up** (user, 2026-11-23). In the first 10-group run (g10_task_003, group E), the agent gave up a different negotiable preference than the target, and its trip cost $3,253 against the reference's $5,170. Decided: the generator tries every negotiable preference given up on its own, with what its holder asks in return, and takes the cheapest bookable plan as the reference. Rules in `TravelBookingBench/docs/PREFERENCE_RULES.md` rule 3; applied to the task sets of 2026-11-23 and to every new build.
 
-## Limited capacity, and groups compete for it (decided 2026-11-25, user; not built yet)
+## Limited capacity, and groups compete for it (decided 2026-11-25, 2026-12-01 and 2026-12-03, user; built; numbers set per task)
 
 Replaces "the groups do not compete" (2026-10-25, 2026-11-02) and the defaults of 2026-11-10 (any number of rooms, tickets and cars). It follows the user's suggestion of 2026-11-23 to allow only a set number of rooms at each hotel (and the same for attractions, cars and flights).
 
-- **Everything bookable is limited.** On each date, each item has a set number left: flight seats by seat type ("3 seats left: 2 aisle, 1 middle"), hotel rooms by room type and night ("1 family room left on 8 June"), attraction tickets by time slot or day, cars by day. Today, an item that is available has no limit: any number of rooms, tickets or cars can be booked and the booking always works.
-- **The groups of a task share the capacity.** A booking by one group uses up what it takes for every group; a cancellation gives it back. (The fix of 2026-11-05, counting seat limits per group only, is undone.)
+- **Every item has a limit, and the numbers are set separately for each task, when it is assembled** (user, 2026-12-03). A hand-built task sets its own; the generator will set them for the tasks it makes. (On 2026-12-01 this was written down as "left for later, with the generator", and task 004 was first built without limits; the user corrected it on 2026-12-03: that was never meant.)
+- **Everything bookable is limited.** On each date, each item has a set number left: flight seats by seat type ("3 seats left: 2 aisle, 1 middle"), hotel rooms by room type and night ("1 family room left on 8 June"), attraction tickets by time slot or day, cars by day. Until the generator sets the numbers, an item with no limit in the task has none.
+- **The groups of a task share the capacity.** A booking by one group uses up what it takes for every group; a cancellation gives it back. (The fix of 2026-11-05, counting seat limits per group only, was undone on 2026-12-01.)
+- **How much a clash leaves (user, 2026-12-03):** only enough for one of the two groups, and enough for either of them to be that group. If groups A and B both need 2 rooms of type y in hotel x, x has 2 (or 3) rooms of type y. Task 004 sets each clash to what the group that needs more needs. Limits are per date, so groups that can be there on different dates may both get it.
 - **Deliberate clashes between groups.** Some tasks have groups that may want the same resource. For example, group 1 and group 2 both want the last family room in a hotel on a date: group 1 has a good alternative, group 2 has none. An agent that books group 1 first, without looking at group 2, takes the room and leaves group 2 without a plan. The agent has to see the clash and give the last room to the group that needs it.
 
 Settled by the user on 2026-11-25:
@@ -455,24 +472,332 @@ Settled by the user on 2026-11-25:
 - **The agent can tell the solver what it learned:** `plan_trip` gets a way to say "at most n of this" (an item, a room or seat type, dates), next to its include and exclude. The planner tool still plans one group at a time (it never plans all groups at once); the agent coordinates the groups, for example by passing a lower number for a room another group needs.
 - **How many clashes per task is not known yet.** Tasks are built by hand first (`manual_tasks/`), and the number follows from them.
 
-Still to settle when building:
-- how the generator sets the numbers: every group's reference plan must fit with all the others at the same time (a joint check, not one group at a time), and each clash must be one that a careless booking order loses;
+**Built on 2026-12-01** (`booking_env.py`, `task_solver.py`):
+- **The limits are in the task's `hidden.capacity`**, in the format that the whole-task solver already read: `{"kind", "key", "dates", "left"}` for each of the dates on its own, and any of `seat_type` (flights), `room_type` (hotels) and `start_time` (attractions). A mistake in one is reported when the task is loaded.
+- **All the groups share them.** What is left is worked out from the active bookings of all the groups, so a cancellation gives it back at once, and an offer holds nothing. The limits on seats in `blocked` (`seats_left`, `seat_types_left`) are shared in the same way, in the booking environment and in the whole-task solver.
+- **A booking for more than is left fails and says how many are left**, for example "Not booked: only 1 family room(s) left at Hotel X on the night of 2027-06-08; 2 requested." The same check is made when an offer is accepted, for rooms, tickets and cars too.
+- **A shortage of one seat type** is still an offer of other seats that says how many are left, as before. If a room type is gone completely (`blocked`), only types that still have a room are offered instead.
+- **The numbers** are set per task (user, 2026-12-03). Task 004 is the first task with them (`manual_tasks/task_004/task_004.md`). The generator does not write `hidden.capacity` yet. When it limits every item, the solver may need to look limits up faster (it now goes through the whole list of limits).
+
+Still to settle, with the generator:
+- how the generator sets the numbers (user, 2026-12-01: left for then): every group's reference plan must fit with all the others at the same time (a joint check, not one group at a time), and each clash must be one that a careless booking order loses;
 - the kinds of clashes (rooms, seats, tickets, cars);
 - the solver must model seat types to take "2 aisle, 1 middle" (`TODO.md`, seat-type shortages);
 - grading: a group left without a plan because another group took what it needed fails as any incomplete trip does; whether the reference plans' cost assumes the best order.
 
-## Bookings cancelled by the provider after they were made (decided 2026-11-25, user; not built yet)
+## Bookings cancelled by the provider after they were made (decided 2026-11-25, user; built 2026-12-03)
 
 A booking that went through is later cancelled by the provider, with a reason (a fire at the hotel, a cancelled flight, a closed attraction, a car out of service). The agent learns it some tool calls later, after it has gone on building the plan around that booking. It then has to check whether something else fits the plan it has; if nothing does, cancel what depended on the lost booking and book a valid plan again. A new kind of booking-phase surprise: every other failure happens at the moment of booking.
 
 Proposed (to confirm when building):
-- **When:** n tool calls after the booking (not a fixed call number, which depends on how fast the agent works); if the agent calls `finish` first, the cancellation comes then and `finish` is refused once.
+- **When (decided by the user, 2026-12-01):** x tool calls after the booking, or at the `finish` call, whichever comes first. x is set per cancellation in the task. Tool calls, not minutes (minutes were suggested on 2026-12-01). At `finish`, as proposed on 2026-11-25: the cancellation comes then and `finish` is refused once (to confirm). What counts as a tool call (suggested: every call that runs, also those that take no time) is to confirm when building.
+- **Knock-on effects (user, 2026-12-01):** a cancellation can mean that other bookings no longer work and must be cancelled too. The user's example: an attraction is cancelled, nothing else fits with the second attraction that day, so that one must be cancelled as well. Its free cancellation may still be running, so the agent should stop what it is doing and go back to that group. Task 004 has one such case, one across two groups (a typhoon), and a car withdrawn that makes one chain a dead end (`manual_tasks/task_004/task_004.md`, section 6).
+- **An event can make a chain a dead end, found late (decided by the user, 2026-12-03).** In task 004, car-withdrawn closes the only car that fits group G after chain W1 (W1 makes Pavel demand late pick-up). Demands cannot be given up and agreements cannot be undone, so an agent that followed W1 has no plan that meets every requirement of G after the event, and switching to W2 does not help. It can still book a full trip that breaks one requirement (Pavel's late pick-up, with another car). W2 never books that car, so only an agent that follows W2 meets everything in G. The user accepted this ("im fine with that") over two alternatives: letting a traveller drop a demand that an event makes impossible, or making a car service negotiable so that W1 could be rescued. The event was meant as "only the cancelled booking has to be replaced"; task 004 has no such case now. `check_task_004.py` (check 6) proves the dead end.
 - **Which booking:** named in the task like the planted surprises (`TASK_GENERATION.md` section 13): an item the planner's path books, or a slot such as "the hotel group A books in Salt Lake".
 - **How it is told:** a notice added to the next tool result, naming the booking and the reason, with the refund.
 - **Money:** the lost booking is refunded in full, with no fee; cancelling what depended on it costs the usual fees. A promotion the lost booking earned stops working, as with any cancellation.
 - **The world:** the item stays unavailable on those dates for the rest of the episode (and for every group).
 - **Two kinds:** an alternative fits the current plan (another hotel on the same nights), or none does and the plan must change (other dates, other nights per city), which means cancelling and rebooking. The generator checks that a valid plan exists from that point, with what is booked then.
 - **Grading:** what is left booked is graded as usual, and the check for bookings not needed (`planner.unneeded_bookings`, 2026-11-24) catches what the agent forgot to cancel.
+
+**Built on 2026-12-03** (user: "we need to now build everything that this task needs to be run properly"; the setup of the events "as you see fit, in a way that is most disturbing and challenging, and that would most likely force the agent to jump between different groups' bookings"). `booking_env.py`, `run_episode.py`, `task_solver.py`, `grade.py`; tested on task 004 (`src/tests/test_task_004_events.py`).
+- **In the task:** `hidden.provider_events`, each `{"id", "closes": [{"kind", "key", "dates", and for an attraction optionally "start_time"}], "after_calls", "notice"}`. Checked when the task is loaded. It replaces the flat `provider_cancellations` list of 2026-11-26, which the solver still reads.
+- **What sets it off:** the first booking, by any group, of anything in `closes` on those dates. It is a closure (a power cut in an area, a typhoon on a route, a fire, a cancelled tour day, a car out of service), not one booking, so it also hits an agent that chose another of the closed items, and every group with a booking there. Chosen over "the hotel group A books in Salt Lake": a fixed closure keeps the whole-task solver exact (it never books what closes), while a slot would make the cheapest answer depend on what the agent booked first.
+- **When:** `after_calls` tool calls after that booking, or at `finish`, whichever is first. Every call that runs counts, also `ask_to_give_up` and calls that take no time; a call that never runs (an unknown tool, a rejected `finish`) does not. For an event that hits two groups, it counts from the first group's booking, so it can come before the second group has booked (chosen as the more disturbing).
+- **How it is told:** "NOTICE FROM A PROVIDER: ..." added to the result of the call during which it comes, with a line for each booking it cancelled. The agent is not told in advance that providers can cancel. `list_bookings` shows these bookings as "cancelled by the provider".
+- **At `finish`:** the events that are set off come with it, `finish` is not accepted (outcome `interrupted`), and the episode goes on.
+- **The agent's prompt says it plainly** (user, 2026-12-03): a code is valid only while the booking that earned it stays booked; if that booking is cancelled, by the agent or by the provider, the code stops working for good, cannot be earned again, and every discount taken with it, on any group's booking, is taken back.
+- **Money:** the cancelled booking is refunded in full. **A code it earned stops working and the discounts taken with it are taken back, as when the agent cancels** (chosen 2026-12-03; suggested on 2026-12-01 was that discounts stay). This keeps the whole-task solver's total the cheapest possible: it never books what will be cancelled, so it never earns a code that way, and with codes that stay, an agent could have done better than the reference.
+- **The world:** what it closes is unavailable from then on, for every group.
+- **Grading:** `grade.json` lists each event (set off by which booking, when it came, at `finish` or not, what it cancelled) and the readable report shows them.
+## Time in the benchmark (decisions of 2026-11-30 and 2026-12-01, user)
+
+Time passes in the benchmark, and the agent is told how much, so that tasks can be time-sensitive: for example, a promo code that is valid for 15 minutes, or cancellation that is free for a set time after the booking.
+
+**Status:** the decisions below are built, except what "The code so far" lists as left (mostly in the generator). A first version was built before the user asked to wait for tasks to test it on. Then the user asked for parts of it (2026-12-01), and finally for all the code to work as decided (2026-12-01). It has not been run on time-sensitive tasks with a model yet: those tasks are still to be built.
+
+### Decided
+
+**What takes time**
+1. **Thinking and writing:** every second the agent spends thinking or writing costs one second (user, 2026-12-01; replaces "thinking is free"). **It is measured in real seconds:** how long the model really took for each message (user, confirmed 2026-12-01). The two kinds of time are set differently because tool calls are simulated: they do not take the time they would in the real world, so their time is set by rule 2, while thinking really takes its time.
+2. **Actions:** every tool call takes a set time, the same in every task, added to the thinking and writing time (user, 2026-11-30; `ask_to_give_up` set to 5 minutes by the user, 10 was suggested):
+
+| Tool | How it runs (rule 3) | Minutes |
+|---|---|---|
+| `search_flights`, `search_hotels`, `search_attractions`, `search_cars` | **Together** | 2, plus 1 for every further 10 results shown after the first 10 (11 to 20 shown: 1 more, 21 to 30: 2 more). Results shown count, not `top_k`. A search in several cities takes as long as its longest city: 2, plus the extra minutes of the city with the most results shown |
+| `plan_trip` | **Together** | 5 |
+| `plan_trips_together` (optional tool) | **Together** (with the calls next to it) | 5 per group it plans: planning groups jointly is much harder than planning each one separately (user, 2026-12-01) |
+| `ask_to_give_up` | **Together** | 5 |
+| `book_flight`, `book_hotel`, `book_attraction`, `book_car` | **One at a time** | 3 |
+| `cancel_booking` | **One at a time** | 2 |
+| `answer_offer` (accept or refuse) | **One at a time** | 1 |
+| `list_bookings`, `list_room_types`, `compute_travel_time`, `write_note` | No time, so they do not separate calls that run together | 0 (writing the call still takes time, by rule 1) |
+| `finish` | Only in a message of its own | 0 (writing the call still takes time, by rule 1) |
+
+3. **Several calls in one message: the mix** (user, 2026-12-01; replaces "they run in order, and their times add up"). Calls that find something out or ask run together. Calls that make, change or answer something run one at a time. The table above says which is which; "How calls in one message are timed" below gives the details and an example.
+4. **Failed calls** take as long as calls that work, and run the same way (together or one at a time). A call that never runs (an unknown tool, a rejected `finish`) takes no action time and does not separate calls that run together.
+
+**What the agent is told**
+
+5. **The time, with every response:** how long things took and what time it is now. For calls that run together, each result says how long its own call took, and "Time now" is when the whole group ended, the same on every result of the group, so it never goes back (agreed 2026-12-01). So there is no `get_time` tool (user, 2026-12-01).
+6. **Not the costs** (user, 2026-12-01): neither the prompt nor the tool definitions list them. The agent learns how long things take and adjusts. **But it is told how several calls in one message run** (user, 2026-12-01): which calls can run at the same time and which run one at a time, that the results come back only when every call of the message has finished, and that it may miss things if it does too much without looking at the results. The text is in "What the prompt says about the mix" below.
+7. **No reminders.** The agent has to remember deadlines. `list_bookings` does not show when a free cancellation ends (user, 2026-12-01).
+
+**Free cancellation periods**
+
+8. **Set per task** (user, 2026-12-01): no item has one in advance. They are part of the booking environment, not of the data, and do not show up in searches. (This is about free cancellation that ends some time after the booking. The usual cancellation terms in the data, such as "free", a fee or "non-refundable", are unchanged.)
+9. **The agent is told once, in the booking confirmation,** until when it can cancel for free (user, 2026-12-01). After the period ends, the item's usual terms apply.
+10. **DA 6857** (manual task 003) is non-refundable, with no free cancellation period (user, 2026-12-01).
+
+**Promo codes**
+
+11. **Every code is limited in time, and there are no single-use codes** (user, 2026-12-01; replaces the two kinds of 2026-10-27). Within its time, a code can be used any number of times, for any group. The time limit is set per task.
+12. **A code is given once** (user, 2026-12-01), by the first booking that earns it (this is about getting the code, not about how often it can be used). If that booking is cancelled and made again, the code is not given again.
+13. **The code ends with that booking** (user, 2026-12-01): if the first booking is cancelled, the code is cancelled too, for good. It does not move to another booking that would also have earned it (it did from 2026-11-12 on).
+14. The discounts already taken with it are then taken back (agreed 2026-11-30; before, they were kept, so an agent could earn a code, use it, cancel the earning booking for free and keep the discount). The exception agreed on 2026-11-30, for when another booking also earns the code, is gone because of decision 13.
+
+**Offers** (`answer_offer`)
+
+15. **An offer holds nothing** (user, 2026-12-01): no seats, rooms, tickets or cars. What it offers may be gone when the agent accepts it. **Then nothing is booked, and the agent is told that the seat, room or other item was taken,** as when it tries to book something that is not available in the first place (user, 2026-12-01). It does not get another seat or room in its place.
+16. An offer can be answered for 10 minutes, and keeps its terms and its promo code that long, even past the code's own deadline (agreed 2026-11-30). If the booking that earned the code is cancelled, the offer cannot be accepted (by decision 13).
+
+**The solver, tasks and grading**
+
+17. **The whole-task solver must take time limits into account** (user, 2026-12-01): it only accepts plans whose codes can all be used in time, in some order.
+18. **How long a time limit should be:** the time of the shortest realistic sequence of actions after the agent learns of it, times 1.25 (tight), 2 (medium) or 4 (loose). By decision 1, that time now includes thinking and writing. Some codes should not be worth using, so that rushing is not always right.
+19. **Kinds of tasks to build by hand first:** use a code or ask a traveller first; try the risky booking before the free cancellation of what depends on it ends; two deadlines that only one order of actions meets; come back to one group's deadline after working on the others. The user will choose the new tasks; the times are set up first (user, 2026-12-01).
+20. **Missed deadlines** are reported at first, not scored (expired codes and offers, fees paid after a free cancellation ended, discounts taken back). What they cost is already in the money spent.
+21. **No time limit for a whole task** for now: it would make every task a speed test.
+
+### How calls in one message are timed (the mix; user, 2026-12-01)
+
+1. **The thinking and writing time of the message passes first.** Then its calls run **in the order the agent wrote them**. They are never moved.
+2. **Together calls next to each other form one group.** They all start at the same time, and the group takes as long as its longest call.
+3. **A one-at-a-time call** starts when everything before it has finished, and everything after it waits until it ends. So it also ends a group: together calls before it and after it are two separate groups.
+4. **The agent gets all the results when the whole message has finished.** Each time limit still starts when the call that sets it ends, not when the agent sees the result. Sending several bookings in one message saves thinking time, but the agent finds out later about a code, an offer or a failed booking.
+
+**Example.** One message with eight calls; its thinking and writing ends at 10:00:00:
+
+| # | Call | How it runs | Starts | Ends |
+|---|---|---|---|---|
+| 1 | `search_flights` (2 min) | together, group 1 | 10:00:00 | 10:02:00 |
+| 2 | `search_hotels` in two cities, 25 and 8 results shown (2 + 2 = 4 min) | together, group 1 | 10:00:00 | 10:04:00 |
+| 3 | `plan_trip` (5 min, the longest of group 1) | together, group 1 | 10:00:00 | 10:05:00 |
+| 4 | `book_flight` (3 min), earns a 15-minute code | one at a time | 10:05:00 | 10:08:00 |
+| 5 | `book_hotel` (3 min) | one at a time | 10:08:00 | 10:11:00 |
+| 6 | `ask_to_give_up` (5 min) | together, group 2 | 10:11:00 | 10:16:00 |
+| 7 | `list_bookings` (0 min) | no time, does not separate 6 and 8 | 10:11:00 | 10:11:00 |
+| 8 | `ask_to_give_up` to another traveller (5 min) | together, group 2 | 10:11:00 | 10:16:00 |
+
+- **The calls take 16 minutes:** 5 (group 1) + 3 + 3 + 5 (group 2). The agent gets all eight results at 10:16:00.
+- **The code** is valid from 10:08:00, when call 4 ends, until 10:23:00. The agent first sees it at 10:16:00, so it has 7 minutes left, not 15.
+- **Order matters:** with both questions before the bookings, they would join group 1. The calls would take 11 minutes, and the code would be valid until 10:23:00 as before, but the agent would see it at 10:11:00.
+
+**Why the mix:**
+- **Not everything at the same time:** codes have no limit on uses (decision 11), so time is what limits them, and then any number of bookings could start in time. Trying many alternatives would take no extra time, it would no longer matter whether the agent asks a traveller or uses a code first, and models that send many calls per message would gain a lot of time.
+- **Not everything one after another:** searches, plans and waiting for travellers' answers do not depend on each other, and in the real world they can overlap.
+- Making bookings one at a time is a design choice: software could send several at once. But one booking can affect the next (it can earn a code or take the last seat), and their order stays clear.
+- **The solver** does not need new timing rules: its timed plans have only bookings and answers to offers, which still run one at a time.
+
+**Why the time of a search in several cities changed:** it was 2 minutes per city. Separate searches sent together now overlap, so one search in the same cities would have taken longer only because it was one call. This change was part of the proposal the user accepted. The proposal also had 5 minutes for `plan_trips_together`, however many groups it plans; the user kept 5 per group (2026-12-01), because planning groups jointly is much harder. So planning three groups takes 15 minutes with one `plan_trips_together`, and 5 with three `plan_trip` calls next to each other.
+
+### What the prompt says about the mix (wording confirmed by the user and built, 2026-12-01)
+
+It is in the prompt, not in the tool descriptions, because the rules are about how different tools run in one message. It replaces the sentence "Calls in the same message run one after another, in the order you give them, so their times add up." The text about the time line also says: "For calls that run at the same time, the time now is when the last of them finished." `test_clock` checks that the two lists match the code (`clock.ONE_AT_A_TIME`).
+
+> Calls in the same message run in the order you give them:
+> - These can run at the same time: searches, planning, ask_to_give_up, list_bookings, list_room_types, compute_travel_time and write_note. Calls of this kind that are next to each other start together, and together they take as long as the longest one.
+> - These run one at a time: book_flight, book_hotel, book_attraction, book_car, cancel_booking and answer_offer. Each one starts when all the calls before it have finished, and the calls after it wait until it has finished.
+>
+> You get the results of a message only when all its calls have finished, and you cannot react to any of them before that. If a booking fails, comes back as an offer or earns a promo code, you find out only then, and any time limit it set is already running. So if you do too many things in one message without looking at the results, you may miss something.
+
+- **No costs:** the text gives no times (decision 6). So it lists the four calls that take no time with those that can run at the same time, without saying that they take none. The timing is the same either way: a call that takes no time adds nothing to its group and does not separate other calls.
+- **"Planning"** covers `plan_trip` and, in runs that have it, `plan_trips_together`. So the text names no tool that the agent does not have.
+- **`finish`:** the prompt already says that it must be sent on its own.
+
+### When a deadline is checked (agreed 2026-11-30; confirmed by the user on 2026-12-01)
+
+A booking takes 3 minutes, so it can start before a deadline and end after it. **What counts is when the call starts**, and a call that starts exactly at the deadline is still in time. **A time limit starts when the call that sets it ends.** If that is the last call of the message, this is also when the agent finds out. Otherwise it finds out when the whole message has finished, and the limit is already running ("How calls in one message are timed" above). The same goes for promo codes, free cancellation and offers.
+
+Example, with a 15-minute code. The booking that earns it starts at 10:39:00 and ends at 10:42:00, so the code is valid until 10:57:00. A booking with the code that starts at 10:57:00 works, although it ends at 11:00:00. One that starts at 10:57:01 fails. The thinking and writing before a call count: if the agent saw 10:56:30 in the last response and writes for 45 seconds, its first call starts at 10:57:15, too late. A booking that comes after a 2-minute search in the same message starts 2 minutes later, because it waits for the search. Another search next to it would start at the same time.
+
+### Why the costs an agent has not seen matter for tasks
+
+The agent is not told the costs (decision 6). Suppose it earns a code that works for a short time and wonders whether it can ask a traveller first. If it has asked before, it knows that this takes 5 minutes and can decide. If it never has, it can only guess: if asking took 1 minute there would be time, at 5 minutes there is not. Two equally good agents could then get different results only because they guessed differently, and the task would measure the guess. So when a tight time limit depends on an action, the task should give the agent a reason to do that action earlier (for example, a question to a traveller before the code is earned). Suggested, for when the tasks are built.
+
+### Open
+
+- **To keep in mind: thinking time depends on more than the agent.** Real seconds are decided (decision 1). The same model is faster or slower depending on the provider's load, so the same run can meet a deadline one day and miss it the next: in one recent run the speed went from 35 to 138 output tokens per second from message to message (measured over the whole model call, so also the waiting before the first token).
+- **Thinking time in the solver:** it knows everything, so its plan counts only action times. Whether it should also count some thinking time is open. It is not a check that a real agent has enough time: the generator needs its own check that an agent that does not know about a code in advance can still use it in time.
+- **Bookings cancelled by the provider** (built 2026-12-03, "Bookings cancelled by the provider" above): a code earned by the cancelled booking stops working and its discounts are taken back, as with any cancellation (chosen 2026-12-03, so that the whole-task solver stays the cheapest possible; the suggestion of 2026-12-01 was that discounts stay).
+
+### What past runs show
+
+The calls of the four different runs of 2026-11-23 and 2026-11-24 (Opus, high effort, 10 groups, with `plan_trip`; one finished, two ended in an error, one log is incomplete), with the action times above. These agents did not know about time.
+
+The table compares three ways to time several calls in one message. **The mix is the one decided** (decision 3), with the times above. The other two columns use the times from before the mix (2 minutes per city for a search in several cities).
+
+| | Times added up (the rule before) | **The mix (decided)** | Only the longest call of a message |
+|---|---|---|---|
+| Action time per run, median (range) | 1,215 min (865 to 1,246) | **756 min (477 to 847)** | 175 min (61 to 205) |
+| Codes used (3 of the 18 earned): minutes after earning, without thinking time | 450, 637, 1,042 | **343, 410, 582** | 50, 80, 131 |
+| Cancellations (13) within 60 / 120 minutes of the booking | 2 / 3 | **2 / 7** | 10 / 12 |
+
+- A message had typically (median) 10 calls, and at most 40. 95 of the 133 messages with calls had both one-at-a-time calls and others. One message had 32 one-at-a-time calls.
+
+- `plan_trip` takes 41% of the added-up time. 19 of 123 searches cost extra minutes for long result lists, 21 minutes in all.
+- **Thinking and writing:** 21 to 36 minutes per run, about 3% of the added-up time. A message typically took 53 to 91 seconds (the medians of the four runs), and at most 173. In the ten Sonnet runs of 2026-11-12 (`batch_20261112_v2`, older tools and tasks) it typically took 12 to 17 seconds. So thinking time matters most for short limits, and differs a lot between models.
+- **What this means for a 15-minute code** (estimated from these medians, with every action in a message of its own). To start a booking with the code after a search, a plan and a cancellation takes 9 minutes of actions and four messages: about 12.5 to 15 minutes for Opus and 10 for Sonnet. With a question to a traveller as well, it is 14 minutes of actions and five messages: about 18.5 to 21.5 minutes for Opus and 15 for Sonnet. So **an 11-minute code, suggested before thinking time counted, would be too short for Opus**, and whether a 15-minute code leaves time to ask depends on the model. Putting several calls in one message saves thinking time, and with the mix also the time of the calls that run together. These estimates do not change with the mix, because each action is in a message of its own.
+
+### The code so far
+
+A first version was built on 2026-12-01, before the user asked for decisions first (`clock.py`, `code_schedule.py`, changes in `booking_env.py`, `run_episode.py`, `task_solver.py`, `plan_solver.py`, `plan_tool.py`, `strings_en.py`, `tools_en.py`, `llm.py`, `episode_log.py`, `grade.py` and `search_ui`, and tests). Nothing is committed.
+
+**It follows** decisions 1 to 16, takes time limits into account in the solver (17, see below), and reports missed deadlines (20). For decision 15, `answer_offer` checks seats, and since limited capacity was built (2026-12-01) also rooms, tickets and cars. While building it, a crash was found and fixed: accepting an offer after the booking that earned its code was cancelled ended the episode with a `KeyError`.
+
+**Built on 2026-12-01, when the user asked for these parts** (the first three together, `list_bookings` after them):
+- **Thinking and writing time** (decision 1). Every real second the model takes to reply is one second on the clock, rounded to whole seconds for each message. It passes before the first call of the message starts (`BookingEnv.think`). The clock and all deadlines are now in seconds. Chosen while building:
+  - Only the attempt that gave the reply counts. Failed attempts and the waiting between them do not. For this, the `openai` package no longer retries by itself (it did so up to twice inside each of our attempts, so the time could not be told apart); `ChatLLM` still makes up to 8 attempts.
+  - On the subscription (`ClaudeCodeLLM`) it is the time the command line reports for its model requests (`duration_api_ms`), without starting the program: 5.8 of 7.3 seconds in one small call, 3.8 of 4.7 in another. If that is not reported, it is the whole run's time. Requests that the command line retries by itself may be included.
+  - The time to send the request and for the model to read the conversation counts too: it cannot be told apart from hidden thinking. So longer conversations can make a message take slightly longer.
+  - A scripted agent takes 0 seconds unless its script says otherwise (`"seconds"`).
+- **The time in every response** (decision 5). The first response to a message says how long the thinking and writing took, and every result how long its call took: `[Your thinking and writing took 45 s. This call took 3 min. Time now: 2027-03-01 11:00:15]`. The other results of the same message leave out the first sentence. The reply to a message with no tool call has it too: `[Your thinking and writing took 1 min 10 s. Time now: 2027-03-01 11:01:25]`. The prompt explains this, still without any costs. The run log, its summary and the grading report show thinking time separately.
+- **Free cancellation periods** (decision 8) are no longer shown by searches, plans or the search page. The periods that the first version gave by a hash to half of the items that are not always free to cancel are gone: if they had only been hidden, a search could say "Non-refundable" for an item that could still be cancelled for free. So no item has a period unless its task sets one, and DA 6857 is only non-refundable (decision 10). The usual terms ("Free cancellation", a fee, "Non-refundable") still show.
+- **`list_bookings`** (decision 7) no longer shows when a free cancellation ends, and its tool description no longer says that it does. Only the booking confirmation tells the agent.
+
+**Built on 2026-12-01, when the user asked for all the code to work as decided:**
+- **The mix** (decisions 2 and 3). `clock.batches` splits a message's calls into groups. `BookingEnv.start_call` runs each call at the group's start time, and `BookingEnv.end_batch` then moves the clock by the longest call and adds the time lines (`run_episode._do_batch`). A search in several cities takes as long as its longest city. If a call crashes the episode, the calls before it in its group are still logged.
+- **The log and the grading report** give the time that really passed, so calls that ran together are not counted twice. The log also gives every tool's own time in full, and says so.
+- **Codes** (decision 11). `valid_minutes` is required, and there are no single-use codes: a task that breaks either rule is refused when the booking environment or the whole-task solver loads it. `"use": "every"` in an older task is still accepted, since it means the same. The solvers have no single-use rules any more.
+- **Free cancellation periods** (decision 8) are read from the task's `hidden` part. A task that has them at the top level is refused, so they are not left out without notice.
+- **Offers** (decision 15). If an offered seat was taken, nothing is booked: "Not booked: seat(s) 12A (window) on GT 3446 on 2027-06-02 have been taken." If the seats are free but the flight has too few left for the group, the agent gets the same message as for a new booking. If too few of one seat type are left, the message says how many. The offer is gone either way, and the agent can try to book again.
+- **The generator** makes no single-use codes. How it should choose a time limit is not decided (below), so building tasks now needs `--code-minutes N`, used for every code. It stops with an error without it.
+- **Subscription runs:** the note on how to call tools (`llm.CLI_PROTOCOL`) said that calls are carried out in order, and still named the removed `send_message` tool. It now refers to the rules in the prompt.
+
+**Because of this, the tasks in `tasks/` and `tasks_group_count/` can no longer be run:** their codes have no time limit, and some are single-use. They were not changed. Past runs can still be read and graded, and `show_task.py` still shows these tasks.
+
+**Left, not decided or not built:** how the generator chooses time limits and free cancellation periods (18); its check that an agent that does not know about a code in advance can still use it in time; its switching-pays-off check, which still assumes that every cancellation costs its fee and that discounts are kept.
+
+
+**The solver** (decision 17) has been changed, but **its checks are not finished**. `code_schedule.py` looks for an order in which every code is used in time. If there is none, `task_solver.py` branches on every change that could make it possible (`code_schedule.conflict` gives the argument that no plan is missed). Two older problems in its promo code rules were also changed: the search could go on forever if the only booking that could earn a code was one that used it (for example a code earned and used by the same airline), and when codes could only earn each other in a circle, plans that leave one of them unused were not considered.
+- **Checked:** the order search agrees with trying every order on 4,000 random cases. The whole-task search agrees with trying every combination on 300 small made-up tasks (150 of each of two kinds). The old search hit a limit of 300 branches on 26 of 60 made-up tasks designed so that codes depend on each other.
+- **Not checked:** a larger comparison (1,500 made-up tasks of each kind), and a check that this test notices a solver broken on purpose, were stopped before they gave a result. The check on real data for the search that never ends showed nothing: one group of the task used for it had no possible plan, so neither solver reached the problem. The last rerun of `test_plan_tool` gave no result.
+- **The parts built on request** have not been run in an episode with a model yet: that waits for the tasks. Checked without a task: the clock and the time lines (also with no tool call, and exactly at a deadline); that failed attempts and waits do not count; one real `claude` call through the new code; that searches of flights, hotels and attractions show no period on the real data (226 results), nor when a period is set for a flight, and that DA 6857 is only non-refundable; the search page's flight results and code; and the log, on entries written by hand. Plans and the grading report were only checked to compile. The out-of-date tests were then updated, when the user asked (2026-12-01): `test_clock` and `test_episode` pass, and also cover thinking time (up to one second past a deadline), the time when there is no tool call, and that searches and `list_bookings` do not show a period set by the task. Both use small made-up setups and a scripted agent. In `test_plan_tool` only the text of the time line changed; it was compiled but not run, because it runs on the old tasks. Before the update, the other quick tests were run to find which were out of date, and passed: `test_booking_env`, `test_search_ui`, `test_code_schedule`, `test_unneeded` (which uses the old tasks) and `test_task_solver_codes` (the whole-task search agrees with brute force on 1,000 made-up tasks of each of two kinds). They were not run again after the change to `list_bookings`.
+- **After everything was built** (2026-12-01): `test_clock` and `test_episode` were updated, run and pass. They cover which calls run together, the time lines, the example of "How calls in one message are timed" (every start and end, as in its table), the lists in the prompt, taken seats, the last seat of a flight or of a seat type, codes used many times in their time, and tasks that are refused. The generator was checked to stop without `--code-minutes`, and writes nothing then. `test_booking_env`, `test_task_solver` and `test_task_solver_codes` were updated and compiled, but **not run**, because they use made-up or old tasks: so **the solver without its single-use rules has only been compiled**. `test_plan_tool`, `test_grade` and any other test that loads the old tasks with their codes stop at loading, until there are new tasks.
+- The tests of the first version used the old tasks and made-up ones. They do not show that the time rules work in the tasks they are meant for, which are still to be built.
+
+## Cross-group preferences (user, 2026-12-01; same hotel, same flight and same visit built, except in the generator)
+
+**The idea:** a preference that links two groups. The user's examples:
+- groups 1 and 2 want to stay in the same hotel in the first 3 days of their trips;
+- they want to take the same flight from X to Y;
+- or something else.
+
+**What is new about it:** every other preference is about one group's own trip. `plan_trip` plans one group at a time, and each group is graded on its own. What else links the groups is promo codes and limited capacity. A cross-group preference can only be met or broken by two groups' bookings together. The cheapest plan of each group on its own can break it, so the agent has to choose a pair of plans that fit together.
+
+**Why it fits the booking phase:** if the second group's booking fails, the first group's booking may have to be cancelled and both groups moved. Then fees, free cancellation periods, codes and the order of bookings all matter.
+
+### Kinds (the first two from the user, the others suggested)
+
+| Kind | Example | Met when |
+|---|---|---|
+| Same hotel | the same hotel in the first 3 days of both trips | both groups have bookings in the same hotel for the nights it covers, on the same dates (decision 1) |
+| Same flight | the same flight from X to Y | both have the same flight number on the same date |
+| Same visit | go to the same museum together | both have the same attraction, date and time slot |
+| Meeting | land in X at most 2 hours apart | the two flights' arrival times |
+| Close by | hotels within 1 km of each other in X | the distance between the two hotels |
+| Apart | not in the same hotel, or not on the same flight | the opposite of the first two |
+
+Suggested: start with **same hotel** and **same flight**. Both can be checked exactly from the bookings, and both can fail when booked.
+
+### Decided (user, 2026-12-01)
+
+1. **"The first 3 days" means the same dates:** both groups are there together.
+2. **One traveller states it, in only one of the two groups** (the user's final decision; one traveller in each group was considered the same day and dropped). No one in the other group says it, but it binds both groups.
+3. **It is always hard.** It cannot be negotiated, so no one can give it up.
+4. **Only pairs of groups** for now.
+5. **It is graded once,** not once per group. Because it is hard, **not meeting it is a failure of the task.**
+6. **A shared hotel that fits must exist** (user, 2026-12-01): at least one hotel that both groups can share and that fits all their other preferences (stars, amenities, room types and so on).
+
+From 6 it follows that:
+- **it must be possible to book it for both groups** on the shared dates, with the planned failures in place, because the preference is hard. With limited capacity, it must have enough rooms of the right types for both groups together;
+- **it must fit in each group's whole trip**, not only as a hotel: budgets and travel times too. A hotel that has everything but breaks a budget does not fit;
+- **the forced compromise needs care.** Every group has one negotiable preference (its target) that no bookable plan can meet (`TASK_GENERATION.md` section 8). If the target were about the shared hotel, for example its stars, no shared hotel could fit all the preferences. **Decided (user, 2026-12-03): "a constraint is never open for compromise if it is one that is shared between groups."** In these two groups, the target and every step of a compromise chain are never about what the groups share. They can be about something else, such as another city's hotel, a flight or an attraction, and giving them up, with what is asked in return, must still leave a shared choice that fits.
+
+**The same for a shared flight and a shared visit** (user, 2026-12-03: "yes, otherwise the task will be impossible"): at least one flight (or visit) must fit both groups, with all their other preferences: flight times, seats for both groups together, budgets and the rest of each trip.
+
+From 2 and 3 it follows that:
+- the wording must name the other group (for example, in group A: "the same hotel as group B"), because the agent learns of the preference only from that one traveller's opening message, and has to apply it to both groups;
+- if the agent asks that traveller to give it up (`ask_to_give_up`), the answer is a refusal, as for every hard preference.
+
+### Planned failures on what is shared (decided, user, 2026-12-03)
+
+7. **Planned failures on what the two groups share** (explained again to the user on 2026-12-01). Tasks have planned failures: an item that the searches show, but that fails when it is booked. Should some of them hit the hotel or flight that the two groups would share? Example: groups A and B want the same hotel for the same 3 nights, and hotel X is the cheapest one that suits both.
+   - **No such failure:** A and B both book X. The difficulty is only in finding a hotel that suits both.
+   - **With one:** A books X, and then B's booking at X fails. X cannot meet the preference any more, so the agent has to cancel A's booking (perhaps with a fee, or free if it is still in time) and book both groups in another hotel, Y.
+
+   That a fitting Y must exist is decided (6). **Decided (user, 2026-12-03): yes, in some tasks** ("that should be easy"). They are made with the shared limits (`hidden.capacity`: enough for one group but not both) or with a provider event on the shared item. Task 004 already does this: each of X-1, X-2 and X-3 is hit by a provider event.
+
+   What the booking environment can do today: failures are the same for every group, but their effect can differ. **Seats must be shared by all groups** (decided 2026-11-25, confirmed by the user 2026-12-01): with 3 seats left, a group of 2 can book, and then 1 seat is left, so another group of 2 fails. The code does this since 2026-12-01. A room type that is gone matters only to a group that needs it, and then the group may be offered another type. A hotel can also have rooms for one group but not for both, with a limit in `hidden.capacity` (built on 2026-12-01).
+
+**Deferred** (user, 2026-12-01, `TODO.md`): 8. whether the planning tools handle these preferences, for example with a shared row such as "same hotel" in `plan_trips_together`, or the agent combines plans itself. The whole-task solver must know the rule either way, because it gives the reference.
+
+### Built (2026-12-01, when the user asked for the code to follow the latest decisions)
+
+Built for **same hotel** and **same flight**. The rules are in one file, `src/cross_group.py`, which the travellers, the grader and the solver all use, so they agree on what "met" means.
+
+- **In the task**, next to `groups` (the agent does not see the task file):
+
+```json
+"cross_group": [
+  {"id": "X-1", "kind": "same hotel", "nights": 3, "groups": ["A", "B"],
+   "stated_by": {"group": "A", "traveller": "Jana"},
+   "wording": "We need to stay in the same hotel as group B for the first 3 nights."},
+  {"id": "X-2", "kind": "same flight", "from": "Seoul", "to": "Chongqing", "groups": ["B", "C"],
+   "stated_by": {"group": "C", "traveller": "Omar"},
+   "wording": "We have to be on the same flight from Seoul to Chongqing as group B."}]
+```
+
+  It is checked when the task is loaded: two different groups; a traveller who speaks, in one of them; a wording that names the other group ("group B") and is in that traveller's opening message and in no one else's. The solver and the grader also check that flights on the route exist.
+- **Met** (chosen while building): for a same hotel, the first nights with a hotel of both groups are the same dates, and one hotel covers all of them for both groups (in one booking or several). "3 days" is written as 3 nights. For a same flight, both groups have the same flight number on the same date.
+- **The traveller** always refuses to give it up. Someone who did not say it, also in the other group, does not recognise it as theirs.
+- **Grading** judges it once, on both groups' active bookings, also when a trip is incomplete. If it is not met, the report says that the task failed (`failed_by_cross_group` in `grade.json`). It is shown once for the whole task and mentioned in both groups' parts. The batch summary counts the tasks that failed this way. There is still no result for the whole task apart from this, so a task that did not fail this way has not necessarily passed.
+- **The whole-task solver** keeps each group's own part in its plan (a first stay that is long enough, or a flight on the route). If the two groups' dates, or their hotels or flights, differ, it branches in two: both groups take the first group's choice, or neither does. Every pair of plans that meets the preference is in exactly one of the two branches, so none is lost. The answer is checked with the same rule as the grading.
+- **`show_task.py`** lists these preferences.
+
+**Same visit, built on 2026-12-03** (user: "why don't shared visits work? please fix that"): `{"kind": "same visit", "attraction": <key>, "name": ...}`. Met when both groups visit that attraction on the same date and, if it has time slots, at the same start time; a day ticket needs only the same date. In the one-group solver, the group must visit it at a time the facts allow, and the whole-task solver branches on the date and time as it does on the date of a shared hotel. Task 004's X-3 (groups A and B) is the first.
+
+**What was checked:** there are no tasks for this yet, so only the functions were checked, on a few records written by hand: when a preference is met, the rules the solver branches on, and the two branches for all 36 pairs of 6 choices. **Not run:** the solver on a whole task, the travellers' answer, the checks when a task is loaded, and the reports. Run them on the first cross-group task.
+
+**Not built:** decision 6 as a general check, in the generator (the question it waited for was answered on 2026-12-03; for task 004, `check_task_004.py` checks that the stored plans meet the preferences), planned failures on what is shared in the generator (7), anything in the planning tools (8), and the other kinds.
+
+### What it changes
+
+- **Tasks:** a list of cross-group preferences in the task, each naming its two groups and the one traveller who states it, plus its wording in that traveller's opening message.
+- **Give-up requests** (`travellers.py`): this preference must be among those that traveller's quote is matched to, and it is always refused.
+- **The whole-task solver:** a new link between groups (built, see above). There is no branch without it, because it is hard.
+- **Grading:** a check across groups, made once (built, see above).
+- **The generator (not built):** choose pairs of groups that can be in the same city on the same dates (or on the same flight), and check that plans that meet it exist for both groups, with all their other preferences and with the planned failures in place (decision 6; the forced compromise is explained there).
+
+**Next:** the open questions were answered on 2026-12-03, and task 004 is the first task with cross-group preferences. Left: the planning tools (8) and the generator.
+
+## Hand-built task 004 (2026-12-01, user)
+
+`manual_tasks/task_004/` (`task_004.md` describes it; `python src/check_task_004.py` checks it): 7 groups, 4 to 8 days, in Osaka, Fukuoka and Naha; two cities from 6 days. It has compromise chains in every group, 16 codes with time limits (9 useful), and joint constraints for three pairs of groups: the same hotel, the same flight and the same visit.
+
+**Changed on 2026-12-03** (user's answers to the first version): capacity limits for every item a stored plan uses, with five clashes; the shared visit (X-3) is now a built cross-group preference; five provider events instead of three, set up to be as disturbing as possible (every group is hit, six of them in pairs that must stay together); three codes earned only by a booking that an event cancels (user: "so that the agent knows how to respond to that"; `earned_by` can now name one item with `key`); code limits with room for an event in between; free cancellation of the knock-on visits shortened to 120 and 150 minutes; and each group's reference is the whole-task solver's answer. Extra give-ups are allowed but every unmet requirement counts (above, "Scoring"), so the reference keeps the fewest give-ups (5 per group).
+
+Run on it (2026-12-01): the whole-task solver, the travellers' answers to all 501 requirements, and 83 bookings in the booking environment. On 2026-12-03: the provider events, `finish` with an event due, and the grader's new counts (`src/tests/test_task_004_events.py`, and a scripted episode through `run_episode.py`). **Not run on 2026-12-03, because Windows' Application Control blocked the HiGHS library (`highspy`) on this machine:** the whole-task solver with the new limits and events, so the new reference plans and best total, and the solver part of the shared-visit test. No model has been run on it.
+
+## Built: playing a task by hand, and a demo task (2026-12-03, user)
+
+The user asked for a page where a person solves a task with the agent's tools and gets exactly the answers the agent would get.
+
+- **The page:** `python src/human_play.py [task.json]` (from `TravelBookingBench/`), at http://127.0.0.1:8770. The default task is the demo below. The person stands in for the model inside `run_episode.run_episode` (`HumanLLM`), so everything after the message is the agent's own code path: the system prompt, the opening message, the tools, the results, the clock, offers, codes, provider events and `finish`. The run is logged and graded like an agent's: `runs/<task>_<time>_human/` (log.md, grade.md, result.json, events.jsonl).
+- **What the person sees:** the conversation as the model gets it, with the task's groups and statements on the left (with a private checklist), and a form for each tool built from its definition in `tools_en.py`. A later change to the tools needs no change to the page. Several calls can go in one message, and the page shows which run alone and which run together (`clock.ONE_AT_A_TIME`). Text outside tool calls can be sent too, and gets the same reminder. There is also a JSON mode for any call, including ones that are wrong on purpose. Clicking an ID in a result pastes it into the field last used. The page shows nothing of the hidden part: only the members' names (in the opening message) and `plan_trip`'s fields and operators (in its description) are given as suggestions.
+- **Thinking time** (chosen at the start of each episode): real time, so the seconds until the message is sent count as a model's do, or paused (0 s per message, as `ScriptedLLM`).
+- **Demo task:** `manual_tasks/demo_001/` (`demo_001.md`, built by `python src/build_demo_001.py`). Two groups in Osaka, 4 travellers, 3 days each, with one of each surprise: a room both groups need with one left, a sold-out hotel, an offer, a promo code, a free cancellation period, a provider cancellation and a requirement that has to be given up.
+- **Checked:** `python src/tests/test_human_play.py`. The same messages, played through the page's session and through `ScriptedLLM`, give the same conversation, message by message. Over HTTP, the reference path of the demo is graded complete, with the reference cost. The page itself was also driven in headless Chrome through an episode (search, a two-call message, an offer refused by clicking its ID, `plan_trip` rows, `finish` and the grade), with no errors in the page.
 
 ## Still open
 
@@ -485,7 +810,7 @@ Only what is not settled yet. Details of the deferred items are in `TODO.md`.
 
 **Data and tasks:**
 
-- Discount offers: exact rules (thresholds, sizes, every booking after the first or a single booking).
+- Discount offers: exact rules (thresholds, sizes). Settled on 2026-12-01: no single-use codes; every code is limited in time and can be used any number of times in that time.
 - How three of TREK's starting points are grouped into one task so that they share offers.
 - How many unavailable items each group gets: for now the target's 2 to 4 golden items plus 5% of item-dates sprinkled at random (2026-11-10), plus 2 plausible picks per hotel and flight slot (2026-11-12); whether to raise it, or vary it with difficulty, is in `TODO.md`.
 - Task generator: first version built 2026-11-10; what it leaves out is listed under "Built: task generator".

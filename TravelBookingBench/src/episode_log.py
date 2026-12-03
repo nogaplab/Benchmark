@@ -20,9 +20,13 @@ running API cost so far, cost_agent (USD; logs from before 2026-11-19 also have 
 user simulators'). The types:
   episode_start  task, models, limits, prices, groups, system prompt, opening message, tool names
   agent_turn     one model call of the agent: text, thinking, tool calls, and its meter record
-                 (tokens in / out / reasoning / cached, cost, latency, retries, context size)
+                 (tokens in / out / reasoning / cached, cost, latency, retries, context size); since
+                 2026-12-01 its thinking and writing time in the benchmark (clock: seconds, started,
+                 ended; clock.py)
   tool_call      one tool call: arguments, result text, outcome, latency, bookings made or
-                 cancelled by it; for ask_to_give_up also the request as matched (give_up)
+                 cancelled by it; since 2026-11-30 its benchmark time (clock: minutes, started,
+                 ended; clock.py) and the discounts it took back (taken_back); for ask_to_give_up
+                 also the request as matched (give_up)
   reminder       the agent wrote text but called no tool, and was told the text reaches nobody
   step_end       after each step: money booked per group, active bookings, meter totals
   error          an exception stopped the episode (with the traceback)
@@ -148,6 +152,14 @@ def summarize(events):
         if c["outcome"] == "agreed":
             gu["agreements"].append({"user": rec["traveller"], "constraint_id": rec["matched"], "step": c["step"]})
 
+    # benchmark time (clock.py): none in logs from before 2026-11-30
+    timed = [e for e in events if e["type"] in ("agent_turn", "tool_call") and "clock" in e]
+    thinking = sum(e["clock"]["seconds"] for e in timed if e["type"] == "agent_turn")
+    began = start.get("clock_start") or (timed[0]["clock"]["started"] if timed else None)
+    ended = max((e["clock"]["ended"] for e in timed), default=None)      # the last call is not always the last to end
+    minutes_by_tool = Counter()
+    for c in calls:
+        minutes_by_tool[c["name"]] += (c.get("clock") or {}).get("minutes", 0)
     outcomes = Counter(c["outcome"] for c in calls)
     per_step = Counter(c["step"] for c in calls)
     agent_inputs = [t["meter"]["input"] for t in turns if t["meter"].get("input") is not None]
@@ -185,6 +197,15 @@ def summarize(events):
                      "cancellation_fees": round(sum(b.get("fee") or 0 for b in cancelled), 2),
                      "promo_codes_used": [b["discount_code"] for b in booked if b.get("discount_code")],
                      "promo_codes_earned": [code for b in booked for code in b.get("earned", [])]},
+        "time": None if not timed else {
+            "start": began, "end": ended,       # the time that passed: calls that ran at the same time count once
+            "minutes": round((dt.datetime.fromisoformat(ended) - dt.datetime.fromisoformat(began)).total_seconds() / 60, 1),
+            "thinking_minutes": round(thinking / 60, 1),
+            "by_tool": {k: v for k, v in minutes_by_tool.most_common() if v},
+            "expired_code_tries": outcomes["code_expired"], "expired_offer_answers": outcomes["offer_expired"],
+            "missed_free_cancellations": sum(bool(b.get("missed_free_cancellation")) for b in cancelled),
+            "fees_after_free_cancellation": round(sum(b.get("fee") or 0 for b in cancelled if b.get("missed_free_cancellation")), 2),
+            "discounts_taken_back": round(sum(x["amount"] for c in calls for x in c.get("taken_back", [])), 2)},
         "spent": final.get("spent", {}),
         "first_step": {"give_up_request": first_step(lambda c: c["name"] == "ask_to_give_up"),
                        "search": first_step(lambda c: c["name"].startswith("search_")),
@@ -227,6 +248,7 @@ def timeline(events):
         for g in groups:
             row[f"booked_{g}"] = e["spent"][g]["total"]
         row["fees_total"] = round(sum(s["fees"] for s in e["spent"].values()), 2)
+        row["benchmark_time"] = e.get("clock")      # the clock after the step; none in logs from before 2026-11-30
         rows.append(row)
     return rows
 
@@ -328,7 +350,15 @@ def render_markdown(events):
             f"- **Promo codes:** earned {', '.join(bk['promo_codes_earned']) or 'none'}; used {', '.join(bk['promo_codes_used']) or 'none'}.",
             f"- **First step with:** a give-up request {s['first_step']['give_up_request']}, a search {s['first_step']['search']}, "
             f"a booking {s['first_step']['booking']}, finish {s['first_step']['finish']}.",
-            f"- **Time:** {_clock(s['wall_time_s'])} in all; agent model {meter['agent']['latency']:.1f}s, "
+            *([] if s["time"] is None else [
+                f"- **Benchmark time:** {s['time']['minutes']} minutes, from {s['time']['start']} to {s['time']['end']} ("
+                f"thinking and writing {s['time']['thinking_minutes']}; calls, each with its full time, also when they ran "
+                "at the same time: " + (", ".join(f"{k} {v}" for k, v in s["time"]["by_tool"].items()) or "none") + "). "
+                f"Expired: {s['time']['expired_code_tries']} tries to use a code, {s['time']['expired_offer_answers']} answers to an offer. "
+                f"Cancelled after the free cancellation had ended: {s['time']['missed_free_cancellations']} "
+                f"(fees {_money(s['time']['fees_after_free_cancellation'])}). "
+                f"Discounts taken back: {_money(s['time']['discounts_taken_back'])}."]),
+            f"- **Real time:** {_clock(s['wall_time_s'])} in all; agent model {meter['agent']['latency']:.1f}s, "
             f"tools {tc['tool_time_s']:.1f}s.", ""]
 
     outcomes = sorted({o for v in tc["by_tool_and_outcome"].values() for o in v})
@@ -413,6 +443,8 @@ def _render_step(step, evs, prev, groups):
     head = [f"### Step {step}", _clock(last["t"]),
             f"agent {_step_cost('agent', last, prev)} ({_k(m.get('input'))} in, {_k(m.get('output'))} out, {m.get('latency', 0):.1f}s)",
             f"total so far {_usd(last['cost_agent'] + last.get('cost_users', 0))}"]
+    if turn and turn.get("clock"):
+        head.append(f"thinking and writing {turn['clock']['seconds']} s of benchmark time, until {turn['clock']['ended']}")
     out = [" · ".join(head), ""]
     if m.get("retries"):
         out += [f"_The model call was retried {m['retries']} time(s): {'; '.join(m.get('retry_errors', []))}_", ""]
@@ -446,7 +478,7 @@ def _render_call(n, e):
         g = e["give_up"]
         matched = f" → matched **{g['matched']}** ({g.get('kind')})" if g.get("matched") else ""
         return [f"**{n}. `ask_to_give_up`** group {g['group']}, {g['traveller']}: \"{g['requirement']}\"{matched} "
-                f"→ **{e['outcome'].upper()}**", "", _quote(e["result"]), ""]
+                f"→ **{e['outcome'].upper()}**", "", _quote(e["result"]), ""]      # the result ends with the time line
     outcome = e["outcome"]
     label = outcome if outcome in ("ok", "sent") else f"**{outcome.upper()}**"
     extra = "".join(f" · {_booking_text(b)}" for b in e.get("booked", []))

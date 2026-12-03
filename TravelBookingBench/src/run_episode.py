@@ -9,7 +9,12 @@ results) and the tools in tools_en.py.
   language model (user, 2026-11-19; before, send_message posted to group chats where language
   models played the users, group_chat.py).
 - Every other tool goes to the booking environment (booking_env.py).
-- Text the agent writes outside tool calls reaches nobody; it is told so.
+- Text the agent writes outside tool calls reaches nobody; it is told so, with the time.
+- The time the agent takes to think and write each message passes in the benchmark before the message's
+  calls run, and every response shows the time (clock.py; user, 2026-12-01). Calls of one message that can
+  run at the same time run as one batch, the others one at a time (the mix, clock.batches).
+- Provider cancellations (booking_env.py, provider_events; 2026-12-03) come with the result of a tool call,
+  ask_to_give_up included, or with finish, which then does not end the episode.
 - The episode ends when the agent calls finish (only as the single tool call of its message: sent with
   other calls it is rejected, user 2026-11-17), after max_steps model calls, when the API cost
   so far reaches max_cost (if set), or on an error. max_steps and max_cost are only safety
@@ -36,6 +41,7 @@ import re
 import time
 import traceback
 
+import clock
 from agent import SimpleAgent
 from booking_env import BookingEnv
 from episode_log import EpisodeLogger, summarize
@@ -45,13 +51,6 @@ from tools_en import JOINT_PLAN_SCHEMA, TOOL_SCHEMAS
 from travellers import Travellers, member_label
 
 DEFAULT_MAX_STEPS = 60   # user, 2026-11-13 (was 40 from 2026-11-12, 300 before)
-
-
-def _today(task):
-    if task.get("today"):
-        return task["today"]
-    starts = [w[0] for g in task["groups"] for w in g.get("date_windows", [])]
-    return (dt.date.fromisoformat(min(starts)) - dt.timedelta(days=60)).isoformat() if starts else dt.date.today().isoformat()
 
 
 PROMPT_GROUPS = "three groups of travellers at the same time (groups A, B and C)"
@@ -72,7 +71,8 @@ def _for_groups(text, phrase, ids, make):
 def system_prompt_for(task):
     ids = [g["group_id"] for g in task["groups"]]
     return _for_groups(AGENT_SYSTEM_PROMPT, PROMPT_GROUPS, ids,
-                       lambda n, names: f"{n} groups of travellers at the same time (groups {names})").format(today=_today(task))
+                       lambda n, names: f"{n} groups of travellers at the same time (groups {names})").format(
+                           now=clock.show(clock.start(task)))
 
 
 def tools_for(task, joint_planner=False):
@@ -110,7 +110,8 @@ def opening_message(task):
 def _brief(b):
     """A booking as the log shows it."""
     return {k: b.get(k) for k in ("id", "group", "kind", "summary", "price", "status", "fee", "cancellation",
-                                  "discount_code", "discount", "earned")}
+                                  "discount_code", "discount", "earned", "booked_at", "free_until", "cancelled_at",
+                                  "missed_free_cancellation", "discount_taken_back", "cancelled_by_provider")}
 
 
 def _state(env, log):
@@ -119,27 +120,45 @@ def _state(env, log):
         active, fees, _ = env.spent(g)
         spent[g] = {"active": active, "fees": fees, "total": round(active + fees, 2)}
     active = {g: sum(b["group"] == g and b["status"] == "active" for b in env.bookings) for g in env.members}
-    return {"spent": spent, "active_bookings": active, "meter": log.meter.snapshot()}
+    return {"spent": spent, "active_bookings": active, "clock": clock.show(env.now), "meter": log.meter.snapshot()}
 
 
-def _do_tool(call, env, travellers, log, alone=True):
-    """Run one tool call, log it, and return the result text for the agent."""
+def _start_tool(call, env, travellers, alone):
+    """Run one tool call without moving the clock. Returns its record (as BookingEnv.start_call) and what else
+    the log has about it."""
     name, args = call["name"], call["arguments"]
     before = {b["id"]: b["status"] for b in env.bookings}
+    taken_back = len(env.taken_back)
     started = time.perf_counter()
     extra = {}
     if name == "ask_to_give_up" and not env.finished:
-        result, outcome, rec = travellers.ask(args)
-        extra = {"give_up": rec}
+        text, outcome, give_up = travellers.ask(args)
+        record = {"result": text, "outcome": outcome, **env.span(clock.call_minutes(name, args))}
+        env.after_call(record)      # counts for the provider events, whose notices may come with it (2026-12-03)
+        extra = {"give_up": give_up}
     else:
-        result = env.call(name, args, alone=alone)
-        outcome = env.events[-1]["outcome"]
-    log.event("tool_call", call_id=call["id"], name=name, arguments=args, result=result, outcome=outcome,
-              latency=round(time.perf_counter() - started, 3),
-              booked=[_brief(b) for b in env.bookings if b["id"] not in before],
-              cancelled=[_brief(b) for b in env.bookings if before.get(b["id"]) == "active" and b["status"] != "active"],
-              **extra)
-    return result
+        record = env.start_call(name, args, alone=alone)
+    return record, dict(latency=round(time.perf_counter() - started, 3), taken_back=env.taken_back[taken_back:],
+                        booked=[_brief(b) for b in env.bookings if b["id"] not in before],
+                        cancelled=[_brief(b) for b in env.bookings if before.get(b["id"]) == "active" and b["status"] != "active"],
+                        **extra)
+
+
+def _do_batch(batch, env, travellers, log, alone):
+    """Run the calls of one batch (clock.batches), which all start at the same time, log them, and return
+    [(call id, result text for the agent)]."""
+    ran = []
+    try:
+        for call in batch:
+            ran.append((call, *_start_tool(call, env, travellers, alone)))
+    finally:                    # also when a call crashes: the calls before it are still logged
+        env.end_batch([record for _, record, _ in ran])
+        for call, record, fields in ran:
+            log.event("tool_call", call_id=call["id"], name=call["name"], arguments=call["arguments"],
+                      result=record["result"], outcome=record["outcome"],
+                      clock={k: record[k] for k in ("minutes", "started", "ended")},
+                      **({"provider_events": record["provider_events"]} if record.get("provider_events") else {}), **fields)
+    return [(call["id"], record["result"]) for call, record, _ in ran]
 
 
 def run_episode(task, agent_llm, kb=None, max_steps=DEFAULT_MAX_STEPS, max_cost=None, logger=None, agent_price=None,
@@ -158,7 +177,7 @@ def run_episode(task, agent_llm, kb=None, max_steps=DEFAULT_MAX_STEPS, max_cost=
     agent.start(opening)
     log.event("episode_start", task_id=task["task_id"], agent_model=agent_llm.model,
               max_steps=max_steps, max_cost=max_cost, prices={"agent": agent_llm.price},
-              today=_today(task), tools=[t["function"]["name"] for t in tools],
+              today=clock.today(task), clock_start=clock.show(env.now), tools=[t["function"]["name"] for t in tools],
               groups=[{"id": g["group_id"], "request": g.get("request", ""), "members": [member_label(u) for u in g["users"]]}
                       for g in task["groups"]],
               system_prompt=system_prompt, opening_message=opening)
@@ -169,15 +188,18 @@ def run_episode(task, agent_llm, kb=None, max_steps=DEFAULT_MAX_STEPS, max_cost=
             steps += 1
             log.step = travellers.step = steps
             out = agent.act()
+            thinking = env.think(out["meter"]["reply_seconds"])
             log.event("agent_turn", content=out.get("content"), reasoning=out.get("reasoning"),
                       tool_calls=[{"id": c["id"], "name": c["name"], "arguments": c["arguments"]} for c in out["tool_calls"]],
-                      meter=out["meter"])
+                      meter=out["meter"], clock=thinking)
             if not out["tool_calls"]:
-                agent.remind(AGENT_VIEW["text_outside_tools"])
-                log.event("reminder", text=AGENT_VIEW["text_outside_tools"])
+                reminder = env.respond(AGENT_VIEW["text_outside_tools"])
+                agent.remind(reminder)
+                log.event("reminder", text=reminder)
             else:
                 alone = len(out["tool_calls"]) == 1
-                agent.observe([(c["id"], _do_tool(c, env, travellers, log, alone)) for c in out["tool_calls"]])
+                agent.observe([result for batch in clock.batches(out["tool_calls"])
+                               for result in _do_batch(batch, env, travellers, log, alone)])
             log.event("step_end", **_state(env, log))
             if env.finished:
                 reason = "finish"
@@ -192,14 +214,19 @@ def run_episode(task, agent_llm, kb=None, max_steps=DEFAULT_MAX_STEPS, max_cost=
 
     log.event("episode_end", reason=reason, steps=steps, **_state(env, log),
               bookings=[_brief(b) for b in env.bookings], promotions_earned=env.earned, promotions_revoked=env.revoked,
-              agreements=travellers.agreements)
+              discounts_taken_back=env.taken_back, agreements=travellers.agreements,
+              provider_events=env.provider_events)
     return {
         "task_id": task["task_id"], "end_reason": reason, "error": error, "agent_steps": steps,
         "metrics": summarize(log.events),
         "bookings": env.bookings, "booked_plan": env.booked_plan(),
         "spent": {g: env.spent(g) for g in env.members},
-        "promotions_earned": env.earned, "promotions_revoked": env.revoked, "events": env.events,
+        "promotions_earned": env.earned, "promotions_revoked": env.revoked,
+        "discounts_taken_back": env.taken_back, "clock": {"start": clock.show(clock.start(task)), "end": clock.show(env.now),
+                                                        "thinking_seconds": env.thinking_seconds},
+        "events": env.events,
         "agreements": travellers.agreements, "give_up_requests": travellers.requests,
+        "provider_events": env.provider_events,
         "agent_messages": agent.messages, "log": log.events,
     }
 
