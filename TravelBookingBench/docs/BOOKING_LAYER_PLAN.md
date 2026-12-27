@@ -903,7 +903,7 @@ The user (2026-12-27): "for the other models, i want to run them with hermes as 
 
 **Suggested, not decided:**
 1. A small script in the container drives `AIAgent` and writes the events for `harness_agent.py`, since the command line gives no stream.
-2. A fresh Hermes home folder for every episode, with memory and skill creation off: Hermes learns between runs, and nothing may pass from one task to another.
+2. **Decided (user, 2026-12-27):** a fresh session for every task; within one task the agent keeps its whole session and takes as many steps as the cap we set (80; Hermes's own limit is set so that it never stops it earlier). So: a fresh Hermes home folder for every episode, with memory and skill creation off: Hermes learns between runs, and nothing may pass from one task to another.
 3. Its helper calls (compression, titles and so on) go to the model being tested, never to another model, and count in the cost.
 4. The version is pinned, the same for all models.
 
