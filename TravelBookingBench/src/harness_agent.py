@@ -462,7 +462,8 @@ class HermesHarness(Harness):
         settings = {"model": self.model, "provider": c.get("hermes_provider"), "base_url": c.get("base_url"),
                     "key_env": self.auth_env, "effort": self.effort, "max_tokens": c.get("max_tokens"),
                     "toolsets": list(self.toolsets), "server": SERVER, "prompt_file": f"{self.home}/tbb_prompt.md",
-                    "history_file": f"{self.home}/tbb_history.json", "over_text": ENV_TEXT["episode_over"]}
+                    "history_file": f"{self.home}/tbb_history.json", "over_text": ENV_TEXT["episode_over"],
+                    "limit_waits": c.get("limit_waits")}
         return {f"{self.home}/config.yaml": json.dumps(config, indent=1),       # JSON is YAML
                 f"{self.home}/tbb.json": json.dumps(settings, indent=1),
                 f"{self.home}/tbb_prompt.md": prompt_extra.strip() + "\n"}
@@ -494,6 +495,8 @@ class HermesHarness(Harness):
             return out + [("stop", mid, parent)]
         if t == "tool_result":
             return [("tool_result", d.get("id"), d.get("text") or "", None)]
+        if t == "waiting":
+            return [("waiting", d.get("seconds") or 0, d.get("error"))]
         if t == "side_call":
             return [("side_call", d.get("task"), d.get("model"), d.get("usage"))]
         if t == "result":
@@ -782,6 +785,10 @@ class HarnessRun:
             _, task, model, usage = ev
             rec = self._meter(usage, 0.0, None)
             self.log.event("harness_side_call", task=task, model=model, meter=rec)
+        elif kind == "waiting":         # at the maker's usage limit: not the agent's time (user, 2026-12-22, for Claude)
+            self.mark += ev[1]
+            self.log.event("harness_waiting", seconds=ev[1], error=ev[2])
+            print(f"[{time.strftime('%H:%M')}] usage limit: waited {ev[1]:.0f} s, trying again ({str(ev[2])[:160]})", flush=True)
         elif kind == "delta":
             _, mid, parent, usage, stop_reason = ev
             m = self._msg(mid, parent)

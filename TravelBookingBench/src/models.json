@@ -61,10 +61,10 @@
                         "price": {"input": 3.0, "output": 15.0, "cached_input": 0.3},
                         "_note": "Kimi K3 in Hermes, Moonshot's own API (user, 2026-12-27). Price as kimi-k3; the context length is from Moonshot's model list, which also has kimi-k3.1-pro. Thinking at the maker's default"},
     "hermes-qwen4-max": {"provider": "hermes-harness", "model": "qwen4-max", "hermes_provider": "alibaba",
-                        "base_url": "https://ap-southeast-1.maas.qwencloudapi.com/compatible-mode/v1", "auth_env": "DASHSCOPE_API_KEY",
-                        "allow_hosts": ["ap-southeast-1.maas.qwencloudapi.com"], "context_length": 1000000, "max_tokens": 32768,
+                        "base_url": "https://token-plan.maas.qwencloudapi.com/compatible-mode/v1", "auth_env": "DASHSCOPE_API_KEY",
+                        "allow_hosts": ["token-plan.maas.qwencloudapi.com"], "context_length": 1000000, "max_tokens": 32768,
                         "price": {"input": 1.5, "output": 4.5, "cached_input": 0.45},
-                        "_note": "Qwen4 Max, the strongest Qwen, in Hermes, Alibaba's own API, Qwen Cloud's Singapore address (user, 2026-12-27). Price as qwen4-max; the context length is from third-party pages. Thinking at the maker's default"},
+                        "_note": "Qwen4 Max, the strongest Qwen, in Hermes, on the user's Qwen Cloud Token Plan (user, 2026-12-27, who says Qwen Cloud confirmed that the benchmark may run on it): the plan's own address, and its own key in DASHSCOPE_API_KEY. The plan is paid in credits, so the cost counted here is an estimate at pay-as-you-go prices. Price as qwen4-max; the context length is from third-party pages. Thinking at the maker's default"},
 
     "codex-gpt-6.3-astra": {"provider": "codex-harness", "model": "gpt-6.3-astra",
                         "price": {"input": 8.0, "output": 40.0, "cached_input": 0.4},

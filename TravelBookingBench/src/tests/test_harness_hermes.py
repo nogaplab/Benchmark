@@ -10,7 +10,8 @@ model's API with scripted replies. On demo_001 (manual_tasks/):
 4. finish next to another call is rejected.
 5. max_steps ends the run, and Hermes makes no more than one model call after it.
 6. What the model is sent: our prompt after Hermes's own, all the benchmark's tools, none of the tools switched off.
-7. Every call is to the model chosen; the real harness refuses to run without its container.
+7. At the usage limit (429) the run waits and goes on, and the wait is not counted.
+8. Every call is to the model chosen; the real harness refuses to run without its container.
 Run: python src/tests/test_harness_hermes.py
 """
 
@@ -110,6 +111,13 @@ class FakeAPI:
                     n = len(api.requests)
                     sub = "SUBTASK-1" in json.dumps([m for m in body["messages"] if m["role"] == "user"])
                     script = api.sub if sub else api.left
+                    limited = script and script[0].get("limited", 0) > 0
+                    if limited:
+                        script[0] = {**script[0], "limited": script[0]["limited"] - 1}
+                if limited:
+                    return self.reply(429, "application/json", json.dumps({"error": {
+                        "code": "insufficient_quota", "message": "Your token-plan quota has been exhausted."}}))
+                with lock:
                     m = script.pop(0) if script else {"content": "Nothing left to say."}
                 calls = [{"index": i, "id": f"call_{n}_{i}", "type": "function", "function": {
                     "name": ("" if c in m.get("own", []) else "mcp__tbb__") + c["name"], "arguments": json.dumps(c["arguments"])}}
@@ -160,15 +168,15 @@ class HermesNoGate(HA.HermesHarness):
 HA.HARNESSES["hermes-no-gate"] = HermesNoGate
 
 
-def harness_run(messages, sub=(), max_steps=60):
+def harness_run(messages, sub=(), max_steps=60, thinking=lambda s: 0):
     api = FakeAPI(messages, sub)
     HermesNoGate.folder = tempfile.mkdtemp(prefix="tbb_hermes_")
     log = EpisodeLogger()
     cfg = {"name": "hermes-test", "harness": "hermes-no-gate", "model": MODEL, "hermes_provider": "alibaba", "auth_env": "FAKE_KEY",
-           "base_url": here(f"http://127.0.0.1:{api.port}/v1"), "context_length": 1000000, "max_tokens": 32768}
+           "base_url": here(f"http://127.0.0.1:{api.port}/v1"), "context_length": 1000000, "max_tokens": 32768, "limit_waits": [3, 4]}
     try:
         result = HA.run_harness_episode(task, cfg, kb=kb, max_steps=max_steps, logger=log, agent_price=PRICE, local=True,
-                                        thinking=lambda s: 0)
+                                        thinking=thinking)
     finally:
         log.close()
         api.httpd.shutdown()
@@ -245,6 +253,14 @@ t = turns_of(h)
 ok(h["end_reason"] == "finish" and [e["tool"] for e in h["events"]] == ["list_bookings", "finish"], "a subagent's benchmark call runs")
 ok([bool(x["parent_tool_use_id"]) for x in t] == [False, True, True, False] and t[2]["content"] == "Subagent done.",
    f"a subagent's messages are logged as its own ({[bool(x['parent_tool_use_id']) for x in t]})")
+
+times = []
+h, api = harness_run([{"tool_calls": [call("list_bookings", group="A")]}, {"limited": 2, "tool_calls": [call("list_bookings", group="B")]},
+                      {"tool_calls": [call("finish")]}], thinking=lambda s: times.append(s) or 0)
+w = [e["seconds"] for e in h["log"] if e["type"] == "harness_waiting"]
+ok(h["end_reason"] == "finish" and h["agent_steps"] == 3 and not h["error"] and len(w) == 2,
+   f"at the usage limit Hermes waits, tries again and goes on with the same task ({h['end_reason']}, waited {w} s)")
+ok(sum(w) >= 7 and times[1] < 3, f"the wait is not the agent's time ({times[1]:.1f} s counted)")
 
 try:
     HA.run_harness_episode(task, {"name": "hermes", "harness": "hermes", "model": "x"}, kb=kb, local=True)

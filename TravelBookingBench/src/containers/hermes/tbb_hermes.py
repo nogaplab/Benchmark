@@ -6,7 +6,7 @@ benchmark: the benchmark's tools reach Hermes as an MCP server, set in ~/.hermes
 
 Usage: python /opt/tbb_hermes.py SETTINGS.json [--resume]      (the prompt comes on stdin)
 SETTINGS: {"model", "provider", "base_url", "key_env", "effort", "max_tokens", "toolsets", "server", "prompt_file",
-           "history_file", "over_text"}
+           "history_file", "over_text", "limit_waits"}
 --resume goes on with the conversation the last run left in history_file, so one task is one Hermes session.
 
 The lines:
@@ -17,6 +17,7 @@ The lines:
       unknown tool or arguments that are not JSON) and hermes_continued (Hermes went on by itself after this reply).
   {"type": "tool_result", "id", "text"}
   {"type": "side_call", "task", "model", "usage"}      a model call Hermes makes for itself (summing up a long session)
+  {"type": "waiting", "seconds", "error"}      waited at the maker's usage limit (error 429) before trying again
   {"type": "result", "session_id", "is_error", "result", "num_turns"}
 Every benchmark call carries the id of its line above (MCP _meta "tbb/callId").
 """
@@ -194,6 +195,32 @@ def install(rep, cfg):
     ClientSession.call_tool = call_with_id
 
     aux.record_aux_usage = rep.on_side_call
+
+    # at a usage limit (429: too many requests, or a plan's credits are used up) the run waits and tries again, with no
+    # end, so the task goes on where it was; the runner does not count the wait as the agent's time
+    waits = cfg.get("limit_waits") or [60, 600]
+
+    def patient(name):
+        call = getattr(run_agent.AIAgent, name)
+
+        def wrapped(self, *a, **k):
+            tries = 0
+            while True:
+                try:
+                    return call(self, *a, **k)
+                except Exception as e:
+                    if getattr(e, "status_code", None) != 429:
+                        raise
+                    start, pause = time.time(), waits[min(tries, len(waits) - 1)]
+                    tries += 1
+                    while time.time() - start < pause and not getattr(self, "_interrupt_requested", False):
+                        time.sleep(0.5)
+                    emit(type="waiting", seconds=round(time.time() - start, 3), error=str(e)[:300])
+                    if getattr(self, "_interrupt_requested", False):
+                        raise
+        setattr(run_agent.AIAgent, name, wrapped)
+    patient("_interruptible_api_call")
+    patient("_interruptible_streaming_api_call")
 
     # Hermes may turn to another model for its own calls when one fails; here only the tested model is ever called
     for cls in (Completions, AsyncCompletions):
