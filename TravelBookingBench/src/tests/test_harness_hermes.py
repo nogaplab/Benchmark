@@ -103,6 +103,8 @@ class FakeAPI:
 
             def do_POST(self):
                 body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                if "messages" not in body:      # Hermes asking what kind of server this is
+                    return self.reply(404, "application/json", "{}")
                 with lock:
                     api.requests.append(body)
                     n = len(api.requests)
