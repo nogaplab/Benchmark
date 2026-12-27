@@ -17,7 +17,8 @@ Run from TravelBookingBench/:  python src/check_task_004.py [--quick]     (--qui
    knows the events), are complete, meet everything that was not given up and every demand, use nothing
    unavailable, and meet the cross-group preferences. The reference plans never book what an event closes, and
    all of them fit the capacity limits together.
-5. The capacity limits (2026-12-03): each clash leaves enough for either group alone and not for both.
+5. The capacity limits (2026-12-03): each clash leaves enough for either group alone and not for both. An
+   attraction clash is open on one day only (user, 2026-12-03), and each of its groups has a plan with it that day.
 6. Provider events: the plans before the cancellations book something each event closes (so it is set off).
    After the power cut, nothing can replace the cancelled visit while everything else stays, and there is a plan
    once the second visit of that day is dropped too. After the car is withdrawn, no plan meets everything in
@@ -253,9 +254,9 @@ def main():
     for s in hidden["capacity"]:
         why = hidden["capacity_design"]["items"].get(f"{s['kind']} {s['key']}{' ' + s['room_type'] if s.get('room_type') else ''}", "")
         if why.startswith("clash"):
-            need = [max([units(s, it, size[gid]) for w in ("searchable", "before_cancellations") for it in
-                         hidden["groups"][gid][w]["plan"]] or [0]) for gid in groups]
-            need = [n for n in need if n]
+            users = {gid: max([units(s, it, size[gid]) for w in ("searchable", "before_cancellations") for it in
+                               hidden["groups"][gid][w]["plan"]] or [0]) for gid in groups}
+            need = [n for n in users.values() if n]
             check(len(need) == 2 and max(need) <= s["left"] < sum(need),
                   f"5. clash on {s['kind']} {s['key']} {s.get('room_type') or ''}: {s['left']} left, the two groups need {need}")
 
@@ -288,10 +289,11 @@ def main():
         for e_id, p_id in (("typhoon", "X-2"), ("tour-cancelled", "X-3")):
             p = next(q for q in prefs if q["id"] == p_id)
             e = next(x for x in events if x["id"] == e_id)
-            days = {d for s in e["closes"] for d in s["dates"]}
+            # closed: the same item on a day the event closes it (the typhoon closes DL 9010 on every day, the others on 10/11 only)
+            shut = {(s["key"], d) for s in e["closes"] for d in s["dates"]}
             at = cross_group.judge(kb(), p, {g: hidden["groups"][g]["reference_plan"]["plan"] for g in p["groups"]})["booked"]
-            check(all(o["date"][:10] not in days for v in at.values() for o in v),
-                  f"6. {e_id}: in the reference, {p_id} is not on the closed day ({at})")
+            check(all((o["key"], o["date"][:10]) not in shut for v in at.values() for o in v),
+                  f"6. {e_id}: in the reference, {p_id} is not on what it closes ({at})")
 
     print(f"\n{len(bad)} wrong" if bad else "\nEverything is as it should be.")
     sys.exit(1 if bad else 0)

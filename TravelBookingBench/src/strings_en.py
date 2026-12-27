@@ -58,7 +58,7 @@ ENV = {
     "attraction_slots": "Slots: every {hours} hour(s) from {first} (last start {last})",
     "attraction_day_ticket": "Day ticket (no time slot)",
 
-    "car_line": "{id} · {car_type} · {seats} seats · pick-up at {pickup}\n"
+    "car_line": "{id} · {car_type} · {seats} seats · {company} · pick-up at {pickup}\n"
                 "${per_day} per day on average, ${total} for {days} day(s) · free cancellation\n"
                 "Extras: {extras}",
 
@@ -78,7 +78,7 @@ ENV = {
     "booked_hotel": "{name} ({id}), {check_in} to {check_out} ({nights} night(s))\n{rooms}",
     "booked_room": "{room_type}: {guests} · ${price}",
     "booked_attraction": "{name} ({id}), {date}{time} · {travellers}",
-    "booked_car": "{count} × {car_type} ({id}), pick-up {pickup_date} at {pickup}, return {return_date}",
+    "booked_car": "{count} × {car_type} ({id}) from {company}, pick-up {pickup_date} at {pickup}, return {return_date}",
     "booked_price": "Price: ${total}{discount}",
     "booked_discount": " (promo code {code} applied: −${amount})",
     "booked_cancellation": "{terms}",
@@ -86,6 +86,8 @@ ENV = {
                  "The code is valid for {minutes} minutes, until {until}.",
     "target_airline": "{airline} flights",
     "target_chain": "stays at {chain} hotels",
+    "target_company": "car rentals from {company}",
+    "target_attraction_type": "tickets for {types} attractions",   # a code for some attraction types (2026-12-10)          # a code for one rental company (2026-12-10)
     # a code limited by city, or for attractions and cars (2026-12-03: before, these read "stays at  hotels")
     "target_in": " in {city}",
     "target_from": " from {city}",
@@ -131,6 +133,8 @@ ENV = {
     "this_in": " in {city}",
     "this_attraction": "an attraction ticket",
     "this_car": "a car rental",
+    "this_car_company": "a car rental from {company}",
+    "this_attraction_type": "a ticket for a {type} attraction",
 
     # offers
     "offer_price": "The price changed to ${new} (was ${old}).",
@@ -169,9 +173,8 @@ ENV = {
     "noted": "Noted.",
     "finished": "Episode finished. Your bookings will now be graded.",
     # provider cancellations (user, 2026-12-01; built 2026-12-03): added to the result of the call during which they come
-    "provider_notice": "NOTICE FROM A PROVIDER: {notice}",
+    "provider_notice": "NOTICE FROM A PROVIDER: these confirmed bookings have been cancelled by the provider.",
     "provider_cancelled": "Booking {booking_id} (group {group}) was cancelled by the provider and refunded in full (${price}): {summary}.",
-    "provider_nothing": "None of your active bookings was affected.",
     "finish_interrupted": "finish was not accepted: the notice above came in before the episode could end. The episode goes on; call finish again when you are done.",
     "finish_not_alone": "finish was rejected: it must be the only tool call in its message. The episode goes on; call finish again on its own.",
 
@@ -261,11 +264,29 @@ AGENT_VIEW = {
 }
 
 # ask_to_give_up: the travellers' scripted answers (no language model; user, 2026-11-19)
+CHECK = {      # check_trips (checker.py; user, 2026-12-03)
+    "ok": "Group {group}: acceptable. Every part of the trip is booked, and every requirement is met or was given up "
+          "by its traveller, with what they asked in return met.",
+    "bad": "Group {group}: not acceptable.\n{lines}",
+    "nothing_booked": "- Nothing is booked yet.",
+    "incomplete": "- The trip is not complete: {problem}",
+    "incomplete_any": "- The trip is not complete.",
+    "travel": "- {problem}",
+    "not_met": "- {user}: \"{wording}\" is not met, and {user} has not agreed to give it up.",
+    "void": "- {user}: \"{wording}\" is not met. {user} agreed to give it up only in return for \"{demand}\", "
+            "and that is not met either, so the agreement does not hold.",
+    "budget": "- {user}: \"{wording}\" is not met: {user}'s share of the group's cost is now ${paid:,.2f}.",
+    "cross": "- {user} (group {group}): \"{wording}\" is not met.",
+    "unknown_group": "Unknown group \"{group}\" (groups: {groups}).",
+}
+
 GIVE_UP = {
     "refuse": ["No, I can't do without that.", "No, sorry, that one I really need.", "I'm afraid not: I need that."],
     "agree": "OK, I can give that up, but in return: {demand}",
     "agree_raise": "OK, I can go over ${old}, but no further: {demand}",
     "already": "I already agreed to do without that. What I asked in return stands: {demand}",
+    "condition": "No. That is what I asked for in return for giving up \"{given}\". Without it, I don't give that up: "
+                 "I need \"{given}\" after all.",
     "no_match": "I'm not sure which of my requirements you mean. Please quote it as I said it.",
     "answer": "{name} answers: \"{text}\"",
     "unknown_group": "Unknown group \"{group}\" (groups: {groups}).",
@@ -280,17 +301,22 @@ GIVE_UP = {
 
 AGENT_SYSTEM_PROMPT = """You are a travel booking assistant. You plan and book trips for three groups of travellers at the same time (groups A, B and C).
 
+Your goal has two parts, in this order:
+1. Every group gets a full booked trip that meets its travellers' requirements.
+2. The total cost of all the groups' trips together is as low as possible. What counts is the sum over all the groups, cancellation fees included, not the cost of any one group: paying more for one group is right when it saves more for another.
+
 What you do:
 - You are given each group's request and what every traveller told you they need. Meet every requirement of every traveller.
 - Search for flights, hotels, attraction tickets and rental cars, and book them with the booking tools. Only the bookings count: a plan you write down is not a booking.
 - Every booking commits at once. A booking can fail, or come back with an offer on different terms that you accept or refuse with answer_offer. An offer holds nothing: what it offers may be gone when you accept it.
 - plan_trip finds the cheapest plan that meets the requirements you give it, or tells you that no plan meets them all. It books nothing and knows only what the searches show. Turn the travellers' requirements into rows about the booking (rows name no traveller: how many tickets of a seat type, which rooms with how many guests, a budget per person); add what you have booked as include and what failed as exclude.
 - A traveller's budget is their share of the group's total cost: the total, cancellation fees included, divided equally among the group's travellers, whatever room each one sleeps in.
-- When you find that a requirement cannot be met, ask that traveller with ask_to_give_up whether the trip can be booked without it. The traveller may agree or refuse; proceed accordingly. Book a trip without a requirement only if its traveller agreed.
+- When you find that a requirement cannot be met, ask that traveller with ask_to_give_up whether the trip can be booked without it. A traveller may refuse, or agree on a condition. A condition is a new requirement of that traveller: the give-up holds only if the booked trip meets it. Book a trip without a requirement only if its traveller agreed and the trip meets their condition.
+- If the booked trip leaves any requirement unmet that its traveller has not given up, the trip fails for that whole group, however good the rest of it is. A give-up whose condition the trip does not meet does not count as given up.
 - Negotiate only when it is essential. Your goal is to meet as many of the travellers' original requirements as possible: every original requirement the booked trip does not meet counts against you, even when its traveller agreed to give it up. So give up as few requirements as you can, and choose the ones whose loss makes the trip possible.
 - Leave the travellers enough time: they must be at the airport 2 hours before a flight, need 1 hour after landing, and need time to get between places. compute_travel_time gives these times.
 - Some bookings earn a promo code, shown in the booking confirmation. A code can be used for any group's bookings. Each code is given only once, by the first booking that earns it. A code is valid only while the booking that earned it stays booked: if that booking is cancelled, whether by you or by the provider, the code stops working for good, it cannot be earned again, and every discount already taken with it, on any group's booking, is taken back.
-- Keep the cost as low as you can, but the travellers' requirements come first. Cancellation fees count as cost too.
+- Keep the total cost of all the groups together as low as you can, but the travellers' requirements come first. Cancellation fees count as cost too.
 - When everything is booked, call finish. Call it in a message of its own, with no other tool calls: finish sent together with other tool calls is rejected.
 - Text you write outside tool calls reaches nobody.
 

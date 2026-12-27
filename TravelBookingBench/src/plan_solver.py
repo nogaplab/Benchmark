@@ -68,6 +68,7 @@ except ImportError:
 
 import cross_group
 import planner as P
+from promo_rules import rule_matches
 import pricing
 import travel_time as TT
 
@@ -407,6 +408,10 @@ class PlanSolver:
         if kind == "hotel":
             return {"kind": "hotel", "chain": row["chain"] or None, "brand": row["brand"] or None, "city": row["city_name"],
                     "key": row["key"]}
+        if kind == "car":
+            return {"kind": "car", "company": row.get("company") or None, "city": row["city_name"], "key": row["key"]}
+        if kind == "attraction":
+            return {"kind": "attraction", "type": row["type"], "city": row["city_name"], "key": row["key"]}
         return {"kind": kind, "city": row["city_name"], "key": row["key"]}
 
     def codes(self, kind, row):
@@ -414,7 +419,7 @@ class PlanSolver:
         if not self.discounts or self._booked(kind, row):
             return []
         a = self.attrs(kind, row)
-        return [x for x in self.discounts if all(a.get(k) == v for k, v in x["applies_to"].items())]
+        return [x for x in self.discounts if rule_matches(x["applies_to"], a)]
 
     def saving(self, kind, row, price):
         """The most a code can take off this price, in cents (for the lower bounds)."""

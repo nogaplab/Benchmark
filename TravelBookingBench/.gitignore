@@ -1,2 +1,5 @@
 .env
 __pycache__/
+openrouter-api-key.txt
+*api-key*.txt
+*api-key*

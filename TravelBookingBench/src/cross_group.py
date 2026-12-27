@@ -7,7 +7,7 @@ In the task, next to "groups" (the agent does not see the task file):
   "cross_group": [
     {"id": "X-1", "kind": "same hotel", "nights": 3, "groups": ["A", "B"],
      "stated_by": {"group": "A", "traveller": "Jana"},
-     "wording": "We need to stay in the same hotel as group B for the first 3 nights."},
+     "wording": "We need to arrive on the same day as group B and stay in the same hotel as them for the first 3 nights."},
     {"id": "X-2", "kind": "same flight", "from": "Seoul", "to": "Chongqing", ...},
     {"id": "X-3", "kind": "same visit", "attraction": "Osaka#172", ...}]
 

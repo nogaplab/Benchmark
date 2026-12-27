@@ -28,6 +28,9 @@ step. A run writes a folder:
 Usage (needs the openai package and an API key):
   python src/run_episode.py tasks/task_001.json --agent NAME
          [--base-url URL] [--agent-price IN,OUT[,CACHED]] [--max-steps N] [--max-cost USD] [--out runs] [--quiet]
+         [--no-container]
+A NAME of a harness provider (e.g. opus-high-cc: Claude Code in a container) runs the whole harness as the agent,
+through harness_agent.py; --no-container is its check mode without Docker (not for results).
 NAME is a model of models.json (python src/models.py list) or PROVIDER:MODEL_ID; API keys come from
 the environment or TravelBookingBench/.env (models.py). Prices are USD per million tokens; without them (and without a cost from the API, as OpenRouter
 gives) the log counts tokens but leaves the cost empty. See llm_costs.py and model_prices.json.
@@ -47,10 +50,11 @@ from booking_env import BookingEnv
 from episode_log import EpisodeLogger, summarize
 from llm_costs import MeteredLLM, load_price
 from strings_en import AGENT_SYSTEM_PROMPT, AGENT_VIEW
-from tools_en import JOINT_PLAN_SCHEMA, TOOL_SCHEMAS
+from tools_en import CHECK_SCHEMA, JOINT_PLAN_SCHEMA, TOOL_SCHEMAS
+import checker as trip_checker
 from travellers import Travellers, member_label
 
-DEFAULT_MAX_STEPS = 60   # user, 2026-11-13 (was 40 from 2026-11-12, 300 before)
+DEFAULT_MAX_STEPS = 80   # user, 2026-12-21 (was 60 from 2026-11-13, 40 from 2026-11-12, 300 before)
 
 
 PROMPT_GROUPS = "three groups of travellers at the same time (groups A, B and C)"
@@ -68,21 +72,33 @@ def _for_groups(text, phrase, ids, make):
     return text.replace(phrase, make(NUMBER_NAMES.get(len(ids), str(len(ids))), ", ".join(ids[:-1]) + " and " + ids[-1]))
 
 
-def system_prompt_for(task):
+PARALLEL_TOOLS = "searches, planning, ask_to_give_up, list_bookings,"
+
+
+def system_prompt_for(task, checker=False):
     ids = [g["group_id"] for g in task["groups"]]
-    return _for_groups(AGENT_SYSTEM_PROMPT, PROMPT_GROUPS, ids,
+    text = _for_groups(AGENT_SYSTEM_PROMPT, PROMPT_GROUPS, ids,
                        lambda n, names: f"{n} groups of travellers at the same time (groups {names})").format(
                            now=clock.show(clock.start(task)))
+    if checker:     # check_trips runs at the same time as its neighbours, like the other calls that change nothing
+        if PARALLEL_TOOLS not in text:
+            raise ValueError("the agent's prompt no longer lists the calls that run at the same time; update run_episode.py")
+        text = text.replace(PARALLEL_TOOLS, "searches, planning, ask_to_give_up, check_trips, list_bookings,")
+    return text
 
 
-def tools_for(task, joint_planner=False):
+def tools_for(task, joint_planner=False, checker=False):
     """The tool definitions with the task's group ids in every "group" enum (A, B, C in tools_en.py);
-    joint_planner: also plan_trips_together (2026-11-26), placed right after plan_trip."""
+    joint_planner: also plan_trips_together (2026-11-26), placed right after plan_trip; checker: also check_trips
+    (checker.py, 2026-12-03), right after list_bookings."""
     ids = [g["group_id"] for g in task["groups"]]
     schemas = TOOL_SCHEMAS
     if joint_planner:
         k = next(i for i, t in enumerate(schemas) if t["function"]["name"] == "plan_trip") + 1
         schemas = schemas[:k] + [JOINT_PLAN_SCHEMA] + schemas[k:]
+    if checker:
+        k = next(i for i, t in enumerate(schemas) if t["function"]["name"] == "list_bookings") + 1
+        schemas = schemas[:k] + [CHECK_SCHEMA] + schemas[k:]
     if ids == ["A", "B", "C"]:
         return schemas
 
@@ -123,7 +139,7 @@ def _state(env, log):
     return {"spent": spent, "active_bookings": active, "clock": clock.show(env.now), "meter": log.meter.snapshot()}
 
 
-def _start_tool(call, env, travellers, alone):
+def _start_tool(call, env, travellers, alone, checker=False):
     """Run one tool call without moving the clock. Returns its record (as BookingEnv.start_call) and what else
     the log has about it."""
     name, args = call["name"], call["arguments"]
@@ -136,6 +152,11 @@ def _start_tool(call, env, travellers, alone):
         record = {"result": text, "outcome": outcome, **env.span(clock.call_minutes(name, args))}
         env.after_call(record)      # counts for the provider events, whose notices may come with it (2026-12-03)
         extra = {"give_up": give_up}
+    elif name == "check_trips" and checker and not env.finished:
+        # here, not in the booking environment: it needs the travellers' agreements (checker.py, 2026-12-03)
+        text = trip_checker.check(env.task, env.kb, env, travellers, (args or {}).get("group"))
+        record = {"result": text, "outcome": "checked", **env.span(clock.call_minutes(name, args))}
+        env.after_call(record)
     else:
         record = env.start_call(name, args, alone=alone)
     return record, dict(latency=round(time.perf_counter() - started, 3), taken_back=env.taken_back[taken_back:],
@@ -144,13 +165,13 @@ def _start_tool(call, env, travellers, alone):
                         **extra)
 
 
-def _do_batch(batch, env, travellers, log, alone):
+def _do_batch(batch, env, travellers, log, alone, checker=False):
     """Run the calls of one batch (clock.batches), which all start at the same time, log them, and return
     [(call id, result text for the agent)]."""
     ran = []
     try:
         for call in batch:
-            ran.append((call, *_start_tool(call, env, travellers, alone)))
+            ran.append((call, *_start_tool(call, env, travellers, alone, checker)))
     finally:                    # also when a call crashes: the calls before it are still logged
         env.end_batch([record for _, record, _ in ran])
         for call, record, fields in ran:
@@ -162,17 +183,18 @@ def _do_batch(batch, env, travellers, log, alone):
 
 
 def run_episode(task, agent_llm, kb=None, max_steps=DEFAULT_MAX_STEPS, max_cost=None, logger=None, agent_price=None,
-                joint_planner=False):
+                joint_planner=False, checker=False):
     """Run one task. agent_llm is a ChatLLM, ClaudeCodeLLM or ScriptedLLM (or already a MeteredLLM).
-    logger: an EpisodeLogger (one without a folder is made if none is given); the caller closes it."""
+    logger: an EpisodeLogger (one without a folder is made if none is given); the caller closes it.
+    checker: also give the agent check_trips (checker.py, 2026-12-03)."""
     log = logger or EpisodeLogger()
     if not isinstance(agent_llm, MeteredLLM):
         agent_llm = MeteredLLM(agent_llm, "agent", log.meter, agent_price)
     env = BookingEnv(task, kb, joint_planner=joint_planner)
     travellers = Travellers(task)
-    system_prompt = system_prompt_for(task)
+    system_prompt = system_prompt_for(task, checker)
     opening = opening_message(task)
-    tools = tools_for(task, joint_planner)
+    tools = tools_for(task, joint_planner, checker)
     agent = SimpleAgent(agent_llm, system_prompt, tools)
     agent.start(opening)
     log.event("episode_start", task_id=task["task_id"], agent_model=agent_llm.model,
@@ -199,7 +221,7 @@ def run_episode(task, agent_llm, kb=None, max_steps=DEFAULT_MAX_STEPS, max_cost=
             else:
                 alone = len(out["tool_calls"]) == 1
                 agent.observe([result for batch in clock.batches(out["tool_calls"])
-                               for result in _do_batch(batch, env, travellers, log, alone)])
+                               for result in _do_batch(batch, env, travellers, log, alone, checker)])
             log.event("step_end", **_state(env, log))
             if env.finished:
                 reason = "finish"
@@ -248,17 +270,31 @@ def main():
     ap.add_argument("--out", default=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "runs"))
     ap.add_argument("--quiet", action="store_true", help="do not print the episode as it runs")
     ap.add_argument("--joint-planner", action="store_true", help="also give the agent plan_trips_together (2026-11-26)")
+    ap.add_argument("--checker", action="store_true",
+                    help="also give the agent check_trips: whether the trips booked so far are acceptable (2026-12-03)")
+    ap.add_argument("--no-container", action="store_true",
+                    help="harness agents only: a check of the plumbing without Docker, with no built-in tool (harness_agent.py)")
     a = ap.parse_args()
     with open(a.task, encoding="utf-8") as f:
         task = json.load(f)
     agent_cfg = models.resolve(a.agent, "agent")
-    agent_llm = models.make_llm(agent_cfg, a.base_url)
-    run_dir = os.path.join(a.out, run_dir_name(task["task_id"], agent_cfg["name"]))
+    if agent_cfg.get("harness"):
+        models.load_env()       # the harness's login for the container (harness_agent.py)
+    agent_llm = None if agent_cfg.get("harness") else models.make_llm(agent_cfg, a.base_url)
+    label = agent_cfg["name"] + ("-nocontainer" if agent_cfg.get("harness") and a.no_container else "")
+    run_dir = os.path.join(a.out, run_dir_name(task["task_id"], label))
     log = EpisodeLogger(run_dir, live=not a.quiet)
+    price = load_price(agent_cfg["model"], a.agent_price or agent_cfg.get("price"))
     try:
-        result = run_episode(task, agent_llm, max_steps=a.max_steps, max_cost=a.max_cost, logger=log,
-                             agent_price=load_price(agent_cfg["model"], a.agent_price or agent_cfg.get("price")),
-                             joint_planner=a.joint_planner)
+        if agent_cfg.get("harness"):
+            if a.checker:
+                raise SystemExit("--checker is not built for harness agents (harness_agent.py) yet")
+            from harness_agent import run_harness_episode
+            result = run_harness_episode(task, agent_cfg, max_steps=a.max_steps, max_cost=a.max_cost, logger=log,
+                                         agent_price=price, joint_planner=a.joint_planner, local=a.no_container)
+        else:
+            result = run_episode(task, agent_llm, max_steps=a.max_steps, max_cost=a.max_cost, logger=log,
+                                 agent_price=price, joint_planner=a.joint_planner, checker=a.checker)
     finally:
         log.close()
     with open(os.path.join(run_dir, "result.json"), "w", encoding="utf-8") as f:

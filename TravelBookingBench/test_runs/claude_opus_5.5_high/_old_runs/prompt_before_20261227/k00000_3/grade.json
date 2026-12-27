@@ -1,0 +1,18 @@
+{
+ "task_id": "k00000_3",
+ "run": "k00000_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 14,
+  "failed_groups": {
+   "L": [
+    "broken without permission: Bruno: attraction types none of Museum/Art Gallery (Dubai) (give-up void: its condition is not met)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 26038.36,
+  "reference_price": 22882.12,
+  "price_difference": 3156.24
+ }
+}

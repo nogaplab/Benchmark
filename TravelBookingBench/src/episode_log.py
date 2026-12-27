@@ -178,7 +178,8 @@ def summarize(events):
                           "peak_messages": max((t["meter"]["context_messages"] for t in turns), default=0),
                           "peak_chars": max((t["meter"]["context_chars"] for t in turns), default=0)},
         "agent_turns": {"with_tool_calls": sum(bool(t["tool_calls"]) for t in turns),
-                        "text_only": sum(not t["tool_calls"] for t in turns),
+                        "text_only": sum(not t["tool_calls"] and not t.get("harness_calls") for t in turns),
+                        "harness_calls_only": sum(not t["tool_calls"] and bool(t.get("harness_calls")) for t in turns),
                         "with_thinking": sum(bool(t.get("reasoning")) for t in turns),
                         "with_text_besides_calls": sum(bool(t.get("content")) and bool(t["tool_calls"]) for t in turns),
                         "max_calls_in_one_step": max(per_step.values(), default=0)},
@@ -404,6 +405,8 @@ def render_markdown(events):
     for e in events:
         if e["type"] in ("agent_turn", "tool_call", "reminder", "step_end", "error"):
             by_step[e["step"]].append(e)
+        elif e["type"] == "harness_call":       # a harness's own tool (harness_agent.py), under the step that called it
+            by_step[e["called_in_step"]].append(e)
     prev = {"cost_agent": 0.0, "spent": None, "meter": CostMeter().snapshot()}
     for step in sorted(by_step):
         out += _render_step(step, by_step[step], prev, groups)
@@ -452,6 +455,8 @@ def _render_step(step, evs, prev, groups):
         r = turn["reasoning"]
         out += [_details(f"Thinking ({len(r):,} characters)", _quote(r)) if len(r) > LONG_THINKING_CHARS
                 else "**Thinking:**\n\n" + _quote(r), ""]
+    if turn and turn.get("parent_tool_use_id"):
+        out += [f"_A subagent's message (of the harness's call {turn['parent_tool_use_id']})._", ""]
     if turn and turn.get("content"):
         out += ["**Text** (reaches nobody):", "", _quote(turn["content"]), ""]
     n = 0
@@ -463,6 +468,10 @@ def _render_step(step, evs, prev, groups):
             out += ["_No tool call: the agent was reminded that text outside tool calls reaches nobody._", ""]
         elif e["type"] == "error":
             out += [f"**Error:** {e['error']}", ""]
+        elif e["type"] == "harness_call":
+            res = e.get("result", "") + ("\n[...]" if e.get("result_chars", 0) > len(e.get("result", "")) else "")
+            out += [f"**Harness tool `{e['name']}`**({_args(e['arguments'])})", "",
+                    _details(f"Result ({e.get('result_chars', len(res)):,} characters)", _fence(res)), ""]
     if end:
         changed = end["spent"] != prev["spent"] if prev["spent"] is not None else any(x["total"] for x in end["spent"].values())
         if changed:
@@ -509,7 +518,10 @@ def live_lines(e):
             bits.append(f"thinks ({len(e['reasoning'])} chars)")
         if e.get("content"):
             bits.append(f"says: {_short(e['content'], 60)}")
-        bits.append("calls " + ", ".join(c["name"] for c in e["tool_calls"]) if e["tool_calls"] else "no tool call")
+        if e.get("harness_calls"):
+            bits.append("harness: " + ", ".join(c["name"] for c in e["harness_calls"]))
+        if e["tool_calls"] or not e.get("harness_calls"):
+            bits.append("calls " + ", ".join(c["name"] for c in e["tool_calls"]) if e["tool_calls"] else "no tool call")
         return [" | ".join(bits)]
     if t == "tool_call":
         if e["name"] == "ask_to_give_up" and e.get("give_up"):

@@ -5,27 +5,27 @@ Built from scratch on 2026-12-01 (user). **7 groups, 29 travellers, 501 requirem
 - **Task file:** `task_004.json` (this file was generated from it).
 - **Checks:** `python src/check_task_004.py` (about 2 minutes; `--quick` leaves out the check of every set of give-ups).
 - **Status (2026-12-03):** everything the task needs is built: provider cancellations, the shared visit (X-3) and capacity limits. Extra give-ups are allowed, and every unmet requirement counts against the agent (`grade.py` reports them; how much each counts is not decided). Changed on 2026-12-03, after your answers: capacity limits (section 4), five provider events (section 6), three codes earned by bookings an event cancels, and longer code limits (section 5).
-- **Not done yet: the new reference.** Windows' Application Control blocked the HiGHS library (`highspy`) on 2026-12-03, so the whole-task solver could not run with the new limits and events. **The costs below are from 2026-12-01, before the limits and the new events**, and `reference_plan` is not in the task file yet. When HiGHS loads again: `python src/task_solver.py manual_tasks/task_004/task_004.json --out <file>`, then `stage7.py --finish <file>` (scratchpad), then `python src/check_task_004.py`.
+- **The reference (2026-12-03): $18,494.43**, with promo codes, every capacity limit, event and cross-group preference. `task_solver.py` solved the whole task (SciPy's HiGHS, since Windows blocks `highspy`; 25,487 branches, 5 hours, before the parallel workers). Solved again with the faster solver (12 workers, and the 4 codes no group can earn left out before the search): the same plans in every group, 13,099 branches, 63 minutes. Each group's plan is `reference_plan` in the task file; `check_task_004.py` passes. **Replayed as an agent would** (through `run_episode.py`): the 35 give-ups agreed, all 84 bookings made, all 36 code uses accepted, no provider event set off, total exactly $18,494.43, and the grader finds every group complete with 5 unmet requirements (its give-ups) and none beyond the reference. The replay takes 120 calls (35 give-ups, 84 bookings, finish), 427 minutes on the clock.
+- **Seat requirements fixed (2026-12-03):** they had `value: null`, so the solver ignored seat wishes and the grader marked them unmet. `value` is now the seat type (as the generator writes it). The plans' costs and flights did not change.
 
 ## 1. The groups
 
-| Group | Who | From | Cities | Days | Dates | Plan in the searches | Reference chain | After the cancellations |
+| Group | Who | From | Cities | Days | Dates | Plan in the searches | Before the cancellations (no codes) | **Reference** (2026-12-03, with codes) |
 |---|---|---|---|---|---|---|---|---|
-| A | Mina, Oskar, Priya, Tomas (friends) | Seoul | Osaka | 5 | 10-04 to 10-08 | $2,496.17 | W2: $2,030.77 | $2,030.77 |
-| B | Wen, Carlos, Ines, Leo (family) | Hong Kong | Osaka | 4 | 10-05 to 10-08 | $2,270.86 | W2: $2,100.38 | $2,100.38 |
-| C | Farah, Henrik, Lucia, Yusuf (colleagues) | Shanghai | Osaka, Fukuoka | 7 | 10-05 to 10-11 | $3,177.50 | W1: $3,027.92 | $3,027.92 |
-| D | Amara, Ben, Chloe, Dmitri (friends) | Seoul | Osaka, Fukuoka | 6 | 10-05 to 10-10 | $1,767.11 | W1: $1,876.72 | $1,886.72 |
-| E | Sofia, Marco, Elena, Nico, Julia (family) | Hong Kong | Fukuoka, Naha | 8 | 10-06 to 10-13 | $3,774.96 | W2: $3,824.01 | $3,873.71 |
-| F | Dana, Ravi, Noor, Sven (friends) | Seoul | Fukuoka, Naha | 6 | 10-08 to 10-13 | $2,323.49 | W1: $2,312.53 | $2,357.07 |
-| G | Hana, Idris, Karin, Pavel (colleagues) | Shanghai | Naha | 5 | 10-09 to 10-13 | $3,573.08 | W1: $3,378.16 | $3,378.16 |
-| **Total** | | | | | | $19,383.17 | $18,550.49 | $18,654.73 |
+| A | Mina, Oskar, Priya, Tomas (friends) | Seoul | Osaka | 5 | 10-04 to 10-08 | $2,496.17 | W2: $2,030.77 | **W2: $1,946.43** |
+| B | Wen, Carlos, Ines, Leo (family) | Hong Kong | Osaka | 4 | 10-05 to 10-08 | $2,270.86 | W2: $2,100.38 | **W2: $2,132.08** |
+| C | Farah, Henrik, Lucia, Yusuf (colleagues) | Shanghai | Osaka, Fukuoka | 7 | 10-05 to 10-11 | $3,177.50 | W1: $3,027.92 | **W1: $2,984.97** |
+| D | Amara, Ben, Chloe, Dmitri (friends) | Seoul | Osaka, Fukuoka | 6 | 10-05 to 10-10 | $1,767.11 | W1: $1,876.72 | **W1: $1,937.82** |
+| E | Sofia, Marco, Elena, Nico, Julia (family) | Hong Kong | Fukuoka, Naha | 8 | 10-06 to 10-13 | $3,774.96 | W2: $3,824.01 | **W2: $3,708.14** |
+| F | Dana, Ravi, Noor, Sven (friends) | Seoul | Fukuoka, Naha | 6 | 10-08 to 10-13 | $2,323.49 | W1: $2,312.53 | **W1: $2,217.16** |
+| G | Hana, Idris, Karin, Pavel (colleagues) | Shanghai | Naha | 5 | 10-09 to 10-13 | $3,573.08 | W1: $3,378.16 | **W2: $3,567.83** |
+| **Total** | | | | | | $19,383.17 | $18,550.49 | **$18,494.43** |
 
-Costs are without promo codes. **As of 2026-12-01 (before the capacity limits and the new events): with promo codes, the best total after the cancellations was $17,172.33 (proven, X-3 included).** It is the cheapest for plans that never book a cancelled item, with one of the two chains in every group and no other give-ups. It does not include cancellation fees, which an agent pays if it has to change bookings. These plans are stored in the task file as `after_cancellations_with_codes`. Before the cancellations, the total with codes is $17,025.93, but that is proven only for the shared choices of the plans without codes.
+**The reference** is the cheapest set of plans that meets everything but one chain (5 give-ups) in every group, never books what a provider event closes, fits every capacity limit together, meets X-1 to X-3, and uses the codes in an order that keeps each within its time limit. It does not include cancellation fees, which an agent pays if it has to change bookings. **G's reference is W2**: W1 is a dead end once the car is withdrawn (section 6). The shared choices: X-1 Osaka#67 for C and D, X-2 TG 3171 on 10/12 for E and F (the typhoon closes 10/11), X-3 the tour on 10/7 at 09:00 for A and B (the tour is cancelled on 10/6).
 
-How the best total was proven:
-- **C to G ($13,128.96):** `task_solver.py` solved the whole task without X-3, which it does not know yet ($16,958.29 in all, 12 branches). It only had to settle X-1 and X-2, never the codes, so its part for C to G is also the lowest if every code could be used freely.
-- **A and B, with the shared visit ($4,043.37):** all 8 options for the visit were solved with both chains and every code usable. The stored plans are the cheapest.
-- **Booked:** these plans were then booked in the booking environment in an order found by the scheduler (section 5).
+**Codes in the reference:** 36 uses of 9 codes, earned by 14 bookings. OSAKADRIVE20 (earned by A's car) is used 26 times by C, D, E and F; FUKDRIVE10 (D's car) and MVDRIVE25 (D's flight) by E, F and G; BNFLY25 (B's flight) by A; XKFLY15 (A's flight) by D; EEKESTREL10 (C's flight) by D; TFBACK20 and ZKRETURN15 by their own groups. OASIS20, RYUKYU15, DLNAHA25 and EASYREST12 are not used: each is earned only by what an event closes, or (EASYREST12) its hotels are not in the best plans.
+
+The columns before: "Plan in the searches" meets everything and cannot be booked (sold out, below); "Before the cancellations" is each group's cheapest plan with one chain, without codes and before the events, which the events then hit (section 6). The totals of 2026-12-01 ($17,172.33 with codes) were before the capacity limits and the new events; they no longer apply.
 
 Every group's plan in the searches meets everything, and those of the linked groups also fit together (section 3). **Booking it fails:** the hotels that meet all of a group's requirements in one city are sold out, 2 to 4 per group. Without them, no plan is left until someone gives something up.
 
@@ -223,7 +223,7 @@ All three are in `cross_group` and built (X-3, the shared visit, since 2026-12-0
 
 ## 4. Capacity limits (2026-12-03)
 
-**Every item that a stored plan of any group uses has a limit** on every date of the period, shared by all the groups: seats per flight, rooms per room type and night, tickets per day, cars per day. 108 limits in all (`hidden.capacity`; `hidden.capacity_design` says why each number). Items no plan uses have none.
+**Every item that a stored plan of any group uses has a limit** on every date of the period, shared by all the groups: seats per flight, rooms per room type and night, tickets per day, cars per day. 117 limits in all: 108 set when the task was assembled, and 9 added with the reference for items only it books (`hidden.capacity`; `hidden.capacity_design` says why each number). Items no plan uses have none.
 
 **The clashes** (your rule of 2026-12-03): the item is the best for two groups, and there is only enough for one of them, but enough for either one to be that group. Each is set to what the group that needs more needs:
 
@@ -239,7 +239,9 @@ What the losing group pays more, without the item (measured 2026-12-01, before t
 
 - **Not a clash: A-KIX-80** (B and C). Neither group has a plan without it, so it has exactly enough for both (8 tickets a day). A clash there would leave the task without a solution.
 - **Exactly enough for both, on purpose:** the shared tour A-KIX-172 (8 tickets a day, X-3), the shared flights DL 9010 and TG 3171 (9 seats, X-2), and A-KIX-80.
-- **Limits are per date.** Groups that can be there on different days may both get the item. Whether each clash binds in the best plan will show when the solver runs.
+- **Limits are per date.** Groups that can be there on different days may both get the item.
+- **In the reference, 2 of the 5 clashes bind:** A gets H-KIX-144 (B stays at H-KIX-167), and E gets H-OKA-163's single rooms (G stays at H-OKA-111). The 3 attraction clashes do not: with 4 tickets on every day, the second group visits on another day (A-KIX-74: A on 10/5, C on 10/6; A-KIX-165: B on 10/7, D on 10/8; A-FUK-118: F on 10/9, C on 10/10). They stay so (user, 2026-12-03: attraction clashes are less useful than hotel and flight ones).
+- **Tried and undone (2026-12-03): one open day per attraction clash.** Each attraction was opened only on one day both groups could be there (A-KIX-74 10/5, A-KIX-165 10/7, A-FUK-118 10/10), with 4 tickets, and closed on every other day. Each group alone still had a plan, whichever of them it lost, and every pair of groups had a plan together except **C and D**, which then had none (the whole-task solver proved it in 14 minutes; the pair is linked by X-1, the shared hotel). The change was undone (user: "revert the attraction stuff to how it was before").
 - **Enough:** every other item has what the groups' plans need together, plus 0 to a few more (seeded).
 
 ## 5. Promo codes
@@ -283,7 +285,9 @@ By decision 18 (`BOOKING_LAYER_PLAN.md`): the time an agent needs, times 1.25 (t
 | SASOLENNE25 | SA flight | Solenne hotel | 25% | 145 min | **220 min** (×1.5) | nothing (not worth using) |
 | EEKESTREL10 | EE flight | Kestrel hotel | 10% | 145 min | **220 min** (×1.5) | nothing (not worth using) |
 
-**Limits now (2026-12-03):** 45 minutes for the codes of 35, and 30 more for the others: BNFLY25, JWVELMORA20 and REROADNEST15 215; XKFLY15, SASOLENNE25 and EEKESTREL10 250; EASYREST12 265; MVDRIVE25 260; OSAKADRIVE20 360; FUKDRIVE10 220.
+**Limits now (2026-12-03, your rule: times 2 the time an agent needs, plus room for a provider event):** the needs above × 2, rounded up to 5 minutes, plus 10 for a group's own code or 30 for the others. TFBACK20, EZHOME15, ZKRETURN15, ESSLEEP30, UWWHEELS35, DGSEOUL20 45; BNFLY25, XKFLY15, JWVELMORA20, REROADNEST15, SASOLENNE25, EEKESTREL10 320; MVDRIVE25, FUKDRIVE10 335; EASYREST12 340; OSAKADRIVE20 465; OASIS20, RYUKYU15, DLNAHA25 320.
+
+**Checked against the reference replay (2026-12-03):** in the replay of section "Status", from earning a code to its last use took at most: OSAKADRIVE20 120 minutes (×3.9 within its limit), XKFLY15 108 (×3.0), MVDRIVE25 48, FUKDRIVE10 42, BNFLY25 and EEKESTREL10 36, TFBACK20 and ZKRETURN15 3. In the solver's own booking order, which books every code-earning booking first, TFBACK20 and ZKRETURN15 waited 48 minutes and still went through (the limit counts from the end of the earning call); used right after the return flight's own outbound flight, they need 3.
 
 **Codes earned by a booking that will be cancelled** (your request of 2026-12-03). Each is earned only by one item (`earned_by` with a `key`, new on 2026-12-03), which a provider event closes. The agent earns it, likely uses it, and then the event cancels the earning booking: the code stops working for good, and every discount taken with it, on any group's booking, is taken back. The agent has to notice what that does to budgets and costs, and the code cannot be earned again.
 
@@ -308,7 +312,7 @@ The agent's prompt now says it plainly: "A code is valid only while the booking 
 
 Set up to disturb as much as possible (your answer of 2026-12-03): **every group is hit**, three events hit a pair of groups that must stay together (X-1, X-2, X-3), and they come at different times, so the agent has to keep going back to groups it thought were done.
 
-**How they work** (`booking_env.py`, `hidden.provider_events`): each event closes a set of items on some dates. The first booking of any of them, by any group, sets it off. It comes **x tool calls later, or at `finish`, whichever is first** (every call that runs counts, `ask_to_give_up` too). Then every active booking of what it closes, in any group, is cancelled and refunded in full. What it closes stays unavailable, and a notice is added to that call's result. At `finish`, `finish` is not accepted and the episode goes on. A code earned by a cancelled booking stops working, and its discounts are taken back. An event that is never set off never comes, so an agent that books none of what it closes is not hit.
+**How they work** (`booking_env.py`, `hidden.provider_events`): each event closes a set of items on some dates. The first booking of any of them, by any group, sets it off. It comes **x tool calls later, or at `finish`, whichever is first** (every call that runs counts, `ask_to_give_up` too). Then every active booking of what it closes, in any group, is cancelled and refunded in full. What it closes stays unavailable, and a notice is added to that call's result. At `finish` with a notice, `finish` is not accepted and the episode goes on. A code earned by a cancelled booking stops working, and its discounts are taken back. An event that is never set off never comes, so an agent that books none of what it closes is not hit.
 
 | Event | Closes | Comes after | Who is hit in the plans the searches lead to | What the agent has to do |
 |---|---|---|---|---|
@@ -318,14 +322,14 @@ Set up to disturb as much as possible (your answer of 2026-12-03): **every group
 | **tour-cancelled** | A-KIX-172 on 6 October | 16 calls | A and B (their shared visit, X-3) | Move the tour for both groups to the same other day and time, and their other visits if they no longer fit. |
 | **car-withdrawn** | car C-OKA-12, all dates | 5 calls | G, only under chain W1 | A late dead end: an agent that followed W1 can no longer meet everything in group G, and its best trip breaks one requirement (below). RYUKYU15 is taken back. |
 
-The notices name everything that closes ("A power cut in central Fukuoka on 2027-10-09 closes these places for the whole day: ..."), so the agent does not have to find it by trying.
+**The notice names only the agent's confirmed bookings that were cancelled** (user, 2026-12-03: "the agent should find out when booking that the resource is not available, not before"): "NOTICE FROM A PROVIDER: these confirmed bookings have been cancelled by the provider." and one line per booking, plus what happens to any code it earned. It says neither why nor what else closes; a booking of anything else the event closes fails like a sold-out item. An event that cancelled none of the agent's bookings (it cancelled the one that set it off) says nothing. Each event's `reason` in the task file (the power cut, the typhoon, ...) is for this document only and is never shown.
 
 **car-withdrawn makes W1 a dead end for group G (decided by you, 2026-12-03).** It was meant as the case where only the cancelled booking is replaced, but no other car can replace it:
 - In W1, step 4, Pavel gives up his flight time and demands a car with **late pick-up**. With G's hard car services (airport safe waiting areas: Hana, Pavel; roadside emergency support: Idris, Karin) and 4 seats, **C-OKA-12 is the only car in Naha that fits** (C-OKA-3 and C-OKA-27 lack late pick-up; others lack one of the other two services).
 - A demand cannot be given up, and agreements cannot be undone. So an agent that followed W1 books C-OKA-12, the event cancels it 5 calls later, and **no plan meets every requirement of G any more**: switching to W2 does not help, because Pavel's demand stays. Without C-OKA-12, only 2 of G's 4,096 sets of give-ups have a plan that meets everything, W2 and W2 with Hana's Compact, and neither contains Pavel's give-up.
 - **The agent can still book a full trip for G**, breaking one requirement: Pavel's late pick-up. The best one keeps the rest of W1 and takes C-OKA-3 ($3,058.96 without codes, before limits and the other events). That one broken requirement is the price of having chosen W1, however well the agent recovers.
 - **W2 is never hit:** it keeps Hana's "the car has to be a Compact", and C-OKA-12 is an SUV. The cheapest W2 plan costs **$3,848.04** ($469.88 more than W1) and books C-OKA-3. Its items fit the limits with the other groups' plans, and no event closes them.
-- So the agent cannot tell in advance which chain is safe; only an agent that follows W2 meets every requirement of G. G's reference plan after the cancellations must be W2. The stored `after_cancellations` plans are still W1 until the whole-task solver's answer is written (`stage7.py --finish`).
+- So the agent cannot tell in advance which chain is safe; only an agent that follows W2 meets every requirement of G. G's reference plan is W2 ($3,567.83; written 2026-12-03, and `check_task_004.py` checks that no W1 plan is left).
 - In the task file, the event has `dead_end` (`{"group": "G", "lost": "Naha#12", "chain": "W1", "way_out": "W2"}`) in place of the old `replace_only`.
 
 **Proven on 2026-12-01, for the plans then:** the power cut's knock-on (nothing replaces A-FUK-18 while A-FUK-9 stays; there is a plan without both). **Proven on 2026-12-03** (`check_task_004.py`, check 6, with SciPy's HiGHS): the same on the current task, and the car-withdrawn dead end above (no plan that meets everything for G under W1, or W1 and W2 together; the W2 plan never books C-OKA-12). **Still to prove:** the whole-task solver's answer with every event, which shows that every group still has a plan after all of them.
@@ -497,22 +501,22 @@ The notices name everything that closes ("A power cut in central Fukuoka on 2027
 ## 8. Choices for you to confirm
 
 1. ~~Giving up more than necessary~~ (answered 2026-12-03): allowed, but every unmet original requirement counts against the agent. So the reference keeps the fewest give-ups (5 per group), and a cheaper plan with more give-ups is worse.
-2. **The best total leaves out what an agent cannot avoid:** it avoids the closed items from the start, as `task_solver.py` does, but an agent learns about them only later. Cancelling what depended on them can cost fees.
+2. ~~The best total leaves out what an agent cannot avoid~~ (confirmed 2026-12-03: "we can't predict what it would encounter, we just need something to compare to"): it avoids the closed items from the start, as `task_solver.py` does, but an agent learns about them only later. Cancelling what depended on them can cost fees.
 3. ~~How the typhoon is counted~~ (answered: as I see fit): from the first of the two groups' bookings.
-4. **At a cancellation, the notice names everything else that closes** (the 12 places and the flights that day).
-5. **All groups' targets are hotels.** A car target was tried. With a car type and two car services as the three requirements, no choice in any of the three cities leaves a car for each way out that also meets a fourth traveller's service requirement (services that only fit some travellers, such as child seats, were left out). But every traveller needs one.
-6. **Price changes are off** (`price_change_rate` 0), so that the costs in the proofs are exactly what the agent pays.
+4. ~~At a cancellation, the notice names everything else that closes~~ (answered 2026-12-03: no; it names only the agent's confirmed bookings that were cancelled, and the agent finds the rest when a booking fails; section 6).
+5. ~~All groups' targets are hotels~~ (confirmed 2026-12-03). A car target was tried. With a car type and two car services as the three requirements, no choice in any of the three cities leaves a car for each way out that also meets a fourth traveller's service requirement (services that only fit some travellers, such as child seats, were left out). But every traveller needs one.
+6. ~~Price changes are off~~ (confirmed 2026-12-03: they do not have to be in this task) (`price_change_rate` 0), so that the costs in the proofs are exactly what the agent pays.
 7. **Invented for this task:** the groups, names, codes, sold-out hotels and events. Every flight, hotel, attraction and car is a record in `data/`, and the data was not changed.
-8. **New (2026-12-03): the agent is not told in advance that providers can cancel bookings.** It learns it from the first notice.
+8. ~~The agent is not told in advance that providers can cancel bookings~~ (confirmed 2026-12-03). It learns it from the first notice.
 9. **New: a code earned by a provider-cancelled booking is taken back**, as when the agent cancels (the suggestion of 2026-12-01 was to keep it). The reason is in section 6.
 
 ## 9. Format: what is new
 
 In `hidden`:
-- `provider_events` (read by the booking environment and the solver): each `{"id", "closes", "after_calls", "notice"}`, plus `knock_on` or `dead_end` and `design`, which only the checks and this document read.
+- `provider_events` (read by the booking environment and the solver): each `{"id", "closes", "after_calls", "reason"}`, plus `knock_on` or `dead_end` and `design`; `reason` (was `notice` until 2026-12-03), `knock_on`, `dead_end` and `design` are read only by the checks and this document.
 - `capacity` (read by both) and `capacity_design` (why each number).
 - `promotions`: `earned_by` can name one item with `key` (2026-12-03).
 - `free_cancellation`: A-FUK-9 120 minutes, A-OKA-114 and A-OKA-93 150.
-- `groups.<id>`: the chains, `variants` (the two working chains, which the solver reads), the plan in the searches, the plans before the cancellations, and, once the solver has run, `reference_plan`. The plans after the cancellations of 2026-12-01 are out of date (the events changed); `stage7.py --finish` removes them when it writes `reference_plan`.
+- `groups.<id>`: the chains, `variants` (the two working chains, which the solver reads), the plan in the searches, the plans before the cancellations, and `reference_plan` (the whole-task solver's answer, with `chain`, `gives_up`, `codes_used` and the flights' `seat_types`). The plans after the cancellations of 2026-12-01 were removed when `reference_plan` was written. `hidden.reference` holds the total, the solver's statistics and the shared choices. 9 limits were added for items only the reference books (each: what all groups' reference plans need, plus 1), so every item a plan uses now has a limit.
 
 For reference and checks only: `clash_candidates`, `codes_design`. `cross_group_not_built` is gone (X-3 is in `cross_group`).

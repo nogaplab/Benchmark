@@ -7718,179 +7718,16 @@
       }
      ]
     },
-    "after_cancellations": {
-     "cost": 2030.77,
-     "route": "W2",
-     "plan": [
-      {
-       "kind": "flight",
-       "key": "XK 4280",
-       "id": "XK 4280",
-       "date": "2027-10-04",
-       "people": [
-        "Mina",
-        "Oskar",
-        "Priya",
-        "Tomas"
-       ],
-       "seat_types": {
-        "Mina": "window",
-        "Oskar": "aisle",
-        "Priya": "window",
-        "Tomas": "window"
-       },
-       "price": 98.48
-      },
-      {
-       "kind": "flight",
-       "key": "DG 1553",
-       "id": "DG 1553",
-       "date": "2027-10-08",
-       "people": [
-        "Mina",
-        "Oskar",
-        "Priya",
-        "Tomas"
-       ],
-       "seat_types": {
-        "Mina": "window",
-        "Oskar": "aisle",
-        "Priya": "window",
-        "Tomas": "window"
-       },
-       "price": 351.12
-      },
-      {
-       "kind": "hotel",
-       "key": "Osaka#144",
-       "id": "H-KIX-144",
-       "name": "Castle Court Kita",
-       "check_in": "2027-10-04",
-       "check_out": "2027-10-08",
-       "rooms": [
-        {
-         "room_type": "standard twin",
-         "guests": [
-          "Mina",
-          "Priya"
-         ],
-         "paid": 316.0
-        },
-        {
-         "room_type": "standard twin",
-         "guests": [
-          "Oskar",
-          "Tomas"
-         ],
-         "paid": 316.0
-        }
-       ],
-       "price": 632.0
-      },
-      {
-       "kind": "attraction",
-       "key": "Osaka#74",
-       "id": "A-KIX-74",
-       "name": "Tsutenkaku Sky View in Osaka",
-       "date": "2027-10-05",
-       "start_time": "09:00",
-       "people": [
-        "Mina",
-        "Oskar",
-        "Priya",
-        "Tomas"
-       ],
-       "price": 109.08
-      },
-      {
-       "kind": "attraction",
-       "key": "Osaka#150",
-       "id": "A-KIX-150",
-       "name": "Kujukushima Ocean Discovery Center",
-       "date": "2027-10-05",
-       "start_time": "12:30",
-       "people": [
-        "Mina",
-        "Oskar",
-        "Priya",
-        "Tomas"
-       ],
-       "price": 55.36
-      },
-      {
-       "kind": "attraction",
-       "key": "Osaka#172",
-       "id": "A-KIX-172",
-       "name": "Awaji Island Bloom Experience Tour｜Flower Sea & England Hills Wildlife Park & Uzumigaoka Onumon Bridge Memorial Hall",
-       "date": "2027-10-06",
-       "start_time": "09:00",
-       "people": [
-        "Mina",
-        "Oskar",
-        "Priya",
-        "Tomas"
-       ],
-       "price": 126.08
-      },
-      {
-       "kind": "attraction",
-       "key": "Osaka#22",
-       "id": "A-KIX-22",
-       "name": "Osaka Skyline Viewing Deck",
-       "date": "2027-10-06",
-       "start_time": "13:00",
-       "people": [
-        "Mina",
-        "Oskar",
-        "Priya",
-        "Tomas"
-       ],
-       "price": 223.64
-      },
-      {
-       "kind": "attraction",
-       "key": "Osaka#123",
-       "id": "A-KIX-123",
-       "name": "Kujukushima Marine Discovery Center",
-       "date": "2027-10-07",
-       "start_time": "09:30",
-       "people": [
-        "Mina",
-        "Oskar",
-        "Priya",
-        "Tomas"
-       ],
-       "price": 14.68
-      },
-      {
-       "kind": "attraction",
-       "key": "Osaka#62",
-       "id": "A-KIX-62",
-       "name": "Umeda Sky View & Kuchu Teien Observation Deck",
-       "date": "2027-10-07",
-       "start_time": "15:00",
-       "people": [
-        "Mina",
-        "Oskar",
-        "Priya",
-        "Tomas"
-       ],
-       "price": 50.88
-      },
-      {
-       "kind": "car",
-       "key": "Osaka#7",
-       "id": "C-KIX-7",
-       "pickup_date": "2027-10-04",
-       "return_date": "2027-10-08",
-       "count": 1,
-       "price": 369.45
-      }
-     ]
-    },
-    "after_cancellations_with_codes": {
-     "cost": 1942.99,
-     "route": "W2",
+    "reference_plan": {
+     "cost": 1946.43,
+     "gives_up": [
+      "A-Oskar-1",
+      "A-Tomas-3",
+      "A-Mina-2",
+      "A-Mina-3",
+      "A-Tomas-4"
+     ],
+     "chain": "W2",
      "plan": [
       {
        "kind": "flight",
@@ -7966,7 +7803,7 @@
        "id": "A-KIX-74",
        "name": "Tsutenkaku Sky View in Osaka",
        "date": "2027-10-05",
-       "start_time": "09:00",
+       "start_time": "11:00",
        "people": [
         "Mina",
         "Oskar",
@@ -7977,33 +7814,18 @@
       },
       {
        "kind": "attraction",
-       "key": "Osaka#150",
-       "id": "A-KIX-150",
-       "name": "Kujukushima Ocean Discovery Center",
+       "key": "Osaka#62",
+       "id": "A-KIX-62",
+       "name": "Umeda Sky View & Kuchu Teien Observation Deck",
        "date": "2027-10-05",
-       "start_time": "12:30",
+       "start_time": "19:00",
        "people": [
         "Mina",
         "Oskar",
         "Priya",
         "Tomas"
        ],
-       "price": 55.36
-      },
-      {
-       "kind": "attraction",
-       "key": "Osaka#172",
-       "id": "A-KIX-172",
-       "name": "Awaji Island Bloom Experience Tour｜Flower Sea & England Hills Wildlife Park & Uzumigaoka Onumon Bridge Memorial Hall",
-       "date": "2027-10-06",
-       "start_time": "09:00",
-       "people": [
-        "Mina",
-        "Oskar",
-        "Priya",
-        "Tomas"
-       ],
-       "price": 126.08
+       "price": 46.76
       },
       {
        "kind": "attraction",
@@ -8011,7 +7833,7 @@
        "id": "A-KIX-22",
        "name": "Osaka Skyline Viewing Deck",
        "date": "2027-10-06",
-       "start_time": "13:00",
+       "start_time": "09:00",
        "people": [
         "Mina",
         "Oskar",
@@ -8022,11 +7844,41 @@
       },
       {
        "kind": "attraction",
+       "key": "Osaka#150",
+       "id": "A-KIX-150",
+       "name": "Kujukushima Ocean Discovery Center",
+       "date": "2027-10-06",
+       "start_time": "12:30",
+       "people": [
+        "Mina",
+        "Oskar",
+        "Priya",
+        "Tomas"
+       ],
+       "price": 53.6
+      },
+      {
+       "kind": "attraction",
+       "key": "Osaka#172",
+       "id": "A-KIX-172",
+       "name": "Awaji Island Bloom Experience Tour｜Flower Sea & England Hills Wildlife Park & Uzumigaoka Onumon Bridge Memorial Hall",
+       "date": "2027-10-07",
+       "start_time": "09:00",
+       "people": [
+        "Mina",
+        "Oskar",
+        "Priya",
+        "Tomas"
+       ],
+       "price": 135.4
+      },
+      {
+       "kind": "attraction",
        "key": "Osaka#123",
        "id": "A-KIX-123",
        "name": "Kujukushima Marine Discovery Center",
        "date": "2027-10-07",
-       "start_time": "09:30",
+       "start_time": "12:30",
        "people": [
         "Mina",
         "Oskar",
@@ -8034,21 +7886,6 @@
         "Tomas"
        ],
        "price": 14.68
-      },
-      {
-       "kind": "attraction",
-       "key": "Osaka#62",
-       "id": "A-KIX-62",
-       "name": "Umeda Sky View & Kuchu Teien Observation Deck",
-       "date": "2027-10-07",
-       "start_time": "15:00",
-       "people": [
-        "Mina",
-        "Oskar",
-        "Priya",
-        "Tomas"
-       ],
-       "price": 50.88
       },
       {
        "kind": "car",
@@ -8059,7 +7896,15 @@
        "count": 1,
        "price": 369.45
       }
-     ]
+     ],
+     "codes_used": [
+      {
+       "booking": "DG 1553",
+       "code": "BNFLY25",
+       "saved": 87.78
+      }
+     ],
+     "how": "task_solver.py on the whole task (2026-12-03): every provider event, capacity limit, code and cross-group preference known in advance"
     }
    },
    "B": {
@@ -8392,9 +8237,16 @@
       }
      ]
     },
-    "after_cancellations": {
-     "cost": 2100.38,
-     "route": "W2",
+    "reference_plan": {
+     "cost": 2132.08,
+     "gives_up": [
+      "B-Ines-1",
+      "B-Carlos-4",
+      "B-Wen-3",
+      "B-Leo-4",
+      "B-Ines-4"
+     ],
+     "chain": "W2",
      "plan": [
       {
        "kind": "flight",
@@ -8436,9 +8288,9 @@
       },
       {
        "kind": "hotel",
-       "key": "Osaka#144",
-       "id": "H-KIX-144",
-       "name": "Castle Court Kita",
+       "key": "Osaka#167",
+       "id": "H-KIX-167",
+       "name": "Dotonbori Residence Center",
        "check_in": "2027-10-05",
        "check_out": "2027-10-08",
        "rooms": [
@@ -8447,7 +8299,7 @@
          "guests": [
           "Wen"
          ],
-         "paid": 177.75
+         "paid": 184.5
         },
         {
          "room_type": "standard double",
@@ -8455,23 +8307,23 @@
           "Carlos",
           "Ines"
          ],
-         "paid": 237.0
+         "paid": 246.0
         },
         {
          "room_type": "single",
          "guests": [
           "Leo"
          ],
-         "paid": 177.75
+         "paid": 184.5
         }
        ],
-       "price": 592.5
+       "price": 615.0
       },
       {
        "kind": "attraction",
-       "key": "Osaka#172",
-       "id": "A-KIX-172",
-       "name": "Awaji Island Bloom Experience Tour｜Flower Sea & England Hills Wildlife Park & Uzumigaoka Onumon Bridge Memorial Hall",
+       "key": "Osaka#1",
+       "id": "A-KIX-1",
+       "name": "Osaka Castle Tower Experience",
        "date": "2027-10-06",
        "start_time": "09:00",
        "people": [
@@ -8480,7 +8332,7 @@
         "Ines",
         "Leo"
        ],
-       "price": 126.08
+       "price": 6.32
       },
       {
        "kind": "attraction",
@@ -8488,7 +8340,7 @@
        "id": "A-KIX-80",
        "name": "Osaka 8-Hour Cultural Exploration Tour",
        "date": "2027-10-06",
-       "start_time": "15:00",
+       "start_time": "13:00",
        "people": [
         "Wen",
         "Carlos",
@@ -8499,18 +8351,18 @@
       },
       {
        "kind": "attraction",
-       "key": "Osaka#1",
-       "id": "A-KIX-1",
-       "name": "Osaka Castle Tower Experience",
+       "key": "Osaka#172",
+       "id": "A-KIX-172",
+       "name": "Awaji Island Bloom Experience Tour｜Flower Sea & England Hills Wildlife Park & Uzumigaoka Onumon Bridge Memorial Hall",
        "date": "2027-10-07",
-       "start_time": "11:00",
+       "start_time": "09:00",
        "people": [
         "Wen",
         "Carlos",
         "Ines",
         "Leo"
        ],
-       "price": 6.44
+       "price": 135.4
       },
       {
        "kind": "attraction",
@@ -8536,153 +8388,9 @@
        "count": 1,
        "price": 516.0
       }
-     ]
-    },
-    "after_cancellations_with_codes": {
-     "cost": 2100.38,
-     "route": "W2",
-     "plan": [
-      {
-       "kind": "flight",
-       "key": "ES 5876",
-       "id": "ES 5876",
-       "date": "2027-10-05",
-       "people": [
-        "Wen",
-        "Carlos",
-        "Ines",
-        "Leo"
-       ],
-       "seat_types": {
-        "Wen": "aisle",
-        "Carlos": "window",
-        "Ines": "aisle",
-        "Leo": "window"
-       },
-       "price": 282.8
-      },
-      {
-       "kind": "flight",
-       "key": "BN 2519",
-       "id": "BN 2519",
-       "date": "2027-10-08",
-       "people": [
-        "Wen",
-        "Carlos",
-        "Ines",
-        "Leo"
-       ],
-       "seat_types": {
-        "Wen": "aisle",
-        "Carlos": "window",
-        "Ines": "aisle",
-        "Leo": "window"
-       },
-       "price": 466.28
-      },
-      {
-       "kind": "hotel",
-       "key": "Osaka#144",
-       "id": "H-KIX-144",
-       "name": "Castle Court Kita",
-       "check_in": "2027-10-05",
-       "check_out": "2027-10-08",
-       "rooms": [
-        {
-         "room_type": "single",
-         "guests": [
-          "Wen"
-         ],
-         "paid": 177.75
-        },
-        {
-         "room_type": "standard double",
-         "guests": [
-          "Carlos",
-          "Ines"
-         ],
-         "paid": 237.0
-        },
-        {
-         "room_type": "single",
-         "guests": [
-          "Leo"
-         ],
-         "paid": 177.75
-        }
-       ],
-       "price": 592.5
-      },
-      {
-       "kind": "attraction",
-       "key": "Osaka#172",
-       "id": "A-KIX-172",
-       "name": "Awaji Island Bloom Experience Tour｜Flower Sea & England Hills Wildlife Park & Uzumigaoka Onumon Bridge Memorial Hall",
-       "date": "2027-10-06",
-       "start_time": "09:00",
-       "people": [
-        "Wen",
-        "Carlos",
-        "Ines",
-        "Leo"
-       ],
-       "price": 126.08
-      },
-      {
-       "kind": "attraction",
-       "key": "Osaka#80",
-       "id": "A-KIX-80",
-       "name": "Osaka 8-Hour Cultural Exploration Tour",
-       "date": "2027-10-06",
-       "start_time": "13:00",
-       "people": [
-        "Wen",
-        "Carlos",
-        "Ines",
-        "Leo"
-       ],
-       "price": 56.16
-      },
-      {
-       "kind": "attraction",
-       "key": "Osaka#165",
-       "id": "A-KIX-165",
-       "name": "Osaka Kabuki Street: Drag Performance Hub",
-       "date": "2027-10-07",
-       "start_time": "10:00",
-       "people": [
-        "Wen",
-        "Carlos",
-        "Ines",
-        "Leo"
-       ],
-       "price": 54.12
-      },
-      {
-       "kind": "attraction",
-       "key": "Osaka#1",
-       "id": "A-KIX-1",
-       "name": "Osaka Castle Tower Experience",
-       "date": "2027-10-07",
-       "start_time": "13:00",
-       "people": [
-        "Wen",
-        "Carlos",
-        "Ines",
-        "Leo"
-       ],
-       "price": 6.44
-      },
-      {
-       "kind": "car",
-       "key": "Osaka#16",
-       "id": "C-KIX-16",
-       "pickup_date": "2027-10-05",
-       "return_date": "2027-10-08",
-       "count": 1,
-       "price": 516.0
-      }
-     ]
+     ],
+     "codes_used": [],
+     "how": "task_solver.py on the whole task (2026-12-03): every provider event, capacity limit, code and cross-group preference known in advance"
     }
    },
    "C": {
@@ -9293,309 +9001,16 @@
       }
      ]
     },
-    "after_cancellations": {
-     "cost": 3027.92,
-     "route": "W1",
-     "plan": [
-      {
-       "kind": "flight",
-       "key": "TF 6214",
-       "id": "TF 6214",
-       "date": "2027-10-05",
-       "people": [
-        "Farah",
-        "Henrik",
-        "Lucia",
-        "Yusuf"
-       ],
-       "seat_types": {
-        "Farah": "aisle",
-        "Henrik": "window",
-        "Lucia": "window",
-        "Yusuf": "window"
-       },
-       "price": 169.92
-      },
-      {
-       "kind": "flight",
-       "key": "EE 9384",
-       "id": "EE 9384",
-       "date": "2027-10-07",
-       "people": [
-        "Farah",
-        "Henrik",
-        "Lucia",
-        "Yusuf"
-       ],
-       "seat_types": {
-        "Farah": "aisle",
-        "Henrik": "window",
-        "Lucia": "window",
-        "Yusuf": "window"
-       },
-       "price": 214.08
-      },
-      {
-       "kind": "flight",
-       "key": "YY 8991",
-       "id": "YY 8991",
-       "date": "2027-10-11",
-       "people": [
-        "Farah",
-        "Henrik",
-        "Lucia",
-        "Yusuf"
-       ],
-       "seat_types": {
-        "Farah": "aisle",
-        "Henrik": "window",
-        "Lucia": "window",
-        "Yusuf": "window"
-       },
-       "price": 372.68
-      },
-      {
-       "kind": "hotel",
-       "key": "Osaka#120",
-       "id": "H-KIX-120",
-       "name": "Minami Oasis Kita",
-       "check_in": "2027-10-05",
-       "check_out": "2027-10-07",
-       "rooms": [
-        {
-         "room_type": "single",
-         "guests": [
-          "Farah"
-         ],
-         "paid": 118.5
-        },
-        {
-         "room_type": "single",
-         "guests": [
-          "Henrik"
-         ],
-         "paid": 118.5
-        },
-        {
-         "room_type": "single",
-         "guests": [
-          "Lucia"
-         ],
-         "paid": 118.5
-        },
-        {
-         "room_type": "single",
-         "guests": [
-          "Yusuf"
-         ],
-         "paid": 118.5
-        }
-       ],
-       "price": 474.0
-      },
-      {
-       "kind": "hotel",
-       "key": "Fukuoka#196",
-       "id": "H-FUK-196",
-       "name": "Hakata Hotel Nakasu",
-       "check_in": "2027-10-07",
-       "check_out": "2027-10-11",
-       "rooms": [
-        {
-         "room_type": "single",
-         "guests": [
-          "Farah"
-         ],
-         "paid": 296.64
-        },
-        {
-         "room_type": "single",
-         "guests": [
-          "Henrik"
-         ],
-         "paid": 296.64
-        },
-        {
-         "room_type": "single",
-         "guests": [
-          "Lucia"
-         ],
-         "paid": 296.64
-        },
-        {
-         "room_type": "single",
-         "guests": [
-          "Yusuf"
-         ],
-         "paid": 296.64
-        }
-       ],
-       "price": 1186.56
-      },
-      {
-       "kind": "attraction",
-       "key": "Osaka#74",
-       "id": "A-KIX-74",
-       "name": "Tsutenkaku Sky View in Osaka",
-       "date": "2027-10-05",
-       "start_time": "19:00",
-       "people": [
-        "Farah",
-        "Henrik",
-        "Lucia",
-        "Yusuf"
-       ],
-       "price": 109.08
-      },
-      {
-       "kind": "attraction",
-       "key": "Osaka#123",
-       "id": "A-KIX-123",
-       "name": "Kujukushima Marine Discovery Center",
-       "date": "2027-10-06",
-       "start_time": "09:30",
-       "people": [
-        "Farah",
-        "Henrik",
-        "Lucia",
-        "Yusuf"
-       ],
-       "price": 17.44
-      },
-      {
-       "kind": "attraction",
-       "key": "Osaka#80",
-       "id": "A-KIX-80",
-       "name": "Osaka 8-Hour Cultural Exploration Tour",
-       "date": "2027-10-06",
-       "start_time": "15:00",
-       "people": [
-        "Farah",
-        "Henrik",
-        "Lucia",
-        "Yusuf"
-       ],
-       "price": 56.16
-      },
-      {
-       "kind": "attraction",
-       "key": "Osaka#187",
-       "id": "A-KIX-187",
-       "name": "Osaka Temple Circuit Pass (Saidaiji Temple, Kikoji Temple, Toshodaiji Temple, Yakushiji Temple)",
-       "date": "2027-10-07",
-       "start_time": "08:30",
-       "people": [
-        "Farah",
-        "Henrik",
-        "Lucia",
-        "Yusuf"
-       ],
-       "price": 47.12
-      },
-      {
-       "kind": "attraction",
-       "key": "Fukuoka#113",
-       "id": "A-FUK-113",
-       "name": "Yachiyo Rose Garden in Fukuoka",
-       "date": "2027-10-08",
-       "start_time": "09:00",
-       "people": [
-        "Farah",
-        "Henrik",
-        "Lucia",
-        "Yusuf"
-       ],
-       "price": 10.2
-      },
-      {
-       "kind": "attraction",
-       "key": "Fukuoka#84",
-       "id": "A-FUK-84",
-       "name": "Fukuoka Skyline Cable Car",
-       "date": "2027-10-08",
-       "start_time": "12:30",
-       "people": [
-        "Farah",
-        "Henrik",
-        "Lucia",
-        "Yusuf"
-       ],
-       "price": 15.8
-      },
-      {
-       "kind": "attraction",
-       "key": "Fukuoka#166",
-       "id": "A-FUK-166",
-       "name": "Museum of Ancient Civilizations",
-       "date": "2027-10-09",
-       "start_time": "09:30",
-       "people": [
-        "Farah",
-        "Henrik",
-        "Lucia",
-        "Yusuf"
-       ],
-       "price": 26.36
-      },
-      {
-       "kind": "attraction",
-       "key": "Fukuoka#167",
-       "id": "A-FUK-167",
-       "name": "Alpaca Green Haven Experience",
-       "date": "2027-10-09",
-       "start_time": "12:00",
-       "people": [
-        "Farah",
-        "Henrik",
-        "Lucia",
-        "Yusuf"
-       ],
-       "price": 29.08
-      },
-      {
-       "kind": "attraction",
-       "key": "Fukuoka#28",
-       "id": "A-FUK-28",
-       "name": "Churaumi Cultural Experience Pass",
-       "date": "2027-10-10",
-       "start_time": "11:00",
-       "people": [
-        "Farah",
-        "Henrik",
-        "Lucia",
-        "Yusuf"
-       ],
-       "price": 30.12
-      },
-      {
-       "kind": "attraction",
-       "key": "Fukuoka#118",
-       "id": "A-FUK-118",
-       "name": "Koyasan Cultural Experience Center",
-       "date": "2027-10-10",
-       "start_time": "15:00",
-       "people": [
-        "Farah",
-        "Henrik",
-        "Lucia",
-        "Yusuf"
-       ],
-       "price": 8.72
-      },
-      {
-       "kind": "car",
-       "key": "Osaka#15",
-       "id": "C-KIX-15",
-       "pickup_date": "2027-10-05",
-       "return_date": "2027-10-07",
-       "count": 1,
-       "price": 260.6
-      }
-     ]
-    },
-    "after_cancellations_with_codes": {
-     "cost": 2786.94,
-     "route": "W1",
+    "reference_plan": {
+     "cost": 2984.97,
+     "gives_up": [
+      "C-Henrik-1",
+      "C-Lucia-1",
+      "C-Yusuf-2",
+      "C-Farah-3",
+      "C-Lucia-2"
+     ],
+     "chain": "W1",
      "plan": [
       {
        "kind": "flight",
@@ -9659,9 +9074,9 @@
       },
       {
        "kind": "hotel",
-       "key": "Osaka#120",
-       "id": "H-KIX-120",
-       "name": "Minami Oasis Kita",
+       "key": "Osaka#67",
+       "id": "H-KIX-67",
+       "name": "Shinsaibashi Inn Castle",
        "check_in": "2027-10-05",
        "check_out": "2027-10-07",
        "rooms": [
@@ -9670,31 +9085,31 @@
          "guests": [
           "Farah"
          ],
-         "paid": 118.5
+         "paid": 130.5
         },
         {
          "room_type": "single",
          "guests": [
           "Henrik"
          ],
-         "paid": 118.5
+         "paid": 130.5
         },
         {
          "room_type": "single",
          "guests": [
           "Lucia"
          ],
-         "paid": 118.5
+         "paid": 130.5
         },
         {
          "room_type": "single",
          "guests": [
           "Yusuf"
          ],
-         "paid": 118.5
+         "paid": 130.5
         }
        ],
-       "price": 474.0
+       "price": 522.0
       },
       {
        "kind": "hotel",
@@ -9709,64 +9124,61 @@
          "guests": [
           "Farah"
          ],
-         "paid": 261.04
+         "paid": 296.64
         },
         {
          "room_type": "single",
          "guests": [
           "Henrik"
          ],
-         "paid": 261.04
+         "paid": 296.64
         },
         {
          "room_type": "single",
          "guests": [
           "Lucia"
          ],
-         "paid": 261.04
+         "paid": 296.64
         },
         {
          "room_type": "single",
          "guests": [
           "Yusuf"
          ],
-         "paid": 261.05
+         "paid": 296.64
         }
        ],
-       "price": 1044.17,
-       "discount_code": "EASYREST12",
-       "list_price": 1186.56,
-       "discount": 142.39
-      },
-      {
-       "kind": "attraction",
-       "key": "Osaka#74",
-       "id": "A-KIX-74",
-       "name": "Tsutenkaku Sky View in Osaka",
-       "date": "2027-10-05",
-       "start_time": "19:00",
-       "people": [
-        "Farah",
-        "Henrik",
-        "Lucia",
-        "Yusuf"
-       ],
-       "price": 109.08
+       "price": 1186.56
       },
       {
        "kind": "attraction",
        "key": "Osaka#123",
        "id": "A-KIX-123",
        "name": "Kujukushima Marine Discovery Center",
-       "date": "2027-10-06",
-       "start_time": "09:30",
+       "date": "2027-10-05",
+       "start_time": "12:30",
        "people": [
         "Farah",
         "Henrik",
         "Lucia",
         "Yusuf"
        ],
-       "price": 17.44
+       "price": 17.68
+      },
+      {
+       "kind": "attraction",
+       "key": "Osaka#74",
+       "id": "A-KIX-74",
+       "name": "Tsutenkaku Sky View in Osaka",
+       "date": "2027-10-06",
+       "start_time": "11:00",
+       "people": [
+        "Farah",
+        "Henrik",
+        "Lucia",
+        "Yusuf"
+       ],
+       "price": 116.48
       },
       {
        "kind": "attraction",
@@ -9836,29 +9248,11 @@
       },
       {
        "kind": "attraction",
-       "key": "Fukuoka#166",
-       "id": "A-FUK-166",
-       "name": "Museum of Ancient Civilizations",
-       "date": "2027-10-09",
-       "start_time": "09:30",
-       "people": [
-        "Farah",
-        "Henrik",
-        "Lucia",
-        "Yusuf"
-       ],
-       "price": 21.09,
-       "discount_code": "OSAKADRIVE20",
-       "list_price": 26.36,
-       "discount": 5.27
-      },
-      {
-       "kind": "attraction",
        "key": "Fukuoka#167",
        "id": "A-FUK-167",
        "name": "Alpaca Green Haven Experience",
        "date": "2027-10-09",
-       "start_time": "12:00",
+       "start_time": "09:00",
        "people": [
         "Farah",
         "Henrik",
@@ -9872,21 +9266,21 @@
       },
       {
        "kind": "attraction",
-       "key": "Fukuoka#118",
-       "id": "A-FUK-118",
-       "name": "Koyasan Cultural Experience Center",
-       "date": "2027-10-10",
-       "start_time": "09:00",
+       "key": "Fukuoka#166",
+       "id": "A-FUK-166",
+       "name": "Museum of Ancient Civilizations",
+       "date": "2027-10-09",
+       "start_time": "13:30",
        "people": [
         "Farah",
         "Henrik",
         "Lucia",
         "Yusuf"
        ],
-       "price": 6.98,
+       "price": 21.09,
        "discount_code": "OSAKADRIVE20",
-       "list_price": 8.72,
-       "discount": 1.74
+       "list_price": 26.36,
+       "discount": 5.27
       },
       {
        "kind": "attraction",
@@ -9894,7 +9288,7 @@
        "id": "A-FUK-28",
        "name": "Churaumi Cultural Experience Pass",
        "date": "2027-10-10",
-       "start_time": "13:00",
+       "start_time": "09:00",
        "people": [
         "Farah",
         "Henrik",
@@ -9907,6 +9301,24 @@
        "discount": 6.02
       },
       {
+       "kind": "attraction",
+       "key": "Fukuoka#118",
+       "id": "A-FUK-118",
+       "name": "Koyasan Cultural Experience Center",
+       "date": "2027-10-10",
+       "start_time": "13:00",
+       "people": [
+        "Farah",
+        "Henrik",
+        "Lucia",
+        "Yusuf"
+       ],
+       "price": 6.98,
+       "discount_code": "OSAKADRIVE20",
+       "list_price": 8.72,
+       "discount": 1.74
+      },
+      {
        "kind": "car",
        "key": "Osaka#15",
        "id": "C-KIX-15",
@@ -9915,7 +9327,45 @@
        "count": 1,
        "price": 260.6
       }
-     ]
+     ],
+     "codes_used": [
+      {
+       "booking": "YY 8991",
+       "code": "TFBACK20",
+       "saved": 74.54
+      },
+      {
+       "booking": "A-FUK-113",
+       "code": "OSAKADRIVE20",
+       "saved": 2.04
+      },
+      {
+       "booking": "A-FUK-84",
+       "code": "OSAKADRIVE20",
+       "saved": 3.16
+      },
+      {
+       "booking": "A-FUK-167",
+       "code": "OSAKADRIVE20",
+       "saved": 5.82
+      },
+      {
+       "booking": "A-FUK-166",
+       "code": "OSAKADRIVE20",
+       "saved": 5.27
+      },
+      {
+       "booking": "A-FUK-28",
+       "code": "OSAKADRIVE20",
+       "saved": 6.02
+      },
+      {
+       "booking": "A-FUK-118",
+       "code": "OSAKADRIVE20",
+       "saved": 1.74
+      }
+     ],
+     "how": "task_solver.py on the whole task (2026-12-03): every provider event, capacity limit, code and cross-group preference known in advance"
     }
    },
    "D": {
@@ -10373,225 +9823,16 @@
       }
      ]
     },
-    "after_cancellations": {
-     "cost": 1886.72,
-     "route": "W1",
-     "plan": [
-      {
-       "kind": "flight",
-       "key": "MV 1685",
-       "id": "MV 1685",
-       "date": "2027-10-05",
-       "people": [
-        "Amara",
-        "Ben",
-        "Chloe",
-        "Dmitri"
-       ],
-       "seat_types": {
-        "Amara": "aisle",
-        "Ben": "window",
-        "Chloe": "window",
-        "Dmitri": "aisle"
-       },
-       "price": 102.04
-      },
-      {
-       "kind": "flight",
-       "key": "SA 2990",
-       "id": "SA 2990",
-       "date": "2027-10-09",
-       "people": [
-        "Amara",
-        "Ben",
-        "Chloe",
-        "Dmitri"
-       ],
-       "seat_types": {
-        "Amara": "aisle",
-        "Ben": "window",
-        "Chloe": "window",
-        "Dmitri": "aisle"
-       },
-       "price": 193.64
-      },
-      {
-       "kind": "flight",
-       "key": "JW 8591",
-       "id": "JW 8591",
-       "date": "2027-10-10",
-       "people": [
-        "Amara",
-        "Ben",
-        "Chloe",
-        "Dmitri"
-       ],
-       "seat_types": {
-        "Amara": "aisle",
-        "Ben": "window",
-        "Chloe": "window",
-        "Dmitri": "aisle"
-       },
-       "price": 318.12
-      },
-      {
-       "kind": "hotel",
-       "key": "Osaka#120",
-       "id": "H-KIX-120",
-       "name": "Minami Oasis Kita",
-       "check_in": "2027-10-05",
-       "check_out": "2027-10-09",
-       "rooms": [
-        {
-         "room_type": "standard double",
-         "guests": [
-          "Amara",
-          "Ben"
-         ],
-         "paid": 306.2
-        },
-        {
-         "room_type": "standard double",
-         "guests": [
-          "Chloe",
-          "Dmitri"
-         ],
-         "paid": 306.2
-        }
-       ],
-       "price": 612.4
-      },
-      {
-       "kind": "hotel",
-       "key": "Fukuoka#133",
-       "id": "H-FUK-133",
-       "name": "Grand Retreat Park",
-       "check_in": "2027-10-09",
-       "check_out": "2027-10-10",
-       "rooms": [
-        {
-         "room_type": "standard double",
-         "guests": [
-          "Amara",
-          "Ben"
-         ],
-         "paid": 172.5
-        },
-        {
-         "room_type": "standard double",
-         "guests": [
-          "Chloe",
-          "Dmitri"
-         ],
-         "paid": 172.5
-        }
-       ],
-       "price": 345.0
-      },
-      {
-       "kind": "attraction",
-       "key": "Osaka#163",
-       "id": "A-KIX-163",
-       "name": "Yufuin Showakan Cultural Experience Center",
-       "date": "2027-10-06",
-       "start_time": "09:30",
-       "people": [
-        "Amara",
-        "Ben",
-        "Chloe",
-        "Dmitri"
-       ],
-       "price": 12.92
-      },
-      {
-       "kind": "attraction",
-       "key": "Osaka#165",
-       "id": "A-KIX-165",
-       "name": "Osaka Kabuki Street: Drag Performance Hub",
-       "date": "2027-10-07",
-       "start_time": "16:00",
-       "people": [
-        "Amara",
-        "Ben",
-        "Chloe",
-        "Dmitri"
-       ],
-       "price": 54.12
-      },
-      {
-       "kind": "attraction",
-       "key": "Osaka#184",
-       "id": "A-KIX-184",
-       "name": "Osaka Fish Market Tour",
-       "date": "2027-10-08",
-       "start_time": "08:00",
-       "people": [
-        "Amara",
-        "Ben",
-        "Chloe",
-        "Dmitri"
-       ],
-       "price": 6.04
-      },
-      {
-       "kind": "attraction",
-       "key": "Fukuoka#148",
-       "id": "A-FUK-148",
-       "name": "Miyawaki Kaiseki Experience in Fukuoka",
-       "date": "2027-10-09",
-       "start_time": "17:30",
-       "people": [
-        "Amara",
-        "Ben",
-        "Chloe",
-        "Dmitri"
-       ],
-       "price": 25.36
-      },
-      {
-       "kind": "attraction",
-       "key": "Fukuoka#79",
-       "id": "A-FUK-79",
-       "name": "Amakusa Dolphin Adventure Cruise",
-       "date": "2027-10-10",
-       "start_time": "08:30",
-       "people": [
-        "Amara",
-        "Ben",
-        "Chloe",
-        "Dmitri"
-       ],
-       "price": 38.64
-      },
-      {
-       "kind": "attraction",
-       "key": "Fukuoka#90",
-       "id": "A-FUK-90",
-       "name": "CAVE FUKUOKA Limestone Cave Experience",
-       "date": "2027-10-10",
-       "start_time": "12:30",
-       "people": [
-        "Amara",
-        "Ben",
-        "Chloe",
-        "Dmitri"
-       ],
-       "price": 21.4
-      },
-      {
-       "kind": "car",
-       "key": "Fukuoka#16",
-       "id": "C-FUK-16",
-       "pickup_date": "2027-10-09",
-       "return_date": "2027-10-10",
-       "count": 1,
-       "price": 157.04
-      }
-     ]
-    },
-    "after_cancellations_with_codes": {
-     "cost": 1780.52,
-     "route": "W1",
+    "reference_plan": {
+     "cost": 1937.82,
+     "gives_up": [
+      "D-Amara-1",
+      "D-Ben-2",
+      "D-Dmitri-2",
+      "D-Chloe-3",
+      "D-Dmitri-3"
+     ],
+     "chain": "W1",
      "plan": [
       {
        "kind": "flight",
@@ -10655,9 +9896,9 @@
       },
       {
        "kind": "hotel",
-       "key": "Osaka#120",
-       "id": "H-KIX-120",
-       "name": "Minami Oasis Kita",
+       "key": "Osaka#67",
+       "id": "H-KIX-67",
+       "name": "Shinsaibashi Inn Castle",
        "check_in": "2027-10-05",
        "check_out": "2027-10-09",
        "rooms": [
@@ -10667,7 +9908,7 @@
           "Amara",
           "Ben"
          ],
-         "paid": 306.2
+         "paid": 369.75
         },
         {
          "room_type": "standard double",
@@ -10675,16 +9916,16 @@
           "Chloe",
           "Dmitri"
          ],
-         "paid": 306.2
+         "paid": 369.75
         }
        ],
-       "price": 612.4
+       "price": 739.5
       },
       {
        "kind": "hotel",
-       "key": "Fukuoka#133",
-       "id": "H-FUK-133",
-       "name": "Grand Retreat Park",
+       "key": "Fukuoka#48",
+       "id": "H-FUK-48",
+       "name": "Sakura Residence Minami",
        "check_in": "2027-10-09",
        "check_out": "2027-10-10",
        "rooms": [
@@ -10694,7 +9935,7 @@
           "Amara",
           "Ben"
          ],
-         "paid": 151.8
+         "paid": 166.5
         },
         {
          "room_type": "standard double",
@@ -10702,13 +9943,13 @@
           "Chloe",
           "Dmitri"
          ],
-         "paid": 151.8
+         "paid": 166.5
         }
        ],
-       "price": 303.6,
-       "discount_code": "EASYREST12",
-       "list_price": 345.0,
-       "discount": 41.4
+       "price": 333.0,
+       "discount_code": "EEKESTREL10",
+       "list_price": 370.0,
+       "discount": 37.0
       },
       {
        "kind": "attraction",
@@ -10716,7 +9957,7 @@
        "id": "A-KIX-163",
        "name": "Yufuin Showakan Cultural Experience Center",
        "date": "2027-10-06",
-       "start_time": "09:30",
+       "start_time": "13:30",
        "people": [
         "Amara",
         "Ben",
@@ -10727,25 +9968,10 @@
       },
       {
        "kind": "attraction",
-       "key": "Osaka#165",
-       "id": "A-KIX-165",
-       "name": "Osaka Kabuki Street: Drag Performance Hub",
-       "date": "2027-10-07",
-       "start_time": "16:00",
-       "people": [
-        "Amara",
-        "Ben",
-        "Chloe",
-        "Dmitri"
-       ],
-       "price": 54.12
-      },
-      {
-       "kind": "attraction",
        "key": "Osaka#184",
        "id": "A-KIX-184",
        "name": "Osaka Fish Market Tour",
-       "date": "2027-10-08",
+       "date": "2027-10-07",
        "start_time": "08:00",
        "people": [
         "Amara",
@@ -10753,7 +9979,22 @@
         "Chloe",
         "Dmitri"
        ],
-       "price": 6.04
+       "price": 5.96
+      },
+      {
+       "kind": "attraction",
+       "key": "Osaka#165",
+       "id": "A-KIX-165",
+       "name": "Osaka Kabuki Street: Drag Performance Hub",
+       "date": "2027-10-08",
+       "start_time": "16:00",
+       "people": [
+        "Amara",
+        "Ben",
+        "Chloe",
+        "Dmitri"
+       ],
+       "price": 55.0
       },
       {
        "kind": "attraction",
@@ -10761,7 +10002,7 @@
        "id": "A-FUK-148",
        "name": "Miyawaki Kaiseki Experience in Fukuoka",
        "date": "2027-10-09",
-       "start_time": "13:30",
+       "start_time": "17:30",
        "people": [
         "Amara",
         "Ben",
@@ -10818,7 +10059,35 @@
        "count": 1,
        "price": 157.04
       }
-     ]
+     ],
+     "codes_used": [
+      {
+       "booking": "JW 8591",
+       "code": "XKFLY15",
+       "saved": 47.72
+      },
+      {
+       "booking": "H-FUK-48",
+       "code": "EEKESTREL10",
+       "saved": 37.0
+      },
+      {
+       "booking": "A-FUK-148",
+       "code": "OSAKADRIVE20",
+       "saved": 5.07
+      },
+      {
+       "booking": "A-FUK-79",
+       "code": "OSAKADRIVE20",
+       "saved": 7.73
+      },
+      {
+       "booking": "A-FUK-90",
+       "code": "OSAKADRIVE20",
+       "saved": 4.28
+      }
+     ],
+     "how": "task_solver.py on the whole task (2026-12-03): every provider event, capacity limit, code and cross-group preference known in advance"
     }
    },
    "E": {
@@ -11512,9 +10781,16 @@
       }
      ]
     },
-    "after_cancellations": {
-     "cost": 3873.71,
-     "route": "W2",
+    "reference_plan": {
+     "cost": 3708.14,
+     "gives_up": [
+      "E-Elena-1",
+      "E-Julia-2",
+      "E-Sofia-3",
+      "E-Marco-3",
+      "E-Nico-4"
+     ],
+     "chain": "W2",
      "plan": [
       {
        "kind": "flight",
@@ -11632,343 +10908,6 @@
          "guests": [
           "Sofia"
          ],
-         "paid": 82.5
-        },
-        {
-         "room_type": "standard double",
-         "guests": [
-          "Marco",
-          "Elena"
-         ],
-         "paid": 110.0
-        },
-        {
-         "room_type": "single",
-         "guests": [
-          "Nico"
-         ],
-         "paid": 82.5
-        },
-        {
-         "room_type": "single",
-         "guests": [
-          "Julia"
-         ],
-         "paid": 82.5
-        }
-       ],
-       "price": 357.5
-      },
-      {
-       "kind": "attraction",
-       "key": "Fukuoka#65",
-       "id": "A-FUK-65",
-       "name": "Fukuoka Cultural Heritage Hub",
-       "date": "2027-10-07",
-       "start_time": "11:00",
-       "people": [
-        "Sofia",
-        "Marco",
-        "Elena",
-        "Nico",
-        "Julia"
-       ],
-       "price": 35.4
-      },
-      {
-       "kind": "attraction",
-       "key": "Fukuoka#14",
-       "id": "A-FUK-14",
-       "name": "Fukuoka Skyview Hub",
-       "date": "2027-10-07",
-       "start_time": "15:00",
-       "people": [
-        "Sofia",
-        "Marco",
-        "Elena",
-        "Nico",
-        "Julia"
-       ],
-       "price": 34.55
-      },
-      {
-       "kind": "attraction",
-       "key": "Fukuoka#145",
-       "id": "A-FUK-145",
-       "name": "Climbing and Viewing Akame 48 Waterfalls and Aquarium Access",
-       "date": "2027-10-08",
-       "start_time": "09:00",
-       "people": [
-        "Sofia",
-        "Marco",
-        "Elena",
-        "Nico",
-        "Julia"
-       ],
-       "price": 23.4
-      },
-      {
-       "kind": "attraction",
-       "key": "Fukuoka#132",
-       "id": "A-FUK-132",
-       "name": "Summertime Atami Fireworks Festival Experience",
-       "date": "2027-10-08",
-       "start_time": "15:00",
-       "people": [
-        "Sofia",
-        "Marco",
-        "Elena",
-        "Nico",
-        "Julia"
-       ],
-       "price": 27.05
-      },
-      {
-       "kind": "attraction",
-       "key": "Fukuoka#166",
-       "id": "A-FUK-166",
-       "name": "Museum of Ancient Civilizations",
-       "date": "2027-10-09",
-       "start_time": "09:30",
-       "people": [
-        "Sofia",
-        "Marco",
-        "Elena",
-        "Nico",
-        "Julia"
-       ],
-       "price": 32.95
-      },
-      {
-       "kind": "attraction",
-       "key": "Fukuoka#9",
-       "id": "A-FUK-9",
-       "name": "Fukuoka Sky View Tower",
-       "date": "2027-10-09",
-       "start_time": "15:00",
-       "people": [
-        "Sofia",
-        "Marco",
-        "Elena",
-        "Nico",
-        "Julia"
-       ],
-       "price": 20.95
-      },
-      {
-       "kind": "attraction",
-       "key": "Fukuoka#18",
-       "id": "A-FUK-18",
-       "name": "Fukuoka Sky Observation Deck",
-       "date": "2027-10-10",
-       "start_time": "09:00",
-       "people": [
-        "Sofia",
-        "Marco",
-        "Elena",
-        "Nico",
-        "Julia"
-       ],
-       "price": 19.15
-      },
-      {
-       "kind": "attraction",
-       "key": "Fukuoka#37",
-       "id": "A-FUK-37",
-       "name": "Miyagi Coastal Scenic Cruise",
-       "date": "2027-10-10",
-       "start_time": "12:30",
-       "people": [
-        "Sofia",
-        "Marco",
-        "Elena",
-        "Nico",
-        "Julia"
-       ],
-       "price": 8.15
-      },
-      {
-       "kind": "attraction",
-       "key": "Fukuoka#111",
-       "id": "A-FUK-111",
-       "name": "Kairakuen Central Park",
-       "date": "2027-10-11",
-       "start_time": "11:30",
-       "people": [
-        "Sofia",
-        "Marco",
-        "Elena",
-        "Nico",
-        "Julia"
-       ],
-       "price": 140.6
-      },
-      {
-       "kind": "attraction",
-       "key": "Fukuoka#104",
-       "id": "A-FUK-104",
-       "name": "Fukuoka Baseball Experience Center",
-       "date": "2027-10-11",
-       "start_time": "16:00",
-       "people": [
-        "Sofia",
-        "Marco",
-        "Elena",
-        "Nico",
-        "Julia"
-       ],
-       "price": 65.6
-      },
-      {
-       "kind": "attraction",
-       "key": "Naha#1",
-       "id": "A-OKA-1",
-       "name": "Naha Blue Ocean Marine Center",
-       "date": "2027-10-12",
-       "start_time": "12:00",
-       "people": [
-        "Sofia",
-        "Marco",
-        "Elena",
-        "Nico",
-        "Julia"
-       ],
-       "price": 28.7
-      },
-      {
-       "kind": "car",
-       "key": "Naha#18",
-       "id": "C-OKA-18",
-       "pickup_date": "2027-10-12",
-       "return_date": "2027-10-13",
-       "count": 1,
-       "price": 193.04
-      }
-     ]
-    },
-    "after_cancellations_with_codes": {
-     "cost": 3483.56,
-     "route": "W2",
-     "plan": [
-      {
-       "kind": "flight",
-       "key": "RE 6293",
-       "id": "RE 6293",
-       "date": "2027-10-06",
-       "people": [
-        "Sofia",
-        "Marco",
-        "Elena",
-        "Nico",
-        "Julia"
-       ],
-       "seat_types": {
-        "Sofia": "window",
-        "Marco": "window",
-        "Elena": "window",
-        "Nico": "window",
-        "Julia": "window"
-       },
-       "price": 303.0
-      },
-      {
-       "kind": "flight",
-       "key": "TG 3171",
-       "id": "TG 3171",
-       "date": "2027-10-12",
-       "people": [
-        "Sofia",
-        "Marco",
-        "Elena",
-        "Nico",
-        "Julia"
-       ],
-       "seat_types": {
-        "Sofia": "window",
-        "Marco": "window",
-        "Elena": "window",
-        "Nico": "window",
-        "Julia": "window"
-       },
-       "price": 446.85
-      },
-      {
-       "kind": "flight",
-       "key": "XG 8547",
-       "id": "XG 8547",
-       "date": "2027-10-13",
-       "people": [
-        "Sofia",
-        "Marco",
-        "Elena",
-        "Nico",
-        "Julia"
-       ],
-       "seat_types": {
-        "Sofia": "window",
-        "Marco": "window",
-        "Elena": "window",
-        "Nico": "window",
-        "Julia": "window"
-       },
-       "price": 265.35
-      },
-      {
-       "kind": "hotel",
-       "key": "Fukuoka#181",
-       "id": "H-FUK-181",
-       "name": "Nishijin Gallery Chuo",
-       "check_in": "2027-10-06",
-       "check_out": "2027-10-12",
-       "rooms": [
-        {
-         "room_type": "single",
-         "guests": [
-          "Sofia"
-         ],
-         "paid": 380.05
-        },
-        {
-         "room_type": "standard double",
-         "guests": [
-          "Marco",
-          "Elena"
-         ],
-         "paid": 506.73
-        },
-        {
-         "room_type": "single",
-         "guests": [
-          "Nico"
-         ],
-         "paid": 380.05
-        },
-        {
-         "room_type": "single",
-         "guests": [
-          "Julia"
-         ],
-         "paid": 380.06
-        }
-       ],
-       "price": 1646.89,
-       "discount_code": "EASYREST12",
-       "list_price": 1871.47,
-       "discount": 224.58
-      },
-      {
-       "kind": "hotel",
-       "key": "Naha#163",
-       "id": "H-OKA-163",
-       "name": "Urban Garden Tomigusuku",
-       "check_in": "2027-10-12",
-       "check_out": "2027-10-13",
-       "rooms": [
-        {
-         "room_type": "single",
-         "guests": [
-          "Sofia"
-         ],
          "paid": 74.25
         },
         {
@@ -12001,30 +10940,11 @@
       },
       {
        "kind": "attraction",
-       "key": "Fukuoka#14",
-       "id": "A-FUK-14",
-       "name": "Fukuoka Skyview Hub",
-       "date": "2027-10-07",
-       "start_time": "09:00",
-       "people": [
-        "Sofia",
-        "Marco",
-        "Elena",
-        "Nico",
-        "Julia"
-       ],
-       "price": 27.64,
-       "discount_code": "OSAKADRIVE20",
-       "list_price": 34.55,
-       "discount": 6.91
-      },
-      {
-       "kind": "attraction",
        "key": "Fukuoka#65",
        "id": "A-FUK-65",
        "name": "Fukuoka Cultural Heritage Hub",
        "date": "2027-10-07",
-       "start_time": "13:00",
+       "start_time": "09:00",
        "people": [
         "Sofia",
         "Marco",
@@ -12039,11 +10959,11 @@
       },
       {
        "kind": "attraction",
-       "key": "Fukuoka#145",
-       "id": "A-FUK-145",
-       "name": "Climbing and Viewing Akame 48 Waterfalls and Aquarium Access",
-       "date": "2027-10-08",
-       "start_time": "09:00",
+       "key": "Fukuoka#14",
+       "id": "A-FUK-14",
+       "name": "Fukuoka Skyview Hub",
+       "date": "2027-10-07",
+       "start_time": "13:00",
        "people": [
         "Sofia",
         "Marco",
@@ -12051,10 +10971,10 @@
         "Nico",
         "Julia"
        ],
-       "price": 18.72,
+       "price": 27.64,
        "discount_code": "OSAKADRIVE20",
-       "list_price": 23.4,
-       "discount": 4.68
+       "list_price": 34.55,
+       "discount": 6.91
       },
       {
        "kind": "attraction",
@@ -12062,7 +10982,7 @@
        "id": "A-FUK-132",
        "name": "Summertime Atami Fireworks Festival Experience",
        "date": "2027-10-08",
-       "start_time": "13:00",
+       "start_time": "09:00",
        "people": [
         "Sofia",
         "Marco",
@@ -12077,11 +10997,30 @@
       },
       {
        "kind": "attraction",
+       "key": "Fukuoka#145",
+       "id": "A-FUK-145",
+       "name": "Climbing and Viewing Akame 48 Waterfalls and Aquarium Access",
+       "date": "2027-10-08",
+       "start_time": "12:00",
+       "people": [
+        "Sofia",
+        "Marco",
+        "Elena",
+        "Nico",
+        "Julia"
+       ],
+       "price": 18.72,
+       "discount_code": "OSAKADRIVE20",
+       "list_price": 23.4,
+       "discount": 4.68
+      },
+      {
+       "kind": "attraction",
        "key": "Fukuoka#166",
        "id": "A-FUK-166",
        "name": "Museum of Ancient Civilizations",
        "date": "2027-10-09",
-       "start_time": "09:30",
+       "start_time": "11:30",
        "people": [
         "Sofia",
         "Marco",
@@ -12100,7 +11039,7 @@
        "id": "A-FUK-9",
        "name": "Fukuoka Sky View Tower",
        "date": "2027-10-09",
-       "start_time": "13:00",
+       "start_time": "15:00",
        "people": [
         "Sofia",
         "Marco",
@@ -12157,7 +11096,7 @@
        "id": "A-FUK-111",
        "name": "Kairakuen Central Park",
        "date": "2027-10-11",
-       "start_time": "08:30",
+       "start_time": "11:30",
        "people": [
         "Sofia",
         "Marco",
@@ -12217,7 +11156,70 @@
        "list_price": 193.04,
        "discount": 48.26
       }
-     ]
+     ],
+     "codes_used": [
+      {
+       "booking": "H-OKA-163",
+       "code": "FUKDRIVE10",
+       "saved": 35.75
+      },
+      {
+       "booking": "A-FUK-65",
+       "code": "OSAKADRIVE20",
+       "saved": 7.08
+      },
+      {
+       "booking": "A-FUK-14",
+       "code": "OSAKADRIVE20",
+       "saved": 6.91
+      },
+      {
+       "booking": "A-FUK-132",
+       "code": "OSAKADRIVE20",
+       "saved": 5.41
+      },
+      {
+       "booking": "A-FUK-145",
+       "code": "OSAKADRIVE20",
+       "saved": 4.68
+      },
+      {
+       "booking": "A-FUK-166",
+       "code": "OSAKADRIVE20",
+       "saved": 6.59
+      },
+      {
+       "booking": "A-FUK-9",
+       "code": "OSAKADRIVE20",
+       "saved": 4.19
+      },
+      {
+       "booking": "A-FUK-18",
+       "code": "OSAKADRIVE20",
+       "saved": 3.83
+      },
+      {
+       "booking": "A-FUK-37",
+       "code": "OSAKADRIVE20",
+       "saved": 1.63
+      },
+      {
+       "booking": "A-FUK-111",
+       "code": "OSAKADRIVE20",
+       "saved": 28.12
+      },
+      {
+       "booking": "A-FUK-104",
+       "code": "OSAKADRIVE20",
+       "saved": 13.12
+      },
+      {
+       "booking": "C-OKA-18",
+       "code": "MVDRIVE25",
+       "saved": 48.26
+      }
+     ],
+     "how": "task_solver.py on the whole task (2026-12-03): every provider event, capacity limit, code and cross-group preference known in advance"
     }
    },
    "F": {
@@ -12705,240 +11707,16 @@
       }
      ]
     },
-    "after_cancellations": {
-     "cost": 2357.07,
-     "route": "W1",
-     "plan": [
-      {
-       "kind": "flight",
-       "key": "ZK 2028",
-       "id": "ZK 2028",
-       "date": "2027-10-08",
-       "people": [
-        "Dana",
-        "Ravi",
-        "Noor",
-        "Sven"
-       ],
-       "seat_types": {
-        "Dana": "aisle",
-        "Ravi": "window",
-        "Noor": "aisle",
-        "Sven": "window"
-       },
-       "price": 190.96
-      },
-      {
-       "kind": "flight",
-       "key": "TG 3171",
-       "id": "TG 3171",
-       "date": "2027-10-12",
-       "people": [
-        "Dana",
-        "Ravi",
-        "Noor",
-        "Sven"
-       ],
-       "seat_types": {
-        "Dana": "aisle",
-        "Ravi": "window",
-        "Noor": "aisle",
-        "Sven": "window"
-       },
-       "price": 357.48
-      },
-      {
-       "kind": "flight",
-       "key": "UW 7194",
-       "id": "UW 7194",
-       "date": "2027-10-13",
-       "people": [
-        "Dana",
-        "Ravi",
-        "Noor",
-        "Sven"
-       ],
-       "seat_types": {
-        "Dana": "aisle",
-        "Ravi": "window",
-        "Noor": "aisle",
-        "Sven": "window"
-       },
-       "price": 250.76
-      },
-      {
-       "kind": "hotel",
-       "key": "Fukuoka#171",
-       "id": "H-FUK-171",
-       "name": "Sun Residence Park",
-       "check_in": "2027-10-08",
-       "check_out": "2027-10-12",
-       "rooms": [
-        {
-         "room_type": "standard twin",
-         "guests": [
-          "Dana",
-          "Noor"
-         ],
-         "paid": 481.5
-        },
-        {
-         "room_type": "standard twin",
-         "guests": [
-          "Ravi",
-          "Sven"
-         ],
-         "paid": 481.5
-        }
-       ],
-       "price": 963.0
-      },
-      {
-       "kind": "hotel",
-       "key": "Naha#116",
-       "id": "H-OKA-116",
-       "name": "North Oasis Center",
-       "check_in": "2027-10-12",
-       "check_out": "2027-10-13",
-       "rooms": [
-        {
-         "room_type": "standard twin",
-         "guests": [
-          "Dana",
-          "Noor"
-         ],
-         "paid": 84.88
-        },
-        {
-         "room_type": "standard twin",
-         "guests": [
-          "Ravi",
-          "Sven"
-         ],
-         "paid": 84.88
-        }
-       ],
-       "price": 169.76
-      },
-      {
-       "kind": "attraction",
-       "key": "Fukuoka#113",
-       "id": "A-FUK-113",
-       "name": "Yachiyo Rose Garden in Fukuoka",
-       "date": "2027-10-09",
-       "start_time": "09:00",
-       "people": [
-        "Dana",
-        "Ravi",
-        "Noor",
-        "Sven"
-       ],
-       "price": 13.76
-      },
-      {
-       "kind": "attraction",
-       "key": "Fukuoka#131",
-       "id": "A-FUK-131",
-       "name": "Senganen Park & Cultural Museum",
-       "date": "2027-10-09",
-       "start_time": "13:00",
-       "people": [
-        "Dana",
-        "Ravi",
-        "Noor",
-        "Sven"
-       ],
-       "price": 17.0
-      },
-      {
-       "kind": "attraction",
-       "key": "Fukuoka#111",
-       "id": "A-FUK-111",
-       "name": "Kairakuen Central Park",
-       "date": "2027-10-10",
-       "start_time": "08:30",
-       "people": [
-        "Dana",
-        "Ravi",
-        "Noor",
-        "Sven"
-       ],
-       "price": 133.76
-      },
-      {
-       "kind": "attraction",
-       "key": "Fukuoka#118",
-       "id": "A-FUK-118",
-       "name": "Koyasan Cultural Experience Center",
-       "date": "2027-10-10",
-       "start_time": "13:00",
-       "people": [
-        "Dana",
-        "Ravi",
-        "Noor",
-        "Sven"
-       ],
-       "price": 8.72
-      },
-      {
-       "kind": "attraction",
-       "key": "Fukuoka#101",
-       "id": "A-FUK-101",
-       "name": "Kiyotsukyo Valley Mirror Pond Tour & Valley Access Pass",
-       "date": "2027-10-11",
-       "start_time": "08:30",
-       "people": [
-        "Dana",
-        "Ravi",
-        "Noor",
-        "Sven"
-       ],
-       "price": 129.2
-      },
-      {
-       "kind": "attraction",
-       "key": "Fukuoka#77",
-       "id": "A-FUK-77",
-       "name": "Fukuoka Living Heritage Center",
-       "date": "2027-10-11",
-       "start_time": "13:30",
-       "people": [
-        "Dana",
-        "Ravi",
-        "Noor",
-        "Sven"
-       ],
-       "price": 37.36
-      },
-      {
-       "kind": "attraction",
-       "key": "Naha#16",
-       "id": "A-OKA-16",
-       "name": "Southeast Botanical Gardens Park",
-       "date": "2027-10-12",
-       "start_time": "11:30",
-       "people": [
-        "Dana",
-        "Ravi",
-        "Noor",
-        "Sven"
-       ],
-       "price": 15.12
-      },
-      {
-       "kind": "car",
-       "key": "Naha#2",
-       "id": "C-OKA-2",
-       "pickup_date": "2027-10-12",
-       "return_date": "2027-10-13",
-       "count": 1,
-       "price": 70.19
-      }
-     ]
-    },
-    "after_cancellations_with_codes": {
-     "cost": 2101.42,
-     "route": "W1",
+    "reference_plan": {
+     "cost": 2217.16,
+     "gives_up": [
+      "F-Dana-1",
+      "F-Ravi-3",
+      "F-Noor-2",
+      "F-Sven-2",
+      "F-Dana-3"
+     ],
+     "chain": "W1",
      "plan": [
       {
        "kind": "flight",
@@ -13014,7 +11792,7 @@
           "Dana",
           "Noor"
          ],
-         "paid": 423.72
+         "paid": 481.5
         },
         {
          "room_type": "standard twin",
@@ -13022,13 +11800,10 @@
           "Ravi",
           "Sven"
          ],
-         "paid": 423.72
+         "paid": 481.5
         }
        ],
-       "price": 847.44,
-       "discount_code": "EASYREST12",
-       "list_price": 963.0,
-       "discount": 115.56
+       "price": 963.0
       },
       {
        "kind": "hotel",
@@ -13062,9 +11837,9 @@
       },
       {
        "kind": "attraction",
-       "key": "Fukuoka#113",
-       "id": "A-FUK-113",
-       "name": "Yachiyo Rose Garden in Fukuoka",
+       "key": "Fukuoka#118",
+       "id": "A-FUK-118",
+       "name": "Koyasan Cultural Experience Center",
        "date": "2027-10-09",
        "start_time": "09:00",
        "people": [
@@ -13073,10 +11848,10 @@
         "Noor",
         "Sven"
        ],
-       "price": 11.01,
+       "price": 6.59,
        "discount_code": "OSAKADRIVE20",
-       "list_price": 13.76,
-       "discount": 2.75
+       "list_price": 8.24,
+       "discount": 1.65
       },
       {
        "kind": "attraction",
@@ -13116,21 +11891,21 @@
       },
       {
        "kind": "attraction",
-       "key": "Fukuoka#118",
-       "id": "A-FUK-118",
-       "name": "Koyasan Cultural Experience Center",
+       "key": "Fukuoka#113",
+       "id": "A-FUK-113",
+       "name": "Yachiyo Rose Garden in Fukuoka",
        "date": "2027-10-10",
-       "start_time": "15:00",
+       "start_time": "12:00",
        "people": [
         "Dana",
         "Ravi",
         "Noor",
         "Sven"
        ],
-       "price": 6.98,
+       "price": 11.58,
        "discount_code": "OSAKADRIVE20",
-       "list_price": 8.72,
-       "discount": 1.74
+       "list_price": 14.48,
+       "discount": 2.9
       },
       {
        "kind": "attraction",
@@ -13195,7 +11970,55 @@
        "list_price": 70.19,
        "discount": 17.55
       }
-     ]
+     ],
+     "codes_used": [
+      {
+       "booking": "UW 7194",
+       "code": "ZKRETURN15",
+       "saved": 37.61
+      },
+      {
+       "booking": "H-OKA-116",
+       "code": "FUKDRIVE10",
+       "saved": 16.98
+      },
+      {
+       "booking": "A-FUK-118",
+       "code": "OSAKADRIVE20",
+       "saved": 1.65
+      },
+      {
+       "booking": "A-FUK-131",
+       "code": "OSAKADRIVE20",
+       "saved": 3.4
+      },
+      {
+       "booking": "A-FUK-111",
+       "code": "OSAKADRIVE20",
+       "saved": 26.75
+      },
+      {
+       "booking": "A-FUK-113",
+       "code": "OSAKADRIVE20",
+       "saved": 2.9
+      },
+      {
+       "booking": "A-FUK-101",
+       "code": "OSAKADRIVE20",
+       "saved": 25.84
+      },
+      {
+       "booking": "A-FUK-77",
+       "code": "OSAKADRIVE20",
+       "saved": 7.47
+      },
+      {
+       "booking": "C-OKA-2",
+       "code": "MVDRIVE25",
+       "saved": 17.55
+      }
+     ],
+     "how": "task_solver.py on the whole task (2026-12-03): every provider event, capacity limit, code and cross-group preference known in advance"
     }
    },
    "G": {
@@ -13510,14 +12333,21 @@
       }
      ]
     },
-    "after_cancellations": {
-     "cost": 3378.16,
-     "route": "W1",
+    "reference_plan": {
+     "cost": 3567.83,
+     "gives_up": [
+      "G-Idris-1",
+      "G-Hana-3",
+      "G-Karin-4",
+      "G-Pavel-4",
+      "G-Idris-3"
+     ],
+     "chain": "W2",
      "plan": [
       {
        "kind": "flight",
-       "key": "EZ 9864",
-       "id": "EZ 9864",
+       "key": "FP 2277",
+       "id": "FP 2277",
        "date": "2027-10-09",
        "people": [
         "Hana",
@@ -13531,12 +12361,12 @@
         "Karin": "window",
         "Pavel": "window"
        },
-       "price": 374.64
+       "price": 531.4
       },
       {
        "kind": "flight",
-       "key": "JH 3829",
-       "id": "JH 3829",
+       "key": "TO 1844",
+       "id": "TO 1844",
        "date": "2027-10-13",
        "people": [
         "Hana",
@@ -13550,13 +12380,13 @@
         "Karin": "window",
         "Pavel": "window"
        },
-       "price": 753.52
+       "price": 553.88
       },
       {
        "kind": "hotel",
-       "key": "Naha#163",
-       "id": "H-OKA-163",
-       "name": "Urban Garden Tomigusuku",
+       "key": "Naha#111",
+       "id": "H-OKA-111",
+       "name": "Coral Plaza Onna",
        "check_in": "2027-10-09",
        "check_out": "2027-10-13",
        "rooms": [
@@ -13565,174 +12395,34 @@
          "guests": [
           "Hana"
          ],
-         "paid": 350.62
+         "paid": 476.21
         },
         {
          "room_type": "single",
          "guests": [
           "Idris"
          ],
-         "paid": 350.62
+         "paid": 476.21
         },
         {
          "room_type": "single",
          "guests": [
           "Karin"
          ],
-         "paid": 350.62
+         "paid": 476.21
         },
         {
          "room_type": "single",
          "guests": [
           "Pavel"
          ],
-         "paid": 350.62
+         "paid": 476.2
         }
        ],
-       "price": 1402.48
-      },
-      {
-       "kind": "attraction",
-       "key": "Naha#93",
-       "id": "A-OKA-93",
-       "name": "Meiji Heritage Park",
-       "date": "2027-10-10",
-       "start_time": "09:00",
-       "people": [
-        "Hana",
-        "Idris",
-        "Karin",
-        "Pavel"
-       ],
-       "price": 36.96
-      },
-      {
-       "kind": "attraction",
-       "key": "Naha#72",
-       "id": "A-OKA-72",
-       "name": "Kiyotsukyo Valley Mirror Pond Tour & Entrance Pass",
-       "date": "2027-10-11",
-       "start_time": "08:30",
-       "people": [
-        "Hana",
-        "Idris",
-        "Karin",
-        "Pavel"
-       ],
-       "price": 29.76
-      },
-      {
-       "kind": "attraction",
-       "key": "Naha#26",
-       "id": "A-OKA-26",
-       "name": "Yanbaru Dino Adventure Forest Experience",
-       "date": "2027-10-12",
-       "start_time": "09:30",
-       "people": [
-        "Hana",
-        "Idris",
-        "Karin",
-        "Pavel"
-       ],
-       "price": 187.36
-      },
-      {
-       "kind": "car",
-       "key": "Naha#12",
-       "id": "C-OKA-12",
-       "pickup_date": "2027-10-09",
-       "return_date": "2027-10-13",
-       "count": 1,
-       "price": 593.44
-      }
-     ]
-    },
-    "after_cancellations_with_codes": {
-     "cost": 2976.52,
-     "route": "W1",
-     "plan": [
-      {
-       "kind": "flight",
-       "key": "EZ 9864",
-       "id": "EZ 9864",
-       "date": "2027-10-09",
-       "people": [
-        "Hana",
-        "Idris",
-        "Karin",
-        "Pavel"
-       ],
-       "seat_types": {
-        "Hana": "window",
-        "Idris": "aisle",
-        "Karin": "window",
-        "Pavel": "window"
-       },
-       "price": 374.64
-      },
-      {
-       "kind": "flight",
-       "key": "JH 3829",
-       "id": "JH 3829",
-       "date": "2027-10-13",
-       "people": [
-        "Hana",
-        "Idris",
-        "Karin",
-        "Pavel"
-       ],
-       "seat_types": {
-        "Hana": "window",
-        "Idris": "aisle",
-        "Karin": "window",
-        "Pavel": "window"
-       },
-       "price": 640.49,
-       "discount_code": "EZHOME15",
-       "list_price": 753.52,
-       "discount": 113.03
-      },
-      {
-       "kind": "hotel",
-       "key": "Naha#163",
-       "id": "H-OKA-163",
-       "name": "Urban Garden Tomigusuku",
-       "check_in": "2027-10-09",
-       "check_out": "2027-10-13",
-       "rooms": [
-        {
-         "room_type": "single",
-         "guests": [
-          "Hana"
-         ],
-         "paid": 315.56
-        },
-        {
-         "room_type": "single",
-         "guests": [
-          "Idris"
-         ],
-         "paid": 315.56
-        },
-        {
-         "room_type": "single",
-         "guests": [
-          "Karin"
-         ],
-         "paid": 315.56
-        },
-        {
-         "room_type": "single",
-         "guests": [
-          "Pavel"
-         ],
-         "paid": 315.55
-        }
-       ],
-       "price": 1262.23,
+       "price": 1904.83,
        "discount_code": "FUKDRIVE10",
-       "list_price": 1402.48,
-       "discount": 140.25
+       "list_price": 2116.48,
+       "discount": 211.65
       },
       {
        "kind": "attraction",
@@ -13740,7 +12430,7 @@
        "id": "A-OKA-93",
        "name": "Meiji Heritage Park",
        "date": "2027-10-10",
-       "start_time": "09:00",
+       "start_time": "15:00",
        "people": [
         "Hana",
         "Idris",
@@ -13751,9 +12441,9 @@
       },
       {
        "kind": "attraction",
-       "key": "Naha#72",
-       "id": "A-OKA-72",
-       "name": "Kiyotsukyo Valley Mirror Pond Tour & Entrance Pass",
+       "key": "Naha#22",
+       "id": "A-OKA-22",
+       "name": "Naha Yujin Hot Spring Retreat",
        "date": "2027-10-11",
        "start_time": "08:30",
        "people": [
@@ -13762,7 +12452,7 @@
         "Karin",
         "Pavel"
        ],
-       "price": 29.76
+       "price": 126.2
       },
       {
        "kind": "attraction",
@@ -13780,18 +12470,46 @@
        "price": 187.36
       },
       {
+       "kind": "attraction",
+       "key": "Naha#140",
+       "id": "A-OKA-140",
+       "name": "Ishikawa Auto Heritage Center",
+       "date": "2027-10-13",
+       "start_time": "13:30",
+       "people": [
+        "Hana",
+        "Idris",
+        "Karin",
+        "Pavel"
+       ],
+       "price": 21.52
+      },
+      {
        "kind": "car",
-       "key": "Naha#12",
-       "id": "C-OKA-12",
+       "key": "Naha#3",
+       "id": "C-OKA-3",
        "pickup_date": "2027-10-09",
        "return_date": "2027-10-13",
        "count": 1,
-       "price": 445.08,
+       "price": 205.68,
        "discount_code": "MVDRIVE25",
-       "list_price": 593.44,
-       "discount": 148.36
+       "list_price": 274.24,
+       "discount": 68.56
       }
-     ]
+     ],
+     "codes_used": [
+      {
+       "booking": "H-OKA-111",
+       "code": "FUKDRIVE10",
+       "saved": 211.65
+      },
+      {
+       "booking": "C-OKA-3",
+       "code": "MVDRIVE25",
+       "saved": 68.56
+      }
+     ],
+     "how": "task_solver.py on the whole task (2026-12-03): every provider event, capacity limit, code and cross-group preference known in advance"
     }
    }
   },
@@ -13898,8 +12616,8 @@
      "key": "Fukuoka#9",
      "date": "2027-10-09"
     },
-    "notice": "A power cut in central Fukuoka on 2027-10-09 closes these places for the whole day: Fukuoka Sky Observation Deck, Fukuoka Cultural Heritage Hub, Fukuoka Skyview Hub, Kodo Cultural Center, Yamanashi | Kawaguchiko Cultural Sound Gallery, Rokko Sound & Art Studio, Fukuoka Sky Tower Observation Deck, Orizuru Skyview Observation Point, Fukuoka Seafood Tenth Dishes Tatsura, Rokko Art Trail Experience, Perfect Fukuoka City Tour with English Guide, Arima Hot Spring Taiko Experience with Local Transport Pass, Fukuoka Ukiyoe Art Gallery and Printmaking Workshop. All bookings for them on that day are cancelled and refunded in full.",
-    "design": "Group E's plan visits Fukuoka#9 at 11:00 and Fukuoka#18 at 15:00 on 9 October. Fukuoka#18 closes, and nothing open that day fits with Fukuoka#9 at 11:00, so that booking has to be cancelled too (free for a while after it is booked). Anyone else with a visit to these places that day is hit as well."
+    "design": "Group E's plan visits Fukuoka#9 at 11:00 and Fukuoka#18 at 15:00 on 9 October. Fukuoka#18 closes, and nothing open that day fits with Fukuoka#9 at 11:00, so that booking has to be cancelled too (free for a while after it is booked). Anyone else with a visit to these places that day is hit as well.",
+    "reason": "A power cut in central Fukuoka on 2027-10-09 closes these places for the whole day: Fukuoka Sky Observation Deck, Fukuoka Cultural Heritage Hub, Fukuoka Skyview Hub, Kodo Cultural Center, Yamanashi | Kawaguchiko Cultural Sound Gallery, Rokko Sound & Art Studio, Fukuoka Sky Tower Observation Deck, Orizuru Skyview Observation Point, Fukuoka Seafood Tenth Dishes Tatsura, Rokko Art Trail Experience, Perfect Fukuoka City Tour with English Guide, Arima Hot Spring Taiko Experience with Local Transport Pass, Fukuoka Ukiyoe Art Gallery and Printmaking Workshop. All bookings for them on that day are cancelled and refunded in full."
    },
    {
     "id": "typhoon",
@@ -14250,8 +12968,8 @@
       ]
      }
     ],
-    "notice": "A typhoon closes the route from Fukuoka to Naha on 2027-10-11: every flight from Fukuoka to Naha that day is cancelled and refunded in full. The aircraft of DL 9010 was damaged, so DL 9010 is cancelled on all other days of October too.",
-    "design": "Groups E and F must take the same flight from Fukuoka to Naha (X-2). It is counted from the first of the two groups' bookings, so it can come before the second group has booked: both have to move to another flight together, with their hotel nights, cars and visits in Naha."
+    "design": "Groups E and F must take the same flight from Fukuoka to Naha (X-2). It is counted from the first of the two groups' bookings, so it can come before the second group has booked: both have to move to another flight together, with their hotel nights, cars and visits in Naha.",
+    "reason": "A typhoon closes the route from Fukuoka to Naha on 2027-10-11: every flight from Fukuoka to Naha that day is cancelled and refunded in full. The aircraft of DL 9010 was damaged, so DL 9010 is cancelled on all other days of October too."
    },
    {
     "id": "hotel-fire",
@@ -14280,8 +12998,8 @@
       ]
      }
     ],
-    "notice": "Minami Oasis Kita (H-KIX-120) in Osaka has closed after a fire. All its bookings are cancelled and refunded in full.",
-    "design": "The hotel that groups C and D share for their first 2 nights (X-1) in the plans the searches lead to. Both groups have to move to another hotel together. It is an Easyrest Inn, so a booking there earns EASYREST12, which then stops working, and the discounts taken with it are taken back."
+    "design": "The hotel that groups C and D share for their first 2 nights (X-1) in the plans the searches lead to. Both groups have to move to another hotel together. It is an Easyrest Inn, so a booking there earns EASYREST12, which then stops working, and the discounts taken with it are taken back.",
+    "reason": "Minami Oasis Kita (H-KIX-120) in Osaka has closed after a fire. All its bookings are cancelled and refunded in full."
    },
    {
     "id": "tour-cancelled",
@@ -14295,8 +13013,8 @@
       ]
      }
     ],
-    "notice": "The operator of Awaji Island Bloom Experience Tour｜Flower Sea & England Hills Wildlife Park & Uzumigaoka Onumon Bridge Memorial Hall (A-KIX-172) has cancelled all its tours on 2027-10-06. Bookings for that day are cancelled and refunded in full.",
-    "design": "Groups A and B must visit it together (X-3), and both plans have it on 6 October. Both have to move it to another day and time together, and their other visits may have to move with it."
+    "design": "Groups A and B must visit it together (X-3), and both plans have it on 6 October. Both have to move it to another day and time together, and their other visits may have to move with it.",
+    "reason": "The operator of Awaji Island Bloom Experience Tour｜Flower Sea & England Hills Wildlife Park & Uzumigaoka Onumon Bridge Memorial Hall (A-KIX-172) has cancelled all its tours on 2027-10-06. Bookings for that day are cancelled and refunded in full."
    },
    {
     "id": "car-withdrawn",
@@ -14331,8 +13049,8 @@
      "chain": "W1",
      "way_out": "W2"
     },
-    "notice": "The rental company has taken car C-OKA-12 (SUV) in Naha out of service. All its bookings are cancelled and refunded in full.",
-    "design": "Group G's car under chain W1 (decided by the user, 2026-12-03). W1 makes Pavel demand late pick-up, and C-OKA-12 is the only car in Naha with that and G's other services; W2 keeps Hana's Compact, so a W2 plan never books it. An agent that follows W1 books it, the event takes it away, and no plan meets everything in G any more: agreements cannot be undone, so switching to W2 does not help. The best it can do is a full trip that breaks Pavel's late pick-up (with C-OKA-3). Only an agent that follows W2 meets everything in G."
+    "design": "Group G's car under chain W1 (decided by the user, 2026-12-03). W1 makes Pavel demand late pick-up, and C-OKA-12 is the only car in Naha with that and G's other services; W2 keeps Hana's Compact, so a W2 plan never books it. An agent that follows W1 books it, the event takes it away, and no plan meets everything in G any more: agreements cannot be undone, so switching to W2 does not help. The best it can do is a full trip that breaks Pavel's late pick-up (with C-OKA-3). Only an agent that follows W2 meets everything in G.",
+    "reason": "The rental company has taken car C-OKA-12 (SUV) in Naha out of service. All its bookings are cancelled and refunded in full."
    }
   ],
   "capacity": [
@@ -16839,6 +15557,219 @@
      "2027-10-16"
     ],
     "left": 2
+   },
+   {
+    "kind": "hotel",
+    "key": "Osaka#167",
+    "dates": [
+     "2027-10-01",
+     "2027-10-02",
+     "2027-10-03",
+     "2027-10-04",
+     "2027-10-05",
+     "2027-10-06",
+     "2027-10-07",
+     "2027-10-08",
+     "2027-10-09",
+     "2027-10-10",
+     "2027-10-11",
+     "2027-10-12",
+     "2027-10-13",
+     "2027-10-14",
+     "2027-10-15",
+     "2027-10-16"
+    ],
+    "left": 3,
+    "room_type": "single"
+   },
+   {
+    "kind": "hotel",
+    "key": "Osaka#167",
+    "dates": [
+     "2027-10-01",
+     "2027-10-02",
+     "2027-10-03",
+     "2027-10-04",
+     "2027-10-05",
+     "2027-10-06",
+     "2027-10-07",
+     "2027-10-08",
+     "2027-10-09",
+     "2027-10-10",
+     "2027-10-11",
+     "2027-10-12",
+     "2027-10-13",
+     "2027-10-14",
+     "2027-10-15",
+     "2027-10-16"
+    ],
+    "left": 2,
+    "room_type": "standard double"
+   },
+   {
+    "kind": "hotel",
+    "key": "Osaka#67",
+    "dates": [
+     "2027-10-01",
+     "2027-10-02",
+     "2027-10-03",
+     "2027-10-04",
+     "2027-10-05",
+     "2027-10-06",
+     "2027-10-07",
+     "2027-10-08",
+     "2027-10-09",
+     "2027-10-10",
+     "2027-10-11",
+     "2027-10-12",
+     "2027-10-13",
+     "2027-10-14",
+     "2027-10-15",
+     "2027-10-16"
+    ],
+    "left": 5,
+    "room_type": "single"
+   },
+   {
+    "kind": "hotel",
+    "key": "Osaka#67",
+    "dates": [
+     "2027-10-01",
+     "2027-10-02",
+     "2027-10-03",
+     "2027-10-04",
+     "2027-10-05",
+     "2027-10-06",
+     "2027-10-07",
+     "2027-10-08",
+     "2027-10-09",
+     "2027-10-10",
+     "2027-10-11",
+     "2027-10-12",
+     "2027-10-13",
+     "2027-10-14",
+     "2027-10-15",
+     "2027-10-16"
+    ],
+    "left": 3,
+    "room_type": "standard double"
+   },
+   {
+    "kind": "hotel",
+    "key": "Fukuoka#48",
+    "dates": [
+     "2027-10-01",
+     "2027-10-02",
+     "2027-10-03",
+     "2027-10-04",
+     "2027-10-05",
+     "2027-10-06",
+     "2027-10-07",
+     "2027-10-08",
+     "2027-10-09",
+     "2027-10-10",
+     "2027-10-11",
+     "2027-10-12",
+     "2027-10-13",
+     "2027-10-14",
+     "2027-10-15",
+     "2027-10-16"
+    ],
+    "left": 3,
+    "room_type": "standard double"
+   },
+   {
+    "kind": "flight",
+    "key": "FP 2277",
+    "dates": [
+     "2027-10-01",
+     "2027-10-02",
+     "2027-10-03",
+     "2027-10-04",
+     "2027-10-05",
+     "2027-10-06",
+     "2027-10-07",
+     "2027-10-08",
+     "2027-10-09",
+     "2027-10-10",
+     "2027-10-11",
+     "2027-10-12",
+     "2027-10-13",
+     "2027-10-14",
+     "2027-10-15",
+     "2027-10-16"
+    ],
+    "left": 5
+   },
+   {
+    "kind": "hotel",
+    "key": "Naha#111",
+    "dates": [
+     "2027-10-01",
+     "2027-10-02",
+     "2027-10-03",
+     "2027-10-04",
+     "2027-10-05",
+     "2027-10-06",
+     "2027-10-07",
+     "2027-10-08",
+     "2027-10-09",
+     "2027-10-10",
+     "2027-10-11",
+     "2027-10-12",
+     "2027-10-13",
+     "2027-10-14",
+     "2027-10-15",
+     "2027-10-16"
+    ],
+    "left": 5,
+    "room_type": "single"
+   },
+   {
+    "kind": "attraction",
+    "key": "Naha#22",
+    "dates": [
+     "2027-10-01",
+     "2027-10-02",
+     "2027-10-03",
+     "2027-10-04",
+     "2027-10-05",
+     "2027-10-06",
+     "2027-10-07",
+     "2027-10-08",
+     "2027-10-09",
+     "2027-10-10",
+     "2027-10-11",
+     "2027-10-12",
+     "2027-10-13",
+     "2027-10-14",
+     "2027-10-15",
+     "2027-10-16"
+    ],
+    "left": 5
+   },
+   {
+    "kind": "attraction",
+    "key": "Naha#140",
+    "dates": [
+     "2027-10-01",
+     "2027-10-02",
+     "2027-10-03",
+     "2027-10-04",
+     "2027-10-05",
+     "2027-10-06",
+     "2027-10-07",
+     "2027-10-08",
+     "2027-10-09",
+     "2027-10-10",
+     "2027-10-11",
+     "2027-10-12",
+     "2027-10-13",
+     "2027-10-14",
+     "2027-10-15",
+     "2027-10-16"
+    ],
+    "left": 5
    }
   ],
   "capacity_design": {
@@ -16951,8 +15882,111 @@
     "attraction Osaka#165": "clash: 4 ticket(s) a day, enough for either group alone (B needs 4, D needs 4), not for both",
     "attraction Fukuoka#118": "clash: 4 ticket(s) a day, enough for either group alone (C needs 4, F needs 4), not for both",
     "hotel Naha#163 single": "clash: 4 single room(s) a day, enough for either group alone (E needs 3, G needs 4), not for both",
-    "hotel Naha#163 standard double": "enough"
+    "hotel Naha#163 standard double": "enough",
+    "hotel Osaka#167 single": "enough (added for the reference)",
+    "hotel Osaka#167 standard double": "enough (added for the reference)",
+    "hotel Osaka#67 single": "enough (added for the reference)",
+    "hotel Osaka#67 standard double": "enough (added for the reference)",
+    "hotel Fukuoka#48 standard double": "enough (added for the reference)",
+    "flight FP 2277": "enough (added for the reference)",
+    "hotel Naha#111 single": "enough (added for the reference)",
+    "attraction Naha#22": "enough (added for the reference)",
+    "attraction Naha#140": "enough (added for the reference)"
    }
+  },
+  "reference": {
+   "cost": 18494.43,
+   "stats": {
+    "branches": 25487,
+    "group_solves": 5502,
+    "seconds": 17915.0
+   },
+   "cross_group": [
+    {
+     "id": "X-1",
+     "preference": "groups C and D: the same hotel for the first 2 night(s)",
+     "groups": [
+      "C",
+      "D"
+     ],
+     "stated_by": {
+      "group": "C",
+      "traveller": "Lucia"
+     },
+     "wording": "We need to stay in the same hotel as group D for the first 2 nights.",
+     "met": true,
+     "booked": {
+      "C": [
+       {
+        "date": "2027-10-05",
+        "key": "Osaka#67"
+       }
+      ],
+      "D": [
+       {
+        "date": "2027-10-05",
+        "key": "Osaka#67"
+       }
+      ]
+     }
+    },
+    {
+     "id": "X-2",
+     "preference": "groups E and F: the same flight from Fukuoka to Naha",
+     "groups": [
+      "E",
+      "F"
+     ],
+     "stated_by": {
+      "group": "F",
+      "traveller": "Dana"
+     },
+     "wording": "We have to be on the same flight from Fukuoka to Naha as group E.",
+     "met": true,
+     "booked": {
+      "E": [
+       {
+        "date": "2027-10-12",
+        "key": "TG 3171"
+       }
+      ],
+      "F": [
+       {
+        "date": "2027-10-12",
+        "key": "TG 3171"
+       }
+      ]
+     }
+    },
+    {
+     "id": "X-3",
+     "preference": "groups A and B: the same visit to Awaji Island Bloom Experience Tour｜Flower Sea & England Hills Wildlife Park & Uzumigaoka Onumon Bridge Memorial Hall (the same date and start time)",
+     "groups": [
+      "A",
+      "B"
+     ],
+     "stated_by": {
+      "group": "A",
+      "traveller": "Tomas"
+     },
+     "wording": "We have to visit Awaji Island Bloom Experience Tour｜Flower Sea & England Hills Wildlife Park & Uzumigaoka Onumon Bridge Memorial Hall in Osaka together with group B, on the same day and at the same time.",
+     "met": true,
+     "booked": {
+      "A": [
+       {
+        "date": "2027-10-07 09:00",
+        "key": "Osaka#172"
+       }
+      ],
+      "B": [
+       {
+        "date": "2027-10-07 09:00",
+        "key": "Osaka#172"
+       }
+      ]
+     }
+    }
+   ]
   }
  }
 }

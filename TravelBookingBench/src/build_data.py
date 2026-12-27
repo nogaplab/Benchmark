@@ -13,6 +13,7 @@ Steps (each explained in CHANGES_FROM_TREK.md):
 10. Attraction ratings (TREK has none): 1-5, one decimal, like review sites.
 11. Added items (2026-11-24): more hotels, attractions and cars in some cities (EXTRA), made like TREK's.
 12. Flight renames (2026-11-26): flights moved to another airline for hand-built tasks (FLIGHT_RENAMES).
+13. Car rental companies (2026-12-10): 3-5 per city, with different numbers of cars (list in data/car_companies.csv).
 
 Everything is deterministic: random choices come from a hash of a fixed seed and the item, so a
 rebuild gives the same files.
@@ -506,6 +507,48 @@ for r in flights:
         r['flight_number'], r['airline_code'] = new, new.split()[0]
         log.append(f'flight renamed (step 12): {[k for k, v in FLIGHT_RENAMES.items() if v == new][0]} -> {new}')
 assert sum(r['flight_number'] in FLIGHT_RENAMES.values() for r in flights) == len(FLIGHT_RENAMES)
+
+# ---------------------------------------------------------------- step 13: car rental companies
+# TREK's cars have no company (user, 2026-12-10: "I want each city to have 3-5 car rental companies to rent
+# from, each with different amounts of cars available"). Every city gets 3-5 companies from one invented list
+# (so a company, like a hotel chain, is in many cities), and each of the city's cars goes to one of them, in
+# shares that differ: no two companies of a city have the same number of cars, and each has at least 2. The
+# cars themselves (rows, IDs, prices, pick-up places) are not changed, so no task's reference moves.
+CAR_COMPANIES = ['Asterway Rent', 'Bluefield Car Hire', 'Corvane Rentals', 'Driftwood Auto', 'Elmhurst Cars',
+                 'Fairlane Hire', 'Granite Road Rentals', 'Harbor Lane Cars', 'Ivory Wheels', 'Juniper Drive']
+
+
+def company_sizes(n, k, x):
+    """k different numbers, each at least 2, that add up to n (a city's cars split among its k companies)."""
+    for _ in range(1000):
+        w = [x.uniform(1, 6) for _ in range(k)]
+        sizes = [max(2, round(n * v / sum(w))) for v in w]
+        sizes[sizes.index(max(sizes))] += n - sum(sizes)
+        if min(sizes) >= 2 and len(set(sizes)) == k:
+            return sizes
+    raise ValueError(f'no split of {n} cars into {k} different shares')
+
+
+company_count = collections.Counter(); company_cities = collections.defaultdict(set)
+for city, (fields_c, rows) in sorted(per_city['car'].items()):
+    add_col(fields_c, 'company', 'pickup_location')
+    cx = rng('car companies', city)
+    n_comp = min(cx.randint(3, 5), len(rows) // 3)
+    if n_comp < 1:
+        for r in rows: r['company'] = ''
+        continue
+    comp_names = cx.sample(CAR_COMPANIES, n_comp)
+    shuffled = sorted(rows, key=lambda r: int(r['car_id'])); cx.shuffle(shuffled)
+    at = 0
+    for comp, size in zip(comp_names, company_sizes(len(rows), n_comp, cx)):
+        for r in shuffled[at:at + size]:
+            r['company'] = comp
+        at += size; company_count[comp] += size; company_cities[comp].add(city)
+with open(OUT + '.new/car_companies.csv', 'w', encoding='utf-8', newline='') as f:
+    cw = csv.writer(f); cw.writerow(['company', 'cities', 'cars'])
+    for comp in CAR_COMPANIES:
+        cw.writerow([comp, len(company_cities[comp]), company_count[comp]])
+log.append(f'cars (step 13): {sum(company_count.values())} cars in {len(CAR_COMPANIES)} rental companies, 3-5 per city')
 
 # ---------------------------------------------------------------- keys for pricing.py, then write
 for kind, key in (('attraction', 'attraction_key'), ('car', 'car_key')):

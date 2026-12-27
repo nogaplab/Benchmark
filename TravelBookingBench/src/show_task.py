@@ -74,8 +74,8 @@ def describe(c):
 
 
 def show(path):
-    kb = KnowledgeBase()
     t = json.load(open(path, encoding="utf-8"))
+    kb = KnowledgeBase().for_task(t)
     H = t["hidden"]
     ids = {c["id"]: (x["name"], c) for g in t["groups"] for x in g["users"] for c in x["constraints"]}
     out = [f"# {t['task_id']}", "",
@@ -116,7 +116,7 @@ def show(path):
                 "Every constraint is said in the opening messages, worded as a must. Asked to give one up, the holder of a "
                 "hard one refuses; the holder of a negotiable one agrees and asks for what the last column says.", "",
                 "| ID | User | Constraint | Kind | Wording | Reference plan | Asked in return |", "|---|---|---|---|---|---|---|"]
-        ref_ev = P.evaluate(P.Trip(kb, g, t["task_id"]), h["reference_plan"]["plan"])["results"]
+        ref_ev = P.evaluate(P.Trip(kb, g, t.get("seed_id") or t["task_id"]), h["reference_plan"]["plan"])["results"]
         for x in g["users"]:
             for c in x["constraints"]:
                 flag = " **(target)**" if c["id"] == h["target"] else ""

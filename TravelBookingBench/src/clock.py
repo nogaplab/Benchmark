@@ -39,6 +39,7 @@ ANSWER_OFFER = 1
 CANCEL = 2
 PLAN = 5                # plan_trips_together: per group, since planning groups jointly is harder (user, 2026-12-01)
 ASK = 5                 # ask_to_give_up (user, 2026-11-30: 5, not the 10 first suggested)
+CHECK = 3               # check_trips (checker.py; user, 2026-12-03: it takes time like the other tools)
 
 OFFER_OPEN = 10         # how long an offer can be answered; its terms and its promo code hold until then
 DEFAULT_START = "09:00"
@@ -46,7 +47,7 @@ DEFAULT_START = "09:00"
 COSTS = {"search_flights": SEARCH, "search_hotels": SEARCH, "search_attractions": SEARCH, "search_cars": SEARCH,
          "book_flight": BOOK, "book_hotel": BOOK, "book_attraction": BOOK, "book_car": BOOK,
          "answer_offer": ANSWER_OFFER, "cancel_booking": CANCEL, "ask_to_give_up": ASK,
-         "plan_trip": PLAN, "plan_trips_together": PLAN,
+         "plan_trip": PLAN, "plan_trips_together": PLAN, "check_trips": CHECK,
          "list_bookings": 0, "list_room_types": 0, "compute_travel_time": 0, "write_note": 0, "finish": 0}
 
 # the calls that make, change or answer something; every other call can run at the same time as its neighbours

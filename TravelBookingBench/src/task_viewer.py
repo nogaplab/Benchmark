@@ -197,6 +197,7 @@ def build(task_path, kb, names):
     md_path = os.path.join(folder, stem + ".md")
     hidden = task.get("hidden") or {}
     health = []
+    names = Names(kb.for_task(task)) if task.get("data_changes") else names     # the task's own data changes
 
     def check(area, ok, text, level=None):
         health.append({"area": area, "level": level or ("ok" if ok else "bad"), "text": text})

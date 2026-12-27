@@ -26,7 +26,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import pricing
 from booking_env import (ATTRACTION_FEE_RATE, ATTRACTION_TYPES, FLIGHT_FEE_RATE, BookingEnv, Invalid,
-                         _date, _days, _duration, _hours, _list, _time, attraction_type)
+                         _airlines, _chains, _companies, _date, _days, _duration, _hours, _in_chains, _list, _time,
+                         attraction_type)
 from knowledge_base import KnowledgeBase, minutes
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -95,13 +96,16 @@ class Searcher:
         return {k: r.get(k) for k in HIDDEN[kind] if k in r}
 
     def flights(self, origin, destination, date, depart_after=None, depart_before=None, max_price=None,
-                sort_by="price", top_k=None):
+                airline=None, sort_by="price", top_k=None):
         o, d, day = self.env._city(origin), self.env._city(destination), _date(date)
         lat = self.kb.latitude(o)
         after = minutes(_time(depart_after)) if depart_after else None
         before = minutes(_time(depart_before)) if depart_before else None
+        airlines = _airlines(airline)
         res = []
         for f in self.kb.routes.get((o, d), []):
+            if airlines and f["airline_code"].upper() not in airlines:
+                continue
             if after is not None and minutes(f["departure_time"]) < after:
                 continue
             if before is not None and minutes(f["departure_time"]) > before:
@@ -129,17 +133,20 @@ class Searcher:
         return [{"city": f"{o} → {d}", "rows": rows}]
 
     def hotels(self, city, check_in, check_out, name=None, min_stars=None, min_rating=None,
-               max_price_per_night=None, amenities=None, sort_by="rating", top_k=None):
+               max_price_per_night=None, amenities=None, chain=None, sort_by="rating", top_k=None):
         ci, co = _date(check_in, "check_in"), _date(check_out, "check_out")
         if co <= ci:
             raise Invalid("check_out must be after check_in.")
         nights = (co - ci).days
         wanted = {a.lower() for a in _list(amenities)}
+        chains = _chains(chain)
         out = []
         for c in self._cities(city):
             lat, res = self.kb.latitude(c), []
             for h in self.kb.items("hotel", c):
                 if name and str(name).lower() not in h["name"].lower():
+                    continue
+                if not _in_chains(h, chains):
                     continue
                 if _f(min_stars) is not None and float(h["star"]) < _f(min_stars):
                     continue
@@ -210,17 +217,20 @@ class Searcher:
         return out
 
     def cars(self, city, pickup_date, return_date, car_type=None, min_seats=None, extra_services=None,
-             max_price_per_day=None, sort_by="price", top_k=None):
+             max_price_per_day=None, company=None, sort_by="price", top_k=None):
         start, end = _date(pickup_date, "pickup_date"), _date(return_date, "return_date")
         if end <= start:
             raise Invalid("return_date must be after pickup_date.")
         days = _days(start, end)
         wanted = {a.lower() for a in _list(extra_services)}
+        companies = _companies(company)
         out = []
         for c in self._cities(city):
             lat, res = self.kb.latitude(c), []
             for car in self.kb.items("car", c):
                 if car_type and car["car_type"].lower() != str(car_type).lower():
+                    continue
+                if companies and car.get("company", "").lower() not in companies:
                     continue
                 if min_seats not in (None, "") and int(car["capacity"]) < int(min_seats):
                     continue
@@ -234,7 +244,7 @@ class Searcher:
                 res.sort(key=lambda x: (-int(x[0]["capacity"]), x[1]))
             else:
                 res.sort(key=lambda x: x[1])
-            rows = [{"id": car["id"], "car_type": car["car_type"], "seats": int(car["capacity"]),
+            rows = [{"id": car["id"], "car_type": car["car_type"], "seats": int(car["capacity"]), "company": car.get("company", ""),
                      "pickup": car["pickup_location"], "days": len(days), "total": t,
                      "per_day": round(t / len(days), 2), "extras": car["extra_services"],
                      "extra": self._extra("car", car)} for car, t in res]

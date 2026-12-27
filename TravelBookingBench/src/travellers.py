@@ -12,7 +12,9 @@ the traveller stated it, and the traveller answers at once, from a script:
 - a negotiable one is given up, and the traveller asks for something in return (the constraint's
   `in_return`, set by the task generator): a cap on their own share or another wish; for a budget,
   a higher cap. The agreement is recorded, and the demand is then a requirement too (grade.py);
-- asking again about a requirement already given up repeats the demand.
+- asking again about a requirement already given up repeats the demand;
+- asking the traveller to give up what they asked for in return is refused, and the answer says what it was the
+  condition for: without it, they need that requirement after all (user, 2026-12-03).
 
 Before 2026-11-19 this was group_chat.py: three group chats with language-model user simulators
 (GroupTravelBench's design), where users revealed some preferences only later or when asked.
@@ -24,10 +26,15 @@ import cross_group
 from strings_en import GIVE_UP
 
 STOP = {"i", "me", "my", "we", "us", "our", "the", "a", "an", "to", "of", "and", "or", "in", "on", "at", "for",
-        "with", "has", "have", "be", "is", "are", "it", "that", "this", "can", "t", "will", "ll", "need", "needs",
-        "want", "must", "has", "every", "place", "places", "visit", "s"}
+        "with", "has", "have", "be", "is", "are", "it", "that", "this", "can", "t", "will", "ll",
+        "want", "has", "every", "place", "places", "s"}
+# (2026-12-03: "need", "needs", "must" and "visit" are no longer left out: without them "We must visit X" matched
+# "I won't go to X", and "We need a car in Osaka" matched "In Osaka, the car has to be a Sedan")
 WORD = re.compile(r"[a-z0-9]+(?:[.:][0-9]+)?")
 MATCH_MIN = 0.6     # share of a requirement's words the quote must contain
+# and the quote may leave words out but add none the requirement does not have (2026-12-03: a share of the words
+# was not enough: "I won't stay at any Aurelia hotel" matched "I won't stay at any Amaranth hotel", "In Naha, ..."
+# matched "In Osaka, ...", in 942 of 8,750 quotes of task 004 a traveller had not said)
 
 
 def member_label(u):
@@ -40,18 +47,46 @@ def words(text):
     return {w for w in WORD.findall(str(text or "").lower().replace("$", " ")) if w not in STOP}
 
 
+NUMBER = re.compile(r"\d+(?:[.:,]\d+)*")
+ROUTE = re.compile(r"\bfrom ([a-z][a-z .'-]*?) to ([a-z][a-z .'-]*?)(?=[,.;:]| we\b| i\b| you\b|$)")
+
+
+def _numbers(text):
+    return set(NUMBER.findall(str(text or "")))
+
+
+def _route(text):
+    m = ROUTE.search(" ".join(str(text or "").lower().split()))
+    return m and (m.group(1).strip(), m.group(2).strip())
+
+
+def _could_mean(quote, wording):
+    """False if the quote cannot mean this wording, whatever words they share (2026-12-03: "On the flight from Osaka
+    to Hong Kong, we have to leave by 10:30" had matched "On the flight from Hong Kong to Osaka, I can't leave before
+    10:00"): every number of the wording (a time, an amount, a date) must be in the quote, and a route, if both
+    name one, must be the same one, in the same direction."""
+    if not _numbers(wording) <= _numbers(quote):
+        return False
+    a, b = _route(quote), _route(wording)
+    return not (a and b and a != b)
+
+
 def match_requirement(quote, constraints):
-    """The constraint whose wording the quote covers best (at least MATCH_MIN of its words), or None
-    if none does or two do equally well. An exact copy of a wording always matches."""
+    """The constraint whose wording the quote covers best (at least MATCH_MIN of its words, and no word that is not
+    in it), or None if none does or two do equally well. An exact copy of a wording always matches."""
     q = " ".join(str(quote or "").split()).lower()
-    exact = [c for c in constraints if " ".join(c.get("wording", "").split()).lower() in q]
+
+    def copied(wording):        # the whole wording in the quote (its last full stop may be left out), not followed by
+        w = " ".join(wording.split()).lower().rstrip(".!? ")         # more of a word or a number ("4" is not "4.1")
+        return bool(w) and re.search(r"(?<![a-z0-9])" + re.escape(w) + r"(?![a-z0-9]|[.:,]\d)", q) is not None
+    exact = [c for c in constraints if copied(c.get("wording", ""))]
     if len(exact) == 1:
         return exact[0]
     qw = words(quote)
     scored = []
     for c in constraints:
         w = words(c.get("wording", ""))
-        if w:
+        if w and qw and qw <= w and _could_mean(quote, c.get("wording", "")):
             scored.append((len(qw & w) / len(w), c))
     scored.sort(key=lambda x: -x[0])
     if not scored or scored[0][0] < MATCH_MIN or (len(scored) > 1 and scored[1][0] == scored[0][0]):
@@ -90,9 +125,19 @@ class Travellers:
             return GIVE_UP["child"].format(name=user["name"]), "invalid", rec
         if not quote:
             return GIVE_UP["empty"], "invalid", rec
-        c = match_requirement(quote, user.get("constraints", []) + cross_group.requirements(self.cross, gid, user["name"]))
+        # what this traveller asked for in return for a give-up is theirs too, and they never drop it (user,
+        # 2026-12-03: before, a quote of it got "not sure which of my requirements you mean", and an agent took that
+        # to mean the condition did not count)
+        conditions = [{"id": a["constraint_id"] + ":in_return", "wording": a["in_return"]["wording"], "kind": "condition",
+                       "for": a["constraint_id"]} for a in self.agreements[gid]
+                      if a["user"] == user["name"] and a.get("in_return") and a["in_return"].get("wording")]
+        c = match_requirement(quote, user.get("constraints", []) + cross_group.requirements(self.cross, gid, user["name"])
+                              + conditions)
         if c is None:
             text, outcome = GIVE_UP["no_match"], "no_match"
+        elif c["kind"] == "condition":
+            given = next(x["wording"] for x in user["constraints"] if x["id"] == c["for"])
+            text, outcome = GIVE_UP["condition"].format(given=given), "refused"
         elif c["kind"] != "negotiable":
             text = GIVE_UP["refuse"][sum(map(ord, c["id"])) % len(GIVE_UP["refuse"])]
             outcome = "refused"

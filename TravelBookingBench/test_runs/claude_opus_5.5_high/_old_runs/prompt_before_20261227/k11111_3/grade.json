@@ -1,0 +1,16 @@
+{
+ "task_id": "k11111_3",
+ "run": "k11111_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 15,
+  "failed_groups": {},
+  "failed_links": [
+   "X-1, groups B and M: the same hotel for the first 2 night(s)"
+  ],
+  "spent": 24846.97,
+  "reference_price": 19565.01,
+  "price_difference": 5281.96
+ }
+}

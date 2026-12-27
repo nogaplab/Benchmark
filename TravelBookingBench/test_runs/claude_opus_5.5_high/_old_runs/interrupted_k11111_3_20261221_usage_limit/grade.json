@@ -1,0 +1,18 @@
+{
+ "task_id": "k11111_3",
+ "run": "k11111_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 14,
+  "failed_groups": {
+   "G": [
+    "broken without permission: Dana: hotel amenities must have Surveillance cameras (Dubai) (give-up void: its condition is not met)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 25762.71,
+  "reference_price": 19565.01,
+  "price_difference": 6197.7
+ }
+}

@@ -12,6 +12,10 @@ Both return a dict:
               ("reasoning_content" for DeepSeek and some providers, "reasoning" for vLLM and OpenRouter)
   usage       the API's usage record as a dict, or None
   retries     failed attempts before this reply, and their errors
+  replay      (ChatLLM on OpenRouter only, when the reply has it) fields the agent must put back, unchanged, on
+              its assistant message in the conversation: {"reasoning_details": [...]}. Models that think between
+              tool calls need them on the next call (Gemini's thought signatures, OpenAI's encrypted reasoning),
+              and some refuse the call without them (2026-12-13)
   seconds     how long the model took to reply, in real seconds: the agent's thinking and writing time in the
               benchmark (clock.py). Only the attempt that gave the reply counts, not failed attempts or the
               waiting between them. It includes the time to send the request and read the input, which the
@@ -19,6 +23,7 @@ Both return a dict:
 Messages are in the OpenAI format (role / content / tool_calls / tool_call_id).
 """
 
+import re
 import json
 import os
 import random
@@ -37,7 +42,7 @@ def _reasoning(message):
 
 class ChatLLM:
     def __init__(self, model, api_key=None, base_url=None, temperature=0.7, max_tokens=None,
-                 extra_body=None, max_retries=8, params=None):
+                 extra_body=None, max_retries=8, params=None, replay=None):
         from openai import OpenAI  # imported here so tests run without the package
         self.model = model
         base_url = base_url or os.environ.get("OPENAI_BASE_URL")
@@ -47,6 +52,10 @@ class ChatLLM:
         self.temperature, self.max_tokens = temperature, max_tokens
         self.extra_body, self.max_retries = dict(extra_body or {}), max_retries
         self.params = dict(params or {})   # sent as they are, e.g. {"reasoning_effort": "low"}
+        self.replay_reasoning = bool(base_url and "openrouter" in base_url)
+        # "reasoning_content": the thinking text goes back in the assistant message on later calls, for makers' own
+        # APIs that want it there (Moonshot's and Z.AI's thinking models; models.json "replay")
+        self.replay_field = replay
         if base_url and "openrouter" in base_url:
             # OpenRouter then reports what each call cost in usage["cost"]
             self.extra_body.setdefault("usage", {"include": True})
@@ -75,9 +84,15 @@ class ChatLLM:
                     except json.JSONDecodeError:
                         args = {"raw_arguments": tc.function.arguments}
                     calls.append({"id": tc.id, "name": tc.function.name, "arguments": args})
-                return {"content": (m.content or "").strip() or None, "tool_calls": calls,
-                        "reasoning": _reasoning(m), "usage": r.usage.model_dump() if r.usage else None,
-                        "retries": errors, "seconds": seconds}
+                out = {"content": (m.content or "").strip() or None, "tool_calls": calls,
+                       "reasoning": _reasoning(m), "usage": r.usage.model_dump() if r.usage else None,
+                       "retries": errors, "seconds": seconds}
+                details = (getattr(m, "model_extra", None) or {}).get("reasoning_details")
+                if self.replay_reasoning and details:
+                    out["replay"] = {"reasoning_details": details}
+                elif self.replay_field and out["reasoning"]:
+                    out["replay"] = {self.replay_field: out["reasoning"]}
+                return out
             except Exception as e:
                 errors.append(f"{type(e).__name__}: {e}"[:500])
                 if attempt == self.max_retries:
@@ -148,10 +163,21 @@ class ClaudeCodeLLM:
     "seconds" is the time the CLI reports for its model requests (duration_api_ms), without starting the
     program (about 1.5 s in a check on 2026-12-01); if it is not reported, the whole run's time. Requests the
     CLI retries by itself may be in it.
+    "reasoning" (user, 2026-12-03: save the agent's reasoning): the CLI is read as a stream (stream-json), which
+    also has what the model wrote before its reply; the plain json output kept only the reply. The text of its
+    thinking is not given on a subscription login (the thinking blocks come empty, checked 2026-12-03, also with
+    --include-partial-messages); only its length is (usage completion_tokens_details.reasoning_tokens). So
+    "reasoning" is the thinking text if the CLI ever gives it, and the text the model wrote around its reply.
     """
 
-    def __init__(self, model, effort=None, exe=None, timeout=1800, max_retries=4):
+    # (user, 2026-12-21) at the subscription's usage limit the call waits and tries again until the window resets, so
+    # the episode goes on where it was instead of ending in an error. The wait is not the agent's time: "seconds" is
+    # measured on the attempt that succeeds only. After limit_wait_hours without a reset the error is raised as before.
+    USAGE_LIMIT = re.compile(r"hit your .*limit|usage limit|rate limit|quota|limit reached|resets? (at|in)", re.I)
+
+    def __init__(self, model, effort=None, exe=None, timeout=1800, max_retries=4, limit_wait_hours=8, limit_poll_minutes=10):
         self.model, self.effort, self.timeout, self.max_retries = model, effort, timeout, max_retries
+        self.limit_wait_hours, self.limit_poll_minutes = limit_wait_hours, limit_poll_minutes
         self.exe = exe or os.environ.get("CLAUDE_CLI") or _find_claude_cli()
 
     def chat(self, messages, tools=None):
@@ -167,7 +193,7 @@ class ClaudeCodeLLM:
         system += CLI_DATE_NOTE
         prompt = _render(messages) + ("\n\nYour next step." if tools else "")
         args = [self.exe, "-p", "--model", self.model, "--tools", "", "--strict-mcp-config", "--setting-sources", "",
-                "--no-session-persistence", "--disable-slash-commands", "--output-format", "json"]
+                "--no-session-persistence", "--disable-slash-commands", "--output-format", "stream-json", "--verbose"]
         if self.effort:
             args += ["--effort", self.effort]
         if tools:
@@ -176,7 +202,9 @@ class ClaudeCodeLLM:
         env.update(CLAUDE_CODE_DISABLE_CLAUDE_MDS="1", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1",
                    CLAUDE_CODE_DISABLE_ATTACHMENTS="1")
         errors = []
-        for attempt in range(1, self.max_retries + 1):
+        attempt, waiting_since = 0, None
+        while True:
+            attempt += 1
             work = tempfile.mkdtemp(prefix="tbb_agent_")
             try:
                 with open(os.path.join(work, "..", os.path.basename(work) + "_system.txt"), "w", encoding="utf-8") as f:
@@ -186,7 +214,14 @@ class ClaudeCodeLLM:
                 p = subprocess.run(args + ["--system-prompt-file", sys_path], input=prompt, cwd=work, env=env,
                                    capture_output=True, text=True, encoding="utf-8", timeout=self.timeout)
                 seconds = time.perf_counter() - started
-                d = json.loads(p.stdout)
+                events = [json.loads(line) for line in p.stdout.splitlines() if line.strip().startswith("{")]
+                d = next((e for e in reversed(events) if e.get("type") == "result"), None)
+                if d is None:
+                    raise RuntimeError(f"claude -p gave no result: {(p.stderr or p.stdout)[-300:]}")
+                blocks = [b for e in events if e.get("type") == "assistant"
+                          for b in (e.get("message") or {}).get("content") or []]
+                thought = [b["thinking"].strip() for b in blocks if b.get("type") == "thinking" and (b.get("thinking") or "").strip()]
+                said = [b["text"].strip() for b in blocks if b.get("type") == "text" and (b.get("text") or "").strip()]
                 if d.get("duration_api_ms"):
                     seconds = min(seconds, d["duration_api_ms"] / 1000)     # side requests can overlap: never more than the run
                 if d.get("is_error"):
@@ -209,13 +244,26 @@ class ClaudeCodeLLM:
                     calls = [{"id": f"call_{attempt}_{i}_{os.urandom(3).hex()}", "name": c["name"],
                               "arguments": c.get("arguments") or {}} for i, c in enumerate(so.get("tool_calls") or [])]
                     content = (so.get("content") or "").strip() or None
+                    reasoning = "\n\n".join(thought + said) or None
                 else:
                     calls, content = [], (d.get("result") or "").strip() or None
-                return {"content": content, "tool_calls": calls, "reasoning": None, "usage": usage, "retries": errors,
+                    reasoning = "\n\n".join(thought + [s for s in said if s != content]) or None
+                return {"content": content, "tool_calls": calls, "reasoning": reasoning, "usage": usage, "retries": errors,
                         "seconds": seconds}
             except Exception as e:
                 errors.append(f"{type(e).__name__}: {e}"[:500])
-                if attempt == self.max_retries:
+                if self.USAGE_LIMIT.search(str(e)):
+                    waiting_since = waiting_since or time.time()
+                    waited = (time.time() - waiting_since) / 3600
+                    if waited >= self.limit_wait_hours:
+                        raise
+                    print(f"[{time.strftime('%H:%M')}] usage limit ({str(e)[:160]}): waiting, next try in "
+                          f"{self.limit_poll_minutes} min (waited {waited:.1f} h of at most {self.limit_wait_hours})", flush=True)
+                    errors[:] = errors[-3:]        # the same error many times: keep the log short
+                    attempt -= 1                   # waiting for the window does not use up the retries
+                    time.sleep(self.limit_poll_minutes * 60)
+                    continue
+                if attempt >= self.max_retries:
                     raise
                 time.sleep(random.uniform(0, min(60, 2 ** attempt)))
             finally:

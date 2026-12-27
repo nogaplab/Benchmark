@@ -100,7 +100,8 @@ assert "Time now: 2027-03-02 00:01:00]" in rent(env)              # past midnigh
 # every tool the agent can get has a cost; the prompt gives the start time but no costs, and neither do the
 # tool definitions: the agent learns them from the results (user, 2026-12-01)
 task3 = {"task_id": "x", "today": "2027-03-01", "groups": [{"group_id": g, "users": []} for g in "ABC"]}
-assert {t["function"]["name"] for t in tools_for(task3, True)} == set(clock.COSTS)
+assert {t["function"]["name"] for t in tools_for(task3, True, checker=True)} == set(clock.COSTS)   # with every optional tool
+assert "check_trips" not in {t["function"]["name"] for t in tools_for(task3, True)}               # check_trips only with --checker
 prompt = system_prompt_for(task3)
 assert "It is 2027-03-01 09:00:00." in prompt and "how long its call took" in prompt
 assert "Time passes while you think and write" in prompt and "thinking takes no time" not in prompt
@@ -108,7 +109,7 @@ time_rules = prompt[prompt.index("Time passes while"):prompt.index("It is 2027-0
 assert not any(ch.isdigit() for ch in time_rules), time_rules
 assert "minutes" not in json.dumps(tools_for(task3, True))
 # the prompt says which calls run together and which one at a time, as the code has it
-together, alone = (next(x for x in prompt.splitlines() if x.startswith(start))
+together, alone = (next(x for x in system_prompt_for(task3, checker=True).splitlines() if x.startswith(start))   # with check_trips
                    for start in ("- These can run at the same time:", "- These run one at a time:"))
 assert all(name in alone and name not in together for name in clock.ONE_AT_A_TIME)
 rest = {x for x in clock.COSTS if x not in clock.ONE_AT_A_TIME and not x.startswith(("search_", "plan_"))} - {"finish"}

@@ -224,7 +224,7 @@ class App:
         self.task_path = os.path.abspath(task_path)
         with open(self.task_path, encoding="utf-8") as f:
             self.task = json.load(f)
-        self.kb = kb or KnowledgeBase()
+        self.kb = (kb or KnowledgeBase()).for_task(self.task)
         self.out_dir, self.joint_planner = out_dir, joint_planner
         self.session = None
         self.lock = threading.Lock()

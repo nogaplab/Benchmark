@@ -39,6 +39,7 @@ The answer comes back as the tool result (5 minutes of benchmark time, 2026-11-3
 | `date` | yes | departure date |
 | `depart_after`, `depart_before` | no | time window |
 | `max_price` | no | per ticket |
+| `airline` | no | only flights of these airlines, by airline code (e.g. `UW`); one code or a list (added 2026-12-10, user) |
 | `sort_by` | no | `price` or `departure_time`; default `price` (cheapest first, on the date searched) |
 | `top_k` | no | number of results (default 10) |
 
@@ -62,6 +63,7 @@ Errors: `Unknown city: "Lisbonn"`, `No direct flights from Lisbon to Rome.`
 | `min_rating` | no | 0–10 |
 | `max_price_per_night` | no | for a standard double room |
 | `amenities` | no | list; exact names, like the filters on booking sites |
+| `chain` | no | only hotels of these chains, by chain or brand name (e.g. `Kestrel`); one name or a list (added 2026-12-10, user) |
 | `sort_by` | no | `price`, `rating` or `stars`; default `rating` (highest first), then price |
 | `top_k` | no | per city (default 10) |
 
@@ -105,10 +107,11 @@ Slots: every 2 hours from 08:30 (last start 18:00) · $10.01 per ticket · non-r
 | `min_seats` | no | |
 | `extra_services` | no | list; exact names |
 | `max_price_per_day` | no | |
+| `company` | no | only cars of these rental companies, by name (e.g. `Asterway Rent`); one name or a list (added 2026-12-10, user) |
 | `sort_by` | no | `price` or `seats`; default `price` (cheapest first) |
 | `top_k` | no | per city (default 10) |
 
-Each result: car ID, type, seats, extra services, pickup place (an airport), price per day and total for those dates, cancellation terms.
+Each result: car ID, type, seats, rental company, extra services, pickup place (an airport), price per day and total for those dates, cancellation terms.
 
 ## Booking tools
 
@@ -406,6 +409,10 @@ Time: from a fraction of a second to about 45 seconds per call on the current ta
 ### `plan_trips_together` (added 2026-11-26, user; only with `run_episode.py --joint-planner`)
 
 The cheapest plans for several groups at once, when they compete for what is left of some items. Input: `groups`, each `{"group", "constraints", "include", "exclude"}` as for `plan_trip`, and `limits` as above, shared by the groups: together they use at most what is left. Output: the total, how each limited item was shared out ("Shared out: H-LIS-23 family on 2027-05-10, 1 left: A 0, B 1."), and each group's plan as `plan_trip` shows it; or that a group has no plan even alone, or that the groups cannot all fit in what is left. Exact (`plan_joint.py`). It books nothing and knows only what the agent passes.
+
+### `check_trips` (added 2026-12-03, user; only with `run_episode.py --checker`)
+
+Whether the trips booked so far are acceptable. Input: `group` (optional; default every group). Output, per group: "Group A: acceptable. …", or "Group A: not acceptable." and one line per problem, in the travellers' own words: a part of the trip missing, a travel-time problem, a requirement not met that its traveller has not agreed to give up, a give-up whose condition is not met ("Priya agreed to give it up only in return for "We must visit Kansai Skyline Cable Car in Osaka.", and that is not met either, so the agreement does not hold."), a budget exceeded (with the share now), or a requirement shared with another group not met. It judges as `grade.py` judges a failed group (`checker.py`), and says nothing about cost otherwise, a cheaper trip, the reference or anything hidden. 3 minutes; runs at the same time as searches; counts as a call for provider events.
 
 ## Ending the episode
 

@@ -71,7 +71,17 @@ Speed (2026-12-03; the answer is the same, only found faster):
   the check above, and of all the branches a branching makes. The search itself is unchanged and runs in the same
   order; the solves are only made in advance and kept in the cache, from which the search takes them.
 
-Run from TravelBookingBench/:  python src/task_solver.py tasks/task_001.json [--out file.json] [--workers N]
+An answer while it runs (user, 2026-12-03: "returns some answer if it is taking a long time, but still keeps running
+until it finds the answer"): solve(answer_after=s). Once the search has run s seconds, and again each time s more
+have passed, it dives from the cheapest waiting branch: it branches and keeps only the cheapest child, again and
+again, until the plans break nothing. That is a real answer (everything booked in time, every coupling kept), not
+yet proven the cheapest; on_answer gets it, with "proven": false and the lowest total still possible
+("lower_bound": the cheapest waiting branch). The search goes on. From then on, a branch that cannot cost less
+than the best answer found is not kept, and once the cheapest waiting branch cannot cost less, that answer is
+proven the cheapest and the search ends (it may then be another plan of the same total than the search alone
+would give). The command line dives after 60 seconds (--answer-after) and writes each better answer to --out.
+
+Run from TravelBookingBench/:  python src/task_solver.py tasks/task_001.json [--out file.json] [--workers N] [--answer-after S]
 """
 
 import argparse
@@ -92,6 +102,7 @@ import plan_joint as PJ
 import plan_solver as PS
 import planner as P
 from knowledge_base import KnowledgeBase
+from promo_rules import rule_matches
 from concurrent.futures import ProcessPoolExecutor
 
 
@@ -181,7 +192,8 @@ def _worker_solve(job):
 
 class TaskSolver:
     def __init__(self, kb, task, variants=None, log=None, workers=1):
-        self.kb, self.task = kb, task
+        self.kb, self.task = kb.for_task(task), task
+        kb = self.kb                # the task's own data changes, if any (2026-12-10)
         self.workers, self.pool, self.variants_arg = workers, None, variants
         self.tid = task["task_id"]
         hidden = task.get("hidden", {})
@@ -207,7 +219,7 @@ class TaskSolver:
         self.base = {}
         for gid, g in self.groups.items():
             n = len(g["users"])
-            trip = P.Trip(kb, g, self.tid, rate, tuple(size) if size else None)
+            trip = P.Trip(kb, g, task.get("seed_id") or self.tid, rate, tuple(size) if size else None)
             self.base[gid] = {"exclude": PS.exclusions_from_blocked(blocked, n) + cancel, "factor": trip.change}
         hv = (variants or {})
         self.variants = {}
@@ -243,10 +255,15 @@ class TaskSolver:
             self.stats["group_solves"] += 1
             self.log(f"    group {gid} gives up {list(gives_up) or 'nothing'}: "
                      f"{'$' + format(r['cost'], ',.2f') if r else 'no plan'} ({time.time() - t:.1f} s)")
-            if r and (best is None or r["cost"] < best["cost"] - 1e-9):
+            if r and (best is None or self.plan_key(r["cost"], gives_up) < self.plan_key(best["cost"], best["gives_up"])):
                 best = dict(r, gives_up=list(gives_up))
         self.cache[key] = best
         return best
+
+    @staticmethod
+    def plan_key(cost, gives_up):
+        """How two plans of a group are compared: the cheaper is better (a subclass may count the give-ups first)."""
+        return round(cost, 6)
 
     def prefetch(self, jobs):
         """Make the one-group solves of these (gid, rules) that are not in the cache yet, in the worker processes, and
@@ -300,7 +317,7 @@ class TaskSolver:
 
     @staticmethod
     def matches(rule, a):
-        return all(a.get(k) == v for k, v in rule.items())
+        return rule_matches(rule, a)
 
     def capacity_clash(self, res):
         for i, s in enumerate(self.shared):
@@ -488,7 +505,39 @@ class TaskSolver:
         return None, None
 
     # -- the search -------------------------------------------------------------------------------------
-    def solve(self):
+    def complete(self, cost, res, path, t0):
+        """The answer for plans that break nothing: the booking order (in time, when codes are used) and the rest."""
+        order, earned = self.order(res)
+        calls = None
+        if any(it.get("discount_code") for _, _, it in self.bookings(res)):
+            calls = self.timeline(res)
+            order, earned = self.timed_order(calls)
+        self.stats["seconds"] = round(time.time() - t0, 1)
+        return self.answer(cost, res, order, earned, path, calls)
+
+    def dive(self, node, res, cost, path, steps=500):
+        """An answer below this branch, quickly: branch and keep only the cheapest child, until the plans break
+        nothing. (cost, res, path), or None if a step leaves no child with plans or it takes more than steps."""
+        for _ in range(steps):
+            kids, why = self.branch(node, res)
+            if kids is None:
+                return cost, res, path
+            kids = [k for k in ({g: tidy(r) for g, r in kid.items()} for kid in kids) if all(r is not None for r in k.values())]
+            self.prefetch([(g, k[g]) for k in kids for g in self.gids])
+            best = None
+            for kid in kids:
+                c, r = self.relax(kid)
+                if c is not None and (best is None or c < best[0] - 1e-9):
+                    best = (c, kid, r)
+            if best is None:
+                return None
+            self.stats["dive_steps"] = self.stats.get("dive_steps", 0) + 1
+            (cost, node, res), path = best, path + [why]
+        return None
+
+    def solve(self, answer_after=None, on_answer=None):
+        """The cheapest plans for the task, proven. answer_after (seconds, None: never) and on_answer: an answer
+        while the search runs (see the top of this file)."""
         t0 = time.time()
         root = {gid: {"limits": (), "requires": (), "codes": frozenset(self.promos), "uses": {}, "counts": (),
                       "links": frozenset()} for gid in self.gids}
@@ -503,21 +552,31 @@ class TaskSolver:
         if cost is None:
             return {"task_id": self.tid, "plans": None, "no_plan": [g for g, r in res.items() if r is None]}
         heap, tie, seen = [(cost, 0, root, res, [])], 1, set()
+        best, last = None, t0       # best: (cost, res, path) of the best answer a dive found
         while heap:
             cost, _, node, res, path = heapq.heappop(heap)
+            if best is not None and cost >= best[0] - 1e-9:
+                break               # nothing waiting costs less than the best answer found: it is the cheapest
             # a waiting branch that holds all of this one's plans costs no more, and nothing waiting costs less
             if any(c <= cost and all(inside(node[g], other[g]) for g in self.gids) for c, _, other, _, _ in heap):
                 continue
+            if answer_after is not None and time.time() - last >= answer_after:
+                found = self.dive(node, res, cost, path)
+                self.stats["dives"] = self.stats.get("dives", 0) + 1
+                last = time.time()
+                if found and (best is None or found[0] < best[0] - 1e-9):
+                    best = found
+                    ans = dict(self.complete(*found, t0), proven=False, lower_bound=cost)
+                    self.log(f"answer so far: ${found[0]:,.2f}, not proven; the cheapest possible is at least ${cost:,.2f} "
+                             f"({100 * (found[0] - cost) / found[0]:.1f}% less); the search goes on")
+                    if on_answer:
+                        on_answer(ans)
+                    if cost >= best[0] - 1e-9:
+                        break
             self.stats["branches"] += 1
             kids, why = self.branch(node, res)
             if kids is None:
-                order, earned = self.order(res)
-                calls = None
-                if any(it.get("discount_code") for _, _, it in self.bookings(res)):
-                    calls = self.timeline(res)
-                    order, earned = self.timed_order(calls)
-                self.stats["seconds"] = round(time.time() - t0, 1)
-                return self.answer(cost, res, order, earned, path, calls)
+                return dict(self.complete(cost, res, path, t0), proven=True)
             self.log(f"branch {self.stats['branches']} (${cost:,.2f}): {why} -> {len(kids)} branches")
             if self.workers > 1:    # solve in advance, in parallel, what the loop below may need; the loop is unchanged
                 ahead = []
@@ -539,9 +598,11 @@ class TaskSolver:
                 seen.add(k)         # (2026-12-03: marked before this check, a branch left out for a waiting one was then
                                     # left out again when that one made it, so its plans were never searched)
                 c, r = self.relax(kid)
-                if c is not None:
+                if c is not None and (best is None or c < best[0] - 1e-9):     # else it cannot beat the best answer found
                     heapq.heappush(heap, (c, tie, kid, r, path + [why]))
                     tie += 1
+        if best is not None:        # proven: every branch left out, or still waiting, costs at least as much
+            return dict(self.complete(*best, t0), proven=True)
         self.stats["seconds"] = round(time.time() - t0, 1)
         return {"task_id": self.tid, "plans": None, "no_plan": [], "stats": self.stats}
 
@@ -564,7 +625,7 @@ class TaskSolver:
                 "earned_by": {c: {"group": b[0], "booking": b[2].get("id")} for c, b in earned.items()},
                 "booking_order": [{"group": g, "booking": it.get("id"), "kind": it["kind"],
                                    "code": it.get("discount_code")} for g, _, it in order],
-                "couplings_resolved": path, "stats": self.stats}
+                "couplings_resolved": path, "stats": dict(self.stats)}
 
 
 def main():
@@ -574,19 +635,30 @@ def main():
     ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--workers", type=int, default=max(1, min(12, (os.cpu_count() or 2) - 2)),
                     help="processes for the one-group solves (the answer is the same; default: the cores but 2, at most 12)")
+    ap.add_argument("--answer-after", type=float, default=60,
+                    help="seconds after which, and then each time this many more have passed, an answer not yet proven "
+                         "the cheapest is found and written to --out while the search goes on (default 60; -1: never)")
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     task = json.load(open(a.task, encoding="utf-8"))
     solver = TaskSolver(KnowledgeBase(), task, log=None if a.quiet else print, workers=a.workers)
-    ans = solver.solve()
+
+    def write(ans):
+        if a.out:
+            with open(a.out, "w", encoding="utf-8") as f:
+                json.dump(ans, f, ensure_ascii=False, indent=1, default=str)
+
+    def on_answer(ans):
+        write(ans)
+        print(f"answer so far: ${ans['cost']:,.2f} (not proven; at least ${ans['lower_bound']:,.2f} is possible)"
+              + (f", written to {a.out}" if a.out else "") + "; the search goes on", flush=True)
+    ans = solver.solve(answer_after=None if a.answer_after < 0 else a.answer_after, on_answer=on_answer)
     solver.close()
-    if a.out:
-        with open(a.out, "w", encoding="utf-8") as f:
-            json.dump(ans, f, ensure_ascii=False, indent=1, default=str)
+    write(ans)
     if ans.get("plans") is None and "groups" not in ans:
         print("no plan for the task:", ans.get("no_plan") or "the groups cannot all fit together")
         return
-    print(f"\n{ans['task_id']}: ${ans['cost']:,.2f} for the whole task "
+    print(f"\n{ans['task_id']}: ${ans['cost']:,.2f} for the whole task, proven the cheapest "
           f"({ans['stats']['branches']} branches, {ans['stats']['group_solves']} group solves, {ans['stats']['seconds']} s)")
     for gid, g in ans["groups"].items():
         ref = f", reference alone ${g['reference_cost_alone']:,.2f}" if g.get("reference_cost_alone") is not None else ""

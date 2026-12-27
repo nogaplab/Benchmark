@@ -118,7 +118,10 @@ def schedule(jobs, valid):
             res = search(counts, earn(later(left, clock.ANSWER_OFFER), kinds[k][1]), rest)
             if res is not None:
                 return [("answer", k)] + res
-        for k, (code, earns, offer) in enumerate(kinds):
+        # the most urgent first: bookings whose code runs out soonest, and only then those that start more codes
+        # (the order changes how fast an order is found, not whether one is)
+        for k in sorted(range(len(kinds)), key=lambda k: (left[at[kinds[k][0]]] or 0) if kinds[k][0] else INF):
+            code, earns, offer = kinds[k]
             if not counts[k] or (code and (left[at[code]] is None or left[at[code]] < 0)):
                 continue
             fewer = counts[:k] + (counts[k] - 1,) + counts[k + 1:]

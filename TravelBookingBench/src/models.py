@@ -11,7 +11,7 @@ environment wins). The key is never written to a log.
 Usage:
   python src/models.py list                 the named models and providers, and which keys are set
   python src/models.py check NAME [NAME..]  one small call with a tool, to test the key, the model id
-                                        and tool calling
+                                        and tool calling. NAME may be a set of models.json ("sets"), e.g. lineup
 """
 
 import json
@@ -62,8 +62,16 @@ def resolve(spec, role=None, reg=None):
     cfg = {"name": name, "provider": entry["provider"], "base_url": prov.get("base_url"), "cli": prov.get("cli", False),
            "api_key_env": prov.get("api_key_env"), "key_optional": prov.get("key_optional", False),
            "temperature": 0.7}
+    # a harness provider (harness_agent.py): the harness and its container settings, which a model may override
+    cfg.update({k: v for k, v in prov.items() if k in ("harness", "image", "auth_env", "allow_hosts")})
     cfg.update(entry)
     return cfg
+
+
+def expand(specs, reg=None):
+    """Model names, with each name of a set ("sets" in models.json) replaced by the set's models."""
+    sets = (reg or registry()).get("sets") or {}
+    return [m for s in specs for m in (sets[s] if isinstance(sets.get(s), list) else [s])]
 
 
 def api_key(cfg):
@@ -78,11 +86,14 @@ def api_key(cfg):
 def make_llm(cfg, base_url=None):
     """A ChatLLM for these settings (a ClaudeCodeLLM for the claude-code provider); base_url overrides the provider's."""
     from llm import ChatLLM, ClaudeCodeLLM
+    if cfg.get("harness"):
+        raise SystemExit(f"{cfg['name']} is a harness agent ({cfg['harness']}): it is run by harness_agent.py "
+                         f"(run_episode.py and run_batch.py do so), not called as a model")
     if cfg.get("cli"):
         return ClaudeCodeLLM(cfg["model"], effort=cfg.get("effort"))
     return ChatLLM(cfg["model"], api_key=api_key(cfg), base_url=base_url or cfg.get("base_url"),
                    temperature=cfg.get("temperature"), max_tokens=cfg.get("max_tokens"),
-                   extra_body=cfg.get("extra_body"), params=cfg.get("params"))
+                   extra_body=cfg.get("extra_body"), params=cfg.get("params"), replay=cfg.get("replay"))
 
 
 PING_TOOL = [{"type": "function", "function": {
@@ -112,14 +123,18 @@ def main(argv):
         load_env()
         print("providers:")
         for p, v in reg["providers"].items():
-            env = v.get("api_key_env")
-            print(f"  {p:<11} {v.get('base_url') or '(OpenAI default)'}  key {env}: {'set' if os.environ.get(env) else 'not set'}")
+            env = v.get("api_key_env") or v.get("auth_env")
+            where = "harness " + v["harness"] if v.get("harness") else "command line" if v.get("cli") else v.get("base_url") or "(OpenAI default)"
+            print(f"  {p:<11} {where}  " + (f"key {env}: {'set' if os.environ.get(env) else 'not set'}" if env else "no key"))
         print("models:")
         for n, v in reg["models"].items():
             print(f"  {n:<15} {v['provider']}: {v['model']}" + ("  (priced)" if v.get("price") else ""))
+        for n, v in (reg.get("sets") or {}).items():
+            if isinstance(v, list):
+                print(f"set {n}: {', '.join(v)}")
         print("defaults:", reg.get("defaults"))
         return 0
-    return 0 if all([check(s) for s in argv[1:]]) else 1
+    return 0 if all([check(s) for s in expand(argv[1:], reg)]) else 1
 
 
 if __name__ == "__main__":

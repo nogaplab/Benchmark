@@ -57,6 +57,8 @@ before = wait(env, n - 2)
 assert not any("NOTICE" in x for x in before), "came too early"
 last = wait(env, 1)[0]
 assert "NOTICE FROM A PROVIDER" in last and "B-0001" in last and "B-0002" in last, last
+# only the bookings it cancelled: not why, nor what else closes (user, 2026-12-03)
+assert "power" not in last.lower() and "Kodo Cultural Center" not in last, last
 for bid in ("B-0001", "B-0002"):
     b = booking(env, bid)
     assert b["status"] == "cancelled" and b["fee"] == 0 and b["cancelled_by_provider"] == "power-cut", b
@@ -78,6 +80,22 @@ assert booking(env, "B-0001")["status"] == "cancelled"
 r = env.call("finish", {})
 assert env.finished and "Episode finished" in r, r
 print("2. finish before the event: the event comes, finish is not accepted, the next finish ends: ok")
+
+# 2b. an event that cancels none of the agent's bookings (it cancelled the one that set it off) says nothing: no
+#     notice, finish ends the episode, and what it closes still cannot be booked
+env = BookingEnv(TASK, kb)
+book_visit(env, "E", "Fukuoka#18", "2027-10-09", "15:00")
+env.call("cancel_booking", {"booking_id": "B-0001"})
+assert not any("NOTICE" in x for x in wait(env, n + 2))
+assert EVENTS["power-cut"]["id"] in [e["id"] for e in env.provider_events if e["state"] == "came"]
+r = book_visit(env, "E", "Fukuoka#18", "2027-10-09", "15:00")
+assert "Booking ID" not in r and "NOTICE" not in r, r
+env2 = BookingEnv(TASK, kb)
+book_visit(env2, "E", "Fukuoka#18", "2027-10-09", "15:00")
+env2.call("cancel_booking", {"booking_id": "B-0001"})
+r = env2.call("finish", {})
+assert env2.finished and "NOTICE" not in r, r
+print("2b. an event that cancels none of the agent's bookings: no notice, finish ends: ok")
 
 # 3. calls outside the environment (ask_to_give_up) count too
 env = BookingEnv(TASK, kb)
@@ -145,6 +163,8 @@ for first, second in (("A", "B"), ("B", "A")):
     r2 = env.call("book_hotel", {"group": second, "hotel_id": h144["id"], "check_in": "2027-10-05", "check_out": "2027-10-08",
                                  "rooms": rooms_144(second)})
     assert "Booking ID" in r1 and "Booking ID" not in r2 and "left" in r2, (first, r1, r2)
+# attractions: limits per day (an attraction open on one day only was tried on 2026-12-03 and undone: it left
+# groups C and D with no plan together)
 for key, a, b in (("Osaka#74", "A", "C"), ("Osaka#165", "B", "D"), ("Fukuoka#118", "C", "F")):
     for first, second in ((a, b), (b, a)):
         env = BookingEnv(TASK, kb)

@@ -1,0 +1,4 @@
+task,passed,groups_passed,groups,failed_on,spent,reference_price,price_difference,end_reason,agent_steps,task_api_cost
+k00000_3,False,14,15,L: broken without permission: Bruno: attraction types none of Museum/Art Gallery (Dubai) (give-up void: its condition is not met),26038.36,22882.12,3156.24,finish,39,105.5603
+k11111_3,False,15,15,"link X-1, groups B and M: the same hotel for the first 2 night(s)",24846.97,19565.01,5281.96,finish,40,123.2099
+k00001_3,True,15,15,,25860.31,24005.0,1855.31,finish,40,89.9775

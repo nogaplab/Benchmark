@@ -5,6 +5,7 @@ Only the one-group solver is replaced, by a list of every plan a group could mak
 rules (codes, uses, requires, counts). Brute force tries every combination of the groups' plans.
 (test_task_solver.py checks the real one-group solver.)
 Run: python src/tests/test_task_solver_codes.py [number of tasks] [first seed] [tasks also solved with 4 workers]
+     [tasks also solved with an answer while the search runs]
 """
 
 import itertools
@@ -185,5 +186,28 @@ if __name__ == "__main__":
         if a.get("cost") != b.get("cost") or a["stats"]["branches"] != b["stats"]["branches"]:
             differ.append(((maker.__name__, seed), a.get("cost"), b.get("cost")))
     print(f"with 4 worker processes, the first {n_par} tasks of each kind: {len(differ)} with another answer or search")
-    assert not wrong and not endless and not differ, differ[:5]
+    # an answer while the search runs (solve(answer_after=...), user 2026-12-03): with a dive before every branching,
+    # each answer found on the way can be booked in time, costs no less than the cheapest, and its lower bound is no
+    # more than the cheapest; the last answer is the cheapest, proven
+    bad_any, n_any, early = [], int(sys.argv[4]) if len(sys.argv) > 4 else 100, 0
+    for seed, maker in itertools.product(range(first, first + n_any), makers):
+        plans, promos = maker(random.Random(seed))
+        want = brute(plans, promos)
+        got = []
+        try:
+            ans = ToySolver(plans, promos).solve(answer_after=0, on_answer=got.append)
+        except RuntimeError:
+            continue
+        early += bool(got)
+        ok = (ans.get("cost") is None) == (want is None) and (want is None or (
+            abs(ans["cost"] - want) < 0.011 and ans["proven"] is True
+            and all(not a["proven"] and a["cost"] >= want - 0.011 and a["lower_bound"] <= want + 0.011
+                    and (a["timed_calls"] is not None or not any(c["codes_used"] for c in a["groups"].values())) for a in got)))
+        if not ok:
+            bad_any.append(((maker.__name__, seed), want, ans.get("cost"), [(a["cost"], a["lower_bound"]) for a in got]))
+    print(f"with an answer while the search runs, the first {n_any} tasks of each kind: {len(bad_any)} wrong "
+          f"({early} found an answer before the end)")
+    for x in bad_any[:5]:
+        print("  seed, brute force, solver, answers on the way:", x)
+    assert not wrong and not endless and not differ and not bad_any, (differ[:5], bad_any[:5])
     print("All checks passed.")

@@ -38,6 +38,8 @@ TOOL_SCHEMAS = [
         "Shows no availability: you find out whether seats are left only by booking.",
         {"origin": S, "destination": S, "date": DATE, "depart_after": TIME, "depart_before": TIME,
          "max_price": {"type": "number", "description": "Per ticket."},
+         "airline": {"type": "array", "items": {"type": "string"},
+                     "description": "Only flights of these airlines, by airline code (the letters of the flight number, e.g. UW)."},
          "sort_by": {"type": "string", "enum": ["price", "departure_time"], "description": "Default: price."},
          "top_k": TOP_K},
         ("origin", "destination", "date")),
@@ -48,6 +50,8 @@ TOOL_SCHEMAS = [
          "min_stars": N, "min_rating": {"type": "number", "description": "0-10"},
          "max_price_per_night": {"type": "number", "description": "For a standard double room."},
          "amenities": LIST,
+         "chain": {"type": "array", "items": {"type": "string"},
+                   "description": "Only hotels of these chains, by chain or brand name as the results show them."},
          "sort_by": {"type": "string", "enum": ["rating", "price", "stars"], "description": "Default: rating, then price."},
          "top_k": TOP_K},
         ("city", "check_in", "check_out")),
@@ -61,11 +65,13 @@ TOOL_SCHEMAS = [
          "top_k": TOP_K},
         ("city", "date")),
     _fn("search_cars",
-        "Rental cars in a city (picked up at the airport) for given dates: type, seats, extras, price per day and total. "
+        "Rental cars in a city (picked up at the airport) for given dates: type, seats, rental company, extras, price per day and total. "
         "Cars can always be cancelled for free. Shows no availability.",
         {"city": CITIES, "pickup_date": DATE, "return_date": DATE,
          "car_type": {"type": "string", "description": "Compact, Economy, Sedan, SUV, Minivan, Luxury, Convertible, EV or Wagon"},
          "min_seats": I, "extra_services": LIST, "max_price_per_day": N,
+         "company": {"type": "array", "items": {"type": "string"},
+                     "description": "Only cars of these rental companies, by name as the results show them."},
          "sort_by": {"type": "string", "enum": ["price", "seats"], "description": "Default: price."},
          "top_k": TOP_K},
         ("city", "pickup_date", "return_date")),
@@ -220,3 +226,13 @@ JOINT_PLAN_SCHEMA = _fn(
         "those dates, for all the groups together. Example: {\"kind\": \"hotel\", \"id\": \"H-LIS-23\", "
         "\"room_type\": \"family\", \"dates\": [\"2027-05-10\", \"2027-05-11\"], \"left\": 1}."}},
     ("groups",))
+
+# check_trips (checker.py; user, 2026-12-03): given only with --checker, like plan_trips_together
+CHECK_SCHEMA = _fn(
+    "check_trips",
+    "Check the trips booked so far, as they are now, against every traveller's requirements. For each group it says "
+    "whether its trip is acceptable, or what makes it unacceptable: a part of the trip that is missing, a travel-time "
+    "problem, a requirement that is not met and that its traveller has not agreed to give up, a give-up whose "
+    "condition (what the traveller asked in return) is not met, or a requirement shared with another group that is "
+    "not met. It says nothing about whether a cheaper trip exists. It books nothing.",
+    {"group": {"type": "string", "enum": ["A", "B", "C"], "description": "Optional: one group. Default: every group."}})

@@ -10,6 +10,7 @@ its city (the number after "#" in hotel_key, attraction_key, car_key).
 
 import ast
 import collections
+import copy
 import csv
 import os
 
@@ -73,6 +74,30 @@ class KnowledgeBase:
 
         self._items = {}        # (kind, city) -> list of rows
         self._by_number = {}    # (kind, city) -> {n: row}
+        self._base = None       # for_task: the shared data this view changes
+        self._changes = {}      # for_task: (kind, key) -> {column: new value}
+
+    def for_task(self, task):
+        """This data as one task sees it: the shared data with the task's own changes on top (user, 2026-12-08:
+        data is changed only per task, so no other task's references move). task["data_changes"]:
+        [{"kind": "hotel" | "attraction" | "car", "key": "<city>#<n>", "set": {column: value}, "why": text}].
+        The shared rows are not touched; changed rows are copies. Without changes, the shared data itself."""
+        changes = {}
+        for c in (task or {}).get("data_changes") or []:
+            if c.get("kind") not in FILES or "#" not in str(c.get("key")) or not isinstance(c.get("set"), dict):
+                raise ValueError(f"a data change needs kind (hotel, attraction or car), key and set; got {c!r}")
+            changes[(c["kind"], c["key"])] = dict(changes.get((c["kind"], c["key"]), {}), **c["set"])
+        base = self._base or self
+        if changes == self._changes:
+            return self
+        if not changes:
+            return base
+        view = copy.copy(base)
+        view._base, view._changes, view._items, view._by_number = base, changes, {}, {}
+        for kind, key in changes:
+            if view.row(kind, key) is None:
+                raise ValueError(f"data change for an item that does not exist: {kind} {key}")
+        return view
 
     # -- cities -------------------------------------------------------------
     def city(self, name):
@@ -84,6 +109,11 @@ class KnowledgeBase:
 
     # -- hotels, attractions, cars ---------------------------------------------
     def items(self, kind, city):
+        if (kind, city) not in self._items and self._base is not None:
+            rows = [dict(r, **self._changes[(kind, r["key"])]) if (kind, r["key"]) in self._changes else r
+                    for r in self._base.items(kind, city)]
+            self._items[(kind, city)] = rows
+            self._by_number[(kind, city)] = {r["key"].split("#")[-1]: r for r in rows}
         if (kind, city) not in self._items:
             folder, pattern, key = FILES[kind]
             path = os.path.join(self.data_dir, folder, pattern.format(city=city))

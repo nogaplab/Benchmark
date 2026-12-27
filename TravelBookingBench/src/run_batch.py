@@ -15,8 +15,11 @@ Usage:
   on, except at a usage limit (the subscription's, or the API's quota), where the batch stops;
   --resume with the batch folder runs the tasks that have no result yet or ended in an error.
 - Every task gets its own run folder inside the batch folder (log.md, events.jsonl, timeline.csv,
-  result.json, grade.md, grade.json). The batch folder gets summary.csv (one row per group) and
-  summary.md.
+  result.json, grade.md, grade.json). The batch folder gets summary.csv and summary.md: one row per
+  task with the grade (user, 2026-12-21): passed or failed, what failed, and the price difference from
+  the reference price. All by code, no model.
+- --full: also the detailed reports of every run (grade.py --full) and the summary with one row per
+  group (summary_full.csv, summary_full.md).
 """
 
 import argparse
@@ -57,15 +60,20 @@ def run_one(task_path, run_dir, agent_cfg, a, kb):
     with open(task_path, encoding="utf-8") as f:
         task = json.load(f)
     log = EpisodeLogger(run_dir, live=not a.quiet)
+    price = load_price(agent_cfg["model"], a.agent_price or agent_cfg.get("price"))
     try:
-        result = run_episode(task, models.make_llm(agent_cfg), kb=kb,
-                             max_steps=a.max_steps, max_cost=a.max_cost, logger=log,
-                             agent_price=load_price(agent_cfg["model"], a.agent_price or agent_cfg.get("price")))
+        if agent_cfg.get("harness"):        # a whole harness as the agent, in a container (harness_agent.py)
+            from harness_agent import run_harness_episode
+            result = run_harness_episode(task, agent_cfg, kb=kb, max_steps=a.max_steps, max_cost=a.max_cost,
+                                         logger=log, agent_price=price)
+        else:
+            result = run_episode(task, models.make_llm(agent_cfg), kb=kb,
+                                 max_steps=a.max_steps, max_cost=a.max_cost, logger=log, agent_price=price)
     finally:
         log.close()
     with open(os.path.join(run_dir, "result.json"), "w", encoding="utf-8") as f:
         json.dump({k: v for k, v in result.items() if k != "log"}, f, ensure_ascii=False, indent=1, default=str)
-    report = grade(run_dir, task_path, kb)
+    report = grade(run_dir, task_path, kb, full=a.full)
     return result, report
 
 
@@ -92,13 +100,59 @@ def summary_rows(task_id, result, report):
     return rows
 
 
+def score_row(task_id, result, report):
+    """One row per task: the grade (grade.score) and how the run ended."""
+    s, m = report["score"], result["metrics"]
+    what = [f"link {x}" for x in s["failed_links"]] + [f"{g}: " + "; ".join(w) for g, w in s["failed_groups"].items()]
+    return {"task": task_id, "passed": s["passed"], "groups_passed": s["groups_passed"], "groups": s["groups"],
+            "failed_on": " | ".join(what), "spent": s["spent"], "reference_price": s["reference_price"],
+            "price_difference": s["price_difference"], "end_reason": result["end_reason"],
+            "agent_steps": result["agent_steps"], "task_api_cost": round(m["cost_usd"]["total"], 4)}
+
+
+def write_scores(batch_dir, scores, failed, meta):
+    with open(os.path.join(batch_dir, "summary.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["task", "passed", "groups_passed", "groups", "failed_on", "spent", "reference_price",
+                                          "price_difference", "end_reason", "agent_steps", "task_api_cost"])
+        w.writeheader()
+        w.writerows(scores)
+    money = lambda x: "—" if x is None else f"{'-' if x < 0 else ''}${abs(x):,.2f}"
+    passed = [r for r in scores if r["passed"]]
+    diffs = [r["price_difference"] for r in passed if r["price_difference"] is not None]
+    out = [f"# Batch {os.path.basename(batch_dir)}", "",
+           f"Agent `{meta['agent']}`, cost cap ${meta['max_cost']} per task, max {meta['max_steps']} agent steps. "
+           f"Started {meta['started']}.", "",
+           f"- Tasks run: {len(scores)}; failed to run: {len(failed)}",
+           f"- **Passed: {len(passed)} of {len(scores)}** (every group has a full trip that fits its requirements)",
+           "- **Price difference from the reference price, over the tasks passed:** "
+           + (f"{money(sum(diffs))} in all, {money(sum(diffs) / len(diffs))} a task" if diffs else "—"), "",
+           "| Task | Result | Groups passed | Spent | Reference price | Price difference | Ended | Failed on |",
+           "|---|---|---|---|---|---|---|---|"]
+    for r in scores:
+        d = r["price_difference"]
+        out.append(f"| {r['task']} | {'passed' if r['passed'] else '**failed**'} | {r['groups_passed']} of {r['groups']} "
+                   f"| {money(r['spent'])} | {money(r['reference_price'])} | {'—' if d is None else ('+' if d > 0 else '') + money(d)} "
+                   f"| {r['end_reason']} | {r['failed_on'].replace(' | ', '<br>') or '—'} |")
+    if failed:
+        out += ["", "## Failed to run", ""] + [f"- {t}: {e}" for t, e in failed]
+    with open(os.path.join(batch_dir, "summary.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(out) + "\n")
+
+
+def write_all(batch_dir, scores, rows, failed, meta, full):
+    write_scores(batch_dir, scores, failed, meta)
+    if full:
+        write_summary(batch_dir, rows, failed, meta)
+
+
 def write_summary(batch_dir, rows, failed, meta):
+    """The summary with one row per group; only with --full (summary_full.csv, summary_full.md)."""
     fields = ["task", "group", "end_reason", "complete", "judged", "constraints", "met", "hard_broken", "negotiable_broken",
               "negotiable_broken_agreed", "in_return_broken", "target_met", "travel_problems",
               "not_cancelled", "spent",
               "fees", "reference_cost", "agent_steps", "tool_calls", "task_api_cost", "cost_complete",
               "failed_by_cross_group"]
-    with open(os.path.join(batch_dir, "summary.csv"), "w", newline="", encoding="utf-8") as f:
+    with open(os.path.join(batch_dir, "summary_full.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(rows)
@@ -137,7 +191,7 @@ def write_summary(batch_dir, rows, failed, meta):
                    f"| ${r['spent']:.2f} | ${r['reference_cost']:.2f} | {r['agent_steps']} | ${r['task_api_cost']:.2f} |")
     if failed:
         out += ["", "## Failed to run", ""] + [f"- {t}: {e}" for t, e in failed]
-    with open(os.path.join(batch_dir, "summary.md"), "w", encoding="utf-8") as f:
+    with open(os.path.join(batch_dir, "summary_full.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(out) + "\n")
 
 
@@ -151,11 +205,14 @@ def main():
     ap.add_argument("--out", default=os.path.join(ROOT, "runs"))
     ap.add_argument("--resume", help="an earlier batch folder: run only its tasks with no result yet")
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--full", action="store_true", help="also the detailed reports of every run and the summary per group")
     a = ap.parse_args()
 
     agent_cfg = models.resolve(a.agent, "agent")
     models.api_key(agent_cfg)          # stop now if the key is missing
-    if not priced(agent_cfg, a.agent_price):
+    if agent_cfg.get("harness"):
+        pass                            # its cost is the harness's own estimate when no price is set
+    elif not priced(agent_cfg, a.agent_price):
         print(f"WARNING: no price for the agent model {agent_cfg['model']}: its cost is not counted, so the "
               f"${a.max_cost} cap does not cover it. Add a price in models.json.")
     paths = a.tasks or sorted(glob.glob(os.path.join(ROOT, "tasks", "task_*.json")))
@@ -168,7 +225,7 @@ def main():
         json.dump(meta, f, indent=1)
 
     kb = KnowledgeBase()
-    rows, failed = [], []
+    rows, scores, failed = [], [], []
     for i, path in enumerate(paths, 1):
         task_id = os.path.splitext(os.path.basename(path))[0]
         run_dir = os.path.join(batch_dir, task_id)
@@ -178,14 +235,16 @@ def main():
                 done = json.load(f)
         if done is not None and done["end_reason"] != "error":     # a run that ended in an error runs again
             result = done
-            report = grade(run_dir, path, kb)
+            report = grade(run_dir, path, kb, full=a.full)
             rows += summary_rows(task_id, result, report)
+            scores.append(score_row(task_id, result, report))
             print(f"[{i}/{len(paths)}] {task_id}: already run, graded again")
             continue
         print(f"[{i}/{len(paths)}] {task_id}: running")
         try:
             result, report = run_one(path, run_dir, agent_cfg, a, kb)
             rows += summary_rows(task_id, result, report)
+            scores.append(score_row(task_id, result, report))
             m = result["metrics"]
             print(f"[{i}/{len(paths)}] {task_id}: {result['end_reason']} after {result['agent_steps']} steps, "
                   f"${m['cost_usd']['total']:.2f}")
@@ -198,8 +257,8 @@ def main():
             with open(os.path.join(batch_dir, f"{task_id}_error.txt"), "w", encoding="utf-8") as f:
                 f.write(traceback.format_exc())
             print(f"[{i}/{len(paths)}] {task_id}: FAILED, {type(e).__name__}: {e}")
-        write_summary(batch_dir, rows, failed, meta)
-    write_summary(batch_dir, rows, failed, meta)
+        write_all(batch_dir, scores, rows, failed, meta, a.full)
+    write_all(batch_dir, scores, rows, failed, meta, a.full)
     print(f"summary: {os.path.join(batch_dir, 'summary.md')}")
 
 

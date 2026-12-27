@@ -36,7 +36,10 @@ class SimpleAgent:
             assistant["tool_calls"] = [{"id": c["id"], "type": "function",
                                         "function": {"name": c["name"], "arguments": json.dumps(c["arguments"], ensure_ascii=False)}}
                                        for c in out["tool_calls"]]
-        # the model's thinking is logged but not sent back: some APIs (DeepSeek) refuse it in the history
+        # the model's thinking is logged but not sent back: some APIs (DeepSeek) refuse it in the history.
+        # The exception is what the client asks to be put back as it came ("replay", llm.py: OpenRouter's
+        # reasoning_details, which Gemini and OpenAI models need between tool calls)
+        assistant.update(out.get("replay") or {})
         self.messages.append(assistant)
         return out
 

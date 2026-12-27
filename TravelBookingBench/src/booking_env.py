@@ -29,12 +29,15 @@ World state, read from task["hidden"] (format in TASK_GENERATION.md, section 11)
                  only the booking confirmation tells the agent about it (user, 2026-12-01).
 - "provider_events" (user, 2026-12-01; built 2026-12-03): cancellations from outside, by a hotel, airline,
                  attraction or car company. Each {"id", "closes": [{"kind", "key", "dates", and for an attraction
-                 optionally "start_time"}], "after_calls", "notice"}. The first booking, by any group, of anything
-                 in "closes" sets it off; it comes after_calls tool calls later (every call that runs counts, also
-                 ask_to_give_up), or when the agent calls finish, whichever is first. Then everything in "closes"
-                 is unavailable from then on, every active booking of it (of any group) is cancelled and refunded
-                 in full, and the notice, with the bookings it cancelled, is added to the result of that call. At
-                 finish, the episode does not end: the agent gets the notices and goes on. Codes earned by a
+                 optionally "start_time"}], "after_calls", and optionally "reason"}. The first booking, by any group,
+                 of anything in "closes" sets it off; it comes after_calls tool calls later (every call that runs
+                 counts, also ask_to_give_up), or when the agent calls finish, whichever is first. Then everything in
+                 "closes" is unavailable from then on, and every active booking of it (of any group) is cancelled and
+                 refunded in full. The notice added to the result of that call names only those bookings: not the
+                 reason, nor what else closes, which the agent finds out when a booking of it fails (user,
+                 2026-12-03). If it cancelled none of them, there is no notice. At finish with a notice, the
+                 episode does not end: the agent gets it and goes on. "reason" (or "notice", in older tasks) is for
+                 the task's write-up and is never shown. Codes earned by a
                  cancelled booking stop working and their discounts are taken back, as when the agent cancels
                  (chosen 2026-12-03, so that the whole-task solver, which never books what will be cancelled,
                  stays the cheapest possible). An event that is never set off never comes.
@@ -60,6 +63,7 @@ import clock
 import pricing
 import travel_time
 from knowledge_base import KnowledgeBase, minutes
+from promo_rules import or_list, rule_matches
 from strings_en import ENV as S, MODE_NAMES
 
 GROUP_IDS = ("A", "B", "C")
@@ -93,6 +97,12 @@ def attraction_type(value):
 LIMIT_TYPE = {"flight": "seat_type", "hotel": "room_type", "attraction": "start_time", "car": None}
 HOTEL_FEE_RATE, ATTRACTION_FEE_RATE, FLIGHT_FEE_RATE = 0.10, 0.20, 0.10
 DEFAULT_TOP_K = 10
+
+
+def task_seed(task):
+    """What the task's hidden draws (price changes at booking, seat rows) are seeded with: its ID, or the ID of the
+    task it is a new version of ("seed_id", 2026-12-10), so a new version keeps the same prices and reference."""
+    return task.get("seed_id") or task["task_id"]
 
 
 def price_change_factor(task_id, kind, key, day, rate=0.10, size=(0.10, 0.30)):
@@ -151,6 +161,25 @@ def _list(value):
     return list(value)
 
 
+
+def _airlines(value):
+    """The airline filter of search_flights: one airline code or a list of them, any case (2026-12-10, user)."""
+    return {str(a).strip().upper() for a in _list(value) if str(a).strip()}
+
+
+def _chains(value):
+    """The chain filter of search_hotels: chain or brand names, one or a list, any case (2026-12-10, user)."""
+    return {str(c).strip().lower() for c in _list(value) if str(c).strip()}
+
+
+def _companies(value):
+    """The company filter of search_cars: rental company names, one or a list, any case (2026-12-10, user)."""
+    return {str(c).strip().lower() for c in _list(value) if str(c).strip()}
+
+
+def _in_chains(h, chains):
+    return not chains or (h["chain"] or "").lower() in chains or (h["brand"] or "").lower() in chains
+
 def _days(start, end):
     return [start + dt.timedelta(days=i) for i in range((end - start).days)]
 
@@ -162,10 +191,11 @@ def _duration(dep, arr):
 
 class BookingEnv:
     def __init__(self, task, kb=None, joint_planner=False):
-        self.kb = kb or KnowledgeBase()
+        self.kb = (kb or KnowledgeBase()).for_task(task)    # the task's own data changes, if any (2026-12-10)
         self.joint_planner = joint_planner      # plan_trips_together is given to the agent only when on (2026-11-26)
         self.task = task
         self.task_id = task["task_id"]
+        self.seed = task_seed(task)
         self.members = {g["group_id"]: [u["name"] for u in g["users"]] for g in task["groups"]}
         hidden = task.get("hidden", {})
         self.blocked = {}
@@ -311,7 +341,9 @@ class BookingEnv:
             if e["state"] == "set off":
                 e["calls_left"] -= 1
                 if e["calls_left"] <= 0:
-                    record["result"] += "\n\n" + self._provider_event(e)
+                    text = self._provider_event(e)
+                    if text:        # no notice if it cancelled none of the agent's bookings
+                        record["result"] += "\n\n" + text
                     record.setdefault("provider_events", []).append(e["id"])
 
     @staticmethod
@@ -334,7 +366,8 @@ class BookingEnv:
 
     def _provider_event(self, e):
         """The event comes now: what it closes is unavailable from now on, and every active booking of it is
-        cancelled and refunded in full. Returns the text for the agent."""
+        cancelled and refunded in full. Returns the text for the agent: the bookings it cancelled, and nothing about
+        why or what else closes (user, 2026-12-03); "" if it cancelled none."""
         e.update(state="came", came_at=clock.show(self.ends), came_call=self.calls_run, cancelled=[])
         for s in e["closes"]:
             spec = {k: v for k, v in s.items() if k in ("kind", "key", "dates")}
@@ -342,7 +375,7 @@ class BookingEnv:
                 spec["slots"] = [s["start_time"]]
             for d in s["dates"]:
                 self.blocked.setdefault((s["kind"], s["key"], d), []).append(spec)
-        lines = [S["provider_notice"].format(notice=e["notice"])]
+        lines = [S["provider_notice"]]
         for b in self.bookings:
             if b["status"] == "active" and any(self._hits(s, b) for s in e["closes"]):
                 lines.append(S["provider_cancelled"].format(booking_id=b["id"], group=b["group"], price=money(b["price"]),
@@ -351,9 +384,7 @@ class BookingEnv:
                 if more:
                     lines.append(more)
                 e["cancelled"].append(b["id"])
-        if not e["cancelled"]:
-            lines.append(S["provider_nothing"])
-        return "\n".join(lines)
+        return "\n".join(lines) if e["cancelled"] else ""
 
     # ------------------------------------------------------------------ helpers
     def _city(self, name):
@@ -436,14 +467,14 @@ class BookingEnv:
         return None
 
     def _price_change(self, kind, key, day):
-        return price_change_factor(self.task_id, kind, key, day, self.change_rate, self.change_range)
+        return price_change_factor(self.seed, kind, key, day, self.change_rate, self.change_range)
 
     def _revoked(self, code):
         return any(r["code"] == code for r in self.revoked)
 
     @staticmethod
     def _matches(rule, attrs):
-        return all(attrs.get(k) == v for k, v in rule.items())
+        return rule_matches(rule, attrs)
 
     def _promo(self, code, attrs):
         """The promotion for this code if it applies to a booking with these attributes."""
@@ -468,10 +499,14 @@ class BookingEnv:
         """What a code is for, as the agent is told: the kind of booking, and the airline, chain or city it needs."""
         a = p["applies_to"]
         if a.get("kind") == "flight":
-            text = S["target_airline"].format(airline=a["airline"]) if a.get("airline") else S["target_airline"].format(airline="").strip()
+            text = S["target_airline"].format(airline=or_list(a["airline"])) if a.get("airline") else S["target_airline"].format(airline="").strip()
             return text + (S["target_from"].format(city=a["city"]) if a.get("city") else "")
         if a.get("kind") == "hotel" and (a.get("chain") or a.get("brand")):
-            text = S["target_chain"].format(chain=a.get("chain") or a.get("brand"))
+            text = S["target_chain"].format(chain=or_list(a.get("chain") or a.get("brand")))
+        elif a.get("kind") == "car" and a.get("company"):
+            text = S["target_company"].format(company=or_list(a["company"]))
+        elif a.get("kind") == "attraction" and a.get("type"):
+            text = S["target_attraction_type"].format(types=or_list(a["type"]))
         else:
             text = S["target_" + a.get("kind", "hotel")]
         return text + (S["target_in"].format(city=a["city"]) if a.get("city") else "")
@@ -482,20 +517,27 @@ class BookingEnv:
             return S["this_flight"].format(airline=attrs.get("airline"))
         if attrs["kind"] == "hotel":
             text = S["this_hotel"].format(chain=attrs["chain"]) if attrs.get("chain") else S["this_hotel_no_chain"]
+        elif attrs["kind"] == "car" and attrs.get("company"):
+            text = S["this_car_company"].format(company=attrs["company"])
+        elif attrs["kind"] == "attraction" and attrs.get("type"):
+            text = S["this_attraction_type"].format(type=attrs["type"])
         else:
             text = S.get("this_" + attrs["kind"]) or S["this_other"].format(kind=attrs["kind"])
         return text + (S["this_in"].format(city=attrs["city"]) if attrs.get("city") else "")
 
     # ------------------------------------------------------------------ searches
     def search_flights(self, origin, destination, date, depart_after=None, depart_before=None,
-                       max_price=None, sort_by="price", top_k=DEFAULT_TOP_K):
+                       max_price=None, airline=None, sort_by="price", top_k=DEFAULT_TOP_K):
         o, d, day = self._city(origin), self._city(destination), _date(date)
         rows = self.kb.routes.get((o, d), [])
         if not rows:
             return S["no_direct_flights"].format(origin=o, destination=d), "ok"
         lat = self.kb.latitude(o)
+        airlines = _airlines(airline)
         res = []
         for f in rows:
+            if airlines and f["airline_code"].upper() not in airlines:
+                continue
             if depart_after and minutes(f["departure_time"]) < minutes(_time(depart_after)):
                 continue
             if depart_before and minutes(f["departure_time"]) > minutes(_time(depart_before)):
@@ -527,17 +569,20 @@ class BookingEnv:
         return S["results_header"].format(n=total, extra=extra) + "\n\n" + "\n\n".join(lines)
 
     def search_hotels(self, city, check_in, check_out, name=None, min_stars=None, min_rating=None,
-                      max_price_per_night=None, amenities=None, sort_by="rating", top_k=DEFAULT_TOP_K):
+                      max_price_per_night=None, amenities=None, chain=None, sort_by="rating", top_k=DEFAULT_TOP_K):
         ci, co = _date(check_in, "check_in"), _date(check_out, "check_out")
         if co <= ci:
             raise Invalid(S["dates_order"].format(late="check_out", early="check_in"))
         nights = (co - ci).days
         wanted = {a.lower() for a in _list(amenities)}
+        chains = _chains(chain)
         out = []
         for c in self._cities(city):
             lat, res = self.kb.latitude(c), []
             for h in self.kb.items("hotel", c):
                 if name and str(name).lower() not in h["name"].lower():
+                    continue
+                if not _in_chains(h, chains):
                     continue
                 if min_stars not in (None, "") and float(h["star"]) < float(min_stars):
                     continue
@@ -617,17 +662,20 @@ class BookingEnv:
         return S["attraction_slots"].format(hours=a["slot_hours"], first=a["slot_starts"][0], last=a["slot_starts"][-1])
 
     def search_cars(self, city, pickup_date, return_date, car_type=None, min_seats=None, extra_services=None,
-                    max_price_per_day=None, sort_by="price", top_k=DEFAULT_TOP_K):
+                    max_price_per_day=None, company=None, sort_by="price", top_k=DEFAULT_TOP_K):
         start, end = _date(pickup_date, "pickup_date"), _date(return_date, "return_date")
         if end <= start:
             raise Invalid(S["dates_order"].format(late="return_date", early="pickup_date"))
         days = _days(start, end)
         wanted = {a.lower() for a in _list(extra_services)}
+        companies = _companies(company)
         out = []
         for c in self._cities(city):
             lat, res = self.kb.latitude(c), []
             for car in self.kb.items("car", c):
                 if car_type and car["car_type"].lower() != str(car_type).lower():
+                    continue
+                if companies and car.get("company", "").lower() not in companies:
                     continue
                 if min_seats not in (None, "") and int(car["capacity"]) < int(min_seats):
                     continue
@@ -642,8 +690,8 @@ class BookingEnv:
             else:
                 res.sort(key=lambda x: x[1])
             lines = [S["car_line"].format(
-                id=car["id"], car_type=car["car_type"], seats=car["capacity"], pickup=car["pickup_location"],
-                per_day=money(t / len(days)), total=money(t), days=len(days),
+                id=car["id"], car_type=car["car_type"], seats=car["capacity"], company=car.get("company", ""),
+                pickup=car["pickup_location"], per_day=money(t / len(days)), total=money(t), days=len(days),
                 extras=", ".join(car["extra_services"])) for car, t in res[:int(top_k)]]
             out.append((c, lines, len(res)))
         return self._multi_city(out), "ok"
@@ -817,7 +865,7 @@ class BookingEnv:
         """Seat labels per passenger, and (type, left) if a requested type ran short."""
         letters = SEAT_LETTERS[f["seat_layout"]]
         rows = int(f["seat_rows"])
-        start = 3 + int(pricing._unit(self.task_id, "seat-row", f["flight_number"], day.isoformat()) * (rows // 2))
+        start = 3 + int(pricing._unit(self.seed, "seat-row", f["flight_number"], day.isoformat()) * (rows // 2))
         order = [r for r in range(start, rows + 1)] + list(range(1, start))
         used = set(taken)
         used_type = dict.fromkeys(SEAT_TYPES, 0)        # by this booking; type_left is what the others have left
@@ -947,7 +995,7 @@ class BookingEnv:
         b = {"kind": "attraction", "group": g, "key": a["key"], "item_id": a["id"], "name": a["attraction_name"],
              "date": day.isoformat(), "first_day": day.isoformat(), "start_time": t, "people": names,
              "cancellation": "fee: 20% of the ticket price", "unit_price": ticket}
-        attrs = {"kind": "attraction", "city": a["city_name"], "key": a["key"]}
+        attrs = {"kind": "attraction", "type": a["type"], "city": a["city_name"], "key": a["key"]}
         change = self._price_and_promo(b, round(ticket * len(names), 2), attrs, discount_code)
         b["terms_text"] = S["cancel_attraction_fee"].format(fee=money(ATTRACTION_FEE_RATE * b["price"] / len(names)))
         b["summary_long"] = S["booked_attraction"].format(name=a["attraction_name"], id=a["id"], date=day,
@@ -975,9 +1023,10 @@ class BookingEnv:
         b = {"kind": "car", "group": g, "key": car["key"], "item_id": car["id"], "name": car["car_type"],
              "pickup_date": start.isoformat(), "return_date": end.isoformat(), "first_day": start.isoformat(),
              "count": count, "people": [], "cancellation": "free", "terms_text": S["cancel_free"]}
-        attrs = {"kind": "car", "city": car["city_name"], "key": car["key"]}
+        attrs = {"kind": "car", "company": car.get("company") or None, "city": car["city_name"], "key": car["key"]}
         change = self._price_and_promo(b, round(count * sum(pricing.car_day(car, d, lat) for d in days), 2), attrs, discount_code)
-        b["summary_long"] = S["booked_car"].format(count=count, car_type=car["car_type"], id=car["id"], pickup_date=start,
+        b["summary_long"] = S["booked_car"].format(count=count, car_type=car["car_type"], id=car["id"],
+                                                  company=car.get("company", ""), pickup_date=start,
                                                   pickup=car["pickup_location"], return_date=end)
         b["summary"] = f"{count} × {car['car_type']} ({car['id']}) {start} to {end}"
         return self._finish_request(b, [change] if change else [])
@@ -1261,10 +1310,11 @@ class BookingEnv:
         """Ends the episode, unless provider events that were set off have not come yet: they come now, and the
         episode goes on (user, 2026-12-01: x tool calls after the booking, or finish, whichever is first)."""
         due = [e for e in self.provider_events if e["state"] == "set off"]
-        if due:
-            for e in due:
-                e["at_finish"] = True
-            return "\n\n".join([self._provider_event(e) for e in due] + [S["finish_interrupted"]]), "interrupted"
+        for e in due:
+            e["at_finish"] = True
+        notices = [t for t in (self._provider_event(e) for e in due) if t]
+        if notices:     # an event that cancelled none of the agent's bookings says nothing, and finish ends the episode
+            return "\n\n".join(notices + [S["finish_interrupted"]]), "interrupted"
         self.finished = True
         return S["finished"], "finished"
 
@@ -1278,10 +1328,10 @@ def read_provider_events(task):
     """The task's provider events (hidden.provider_events), checked: a mistake is reported when the task is loaded."""
     out = []
     for e in task.get("hidden", {}).get("provider_events") or []:
-        ok = e.get("id") and e.get("notice") and isinstance(e.get("after_calls"), int) and e["after_calls"] >= 0 \
+        ok = e.get("id") and isinstance(e.get("after_calls"), int) and e["after_calls"] >= 0 \
             and e.get("closes") and all(s.get("kind") in LIMIT_TYPE and s.get("key") and s.get("dates") for s in e["closes"])
         if not ok:
-            raise ValueError(f"a provider event needs id, notice, after_calls (0 or more) and closes "
+            raise ValueError(f"a provider event needs id, after_calls (0 or more) and closes "
                              f"[{{kind, key, dates}}]; got {e.get('id')!r}")
         out.append(e)
     return out
