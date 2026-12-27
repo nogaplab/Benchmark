@@ -909,7 +909,7 @@ The user (2026-12-27): "for the other models, i want to run them with hermes as 
 
 **Found in the first real run:** Kimi sent every `plan_trip` call with no constraints. Hermes adds an empty field list to objects with free fields, and Kimi then writes none. The tool list given to Hermes now says that such objects take any field (`served_tools`); a direct call to Kimi with the schema as Hermes sends it gave the constraints with this and none without it.
 
-**Checked:** `src/tests/test_harness_hermes.py` (the real Hermes with a scripted model gives the same results, clock and bookings as `run_episode`; steps, tokens, price, reminder, step cap, subagents, tools shown), a long session with summing up, the smoke test, and Kimi on `demo_001`. **Not checked:** GLM (no key) and Qwen (Alibaba refuses the key: 403, the account has to be set up for paid use).
+**Checked:** `src/tests/test_harness_hermes.py` (the real Hermes with a scripted model gives the same results, clock and bookings as `run_episode`; steps, tokens, price, reminder, step cap, subagents, tools shown), a long session with summing up, the smoke test, and Kimi on `demo_001`. **Not checked:** GLM (no key) and Qwen: the user's key is a Qwen Cloud key, so the address is now `https://ap-southeast-1.maas.qwencloudapi.com/compatible-mode/v1` (user, 2026-12-27). There too every model is refused with 403 `AccessDenied.Unpurchased`; Qwen Cloud's docs give the cause as billing information not completed on the account (console, Billing).
 
 ## Other labs' models through OpenRouter (user, 2026-12-13; built, not yet run: no key on this computer)
 
