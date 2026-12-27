@@ -213,6 +213,17 @@ ok(req[0]["messages"][-1]["content"] == R.opening_message(task), "the opening me
 names = {x["function"]["name"] for x in req[0]["tools"]}
 bench = {f"mcp__tbb__{x['function']['name']}" for x in R.tools_for(task)}
 ok(bench <= names, f"all {len(bench)} benchmark tools are shown to the model")
+def free_objects(node):
+    if isinstance(node, dict):
+        yield from [node] if node.get("type") == "object" and node.get("properties") == {} else []
+        node = list(node.values())
+    for x in node if isinstance(node, list) else []:
+        yield from free_objects(x)
+
+
+plan = next(x["function"]["parameters"] for x in req[0]["tools"] if x["function"]["name"] == "mcp__tbb__plan_trip")
+free = list(free_objects(plan))
+ok(free and all(x.get("additionalProperties") is True for x in free), f"the rows of plan_trip take any field ({len(free)} kinds of row)")
 print("     Hermes's own tools:", ", ".join(sorted(names - bench)))
 ok(names - bench == {"terminal", "process", "read_file", "write_file", "patch", "search_files", "execute_code", "todo", "delegate_task"},
    "and of its own only the shell, files, code, to-do list and subagents")

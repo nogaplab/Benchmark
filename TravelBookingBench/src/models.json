@@ -12,7 +12,7 @@
     "zai":        {"base_url": "https://api.z.ai/api/paas/v4", "api_key_env": "ZAI_API_KEY",
                    "_note": "Z.AI's own API for GLM, with no go-between and no service fee (user, 2026-12-21)"},
     "alibaba":    {"base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1", "api_key_env": "DASHSCOPE_API_KEY",
-                   "_note": "Alibaba Cloud Model Studio's own API for Qwen, Singapore region (the user's key, 2026-12-21). No model entries yet: the user decides which Qwen models"},
+                   "_note": "Alibaba Cloud Model Studio's own API for Qwen, Singapore region (the user's key, 2026-12-21). One model so far, qwen4-max (user, 2026-12-27: the strongest Qwen); the Qwen sizes are still through OpenRouter"},
     "moonshot":   {"base_url": "https://api.moonshot.ai/v1", "api_key_env": "MOONSHOT_API_KEY",
                    "_note": "Moonshot's own API for Kimi, international platform, billed in USD (user, 2026-12-21)"},
     "local":      {"base_url": "http://localhost:8000/v1", "api_key_env": "LOCAL_API_KEY", "key_optional": true},
@@ -63,8 +63,8 @@
     "hermes-qwen4-max": {"provider": "hermes-harness", "model": "qwen4-max", "hermes_provider": "alibaba",
                         "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1", "auth_env": "DASHSCOPE_API_KEY",
                         "allow_hosts": ["dashscope-intl.aliyuncs.com"], "context_length": 1000000, "max_tokens": 32768,
-                        "price": {"input": 1.5, "output": 4.5, "cached_input": 0.075},
-                        "_note": "Qwen4 Max, the strongest Qwen, in Hermes, Alibaba's own API in Singapore (user, 2026-12-27). Price and context length from third-party pages of 2026-12, to be checked against the first bill. Thinking at the maker's default"},
+                        "price": {"input": 1.5, "output": 4.5, "cached_input": 0.45},
+                        "_note": "Qwen4 Max, the strongest Qwen, in Hermes, Alibaba's own API in Singapore (user, 2026-12-27). Price as qwen4-max; the context length is from third-party pages. Thinking at the maker's default"},
 
     "codex-gpt-6.3-astra": {"provider": "codex-harness", "model": "gpt-6.3-astra",
                         "price": {"input": 8.0, "output": 40.0, "cached_input": 0.4},
@@ -117,9 +117,12 @@
     "qwen4-35b":       {"provider": "openrouter", "model": "qwen/qwen4-35b-a3b",
                         "extra_body": {"provider": {"only": ["alibaba"], "allow_fallbacks": false}},
                         "_note": "the newest Qwen, small: Qwen4 35B (3B active), open weights, 2026-12-04; Alibaba's own endpoint. Reasoning on by default, high (2026-12-13)"},
-    "qwen4-max":       {"provider": "openrouter", "model": "qwen/qwen4-max",
+    "qwen4-max":       {"provider": "alibaba", "model": "qwen4-max", "temperature": null, "max_tokens": 32768, "replay": "reasoning_content",
+                        "price": {"input": 1.5, "output": 4.5, "cached_input": 0.45},
+                        "_note": "Qwen4 Max from Alibaba Cloud Model Studio's own API (user, 2026-12-27: \"I want the strongest qwen\"; each maker directly, to pay no service fee). Alibaba's flagship (closed, 2026-11-16); the id is in the model list the user's key gets. Price from a search on 2026-12-27 ($1.5 / $4.5, cached 70% off), to be checked against the first bill. No temperature sent; thinking is left at the maker's default and its text is sent back with each later call. Not yet called: on 2026-12-27 the key was refused for every model (403 AccessDenied.Unpurchased), so the account has to be set up for paid use first"},
+    "qwen4-max-or":    {"provider": "openrouter", "model": "qwen/qwen4-max",
                         "extra_body": {"provider": {"only": ["alibaba"], "allow_fallbacks": false}},
-                        "_note": "the newest Qwen, large: Qwen4 Max, Alibaba's flagship (closed, 2026-11-16). Reasoning on by default, high (2026-12-13)"}
+                        "_note": "the newest Qwen, large: Qwen4 Max, Alibaba's flagship (closed, 2026-11-16). Reasoning on by default, high (2026-12-13). Through OpenRouter; kept after qwen4-max moved to Alibaba's own API (2026-12-27)"}
   },
 
   "sets": {

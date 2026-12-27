@@ -890,30 +890,32 @@ There is no check mode without a container for these two (`--no-container` is re
 
 **Not checked** (needs the keys): a real run. To confirm on the first one: the model ids `gpt-6.3-astra` and `gemini-4-carbon` (OpenRouter's names, taken to be the makers' own) and the prices copied from OpenRouter's listing; that Codex's usage in a resumed run counts only that run; that the calls of one model message reach the server within the 0.3 s; that the Gemini CLI needs no host besides the API's; the item fields of Codex's events for its own tools (read from the documentation, which shows only some).
 
-## GLM, Kimi and Qwen in Hermes (decided 2026-12-27, user; not built)
+## GLM, Kimi and Qwen in Hermes (user, 2026-12-27; built 2026-12-27)
 
-The user (2026-12-27): "for the other models, i want to run them with hermes as the agent that runs them". Taken to mean Hermes Agent, Nous Research's open-source agent (MIT licence), not the Hermes models. It replaces the plain loop for these models. The user runs the OpenAI models separately, and may do the same with Gemini on a subscription.
+The user (2026-12-27): "for the other models, i want to run them with hermes as the agent that runs them", then "please set up the hermes agent so i can run it like i asked using the hermes agent with the model it uses as the one we choose". This is Hermes Agent, Nous Research's open-source agent (MIT licence), not the Hermes models. It replaces the plain loop for these models. The user runs the OpenAI models separately, and may do the same with Gemini on a subscription.
 
-**What follows from earlier decisions:** the five decisions of "Agents in a harness" hold (Hermes keeps its own system prompt, ours is added; its tools stay except those that reach the internet or files outside the container; its time between benchmark calls is thinking time; always a container). Each maker's own API and key, not OpenRouter. 80 steps. Traces with the reasoning text.
+**Models** (`src/models.json`, set `hermes`): `hermes-glm-5.4`, `hermes-kimi-k3`, `hermes-qwen4-max` (the strongest Qwen, user 2026-12-27), each at its maker's own API with the maker's key. Prices are those of the plain-loop entries, to be checked against the first bills.
 
-**What Hermes offers** (read in the published package `hermes-agent` 0.19.0 on 2026-12-27, not run):
-- Z.AI (`ZAI_API_KEY`), Kimi (address set by `KIMI_BASE_URL`) and DashScope (`DASHSCOPE_API_KEY`, `DASHSCOPE_BASE_URL`) are known providers.
-- MCP servers over HTTP with headers, so `src/mcp_http.py` should fit; a server can be marked safe for parallel calls (`supports_parallel_tool_calls`).
-- Its one-shot command (`-z`) prints only the final text, with no event stream. Its Python class `AIAgent` has callbacks for steps, tool calls and reasoning, an added system prompt, disabled toolsets and `max_iterations` (90 by default).
+**How to run** (from `TravelBookingBench/`, Docker running): `python src/harness_agent.py build hermes` once, `python src/harness_agent.py smoke hermes` to check without a model, then `python src/run_episode.py TASK --agent hermes-kimi-k3`, or `run_batch.py` as for any agent.
 
-**Suggested, not decided:**
-1. A small script in the container drives `AIAgent` and writes the events for `harness_agent.py`, since the command line gives no stream.
-2. **Decided (user, 2026-12-27):** a fresh session for every task; within one task the agent keeps its whole session and takes as many steps as the cap we set (80; Hermes's own limit is set so that it never stops it earlier). So: a fresh Hermes home folder for every episode, with memory and skill creation off: Hermes learns between runs, and nothing may pass from one task to another.
-3. Its helper calls (compression, titles and so on) go to the model being tested, never to another model, and count in the cost.
-4. The version is pinned, the same for all models.
+**How it works:** the five decisions of "Agents in a harness" hold. `HermesHarness` in `src/harness_agent.py`; the image and the script that runs Hermes in it are in `src/containers/hermes/`.
+- Hermes's command line has no event stream, so `tbb_hermes.py` runs its Python class and writes one line per message: text, thinking text, calls with an id each, tokens, seconds.
+- A fresh container, so a fresh Hermes, for every task; within a task its session goes on up to our step cap (80). Memory, skills and the search of earlier sessions are off, so nothing passes between tasks.
+- It keeps the shell, files, code, the to-do list and subagents. The web, browser, media and messaging tools are off, and the gate lets through only the maker's API.
+- Its own extra calls (summing up a long session) go only to the model being tested, are logged (`harness_side_call`) and count in the cost. A call to any other model is blocked.
+- The version is fixed for all models: 0.19.0.
 
-**Qwen model (user, 2026-12-27):** only the strongest one, `qwen4-max`, at Alibaba's own API (id `qwen4-max`, in the list the user's key gets from the Singapore address; no call to the model made yet). Price $1.50 / $4.50, cached $0.075, per million tokens, from third-party pages on 2026-12-27, to be checked against the first bill. In `models.json` it is still only an OpenRouter entry.
+**What Hermes does by itself, left as it is:** it wraps every benchmark result in a note that it is data from an outside source, not instructions; it sums up the session when it reaches half of the model's context.
 
-**Open:** whether the plain-loop entries stay for a comparison.
+**Found in the first real run:** Kimi sent every `plan_trip` call with no constraints. Hermes adds an empty field list to objects with free fields, and Kimi then writes none. The tool list given to Hermes now says that such objects take any field (`served_tools`); a direct call to Kimi with the schema as Hermes sends it gave the constraints with this and none without it.
+
+**Checked:** `src/tests/test_harness_hermes.py` (the real Hermes with a scripted model gives the same results, clock and bookings as `run_episode`; steps, tokens, price, reminder, step cap, subagents, tools shown), a long session with summing up, the smoke test, and Kimi on `demo_001`. **Not checked:** GLM (no key) and Qwen (Alibaba refuses the key: 403, the account has to be set up for paid use).
 
 ## Other labs' models through OpenRouter (user, 2026-12-13; built, not yet run: no key on this computer)
 
 **Each maker's own API instead (user, 2026-12-21; built, not yet called: no keys):** OpenRouter takes a fee on every purchase of credit, so the open models are called directly. `src/models.json` has two new providers, `zai` (`https://api.z.ai/api/paas/v4`, key `ZAI_API_KEY`) and `moonshot` (`https://api.moonshot.ai/v1`, key `MOONSHOT_API_KEY`), and `glm-5.4` and `kimi-k3` now use them (model ids `glm-5.4` and `kimi-k3`); the OpenRouter entries are kept as `glm-5.4-or` and `kimi-k3-or`. Qwen stays as it was until the user decides which models. What differs from OpenRouter: the API does not report a call's cost, so each entry has a `price` (GLM $1.40 / $4.40, cached $0.26; Kimi $3 / $15, cached $0.30, per million tokens, from a search on 2026-12-21, to be checked against the first bill); no temperature is sent; `max_tokens` is 32,768; and the thinking text is sent back in the assistant message on later calls (`"replay": "reasoning_content"`, `llm.py`), as these makers' thinking models expect. To check with the first key: the model ids and addresses, that thinking is on and its text comes back, and whether a newer Kimi (a K3.1 Pro was named in the search) should be used. The OpenRouter key of 2026-12-21 was accepted but its account had no credit.
+
+**Qwen at Alibaba's own API (user, 2026-12-27: "I want the strongest qwen"; entry made, not yet called).** `qwen4-max` in `src/models.json` is now Qwen4 Max at the `alibaba` provider (Alibaba Cloud Model Studio, `DASHSCOPE_API_KEY`, model id `qwen4-max`, which is in the model list the user's key gets), set up like `glm-5.4` and `kimi-k3`: no temperature sent, the thinking text sent back with each later call. The OpenRouter entry is kept as `qwen4-max-or`. The other Qwen entries (the sizes) are still through OpenRouter, so a run of the whole `lineup` set still needs `OPENROUTER_API_KEY`. Price $1.5 / $4.5 per million tokens, cached input 70% off, from a search on 2026-12-27, to be checked against the first bill. The connection check (`python src/models.py check qwen4-max`) was refused on 2026-12-27, as was every other model with this key: 403 `AccessDenied.Unpurchased`. The account has to be set up for paid use in Alibaba's console before the model can be called.
 
 Asked by the user on 2026-12-13: run the agent with Gemini's best coding model and an older Gemini, OpenAI's best coding model and an older one, GLM, Kimi K3, and Qwen in several sizes; through OpenRouter; apart from the user's files.
 

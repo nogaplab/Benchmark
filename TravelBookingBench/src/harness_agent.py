@@ -102,6 +102,10 @@ class Harness:
         """The benchmark tool's name, or None for one of the harness's own tools."""
         return name[len(self.prefix):] if (name or "").startswith(self.prefix) else None
 
+    def served_tools(self, tools):
+        """The benchmark's tools as this harness is given them."""
+        return tools
+
     def files(self, mcp_url, key, prompt_extra):
         """{path in the container: text} written before the first run: the harness's settings and our prompt."""
         return {}
@@ -424,6 +428,21 @@ class HermesHarness(Harness):
         self.cfg, self.model, self.effort, self.local = cfg, cfg["model"], cfg.get("effort"), local
         self.image = cfg.get("image", self.image)
         self.auth_env, self.allow_hosts = cfg.get("auth_env"), cfg.get("allow_hosts", [])
+
+    def served_tools(self, tools):
+        """The benchmark's tools, with every object of free fields (the rows of plan_trip) marked as taking any field.
+        Hermes adds an empty list of fields to such an object, and Kimi then writes no field at all: in the first real
+        run (2026-12-27) every plan_trip call came without its constraints. The meaning of the schema is unchanged."""
+        def mark(node):
+            if isinstance(node, list):
+                return [mark(x) for x in node]
+            if not isinstance(node, dict):
+                return node
+            node = {k: mark(v) for k, v in node.items()}
+            if node.get("type") == "object" and "properties" not in node:
+                node.setdefault("additionalProperties", True)
+            return node
+        return [{**t, "function": {**t["function"], "parameters": mark(t["function"].get("parameters") or {})}} for t in tools]
 
     def args(self, mcp_url, key, prompt_extra, session=None):
         return ["python", "/opt/tbb_hermes.py", f"{self.home}/tbb.json"] + (["--resume"] if session else [])
@@ -965,7 +984,7 @@ class HarnessRun:
         self.max_steps, self.max_cost = max_steps, max_cost
         log, env = self.log, self.env
         key = secrets.token_urlsafe(24)
-        server = ToolServer(self.tools, self.on_call, key, host="127.0.0.1" if self.local else "0.0.0.0").start()
+        server = ToolServer(self.harness.served_tools(self.tools), self.on_call, key, host="127.0.0.1" if self.local else "0.0.0.0").start()
         sandbox, stream_file = None, None
         try:
             if not self.local:
