@@ -907,7 +907,9 @@ The user (2026-12-27): "for the other models, i want to run them with hermes as 
 3. Its helper calls (compression, titles and so on) go to the model being tested, never to another model, and count in the cost.
 4. The version is pinned, the same for all models.
 
-**Open:** which Qwen models (user); whether the plain-loop entries stay for a comparison.
+**Qwen model (user, 2026-12-27):** only the strongest one, `qwen4-max`, at Alibaba's own API (id `qwen4-max`, in the list the user's key gets from the Singapore address; no call to the model made yet). Price $1.50 / $4.50, cached $0.075, per million tokens, from third-party pages on 2026-12-27, to be checked against the first bill. In `models.json` it is still only an OpenRouter entry.
+
+**Open:** whether the plain-loop entries stay for a comparison.
 
 ## Other labs' models through OpenRouter (user, 2026-12-13; built, not yet run: no key on this computer)
 
