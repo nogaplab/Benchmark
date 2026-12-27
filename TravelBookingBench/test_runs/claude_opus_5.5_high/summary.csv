@@ -1,2 +1,3 @@
 task,passed,groups_passed,groups,failed_on,spent,reference_price,price_difference,end_reason,agent_steps,task_api_cost
 k00000_3,True,15,15,,24572.93,22882.12,1690.81,finish,48,150.2926
+k00001_3,True,15,15,,26091.32,24005.0,2086.32,finish,37,96.7934
