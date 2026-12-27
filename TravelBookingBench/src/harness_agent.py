@@ -1,6 +1,7 @@
 """
 harness_agent.py — a whole agent harness as the agent under test (user, 2026-12-03): Claude Code, and since
-2026-12-13 OpenAI's Codex and Google's Gemini CLI (class _Segments says how their streams differ). The decisions are in docs/BOOKING_LAYER_PLAN.md, "Agents in a harness":
+2026-12-13 OpenAI's Codex and Google's Gemini CLI (class _Segments says how their streams differ), and since
+2026-12-27 Nous Research's Hermes Agent for GLM, Kimi and Qwen (class HermesHarness). The decisions are in docs/BOOKING_LAYER_PLAN.md, "Agents in a harness":
   - the harness keeps its own system prompt; the benchmark's prompt is added to it (Claude Code: --append-system-prompt);
   - it keeps all its own tools except those that reach the internet or files outside its container
     (Claude Code: WebFetch and WebSearch are switched off);
@@ -31,7 +32,8 @@ Cost: tokens per message from the stream; priced from model_prices.json if the m
 own total (Claude Code's estimate at API list prices) is added when the run ends.
 
 Usage (from TravelBookingBench/):
-  python src/harness_agent.py build claude-code     build the images (needs Docker); also: build codex, build gemini
+  python src/harness_agent.py build claude-code     build the images (needs Docker); also: build codex, build gemini,
+                                                    build hermes
   python src/harness_agent.py smoke codex           start the containers and check, without a model: the tool server
                                                     is reached through the gate, other hosts are not, the CLI starts
   python src/run_episode.py TASK --agent opus-high-cc
@@ -46,14 +48,18 @@ import json
 import os
 import secrets
 import shutil
+import socket
+import socketserver
 import subprocess
 import sys
 import tempfile
 import threading
 import time
 import traceback
+import urllib.parse
 
 import clock
+import models
 from booking_env import BookingEnv
 from episode_log import EpisodeLogger, summarize
 from llm import CLI_DATE_NOTE, _find_claude_cli
@@ -398,7 +404,85 @@ class GeminiHarness(_Segments):
         return []
 
 
-HARNESSES = {"claude-code": ClaudeCodeHarness, "codex": CodexHarness, "gemini": GeminiHarness}
+class HermesHarness(Harness):
+    """Nous Research's Hermes Agent, for GLM, Kimi and Qwen at their makers' own APIs (user, 2026-12-27; 0.19.0).
+    One harness for several makers, so each model of models.json says how Hermes reaches it: hermes_provider (Hermes's
+    name for the maker), base_url, auth_env (the maker's key) and allow_hosts. Hermes's command line has no event
+    stream, so containers/hermes/tbb_hermes.py runs it and writes one line per message, before the message's calls run
+    and with an id for each call. So the messages, tokens and calls are exact, as for Claude Code.
+    Our prompt is added to Hermes's system prompt. Of its tools it keeps the shell, files, code, the to-do list and
+    subagents. Off: the web, browser, media and messaging tools (they reach the internet or other models) and memory,
+    skills and the search of earlier sessions (what it learns must not pass between tasks). Every episode is a new
+    container, so a new Hermes; within a task its session goes on, and it sums up a long one by itself."""
+    name = "hermes"
+    image, default_version = "tbb-hermes", "0.19.0"
+    container_only = True
+    toolsets = ("terminal", "file", "code_execution", "todo", "delegation")
+    home = f"{HOME}/.hermes"
+
+    def __init__(self, cfg, local=False):
+        self.cfg, self.model, self.effort, self.local = cfg, cfg["model"], cfg.get("effort"), local
+        self.image = cfg.get("image", self.image)
+        self.auth_env, self.allow_hosts = cfg.get("auth_env"), cfg.get("allow_hosts", [])
+
+    def args(self, mcp_url, key, prompt_extra, session=None):
+        return ["python", "/opt/tbb_hermes.py", f"{self.home}/tbb.json"] + (["--resume"] if session else [])
+
+    def files(self, mcp_url, key, prompt_extra):
+        c = self.cfg
+        model = {"default": self.model, "provider": c.get("hermes_provider"), "base_url": c.get("base_url"),
+                 **({"context_length": c["context_length"]} if c.get("context_length") else {})}
+        config = {"model": model,
+                  "mcp_servers": {SERVER: {"url": mcp_url, "headers": {"Authorization": f"Bearer {key}"}, "timeout": 1800,
+                                           "supports_parallel_tool_calls": True, "sampling": {"enabled": False}}},
+                  "tools": {"tool_search": {"enabled": "off"}},     # the benchmark's tools are shown to the model in full
+                  "memory": {"memory_enabled": False, "user_profile_enabled": False, "nudge_interval": 0},
+                  "skills": {"creation_nudge_interval": 0}, "curator": {"enabled": False},
+                  "auxiliary": {"title_generation": {"enabled": False}},
+                  "model_catalog": {"enabled": False}, "security": {"tirith_enabled": False}}
+        settings = {"model": self.model, "provider": c.get("hermes_provider"), "base_url": c.get("base_url"),
+                    "key_env": self.auth_env, "effort": self.effort, "max_tokens": c.get("max_tokens"),
+                    "toolsets": list(self.toolsets), "server": SERVER, "prompt_file": f"{self.home}/tbb_prompt.md",
+                    "history_file": f"{self.home}/tbb_history.json", "over_text": ENV_TEXT["episode_over"]}
+        return {f"{self.home}/config.yaml": json.dumps(config, indent=1),       # JSON is YAML
+                f"{self.home}/tbb.json": json.dumps(settings, indent=1),
+                f"{self.home}/tbb_prompt.md": prompt_extra.strip() + "\n"}
+
+    def container_env(self):
+        return [self.auth_env] if self.auth_env else []
+
+    smoke_cmd = ["hermes", "mcp", "test", SERVER]
+
+    def login_hint(self):
+        return f"For {self.model} in Hermes: the maker's API key, as {self.auth_env}=... in src/.env"
+
+    @staticmethod
+    def call_id(meta):
+        return meta.get("tbb/callId")
+
+    def parse(self, d):
+        t = d.get("type")
+        if t == "init":
+            return [("init", {**d, "claude_code_version": d.get("version")})]
+        if t == "message":
+            mid, parent, usage = d["id"], d.get("parent"), d.get("usage")
+            out = [("start", mid, parent, usage, d.get("seconds") or 0)]
+            if d.get("reasoning"):
+                out.append(("block", mid, parent, {"type": "thinking", "thinking": d["reasoning"]}, usage))
+            if d.get("text"):
+                out.append(("block", mid, parent, {"type": "text", "text": d["text"]}, usage))
+            out += [("block", mid, parent, {"type": "tool_use", **c}, usage) for c in d.get("calls") or []]
+            return out + [("stop", mid, parent)]
+        if t == "tool_result":
+            return [("tool_result", d.get("id"), d.get("text") or "", None)]
+        if t == "side_call":
+            return [("side_call", d.get("task"), d.get("model"), d.get("usage"))]
+        if t == "result":
+            return [("result", {**d, "subtype": "error" if d.get("is_error") else "success"})]
+        return []
+
+
+HARNESSES = {"claude-code": ClaudeCodeHarness, "codex": CodexHarness, "gemini": GeminiHarness, "hermes": HermesHarness}
 
 
 # ---------------------------------------------------------------------------------------------------- container
@@ -418,6 +502,60 @@ def _docker(*args, check=True, **kw):
     return p
 
 
+def host_proxy():
+    """(host, port) of the proxy this computer must use for https, or None. Read from HTTPS_PROXY."""
+    url = urllib.parse.urlsplit(os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or "")
+    return (url.hostname, url.port or 80) if url.hostname else None
+
+
+def host_ca():
+    """The certificates that proxy needs (SSL_CERT_FILE), or None: only on a computer with a proxy."""
+    path = os.environ.get("SSL_CERT_FILE")
+    return path if host_proxy() and path and os.path.exists(path) else None
+
+
+class _Relay:
+    """Passes connections from the gate on to a proxy that listens only on this computer's own address (127.0.0.1),
+    which no container can reach. It listens on Docker's bridge, not on the network."""
+
+    def __init__(self, target):
+        bridge = _docker("network", "inspect", "bridge", "-f", "{{(index .IPAM.Config 0).Gateway}}").stdout.strip()
+
+        class Handler(socketserver.BaseRequestHandler):
+            def handle(self):
+                try:
+                    out = socket.create_connection(target, timeout=30)
+                except OSError:
+                    return
+                out.settimeout(None)
+
+                def pump(a, b):
+                    try:
+                        while data := a.recv(65536):
+                            b.sendall(data)
+                    except OSError:
+                        pass
+                    try:
+                        b.shutdown(socket.SHUT_WR)
+                    except OSError:
+                        pass
+                back = threading.Thread(target=pump, args=(out, self.request), daemon=True)
+                back.start()
+                pump(self.request, out)
+                back.join()
+                out.close()
+
+        class Server(socketserver.ThreadingTCPServer):
+            daemon_threads = allow_reuse_address = True
+        self.server = Server((bridge, 0), Handler)
+        self.port = self.server.server_address[1]
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+
+    def stop(self):
+        self.server.shutdown()
+        self.server.server_close()
+
+
 class DockerSandbox:
     """The agent's container on an internal network, and the gate container that is its only way out."""
 
@@ -426,7 +564,7 @@ class DockerSandbox:
         self.harness, self.mcp_port = harness, mcp_port
         self.net, self.gate, self.box = f"tbb_net_{tag}", f"tbb_gate_{tag}", f"tbb_agent_{tag}"
         self.mcp_url = f"http://{self.gate}:{GATE_MCP_PORT}/mcp"
-        self.started = []
+        self.started, self.relay = [], None
 
     def start(self):
         missing = [v for v in self.harness.container_env() if not os.environ.get(v)]
@@ -435,8 +573,12 @@ class DockerSandbox:
                              f"inside the container. {self.harness.login_hint()}")
         _docker("network", "create", "--internal", self.net)
         self.started.append(("network", self.net))
+        upstream, ca = host_proxy(), host_ca()
+        if upstream and upstream[0] in ("127.0.0.1", "localhost", "::1"):
+            self.relay = _Relay(upstream)
+            upstream = ("host.docker.internal", self.relay.port)
         _docker("run", "-d", "--rm", "--name", self.gate, "--add-host", "host.docker.internal:host-gateway",
-                "-e", f"MCP_PORT={self.mcp_port}", "-e", "ALLOW=" + ",".join(self.harness.allow_hosts), GATE_IMAGE)
+                *(["-e", f"UPSTREAM={upstream[0]}:{upstream[1]}"] if upstream else []), "-e", f"MCP_PORT={self.mcp_port}", "-e", "ALLOW=" + ",".join(self.harness.allow_hosts), GATE_IMAGE)
         self.started.append(("container", self.gate))
         _docker("network", "connect", self.net, self.gate)
         proxy = f"http://{self.gate}:{GATE_PROXY_PORT}"
@@ -444,8 +586,13 @@ class DockerSandbox:
                 "--memory", "4g", "--cpus", "2", "--pids-limit", "512",
                 "-e", f"HTTPS_PROXY={proxy}", "-e", f"HTTP_PROXY={proxy}", "-e", f"https_proxy={proxy}",
                 "-e", f"http_proxy={proxy}", "-e", f"NO_PROXY={self.gate}", "-e", f"no_proxy={self.gate}",
+                *([x for v in ("SSL_CERT_FILE", "REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE", "NODE_EXTRA_CA_CERTS")
+                   for x in ("-e", f"{v}={HOME}/.proxy-ca.crt")] if ca else []),
                 self.harness.image)
         self.started.append(("container", self.box))
+        if ca:
+            with open(ca, encoding="utf-8") as f:
+                self.write(f"{HOME}/.proxy-ca.crt", f.read())
         return self
 
     def write(self, path, text):
@@ -460,19 +607,37 @@ class DockerSandbox:
         for kind, name in reversed(self.started):
             _docker(*(["rm", "-f", name] if kind == "container" else ["network", "rm", name]), check=False)
         self.started = []
+        if self.relay:
+            self.relay.stop()
+            self.relay = None
+
+
+def _build(image, folder, *more):
+    """docker build of a folder of containers/. On a computer behind a proxy, the build uses it and its certificates
+    (extra-ca.crt, empty elsewhere), through a copy of the folder, so nothing is written in the repository."""
+    with tempfile.TemporaryDirectory() as tmp:
+        ctx = os.path.join(tmp, folder)
+        shutil.copytree(os.path.join(CONTAINERS, folder), ctx)
+        ca, proxy = host_ca(), os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+        with open(os.path.join(ctx, "extra-ca.crt"), "wb") as f:
+            if ca:
+                with open(ca, "rb") as src:
+                    f.write(src.read())
+        if host_proxy():
+            more += ("--network", "host", "--build-arg", f"HTTPS_PROXY={proxy}", "--build-arg", f"https_proxy={proxy}")
+        _docker("build", "-t", image, *more, ctx, check=True)
 
 
 def build_images(harness="claude-code", version=None):
     """docker build the gate and the harness's image. The Claude Code version defaults to the one installed here;
     Codex and the Gemini CLI to the versions their streams were read for (default_version)."""
-    _docker("build", "-t", GATE_IMAGE, os.path.join(CONTAINERS, "gate"), check=True)
+    _build(GATE_IMAGE, "gate")
     h = HARNESSES[harness]({"model": "-"}, local=True)
     if version is None and harness == "claude-code":
         out = h.version() or ""
         version = out.split()[0] if out and out[0].isdigit() else "latest"
     version = version or h.default_version
-    _docker("build", "-t", h.image, "--build-arg", f"{h.build_arg}={version}",
-            os.path.join(CONTAINERS, harness), check=True)
+    _build(h.image, harness, "--build-arg", f"{h.build_arg}={version}")
     print(f"built {GATE_IMAGE} and {h.image} ({harness} {version})")
 
 
@@ -591,9 +756,13 @@ class HarnessRun:
     def _on_event(self, ev):
         kind = ev[0]
         if kind == "start":
-            _, mid, parent, usage = ev
+            _, mid, parent, usage, *took = ev      # took: the seconds of a message that is shown only when complete
             m = self._msg(mid, parent)
-            m.update(streamed=True, usage=usage or m["usage"], t0=time.perf_counter())
+            m.update(streamed=True, usage=usage or m["usage"], t0=time.perf_counter() - sum(took))
+        elif kind == "side_call":       # a model call the harness made for itself (Hermes: summing up a long session)
+            _, task, model, usage = ev
+            rec = self._meter(usage, 0.0, None)
+            self.log.event("harness_side_call", task=task, model=model, meter=rec)
         elif kind == "delta":
             _, mid, parent, usage, stop_reason = ev
             m = self._msg(mid, parent)
@@ -894,7 +1063,12 @@ def smoke(harness):
     without any model call: the CLI is there, the tool server answers through the gate, the model's API host is
     reachable through the proxy, another host is not, and the CLI lists the tool server. No login is needed."""
     from mcp_http import ToolServer
-    h = HARNESSES[harness]({"model": "-", "name": harness})
+    cfg = {"model": "-", "name": harness}
+    if harness == "hermes":             # one harness for several makers: check the way to each of them
+        reg = models.registry()
+        mine = [models.resolve(n, reg=reg) for n in reg["models"] if models.resolve(n, reg=reg).get("harness") == harness]
+        cfg = {**mine[0], "allow_hosts": sorted({x for c in mine for x in c["allow_hosts"]})}
+    h = HARNESSES[harness](cfg)
     for v in h.container_env():
         os.environ.setdefault(v, "smoke-test-no-key")
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -917,7 +1091,7 @@ def smoke(harness):
         box.start()
         for path, text in files.items():
             box.write(path, text)
-        sh("the CLI is installed", f"{h.args(box.mcp_url, key, '')[0]} --version", show=True)
+        sh("the CLI is installed", f"{h.smoke_cmd[0] if getattr(h, 'smoke_cmd', None) else h.args(box.mcp_url, key, '')[0]} --version", show=True)
         body = '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"ping","arguments":{}}}'
         sh("the tool server answers through the gate",
            f"curl -sf -m 20 -H 'Content-Type: application/json' -H 'Authorization: Bearer {key}' -d '{body}' {box.mcp_url} | grep -q pong")

@@ -3,7 +3,9 @@
 #   port 8888  an HTTP proxy that lets through only the hosts in ALLOW (the model's API), nothing else
 #   port 8800  the benchmark's tool server, passed on to this computer (host.docker.internal:MCP_PORT)
 FROM alpine:3.20
-RUN apk add --no-cache tinyproxy socat
+# empty, except on a computer whose way to the internet is a proxy with its own certificate (harness_agent.py, _build)
+COPY extra-ca.crt /tmp/extra-ca.crt
+RUN cat /tmp/extra-ca.crt >> /etc/ssl/certs/ca-certificates.crt && apk add --no-cache tinyproxy socat
 COPY tinyproxy.conf /etc/tinyproxy/tinyproxy.conf
 COPY start.sh /start.sh
 RUN chmod +x /start.sh
