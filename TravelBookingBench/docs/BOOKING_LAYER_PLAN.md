@@ -890,6 +890,25 @@ There is no check mode without a container for these two (`--no-container` is re
 
 **Not checked** (needs the keys): a real run. To confirm on the first one: the model ids `gpt-6.3-astra` and `gemini-4-carbon` (OpenRouter's names, taken to be the makers' own) and the prices copied from OpenRouter's listing; that Codex's usage in a resumed run counts only that run; that the calls of one model message reach the server within the 0.3 s; that the Gemini CLI needs no host besides the API's; the item fields of Codex's events for its own tools (read from the documentation, which shows only some).
 
+## GLM, Kimi and Qwen in Hermes (decided 2026-12-27, user; not built)
+
+The user (2026-12-27): "for the other models, i want to run them with hermes as the agent that runs them". Taken to mean Hermes Agent, Nous Research's open-source agent (MIT licence), not the Hermes models. It replaces the plain loop for these models. The user runs the OpenAI models separately, and may do the same with Gemini on a subscription.
+
+**What follows from earlier decisions:** the five decisions of "Agents in a harness" hold (Hermes keeps its own system prompt, ours is added; its tools stay except those that reach the internet or files outside the container; its time between benchmark calls is thinking time; always a container). Each maker's own API and key, not OpenRouter. 80 steps. Traces with the reasoning text.
+
+**What Hermes offers** (read in the published package `hermes-agent` 0.19.0 on 2026-12-27, not run):
+- Z.AI (`ZAI_API_KEY`), Kimi (address set by `KIMI_BASE_URL`) and DashScope (`DASHSCOPE_API_KEY`, `DASHSCOPE_BASE_URL`) are known providers.
+- MCP servers over HTTP with headers, so `src/mcp_http.py` should fit; a server can be marked safe for parallel calls (`supports_parallel_tool_calls`).
+- Its one-shot command (`-z`) prints only the final text, with no event stream. Its Python class `AIAgent` has callbacks for steps, tool calls and reasoning, an added system prompt, disabled toolsets and `max_iterations` (90 by default).
+
+**Suggested, not decided:**
+1. A small script in the container drives `AIAgent` and writes the events for `harness_agent.py`, since the command line gives no stream.
+2. A fresh Hermes home folder for every episode, with memory and skill creation off: Hermes learns between runs, and nothing may pass from one task to another.
+3. Its helper calls (compression, titles and so on) go to the model being tested, never to another model, and count in the cost.
+4. The version is pinned, the same for all models.
+
+**Open:** which Qwen models (user); whether the plain-loop entries stay for a comparison.
+
 ## Other labs' models through OpenRouter (user, 2026-12-13; built, not yet run: no key on this computer)
 
 **Each maker's own API instead (user, 2026-12-21; built, not yet called: no keys):** OpenRouter takes a fee on every purchase of credit, so the open models are called directly. `src/models.json` has two new providers, `zai` (`https://api.z.ai/api/paas/v4`, key `ZAI_API_KEY`) and `moonshot` (`https://api.moonshot.ai/v1`, key `MOONSHOT_API_KEY`), and `glm-5.4` and `kimi-k3` now use them (model ids `glm-5.4` and `kimi-k3`); the OpenRouter entries are kept as `glm-5.4-or` and `kimi-k3-or`. Qwen stays as it was until the user decides which models. What differs from OpenRouter: the API does not report a call's cost, so each entry has a `price` (GLM $1.40 / $4.40, cached $0.26; Kimi $3 / $15, cached $0.30, per million tokens, from a search on 2026-12-21, to be checked against the first bill); no temperature is sent; `max_tokens` is 32,768; and the thinking text is sent back in the assistant message on later calls (`"replay": "reasoning_content"`, `llm.py`), as these makers' thinking models expect. To check with the first key: the model ids and addresses, that thinking is on and its text comes back, and whether a newer Kimi (a K3.1 Pro was named in the search) should be used. The OpenRouter key of 2026-12-21 was accepted but its account had no credit.
