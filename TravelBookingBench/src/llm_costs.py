@@ -117,6 +117,8 @@ class MeteredLLM:
                "cached": tokens["cached"], "cost": cost, "cost_source": source,
                "retries": len(out.get("retries") or []), "retry_errors": out.get("retries") or [],
                "context_messages": len(messages), "context_chars": sum(len(str(m.get("content") or "")) for m in messages)}
+        if out.get("replayed"):         # from an earlier part of a run that was stopped (llm.SavedReplies)
+            rec["replayed"] = True
         self.meter.add(self.role, rec)
         out["meter"] = rec
         return out

@@ -20,10 +20,12 @@ test_runs/
       events.jsonl              every tool call and result
       timeline.csv              the simulated clock
       result.json               the raw result everything above is computed from
+      replies.jsonl             every reply of the model, saved as it came: a stopped run goes on from it (since 2026-12-27)
 ```
 
 - `<model>/_old_runs/` holds runs that are not results and are not in `summary.md`. In `claude_opus_5.5_high`: `prompt_before_20261227/` (`k00000_3`, `k11111_3`, `k00001_3` of 2026-12-21/22 with their score tables and run reports, made before the prompt stated the goal of the lowest total cost and before the same-hotel sentence said "arrive on the same day"), and `interrupted_k11111_3_20261221_usage_limit/` (stopped at step 47 by the subscription's 5-hour limit; since 2026-12-22 a run waits for the limit to reset and goes on).
 - The grade and every file except `run_report.md` are written by code (`src/grade.py`, `src/run_batch.py`), with no model involved. `run_report.md` is written afterwards from those files.
+- Going on with a stopped run (`--resume`) needs the solver versions it was started with, because `plan_trip` may pick another of several plans of the same price with another version: the runs started on 2026-12-27 in the cloud use Python 3.13, highspy 1.16.1, scipy 1.18.1 on Linux. With others, the run stops with "saved run differs" and its saved replies are kept.
 - To run a model on tasks into its folder (from `TravelBookingBench/`):
   `python src/run_batch.py --agent NAME --tasks test_tasks/<task>/<task>.json ... --resume test_runs/<model folder> --full`
   Running it again with more tasks keeps the runs already there; list every task so that `summary.md` covers them all.

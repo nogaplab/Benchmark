@@ -14,6 +14,9 @@ Usage:
 - Tasks run one after another. One that fails (an API error, say) is recorded and the batch goes
   on, except at a usage limit (the subscription's, or the API's quota), where the batch stops;
   --resume with the batch folder runs the tasks that have no result yet or ended in an error.
+- A run can be stopped at any moment and goes on where it was (user, 2026-12-27): every reply is saved in
+  the run folder (replies.jsonl, llm.SavedReplies), and --resume replays them and continues live. A run that
+  ends in an error is tried again from there, up to --retries times. Not for harness agents.
 - Every task gets its own run folder inside the batch folder (log.md, events.jsonl, timeline.csv,
   result.json, grade.md, grade.json). The batch folder gets summary.csv and summary.md: one row per
   task with the grade (user, 2026-12-21): passed or failed, what failed, and the price difference from
@@ -30,6 +33,7 @@ import json
 import os
 import re
 import sys
+import time
 import traceback
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,6 +44,7 @@ import models
 from episode_log import EpisodeLogger
 from grade import grade
 from knowledge_base import KnowledgeBase
+from llm import SavedReplies
 from llm_costs import load_price
 from run_episode import DEFAULT_MAX_STEPS, run_episode
 
@@ -67,7 +72,10 @@ def run_one(task_path, run_dir, agent_cfg, a, kb):
             result = run_harness_episode(task, agent_cfg, kb=kb, max_steps=a.max_steps, max_cost=a.max_cost,
                                          logger=log, agent_price=price)
         else:
-            result = run_episode(task, models.make_llm(agent_cfg), kb=kb,
+            llm = SavedReplies(models.make_llm(agent_cfg), os.path.join(run_dir, "replies.jsonl"))
+            if llm.resumed_from:
+                print(f"{task['task_id']}: going on after {llm.resumed_from} saved replies", flush=True)
+            result = run_episode(task, llm, kb=kb,
                                  max_steps=a.max_steps, max_cost=a.max_cost, logger=log, agent_price=price)
     finally:
         log.close()
@@ -204,6 +212,8 @@ def main():
     ap.add_argument("--agent-price")
     ap.add_argument("--out", default=os.path.join(ROOT, "runs"))
     ap.add_argument("--resume", help="an earlier batch folder: run only its tasks with no result yet")
+    ap.add_argument("--retries", type=int, default=5, help="times a run that ended in an error goes on from its last step")
+    ap.add_argument("--retry-minutes", type=float, default=5)
     ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--full", action="store_true", help="also the detailed reports of every run and the summary per group")
     a = ap.parse_args()
@@ -243,6 +253,12 @@ def main():
         print(f"[{i}/{len(paths)}] {task_id}: running")
         try:
             result, report = run_one(path, run_dir, agent_cfg, a, kb)
+            for n in range(0 if agent_cfg.get("harness") else a.retries):
+                if result["end_reason"] != "error" or "saved run differs" in result["error"]:
+                    break
+                print(f"{task_id}: {result['error'][:200]}; going on from the same step in {a.retry_minutes:g} min", flush=True)
+                time.sleep(a.retry_minutes * 60)
+                result, report = run_one(path, run_dir, agent_cfg, a, kb)
             rows += summary_rows(task_id, result, report)
             scores.append(score_row(task_id, result, report))
             m = result["metrics"]

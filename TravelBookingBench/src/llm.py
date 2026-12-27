@@ -172,10 +172,12 @@ class ClaudeCodeLLM:
 
     # (user, 2026-12-21) at the subscription's usage limit the call waits and tries again until the window resets, so
     # the episode goes on where it was instead of ending in an error. The wait is not the agent's time: "seconds" is
-    # measured on the attempt that succeeds only. After limit_wait_hours without a reset the error is raised as before.
+    # measured on the attempt that succeeds only. Since 2026-12-27 it waits as long as it takes (a weekly limit can
+    # take days); with limit_wait_hours set, the error is raised after that many hours. A run whose program is stopped
+    # while it waits goes on later from the same step (SavedReplies).
     USAGE_LIMIT = re.compile(r"hit your .*limit|usage limit|rate limit|quota|limit reached|resets? (at|in)", re.I)
 
-    def __init__(self, model, effort=None, exe=None, timeout=1800, max_retries=4, limit_wait_hours=8, limit_poll_minutes=10):
+    def __init__(self, model, effort=None, exe=None, timeout=1800, max_retries=4, limit_wait_hours=None, limit_poll_minutes=10):
         self.model, self.effort, self.timeout, self.max_retries = model, effort, timeout, max_retries
         self.limit_wait_hours, self.limit_poll_minutes = limit_wait_hours, limit_poll_minutes
         self.exe = exe or os.environ.get("CLAUDE_CLI") or _find_claude_cli()
@@ -198,7 +200,10 @@ class ClaudeCodeLLM:
             args += ["--effort", self.effort]
         if tools:
             args += ["--json-schema", json.dumps(CLI_SCHEMA)]
-        env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL")}
+        # Inside a Claude Code session (a cloud session, say) the session's own variables make the CLI tell the model
+        # about that session: git, the proxy, a link to it (seen 2026-12-27). Only a login or settings folder is kept.
+        env = {k: v for k, v in os.environ.items() if k in ("CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CONFIG_DIR")
+               or not k.startswith(("CLAUDE", "CCR_", "ANTHROPIC_", "MCP_"))}
         env.update(CLAUDE_CODE_DISABLE_CLAUDE_MDS="1", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1",
                    CLAUDE_CODE_DISABLE_ATTACHMENTS="1")
         errors = []
@@ -255,10 +260,10 @@ class ClaudeCodeLLM:
                 if self.USAGE_LIMIT.search(str(e)):
                     waiting_since = waiting_since or time.time()
                     waited = (time.time() - waiting_since) / 3600
-                    if waited >= self.limit_wait_hours:
+                    if self.limit_wait_hours is not None and waited >= self.limit_wait_hours:
                         raise
                     print(f"[{time.strftime('%H:%M')}] usage limit ({str(e)[:160]}): waiting, next try in "
-                          f"{self.limit_poll_minutes} min (waited {waited:.1f} h of at most {self.limit_wait_hours})", flush=True)
+                          f"{self.limit_poll_minutes} min (waited {waited:.1f} h)", flush=True)
                     errors[:] = errors[-3:]        # the same error many times: keep the log short
                     attempt -= 1                   # waiting for the window does not use up the retries
                     time.sleep(self.limit_poll_minutes * 60)
@@ -287,6 +292,51 @@ def _find_claude_cli():
     if not hits:
         raise SystemExit("claude command line not found: install Claude Code or set CLAUDE_CLI to its path")
     return hits[-1]
+
+
+class SavedReplies:
+    """Freezes a run (user, 2026-12-27: at the usage limit "freeze it and keep going from that point"): every reply of
+    the model is written to a file as soon as it comes. If the program is stopped, at any moment, and the run is
+    started again with the same file, the saved replies are given again, without calling the model, and the run goes on
+    live after the last one. The benchmark does the same with the same replies (the clock counts the saved seconds, not
+    the real time), so the environment comes back to exactly the same state. Each saved reply has a digest of the
+    conversation it answered; if the replay ever differs from it (other prompt, task or code), the run stops with an
+    error instead of going on wrongly."""
+
+    def __init__(self, llm, path):
+        self.llm, self.path, self.model = llm, path, getattr(llm, "model", "?")
+        self.saved = []
+        if os.path.exists(path):
+            with open(path, "rb") as f:
+                data = f.read()
+            whole = data[:data.rfind(b"\n") + 1]            # a last line cut off by the stop is dropped
+            if len(whole) < len(data):
+                with open(path, "wb") as f:
+                    f.write(whole)
+            self.saved = [json.loads(line) for line in whole.decode("utf-8").splitlines() if line.strip()]
+        self.resumed_from, self.calls = len(self.saved), 0
+
+    @staticmethod
+    def digest(messages, tools):
+        import hashlib
+        text = json.dumps([messages, tools], sort_keys=True, ensure_ascii=False, default=str)
+        return hashlib.sha256(text.encode("utf-8")).hexdigest()[:20]
+
+    def chat(self, messages, tools=None):
+        digest, i = self.digest(messages, tools), self.calls
+        self.calls += 1
+        if i < len(self.saved):
+            if self.saved[i]["conversation"] != digest:
+                raise RuntimeError(f"saved run differs at reply {i + 1}: {self.path} is from another prompt, task or code")
+            return {**self.saved[i]["reply"], "replayed": True}
+        out = self.llm.chat(messages, tools=tools)
+        line = json.dumps({"n": i + 1, "at": time.strftime("%Y-%m-%d %H:%M:%S"), "conversation": digest, "reply": out},
+                          ensure_ascii=False)
+        with open(self.path, "a", encoding="utf-8", newline="\n") as f:
+            f.write(line + "\n")
+            f.flush()
+            os.fsync(f.fileno())
+        return json.loads(line)["reply"]        # the same object a replay gives
 
 
 class ScriptedLLM:
