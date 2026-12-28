@@ -1,0 +1,17 @@
+# Runs cut off before they finished
+
+The traces of 24 runs of 2026-12-28 that were cut off. They are not results and have no grade: each task was started over. The traces are kept only for analysis (user, 2026-12-28).
+
+| Folder | Runs | Why they were cut off (times in UTC) |
+|---|---|---|
+| `1_container_0331` | 4 | the cloud container stopped at about 03:31 |
+| `2_cap_removed_1458` | 4 | stopped on purpose at 14:58, to start again without the step cap |
+| `3_container_1526` | 8 | the cloud container stopped at about 15:26 |
+| `4_container_2147` | 8 | the cloud container stopped at about 21:47 |
+
+`<folder>/<task>/` has, for each run:
+- `events.jsonl.gz`: every tool call and result, and every reply with its reasoning, up to the stop
+- `harness_stream.jsonl.gz`: Hermes's raw output
+- `progress.log`: the printed progress (step, cost, time)
+
+Open a `.gz` file with `zcat FILE` or Python's `gzip.open`.
