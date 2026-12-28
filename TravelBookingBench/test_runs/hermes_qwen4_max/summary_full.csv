@@ -1,0 +1,16 @@
+task,group,end_reason,complete,judged,constraints,met,hard_broken,negotiable_broken,negotiable_broken_agreed,in_return_broken,target_met,travel_problems,not_cancelled,spent,fees,reference_cost,agent_steps,tool_calls,task_api_cost,cost_complete,failed_by_cross_group
+k00011_3,A,finish,True,True,39,36,0,3,2,1,False,0,0,1595.57,169.85,1409.52,53,581,11.112,True,False
+k00011_3,B,finish,True,True,37,30,4,3,2,1,False,0,0,1401.66,328.43,1045.7,53,581,11.112,True,False
+k00011_3,C,finish,True,True,38,31,4,3,2,0,False,1,0,1581.86,0.0,1521.75,53,581,11.112,True,False
+k00011_3,D,finish,True,True,38,31,4,3,2,0,True,2,0,1890.29,153.01,1556.06,53,581,11.112,True,False
+k00011_3,E,finish,True,True,37,30,4,3,3,0,False,0,0,1694.08,2.67,1566.93,53,581,11.112,True,False
+k00011_3,F,finish,False,False,,,,,,,,0,,1029.51,131.16,992.06,53,581,11.112,True,False
+k00011_3,G,finish,True,True,39,31,4,4,3,0,False,4,0,1465.03,2.27,1313.66,53,581,11.112,True,False
+k00011_3,H,finish,True,True,38,35,0,3,3,0,False,0,0,1325.1,11.6,1295.46,53,581,11.112,True,False
+k00011_3,I,finish,True,True,38,31,4,3,2,0,True,2,0,1020.36,20.48,821.32,53,581,11.112,True,False
+k00011_3,J,finish,True,True,38,29,5,4,2,1,False,0,0,2365.92,917.12,1343.65,53,581,11.112,True,False
+k00011_3,K,finish,True,True,38,34,0,4,1,0,True,3,1,1133.62,1.21,1118.87,53,581,11.112,True,False
+k00011_3,L,finish,True,True,38,31,5,2,0,1,False,0,0,2121.1,59.38,1407.87,53,581,11.112,True,False
+k00011_3,M,finish,True,True,38,30,5,3,1,1,False,0,0,1727.37,187.73,1141.93,53,581,11.112,True,False
+k00011_3,N,finish,True,True,38,31,4,3,1,1,False,0,0,1803.96,43.58,1658.7,53,581,11.112,True,False
+k00011_3,O,finish,True,True,38,29,5,4,2,1,True,2,0,2031.91,5.98,1743.65,53,581,11.112,True,False
