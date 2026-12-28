@@ -82,7 +82,7 @@ class FakeAPI:
     task text is in them) get the subagent's own script."""
 
     def __init__(self, messages, sub=()):
-        self.left, self.sub, self.requests = list(messages), list(sub), []
+        self.left, self.sub, self.requests, self.agents = list(messages), list(sub), [], set()
         api, lock = self, threading.Lock()
 
         class H(BaseHTTPRequestHandler):
@@ -108,6 +108,7 @@ class FakeAPI:
                     return self.reply(404, "application/json", "{}")
                 with lock:
                     api.requests.append(body)
+                    api.agents.add(self.headers.get("User-Agent"))
                     n = len(api.requests)
                     sub = "SUBTASK-1" in json.dumps([m for m in body["messages"] if m["role"] == "user"])
                     script = api.sub if sub else api.left
@@ -173,7 +174,8 @@ def harness_run(messages, sub=(), max_steps=60, thinking=lambda s: 0):
     HermesNoGate.folder = tempfile.mkdtemp(prefix="tbb_hermes_")
     log = EpisodeLogger()
     cfg = {"name": "hermes-test", "harness": "hermes-no-gate", "model": MODEL, "hermes_provider": "alibaba", "auth_env": "FAKE_KEY",
-           "base_url": here(f"http://127.0.0.1:{api.port}/v1"), "context_length": 1000000, "max_tokens": 32768, "limit_waits": [3, 4]}
+           "base_url": here(f"http://127.0.0.1:{api.port}/v1"), "context_length": 1000000, "max_tokens": 32768, "limit_waits": [3, 4],
+           "user_agent": "hermes-agent/1.0"}
     try:
         result = HA.run_harness_episode(task, cfg, kb=kb, max_steps=max_steps, logger=log, agent_price=PRICE, local=True,
                                         thinking=thinking)
@@ -213,6 +215,7 @@ ok((a["input"], a["output"], a["cached"], a["reasoning"], a["calls"]) == (1000 *
 ok(abs(h["metrics"]["cost_usd"]["agent"] - n * STEP_COST) < 1e-9, f"and priced (${h['metrics']['cost_usd']['agent']:.6f})")
 
 req = api.requests
+ok(api.agents == {"hermes-agent/1.0"}, f"every model call names the tool as user_agent says ({api.agents})")
 system = req[0]["messages"][0]["content"]
 system = system if isinstance(system, str) else json.dumps(system)
 prompt = R.system_prompt_for(task).strip()

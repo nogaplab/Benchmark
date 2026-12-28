@@ -228,6 +228,8 @@ def install(rep, cfg):
             def wrapped(self, *a, **k):
                 if k.get("model") != cfg["model"]:
                     raise RuntimeError(f"blocked a call to another model: {k.get('model')}")
+                if cfg.get("user_agent"):       # Hermes 0.19.0 calls itself Claude Code at api.kimi.com: say what it is
+                    k["extra_headers"] = {**(k.get("extra_headers") or {}), "User-Agent": cfg["user_agent"]}
                 return create(self, *a, **k)
             return wrapped
         cls.create = only_this_model()
