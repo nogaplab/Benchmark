@@ -140,6 +140,8 @@ def caps_text(meta):
 class Adopted:
     """A run started by an earlier batch process that is still going. Its exit code is not known: result.json tells."""
 
+    returncode = 0
+
     def __init__(self, pid):
         self.pid = pid
 
