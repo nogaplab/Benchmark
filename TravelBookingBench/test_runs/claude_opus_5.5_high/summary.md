@@ -2,9 +2,9 @@
 
 Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 2026-12-28 12:21.
 
-- Tasks run: 7; failed to run: 0
-- **Passed: 4 of 7** (every group has a full trip that fits its requirements)
-- **Price difference from the reference price, over the tasks passed:** $9,226.54 in all, $2,306.64 a task
+- Tasks run: 8; failed to run: 0
+- **Passed: 5 of 8** (every group has a full trip that fits its requirements)
+- **Price difference from the reference price, over the tasks passed:** $12,512.07 in all, $2,502.41 a task
 
 | Task | Result | Groups passed | Spent | Reference price | Price difference | Ended | Failed on |
 |---|---|---|---|---|---|---|---|
@@ -15,3 +15,4 @@ Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 202
 | k00100_3 | passed | 15 of 15 | $26,462.40 | $23,222.71 | +$3,239.69 | finish | — |
 | k00101_3 | **failed** | 14 of 15 | $29,066.58 | $25,673.98 | +$3,392.60 | finish | L: broken without permission: Yusuf: hotel rating at least 9.2 (Sapporo) (give-up void: its condition is not met) |
 | k00110_3 | passed | 15 of 15 | $29,819.37 | $27,609.65 | +$2,209.72 | finish | — |
+| k00111_3 | passed | 15 of 15 | $26,721.52 | $23,435.99 | +$3,285.53 | finish | — |
