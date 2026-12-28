@@ -1,0 +1,63 @@
+{
+ "task_id": "k00111_3",
+ "run": "k00111_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 4,
+  "failed_groups": {
+   "A": [
+    "the trip is incomplete: the trip lasts 3 days, not 4"
+   ],
+   "B": [
+    "broken without permission: Hiro: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Daniel: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Quinn: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Wen: pace moderate (4-6 h of visits a day)"
+   ],
+   "C": [
+    "broken without permission: Zane: attraction facilities must have City passes (Sapporo)"
+   ],
+   "D": [
+    "broken without permission: Zoe: specific attractions won't visit London#197 (London) (give-up void: its condition is not met)"
+   ],
+   "E": [
+    "broken without permission: Wanda: attraction types none of Historic Site/Landmark (Sapporo) (give-up void: its condition is not met)"
+   ],
+   "F": [
+    "broken without permission: Marco: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Fiona: specific attractions won't visit London#105 (London) (give-up void: its condition is not met)",
+    "broken without permission: Fiona: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Cyrus: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Ines: pace relaxed (2-4 h of visits a day)"
+   ],
+   "G": [
+    "the trip is incomplete: the trip lasts 3 days, not 4"
+   ],
+   "H": [
+    "broken without permission: Wim: attraction facilities must have High-speed Wi-Fi (Singapore)"
+   ],
+   "J": [
+    "broken without permission: Uma: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Lena: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Nils: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Pavel: attraction facilities must have Bar (Sapporo)",
+    "broken without permission: Pavel: pace relaxed (2-4 h of visits a day)"
+   ],
+   "K": [
+    "broken without permission: Hugo: budget at most 520",
+    "broken without permission: Jun: budget at most 525",
+    "broken without permission: Pedro: attraction types none of Historic Site/Landmark (Singapore) (give-up void: its condition is not met)",
+    "broken without permission: Pedro: budget at most 530",
+    "broken without permission: Gus: budget at most 535"
+   ],
+   "M": [
+    "broken without permission: Iris: attraction types none of Historic Site/Landmark (Singapore) (give-up void: its condition is not met)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 26168.69,
+  "reference_price": 23435.99,
+  "price_difference": 2732.7
+ }
+}
