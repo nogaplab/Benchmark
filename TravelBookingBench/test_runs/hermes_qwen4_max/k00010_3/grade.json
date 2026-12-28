@@ -1,0 +1,32 @@
+{
+ "task_id": "k00010_3",
+ "run": "k00010_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 11,
+  "failed_groups": {
+   "E": [
+    "broken without permission: Mateo: car services must have Remote shoots (Phuket) (give-up void: its condition is not met)",
+    "broken without permission: Daniel: car services must have Chauffeured car (Phuket) (give-up void: its condition is not met)"
+   ],
+   "H": [
+    "broken without permission: Marco: car services must have Roadside emergency support (Guangzhou) (give-up void: its condition is not met)",
+    "broken without permission: Gus: car services must have Advanced driving assistance systems (Guangzhou) (give-up void: its condition is not met)",
+    "broken without permission: Rina: car type is Luxury (Guangzhou) (give-up void: its condition is not met)"
+   ],
+   "K": [
+    "broken without permission: Mei: attraction facilities must have Evening shows (Guangzhou)"
+   ],
+   "M": [
+    "broken without permission: Pavel: car type is Luxury (Guangzhou) (give-up void: its condition is not met)",
+    "broken without permission: Sami: car services must have Roadside emergency support (Guangzhou) (give-up void: its condition is not met)",
+    "broken without permission: Hugo: car services must have Advanced driving assistance systems (Guangzhou) (give-up void: its condition is not met)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 27286.95,
+  "reference_price": 23298.53,
+  "price_difference": 3988.42
+ }
+}
