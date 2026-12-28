@@ -16,7 +16,8 @@ The lines:
       Two names in "calls" are ours: hermes_rejected_call (Hermes refused the call before running it, for example an
       unknown tool or arguments that are not JSON) and hermes_continued (Hermes went on by itself after this reply).
   {"type": "tool_result", "id", "text"}
-  {"type": "side_call", "task", "model", "usage"}      a model call Hermes makes for itself (summing up a long session)
+  {"type": "side_call", "task", "model", "text", "usage"}      a model call Hermes makes for itself (summing up a long
+      session); "text" is what the model wrote, the summary itself (since 2026-12-28, kept in harness_stream.jsonl)
   {"type": "waiting", "seconds", "error"}      waited at the maker's usage limit (error 429) before trying again
   {"type": "result", "session_id", "is_error", "result", "num_turns"}
 Every benchmark call carries the id of its line above (MCP _meta "tbb/callId").
@@ -140,7 +141,11 @@ class Reporter:
     def on_side_call(self, response, task, **_):
         from agent.usage_pricing import normalize_usage
         raw = getattr(response, "usage", None)
-        emit(type="side_call", task=task, model=getattr(response, "model", None),
+        try:
+            text = response.choices[0].message.content or ""
+        except Exception:
+            text = ""
+        emit(type="side_call", task=task, model=getattr(response, "model", None), text=str(text),
              usage=usage_of(normalize_usage(raw, provider=self.cfg["provider"])) if raw else None)
 
 

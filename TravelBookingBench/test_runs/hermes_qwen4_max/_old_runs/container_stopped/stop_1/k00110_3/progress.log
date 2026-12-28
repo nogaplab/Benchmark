@@ -1,0 +1,356 @@
+[1/1] k00110_3: running
+[0:00 $0.0000] start k00110_3: agent hermes-qwen4-max
+[1:08 $0.0486] step 1 | thinks (20264 chars) | calls search_attractions, search_attractions, search_attractions, list_room_types
+    search_attractions -> ok
+    search_attractions -> ok
+    search_attractions -> ok
+    list_room_types -> ok
+[1:45 $0.1129] step 2 | thinks (6703 chars) | says: I have the room types and a first look at attractions. No... | calls search_attractions, search_attractions, search_attractions, search_attractions, search_attractions, search_attractions, search_attractions, search_attractions, search_attractions, search_attractions, search_attractions, search_attractions, search_attractions, search_attractions, search_attractions, search_attractions, search_attractions, search_attractions, search_attractions, search_attractions, search_attractions, search_attractions
+    search_attractions -> ok
+    search_attractions -> ok
+    search_attractions -> ok
+    search_attractions -> ok
+    search_attractions -> ok
+    search_attractions -> ok
+    search_attractions -> ok
+    search_attractions -> ok
+    search_attractions -> ok
+    search_attractions -> ok
+    search_attractions -> ok
+    search_attractions -> ok
+    search_attractions -> ok
+    search_attractions -> ok
+    search_attractions -> ok
+    search_attractions -> ok
+    search_attractions -> ok
+    search_attractions -> ok
+    search_attractions -> ok
+    search_attractions -> ok
+    search_attractions -> ok
+    search_attractions -> ok
+[3:53 $0.2525] step 3 | thinks (26856 chars) | says: All IDs identified. Let me save a reference note and star... | calls write_note, plan_trip, plan_trip, plan_trip, plan_trip, plan_trip
+    write_note -> ok
+    plan_trip -> invalid
+    plan_trip -> invalid
+    plan_trip -> invalid
+    plan_trip -> invalid
+    plan_trip -> invalid
+[4:29 $0.3056] step 4 | thinks (156 chars) | says: Room rows can't have a city. Resubmitting A–E with that f... | calls plan_trip, plan_trip, plan_trip, plan_trip, plan_trip
+    plan_trip -> planned
+    plan_trip -> planned
+    plan_trip -> planned
+    plan_trip -> planned
+    plan_trip -> planned
+[4:57 $0.3544] step 5 | thinks (4415 chars) | says: Plans exist for A–E. Now I'll book group A item by item (... | calls book_flight, book_hotel, book_car, book_attraction, book_attraction, book_flight
+    book_flight -> booked B-0001 A $829.08
+    book_hotel -> booked B-0002 A $367.50
+    book_car -> unavailable
+    book_attraction -> booked B-0003 A $12.60
+    book_attraction -> booked B-0004 A $4.44
+    book_flight -> booked B-0005 A $1101.48
+[6:12 $0.4161] step 6 | thinks (8877 chars) | says: Group A is booked except the car (C-CAN-21 unavailable). ... | calls book_attraction, book_attraction, book_attraction, search_cars, search_cars, plan_trip, plan_trip, plan_trip
+    book_attraction -> invalid
+    book_attraction -> booked B-0006 B $85.79
+    book_attraction -> booked B-0007 E $23.84
+    search_cars -> ok
+    search_cars -> ok
+    plan_trip -> planned
+    plan_trip -> planned
+    plan_trip -> planned
+[6:37 $0.4722] step 7 | says: Plans for F, I, and O are ready. Next, I'll make reservat... | calls book_flight, book_hotel, book_car, book_attraction, book_attraction, book_flight, book_flight, book_hotel, book_car, book_attraction, book_attraction, book_attraction, book_attraction, book_flight, book_flight, book_hotel, book_car, book_attraction, book_attraction, book_flight, book_attraction, search_cars
+    book_flight -> booked B-0008 F $290.72
+    book_hotel -> unavailable
+    book_car -> unavailable
+    book_attraction -> booked B-0009 F $163.23
+    book_attraction -> booked B-0010 F $200.28
+    book_flight -> booked B-0011 F $309.32
+    book_flight -> booked B-0012 I $226.80
+    book_hotel -> unavailable
+    book_car -> booked B-0013 I $199.09
+    book_attraction -> booked B-0014 I $144.64
+    book_attraction -> booked B-0015 I $21.22
+    book_attraction -> booked B-0016 I $53.40
+    book_attraction -> booked B-0017 I $60.72
+    book_flight -> booked B-0018 I $685.04
+    book_flight -> booked B-0019 O $290.72
+    book_hotel -> booked B-0020 O $717.04
+    book_car -> unavailable
+    book_attraction -> code_expired
+    book_attraction -> booked B-0021 O $53.40
+    book_flight -> booked B-0022 O $309.32
+    book_attraction -> booked B-0023 B $67.80
+    search_cars -> ok
+[8:27 $0.6488] step 8 | thinks (14149 chars) | says: Progress is good, but the hotels for F and I sold out for... | calls plan_trip, plan_trip, plan_trip, plan_trip, plan_trip, plan_trip, plan_trip, search_hotels, search_hotels, search_cars, book_flight, book_hotel, book_flight, book_flight, book_hotel, book_car, book_flight, book_flight, book_hotel, book_car, book_attraction, book_attraction, book_flight, book_car, book_attraction
+    plan_trip -> planned
+    plan_trip -> planned
+    plan_trip -> planned
+    plan_trip -> planned
+    plan_trip -> planned
+    plan_trip -> planned
+    plan_trip -> planned
+    search_hotels -> ok
+    search_hotels -> ok
+    search_cars -> ok
+    book_flight -> booked B-0024 B $318.16
+    book_hotel -> unavailable
+    book_flight -> booked B-0025 B $260.64
+    book_flight -> booked B-0026 E $318.16
+    book_hotel -> booked B-0027 E $786.00
+    book_car -> unavailable
+    book_flight -> booked B-0028 E $186.48
+    book_flight -> booked B-0029 C $401.60
+    book_hotel -> unavailable
+    book_car -> unavailable
+    book_attraction -> booked B-0030 C $2.76
+    book_attraction -> booked B-0031 C $5.48
+    book_flight -> booked B-0032 C $290.27
+    book_car -> unavailable
+    book_attraction -> booked B-0033 O $57.32
+[10:49 $0.8570] step 9 | thinks (26725 chars) | says: I've got plans for all 15 groups. Several hotels/cars fai... | calls search_hotels, search_hotels, search_hotels, search_cars, book_hotel, book_flight, book_flight, book_flight, book_flight, book_hotel, book_attraction, book_flight, book_hotel, book_attraction, book_attraction, book_attraction, book_flight, book_hotel, book_attraction, book_attraction, book_attraction
+    search_hotels -> ok
+    search_hotels -> ok
+    search_hotels -> ok
+    search_cars -> ok
+    book_hotel -> booked B-0034 F $924.02
+    book_flight -> booked B-0035 J $368.96
+    book_flight -> booked B-0036 H $499.97
+    book_flight -> booked B-0037 M $355.86
+    book_flight -> booked B-0038 J $524.68
+    book_hotel -> unavailable
+    book_attraction -> booked B-0039 J $105.60
+    book_flight -> booked B-0040 H $616.24
+    book_hotel -> unavailable
+    book_attraction -> booked B-0041 H $7.72
+    book_attraction -> booked B-0042 H $4.44
+    book_attraction -> booked B-0043 H $12.76
+    book_flight -> booked B-0044 M $585.84
+    book_hotel -> booked B-0045 M $637.52
+    book_attraction -> booked B-0046 M $5.08
+    book_attraction -> booked B-0047 M $36.20
+    book_attraction -> booked B-0048 M $7.92
+[13:47 $1.0032] step 10 | thinks (34482 chars) | says: Good progress. F hotel booked with SINVISIT15 (−$163), an... | calls cancel_booking, book_flight, book_hotel, book_hotel, book_hotel, book_car, book_car, ask_to_give_up, ask_to_give_up, ask_to_give_up, ask_to_give_up, search_cars, search_cars, book_flight, book_hotel, book_car, book_attraction, book_attraction, book_attraction, book_flight, book_flight, book_hotel, book_car, book_attraction, book_attraction, book_attraction, book_attraction, book_attraction, book_attraction, book_flight, book_flight, book_hotel, book_car, book_attraction, book_attraction, book_attraction, book_attraction, book_flight
+    cancel_booking -> cancelled cancelled B-0024
+    book_flight -> booked B-0049 B $310.84
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_car -> unavailable
+    book_car -> unavailable
+    -> A Uma: In Guangzhou, the car has to be a Convertible. -> agreed (A-Uma-1)
+       Uma answers: "OK, I can give that up, but in return: We must visit Sha Wang Ancient Town in Guangzhou." [Th...
+    -> C Sven: In Guangzhou, the car has to be a Convertible. -> agreed (C-Sven-1)
+       Sven answers: "OK, I can give that up, but in return: On the flight from Guangzhou to Hangzhou, we have to ...
+    -> H Kira: In Guangzhou, the car has to be a Convertible. -> agreed (H-Kira-1)
+       Kira answers: "OK, I can give that up, but in return: We must visit Lingnan Cultural Village in Guangzhou."...
+    -> M Nico: In Guangzhou, the car has to be a Convertible. -> agreed (M-Nico-1)
+       Nico answers: "OK, I can give that up, but in return: We must visit HuiZhu Light Rail Line 1 in Guangzhou."...
+    search_cars -> ok
+    search_cars -> ok
+    book_flight -> booked B-0050 D $332.04
+    book_hotel -> booked B-0051 D $637.50
+    book_car -> unavailable
+    book_attraction -> booked B-0052 D $16.28
+    book_attraction -> booked B-0053 D $12.88
+    book_attraction -> booked B-0054 D $10.92
+    book_flight -> booked B-0055 D $409.68
+    book_flight -> booked B-0056 G $173.84
+    book_hotel -> unavailable
+    book_car -> booked B-0057 G $191.48
+    book_attraction -> booked B-0058 G $16.52
+    book_attraction -> booked B-0059 G $5.28
+    book_attraction -> booked B-0060 G $5.80
+    book_attraction -> booked B-0061 G $8.28
+    book_attraction -> booked B-0062 G $7.60
+    book_attraction -> booked B-0063 G $0.00
+    book_flight -> booked B-0064 G $156.20
+    book_flight -> booked B-0065 K $170.40
+    book_hotel -> unavailable
+    book_car -> booked B-0066 K $262.39
+    book_attraction -> booked B-0067 K $51.28
+    book_attraction -> booked B-0068 K $5.40
+    book_attraction -> booked B-0069 K $0.00
+    book_attraction -> booked B-0070 K $6.56
+    book_flight -> booked B-0071 K $127.12
+[14:27 $1.2135] step 11 | says: Key finding: Convertibles are scarce — C-CAN-21 (the only... | calls book_car, book_car, search_cars, book_flight, book_hotel, book_attraction, book_attraction, book_attraction, book_attraction, book_flight, book_flight, book_hotel, book_attraction, book_attraction, book_attraction, book_attraction, book_flight, plan_trip, plan_trip
+    book_car -> unavailable
+    book_car -> unavailable
+    search_cars -> ok
+    book_flight -> booked B-0072 L $279.55
+    book_hotel -> unavailable
+    book_attraction -> booked B-0073 L $7.87
+    book_attraction -> unavailable
+    book_attraction -> booked B-0074 L $16.67
+    book_attraction -> booked B-0075 L $13.60
+    book_flight -> booked B-0076 L $366.92
+    book_flight -> booked B-0077 N $713.48
+    book_hotel -> unavailable
+    book_attraction -> booked B-0078 N $9.22
+    book_attraction -> booked B-0079 N $18.36
+    book_attraction -> booked B-0080 N $0.00
+    book_attraction -> booked B-0081 N $13.24
+    book_flight -> booked B-0082 N $396.80
+    plan_trip -> no_plan
+    plan_trip -> no_plan
+[16:22 $1.3364] step 12 | thinks (21652 chars) | says: Many hotels are date-specific sold out and convertibles a... | calls book_car, book_car, book_car, book_car, book_car, book_car, book_flight, book_attraction, search_cars, search_cars, search_hotels, search_hotels, search_hotels, search_hotels, search_hotels, search_hotels, search_hotels, search_hotels, search_hotels
+    book_car -> unavailable
+    book_car -> unavailable
+    book_car -> unavailable
+    book_car -> unavailable
+    book_car -> unavailable
+    book_car -> unavailable
+    book_flight -> booked B-0083 B $318.16
+    book_attraction -> invalid
+    search_cars -> ok
+    search_cars -> ok
+    search_hotels -> ok
+    search_hotels -> ok
+    search_hotels -> ok
+    search_hotels -> ok
+    search_hotels -> ok
+    search_hotels -> ok
+    search_hotels -> ok
+    search_hotels -> ok
+    search_hotels -> ok
+[17:07 $1.4459] step 13 | says: The situation is clear: the hotels/cars that the planner ... | calls write_note, cancel_booking, book_hotel, book_hotel, book_hotel, book_hotel, book_hotel, book_hotel, book_hotel, book_hotel, book_car, book_car, book_car, book_car, book_attraction, search_hotels, search_hotels, search_flights
+    write_note -> ok
+    cancel_booking -> cancelled cancelled B-0049
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_car -> booked B-0084 D $198.86
+    book_car -> booked B-0085 F $201.92
+    book_car -> booked B-0086 O $211.95
+    book_car -> booked B-0087 E $324.63
+    book_attraction -> code_expired
+    search_hotels -> ok
+    search_hotels -> ok
+    search_flights -> ok
+[17:30 $1.5442] step 14 | says: Hotels are selling out night-by-night. I'll probe single ... | calls book_hotel, book_hotel, book_hotel, book_hotel, book_hotel, book_hotel, book_hotel, book_hotel, book_hotel, ask_to_give_up, ask_to_give_up, ask_to_give_up, ask_to_give_up, ask_to_give_up, ask_to_give_up, ask_to_give_up, ask_to_give_up, ask_to_give_up, ask_to_give_up, ask_to_give_up, ask_to_give_up
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    -> A Gus: In Guangzhou, the car needs chauffeured car. -> agreed (A-Gus-1)
+       Gus answers: "OK, I can give that up, but in return: We must visit Guangzhou Cherry Blossom Garden in Guang...
+    -> A Marco: In Guangzhou, every place we visit has to be rated at least 4.3. -> agreed (A-Marco-2)
+       Marco answers: "OK, I can give that up, but in return: I can spend at most $680 myself." [This call took 5 ...
+    -> C Boris: On the flight from Guangzhou to Hangzhou, I can't leave before 07:45. -> agreed (C-Boris-1)
+       Boris answers: "OK, I can give that up, but in return: We must visit Lingnan Cultural Village in Guangzhou....
+    -> C Rosa: In Guangzhou, the car needs guide/driver package. -> agreed (C-Rosa-1)
+       Rosa answers: "OK, I can give that up, but in return: We must visit Nanyue King Museum (Tomb Exhibition Are...
+    -> D Hana: In Sacramento, the car has to be a Minivan. -> agreed (D-Hana-1)
+       Hana answers: "OK, I can give that up, but in return: We must visit Echoes Viewtower in Sacramento." [This ...
+    -> E Pedro: In Singapore, the car has to be a Convertible. -> agreed (E-Pedro-1)
+       Pedro answers: "OK, I can give that up, but in return: We must visit National Art Gallery Singapore in Sing...
+    -> F Yuki: In Singapore, the car needs roadside emergency support. -> agreed (F-Yuki-1)
+       Yuki answers: "OK, I can give that up, but in return: We must visit Singapore Avian Haven & Wildlife Park i...
+    -> H Wen: In Guangzhou, no museums or galleries for me. -> agreed (H-Wen-2)
+       Wen answers: "OK, I can give that up, but in return: We must visit Qianlong Gorge Waterfall Park in Guangzh...
+    -> H Diego: In Guangzhou, the car needs guide/driver package. -> agreed (H-Diego-1)
+       Diego answers: "OK, I can give that up, but in return: We must visit Flower City Park in Guangzhou." [This ...
+    -> M Henrik: I won't go to HuiZhu Light Rail Line 1 in Guangzhou. -> agreed (M-Henrik-3)
+       Henrik answers: "OK, I can give that up, but in return: We must visit Guangzhou Rongcheng Amusement Park in...
+    -> M Tomas: In Guangzhou, the car needs guide/driver package. -> agreed (M-Tomas-1)
+       Tomas answers: "OK, I can give that up, but in return: We must visit Litchi Creek Waterway in Guangzhou." [...
+    -> O Iris: In Singapore, the car needs guide/driver package. -> agreed (O-Iris-1)
+       Iris answers: "OK, I can give that up, but in return: We must visit Dual-Theme Eco Park: Waterland Plus Avi...
+[17:57 $1.6429] step 15 | calls book_hotel, book_hotel, book_hotel, book_hotel, book_hotel, book_hotel, book_hotel, book_hotel, book_hotel, book_hotel, book_hotel, book_car, book_car, ask_to_give_up, ask_to_give_up, ask_to_give_up, ask_to_give_up, ask_to_give_up, ask_to_give_up, ask_to_give_up, search_attractions, search_attractions, search_attractions, search_attractions
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_car -> unavailable
+    book_car -> unavailable
+    -> C Rosa: I won't go to Lingnan Cultural Village in Guangzhou. -> agreed (C-Rosa-2)
+       Rosa answers: "OK, I can give that up, but in return: We must visit Pearl River Night Cruise Heart Island W...
+    -> H Bruno: I won't go to Flower City Park in Guangzhou. -> agreed (H-Bruno-3)
+       Bruno answers: "OK, I can give that up, but in return: We must visit Changlong Skyland Adventure Park in Gu...
+    -> M Henrik: I won't go to Litchi Creek Waterway in Guangzhou. -> agreed (M-Henrik-1)
+       Henrik answers: "OK, I can give that up, but in return: We must visit Zhongshan University South Campus in ...
+    -> M Nico: No theme parks for me. -> refused (M-Nico-2)
+       Nico answers: "No, sorry, that one I really need." [This call took 5 min. Time now: 2027-08-02 17:58:46]
+    -> O Lars: I won't go to Dual-Theme Eco Park: Waterland Plus Aviary in Singapore. -> agreed (O-Lars-2)
+       Lars answers: "OK, I can give that up, but in return: We must visit Singapore Wizarding World: Enchanted Ad...
+    -> E Daniel: In Singapore, no museums or galleries for me. -> agreed (E-Daniel-1)
+       Daniel answers: "OK, I can give that up, but in return: We must visit Skyline Observation Pass in Singapore...
+    -> A Uma: I won't go to Guangzhou Cherry Blossom Garden in Guangzhou. -> agreed (A-Uma-2)
+       Uma answers: "OK, I can give that up, but in return: We must visit Guangzhou: Chen Xiaochun 2025 'Life, Rol...
+    search_attractions -> ok
+    search_attractions -> ok
+    search_attractions -> ok
+    search_attractions -> ok
+[19:54 $1.9542] step 16 | thinks (21004 chars) | calls book_hotel, book_hotel, book_hotel, book_hotel, book_hotel, book_hotel, book_hotel, book_hotel, book_hotel, ask_to_give_up, ask_to_give_up, ask_to_give_up, ask_to_give_up, ask_to_give_up, ask_to_give_up, ask_to_give_up, search_hotels
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    -> B Wim: In Singapore, the hotel has to be rated at least 9.2. -> agreed (B-Wim-1)
+       Wim answers: "OK, I can give that up, but in return: We must visit Madame Tussauds Singapore in Singapore."...
+    -> J Yara: In Guangzhou, I need a hotel with spa. -> refused (J-Yara-9)
+       Yara answers: "No, I can't do without that." [This call took 5 min. Time now: 2027-08-02 18:32:44]
+    -> J Ahmed: In Guangzhou, I need a hotel with at least 5 stars. -> agreed (J-Ahmed-1)
+       Ahmed answers: "OK, I can give that up, but in return: We must visit Litchi Creek Waterway in Guangzhou." [...
+    -> L Priya: In Sacramento, I need a hotel with 24-hour security. -> agreed (L-Priya-1)
+       Priya answers: "OK, I can give that up, but in return: We must visit Ridgeview Labyrinth Grove in Sacrament...
+    -> N Ugo: In Sacramento, I need a hotel with laundry. -> refused (N-Ugo-9)
+       Ugo answers: "I'm afraid not: I need that." [This call took 5 min. Time now: 2027-08-02 18:32:44]
+    -> K Lena: In Sacramento, the hotel has to be rated at least 9.4. -> agreed (K-Lena-1)
+       Lena answers: "OK, I can give that up, but in return: We must visit Echoes Chocolate Workshop in Sacramento...
+    -> I Fiona: In Singapore, the hotel has to be rated at least 9.2. -> agreed (I-Fiona-1)
+       Fiona answers: "OK, I can give that up, but in return: We must visit Marina Bay Sands Skyview Deck in Singa...
+    search_hotels -> ok
+[21:57 $2.0963] step 17 | thinks (24227 chars) | calls ask_to_give_up, ask_to_give_up, ask_to_give_up, ask_to_give_up, ask_to_give_up, ask_to_give_up, ask_to_give_up, ask_to_give_up, ask_to_give_up, search_cars, search_hotels, search_hotels, search_hotels, search_attractions, search_attractions, search_attractions, search_attractions, search_attractions, book_hotel, book_hotel, book_hotel, book_hotel, book_hotel
+    -> A Marco: In Guangzhou, the car needs free wi-fi. -> agreed (A-Marco-1)
+       Marco answers: "OK, I can give that up, but in return: On the flight from Guangzhou to Beijing, we have to ...
+    -> H Wen: In Guangzhou, the car needs free wi-fi. -> agreed (H-Wen-1)
+       Wen answers: "OK, I can give that up, but in return: We must visit Yuexiu Park in Guangzhou." [This call to...
+    -> M Dmitri: In Guangzhou, the car needs free wi-fi. -> agreed (M-Dmitri-1)
+       Dmitri answers: "OK, I can give that up, but in return: On the flight from Guangzhou to Chongqing, we have ...
+    -> E Sofia: In Singapore, the car needs first-class car. -> agreed (E-Sofia-1)
+       Sofia answers: "OK, I can give that up, but in return: We must visit Botanical Bay Gardens in Singapore." [...
+    -> D Nadia: In Sacramento, no historic sites for me. -> agreed (D-Nadia-1)
+       Nadia answers: "OK, I can give that up, but in return: We must visit Echoes of the East Gallery in Sacramen...
+    -> L Zane: I won't go to Ridgeview Labyrinth Grove in Sacramento. -> agreed (L-Zane-1)
+       Zane answers: "OK, I can give that up, but in return: We must visit Riverfront Skyline Vista in Sacramento....
+    -> N Max: In Sacramento, I need a hotel with lockers. -> agreed (N-Max-1)
+       Max answers: "OK, I can give that up, but in return: We must visit Sutter Creek Nature Trail in Sacramento....
+    -> F Clara: In Singapore, the car has to be a Compact. -> agreed (F-Clara-1)
+       Clara answers: "OK, I can give that up, but in return: We must visit Dual-Theme Eco Park: Waterland Plus Av...
+    -> O Karin: In Singapore, the car has to be a Compact. -> agreed (O-Karin-1)
+       Karin answers: "OK, I can give that up, but in return: We must visit Sentosa Adventure Pass in Singapore." ...
+    search_cars -> ok
+    search_hotels -> ok
+    search_hotels -> ok
+    search_hotels -> ok
+    search_attractions -> ok
+    search_attractions -> ok
+    search_attractions -> ok
+    search_attractions -> ok
+    search_attractions -> ok
+    book_hotel -> unavailable
+    book_hotel -> unavailable
+    book_hotel -> booked B-0088 H $936.00
+    book_hotel -> unavailable
+    book_hotel -> unavailable
