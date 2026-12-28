@@ -1,0 +1,33 @@
+task,passed,groups_passed,groups,failed_on,spent,reference_price,price_difference,end_reason,agent_steps,task_api_cost
+k00000_3,False,14,15,L: broken without permission: Bruno: attraction types none of Museum/Art Gallery (Dubai) (give-up void: its condition is not met),24386.43,22882.12,1504.31,finish,233,1.9678
+k00001_3,False,14,15,J: broken without permission: Chen: specific attractions won't visit Guangzhou#92 (Guangzhou) (give-up void: its condition is not met),25233.92,24005.0,1228.92,finish,247,1.9776
+k00010_3,False,14,15,G: broken without permission: Sven: specific attractions won't visit Salt Lake#262 (Salt Lake) (give-up void: its condition is not met),28306.45,23298.53,5007.92,finish,288,2.1695
+k00011_3,False,12,15,B: the trip is incomplete: no hotel for everyone in London on the night of 2027-10-06 | D: the trip is incomplete: no hotel for everyone in Nagoya on the night of 2027-10-08 | F: broken without permission: Hugo: car needs a car in Bangkok,20893.37,19937.13,956.24,finish,303,2.9914
+k00100_3,True,15,15,,24564.5,23222.71,1341.79,finish,214,2.1853
+k00101_3,True,15,15,,26267.6,25673.98,593.62,finish,296,2.4247
+k00110_3,True,15,15,,27916.07,27609.65,306.42,finish,253,2.1369
+k00111_3,False,13,15,C: broken without permission: Zane: attraction types none of Historic Site/Landmark (Sapporo) (give-up void: its condition is not met) | K: broken without permission: Gus: attraction rating at least 4.1 (Singapore) (give-up void: its condition is not met),25398.49,23435.99,1962.5,finish,238,2.1309
+k01000_3,True,15,15,,27782.25,27280.68,501.57,finish,257,2.1469
+k01001_3,True,15,15,,27207.25,26488.94,718.31,finish,236,2.2308
+k01010_3,True,15,15,,25200.77,24591.19,609.58,finish,261,2.1102
+k01011_3,True,15,15,,34569.95,28777.18,5792.77,finish,344,2.3676
+k01100_3,True,15,15,,28942.25,27905.74,1036.51,finish,282,2.3167
+k01101_3,True,15,15,,22757.1,21861.93,895.17,finish,313,3.0421
+k01110_3,True,15,15,,24736.62,23194.73,1541.89,finish,334,3.0325
+k01111_3,False,14,15,H: broken without permission: Chloe: specific attractions won't visit Guangzhou#93 (Guangzhou) (give-up void: its condition is not met),27005.84,24852.33,2153.51,finish,367,4.0775
+k10000_3,True,15,15,,25553.16,23029.58,2523.58,finish,382,2.4236
+k10001_3,True,15,15,,27456.84,25542.17,1914.67,finish,259,2.1796
+k10010_3,True,15,15,,24163.25,21758.47,2404.78,finish,373,2.791
+k10011_3,True,15,15,,25295.27,24315.34,979.93,finish,234,2.0638
+k10100_3,True,15,15,,26676.38,23789.04,2887.34,finish,313,2.7063
+k10101_3,True,15,15,,21958.24,20089.36,1868.88,finish,345,3.4137
+k10110_3,True,15,15,,29169.27,28056.0,1113.27,finish,297,2.9222
+k10111_3,True,15,15,,26961.7,24496.41,2465.29,finish,376,3.7895
+k11000_3,True,15,15,,24803.01,23578.27,1224.74,finish,304,1.9963
+k11001_3,True,15,15,,24904.15,23250.21,1653.94,finish,332,2.4759
+k11010_3,True,15,15,,26938.75,23813.74,3125.01,finish,316,2.2412
+k11011_3,True,15,15,,28761.05,26709.16,2051.89,finish,286,2.0429
+k11100_3,False,14,15,"B: the trip is incomplete: flights [('London', 'Dublin')] do not visit the cities [['London']] once each, from Dublin",26133.92,25791.86,342.06,finish,378,3.6896
+k11101_3,True,15,15,,22935.02,20941.56,1993.46,finish,306,2.7407
+k11110_3,False,12,15,"G: broken without permission: Yusuf: attraction facilities must have Group tours (Bangkok) (give-up void: its condition is not met) | H: broken without permission: Emil: hotel stars at least 4.0 (Sacramento) (give-up void: its condition is not met) | I: the trip is incomplete: flights [('Bangkok', 'Ho Chi Minh')] do not visit the cities [['Bangkok']] once each, from Ho Chi Minh",24669.99,23897.53,772.46,finish,337,3.7212
+k11111_3,False,14,15,J: broken without permission: Omar: pace relaxed (2-4 h of visits a day); broken without permission: Mina: pace relaxed (2-4 h of visits a day); broken without permission: Laura: pace relaxed (2-4 h of visits a day); broken without permission: Sami: pace relaxed (2-4 h of visits a day),22132.06,19565.01,2567.05,finish,354,5.4117

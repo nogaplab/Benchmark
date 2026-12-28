@@ -1,0 +1,24 @@
+{
+ "task_id": "k00011_3",
+ "run": "k00011_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 12,
+  "failed_groups": {
+   "B": [
+    "the trip is incomplete: no hotel for everyone in London on the night of 2027-10-06"
+   ],
+   "D": [
+    "the trip is incomplete: no hotel for everyone in Nagoya on the night of 2027-10-08"
+   ],
+   "F": [
+    "broken without permission: Hugo: car needs a car in Bangkok"
+   ]
+  },
+  "failed_links": [],
+  "spent": 20893.37,
+  "reference_price": 19937.13,
+  "price_difference": 956.24
+ }
+}

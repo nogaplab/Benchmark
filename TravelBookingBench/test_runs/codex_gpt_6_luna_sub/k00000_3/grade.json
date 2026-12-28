@@ -1,0 +1,43 @@
+{
+ "task_id": "k00000_3",
+ "run": "k00000_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 6,
+  "failed_groups": {
+   "A": [
+    "broken without permission: Grace: flight times not after 19:00 (Chiang Mai→Bangkok)"
+   ],
+   "F": [
+    "broken without permission: Rosa: attraction types none of Historic Site/Landmark (Dubai)",
+    "broken without permission: Uma: hotel chain avoids Halden"
+   ],
+   "H": [
+    "broken without permission: Alma: hotel stars at least 3.5 (Sacramento)"
+   ],
+   "I": [
+    "broken without permission: Clara: attraction facilities must have Benches/rest areas (Bangkok)"
+   ],
+   "J": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "L": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "M": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "N": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "O": [
+    "the trip is incomplete: nothing booked"
+   ]
+  },
+  "failed_links": [],
+  "spent": 15027.97,
+  "reference_price": 22882.12,
+  "price_difference": -7854.15
+ }
+}

@@ -40,8 +40,15 @@ def mcp(name, args):
         return json.loads(r.read())["result"]["content"][0]["text"]
 
 
+if kind == "codex":
+    state.setdefault("sessions", []).append(sys.argv[5] or None)
 save()
 if kind == "codex":
+    if state["messages"][state["pos"]].get("before_thread"):
+        state["pos"] += 1
+        save()
+        emit({"type": "error", "message": "429"})
+        sys.exit(1)
     emit({"type": "thread.started", "thread_id": "thread-1"})
     emit({"type": "turn.started"})
 else:
@@ -77,6 +84,9 @@ while state["pos"] < len(state["messages"]):
             item += 1
             ids.append(f"call_{state['runs']}_{item}")
             emit({"type": "tool_use", "tool_name": ("mcp_tbb_" if who == "bench" else "") + name, "tool_id": ids[-1], "parameters": args})
+    if kind == "codex" and "failure" in m:
+        emit({"type": "turn.failed", "error": {"message": m["failure"]}})
+        sys.exit(1)
     if not uses:
         break
     outs = []

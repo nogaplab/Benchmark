@@ -1,0 +1,21 @@
+{
+ "task_id": "k11111_3",
+ "run": "k11111_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 14,
+  "failed_groups": {
+   "J": [
+    "broken without permission: Omar: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Mina: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Laura: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Sami: pace relaxed (2-4 h of visits a day)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 22132.06,
+  "reference_price": 19565.01,
+  "price_difference": 2567.05
+ }
+}

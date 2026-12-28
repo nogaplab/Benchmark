@@ -1,0 +1,24 @@
+{
+ "task_id": "k11110_3",
+ "run": "k11110_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 12,
+  "failed_groups": {
+   "G": [
+    "broken without permission: Yusuf: attraction facilities must have Group tours (Bangkok) (give-up void: its condition is not met)"
+   ],
+   "H": [
+    "broken without permission: Emil: hotel stars at least 4.0 (Sacramento) (give-up void: its condition is not met)"
+   ],
+   "I": [
+    "the trip is incomplete: flights [('Bangkok', 'Ho Chi Minh')] do not visit the cities [['Bangkok']] once each, from Ho Chi Minh"
+   ]
+  },
+  "failed_links": [],
+  "spent": 24669.99,
+  "reference_price": 23897.53,
+  "price_difference": 772.46
+ }
+}

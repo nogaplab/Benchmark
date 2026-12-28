@@ -1,0 +1,18 @@
+{
+ "task_id": "k01111_3",
+ "run": "k01111_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 14,
+  "failed_groups": {
+   "H": [
+    "broken without permission: Chloe: specific attractions won't visit Guangzhou#93 (Guangzhou) (give-up void: its condition is not met)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 27005.84,
+  "reference_price": 24852.33,
+  "price_difference": 2153.51
+ }
+}

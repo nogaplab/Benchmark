@@ -79,18 +79,18 @@ def fake(base, kind):
         state_file = None
 
         def args(self, mcp_url, key, prompt_extra, session=None):
-            return [sys.executable, FAKE, mcp_url, key, self.state_file, kind]
+            return [sys.executable, FAKE, mcp_url, key, self.state_file, kind, session or ""]
     HA.HARNESSES[Fake.name] = Fake
     return Fake
 
 
-def harness_run(cls, messages, max_steps=60):
+def harness_run(cls, messages, max_steps=60, thinking=lambda s: 0):
     fd, cls.state_file = tempfile.mkstemp(suffix=".json")
     with os.fdopen(fd, "w", encoding="utf-8") as f:
         json.dump({"messages": messages, "pos": 0, "prompts": []}, f)
     log = EpisodeLogger()
-    result = HA.run_harness_episode(task, {"name": cls.name, "harness": cls.name, "model": "fake-model"}, kb=kb,
-                                    max_steps=max_steps, logger=log, agent_price=PRICE, local=True, thinking=lambda s: 0)
+    result = HA.run_harness_episode(task, {"name": cls.name, "harness": cls.name, "model": "fake-model", "limit_wait_seconds": 1}, kb=kb,
+                                    max_steps=max_steps, logger=log, agent_price=PRICE, local=True, thinking=thinking)
     log.close()
     with open(cls.state_file, encoding="utf-8") as f:
         state = json.load(f)
@@ -151,6 +151,32 @@ for base, kind in ((HA.CodexHarness, "codex"), (HA.GeminiHarness, "gemini")):
 
     h, _ = harness_run(cls, MESSAGES, max_steps=3)
     ok(h["end_reason"] == "max_steps" and h["agent_steps"] == 3, f"max_steps stops the harness ({h['end_reason']}, {h['agent_steps']})")
+
+# A completed booking, an interrupted block, another failed retry and a final finish.
+cls = fake(HA.ChatGPTCodex, "codex")
+book, finish = MESSAGES[2], MESSAGES[-1]
+baseline, _ = harness_run(cls, [book, finish])
+durations = []
+limited, state = harness_run(cls, [book, {"content": "partial", "failure": "usage limit"},
+                                   dict(book, thinking="partial", failure="rate limit"), finish],
+                             max_steps=2, thinking=lambda s: durations.append(s) or 0)
+waits = [e for e in limited["log"] if e["type"] == "harness_waiting"]
+ok(state["sessions"] == [None, "thread-1", "thread-1"] and
+   state["prompts"] == [R.opening_message(task), "Continue.", "Continue."], "same thread, neutral resumes")
+ok([e["seconds"] for e in waits] == [1, 1] and [e["step"] for e in waits] == [1, 1] and
+   [e["total_wait_seconds"] for e in waits] == [0, 1], "both waits logged at the booking step")
+ok(limited["end_reason"] == "finish" and limited["agent_steps"] == 2 and not reminders(limited),
+   "failed fragments use no steps and trigger no reminders")
+ok(len(brief(limited)) == 1 and brief(limited) == brief(baseline) and pairs(limited) == pairs(baseline),
+   "one booking, no duplicate call or lost result")
+ok(limited["clock"] == baseline["clock"] and len(durations) == 2 and
+   durations[-1] < 1, "thinking excludes both waits")
+early, state = harness_run(cls, [{"before_thread": True}, finish])
+ok(early["end_reason"] == "finish" and state["sessions"] == [None, None] and
+   state["prompts"] == [R.opening_message(task)] * 2, "retry original opening before thread.started")
+failed, state = harness_run(cls, [{"failure": "invalid model"}])
+ok(failed["end_reason"] == "error" and "invalid model" in failed["error"] and state["runs"] == 1,
+   "ordinary Codex error still ends the episode")
 
 for name in ("codex", "gemini"):
     try:

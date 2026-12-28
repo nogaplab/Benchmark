@@ -31,8 +31,23 @@ test_runs/
   Running it again with more tasks keeps the runs already there; list every task so that `summary.md` covers them all.
 - Several models one after another, each into its own folder here (the folder is the model's name in `src/models.json` with `-` turned to `_`, or its `folder` there):
   `python src/run_lineup.py --models glm-5.4 kimi-k3 --tasks test_tasks/<task>/<task>.json ... --test-runs --full --max-cost N`
-- Every run is capped at 80 agent steps (user, 2026-12-21; the default of `run_batch.py`). The first two Opus runs were made before that, with a cap of 150.
+- The default cap is 80 agent steps (user, 2026-12-21; the default of `run_batch.py`). The first two Opus runs were made before that, with a cap of 150.
 
 | Folder | Model in `src/models.json` | What it is |
 |---|---|---|
 | `claude_opus_5.5_high` | `opus-high-sub` | Claude Opus 5.5, high effort, on the subscription (`ClaudeCodeLLM`: only the prompt and the tool results) |
+
+## Codex subscription results
+
+Both batches used medium effort with a $250 estimated cost cap per task and unlimited steps. The estimates use the same Astra reference rates for both models. The earlier 80-step attempts are excluded.
+
+| Folder | Model | Graded tasks | Passed |
+|---|---|---:|---:|
+| [codex_gpt_6.3_astra_sub](codex_gpt_6.3_astra_sub/summary.md) | GPT-6.3 Astra | 32 | 23 |
+| [codex_gpt_6_luna_sub](codex_gpt_6_luna_sub/summary.md) | GPT-6 Luna | 10 | 0 |
+
+Luna stopped during task 11. Only its first ten graded runs are published. The task list in batch.json records the original schedule. Codex logs its CLI events in harness_stream.jsonl. The replies.jsonl replay mechanism is for agents outside a harness. In these runs, checkpoint validation could not confirm the grouped tool calls during live execution. The logs support reporting but do not guarantee recovery of a live session.
+
+To rebuild only the eight-section Codex reports from saved files, run `python src/codex_run_report.py` from TravelBookingBench.
+
+Luna k00000_3 has a logging gap at step 12. Seven plan_trip calls were listed, four tool results were logged, and no step_end was recorded. Its timeline has 362 rows for 363 turns. The original grade and logs are retained without reconstructing missing events.

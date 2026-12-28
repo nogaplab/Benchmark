@@ -64,7 +64,8 @@ def priced(cfg, override):
 def run_one(task_path, run_dir, agent_cfg, a, kb):
     with open(task_path, encoding="utf-8") as f:
         task = json.load(f)
-    log = EpisodeLogger(run_dir, live=not a.quiet)
+    subscription = agent_cfg.get("harness") == "codex-chatgpt"
+    log = EpisodeLogger(run_dir, live=not a.quiet, append=subscription)
     price = load_price(agent_cfg["model"], a.agent_price or agent_cfg.get("price"))
     try:
         if agent_cfg.get("harness"):        # a whole harness as the agent, in a container (harness_agent.py)
@@ -79,8 +80,12 @@ def run_one(task_path, run_dir, agent_cfg, a, kb):
                                  max_steps=a.max_steps, max_cost=a.max_cost, logger=log, agent_price=price)
     finally:
         log.close()
-    with open(os.path.join(run_dir, "result.json"), "w", encoding="utf-8") as f:
+    if subscription and result["end_reason"] == "error":
+        raise RuntimeError(result["error"] or "Codex episode interrupted")
+    target = os.path.join(run_dir, "result.json")
+    with open(target + ".tmp", "w", encoding="utf-8") as f:
         json.dump({k: v for k, v in result.items() if k != "log"}, f, ensure_ascii=False, indent=1, default=str)
+    os.replace(target + ".tmp", target)
     report = grade(run_dir, task_path, kb, full=a.full)
     return result, report
 
@@ -128,7 +133,7 @@ def write_scores(batch_dir, scores, failed, meta):
     passed = [r for r in scores if r["passed"]]
     diffs = [r["price_difference"] for r in passed if r["price_difference"] is not None]
     out = [f"# Batch {os.path.basename(batch_dir)}", "",
-           f"Agent `{meta['agent']}`, cost cap ${meta['max_cost']} per task, max {meta['max_steps']} agent steps. "
+           f"Agent `{meta['agent']}`, cost cap ${meta['max_cost']} per task, {('max ' + str(meta['max_steps'])) if meta['max_steps'] is not None else 'unlimited'} agent steps. "
            f"Started {meta['started']}.", "",
            f"- Tasks run: {len(scores)}; failed to run: {len(failed)}",
            f"- **Passed: {len(passed)} of {len(scores)}** (every group has a full trip that fits its requirements)",
@@ -173,7 +178,7 @@ def write_summary(batch_dir, rows, failed, meta):
     lost = [t for t, r in linked.items() if r["failed_by_cross_group"]]
     out = [f"# Batch {os.path.basename(batch_dir)}", "",
            f"Agent `{meta['agent']}`, scripted travellers, cost cap ${meta['max_cost']} per task, "
-           f"max {meta['max_steps']} agent steps. Started {meta['started']}.", "",
+           f"{('max ' + str(meta['max_steps'])) if meta['max_steps'] is not None else 'unlimited'} agent steps. Started {meta['started']}.", "",
            f"- Tasks run: {len(tasks)}; failed to run: {len(failed)}",
            f"- API cost: ${total_cost:.2f}" + ("" if all(r["cost_complete"] for r in rows) else " (some calls unpriced)"),
            f"- Groups with a complete trip: {sum(1 for r in rows if r['complete'])} of {len(rows)}",
@@ -219,6 +224,10 @@ def main():
     a = ap.parse_args()
 
     agent_cfg = models.resolve(a.agent, "agent")
+    if a.max_steps == 0:
+        if agent_cfg.get("harness") != "codex-chatgpt" or not 0 < a.max_cost < float("inf") or not agent_cfg.get("price"):
+            ap.error("Unlimited steps require priced subscription Codex and a positive finite budget")
+        a.max_steps = None
     models.api_key(agent_cfg)          # stop now if the key is missing
     if agent_cfg.get("harness"):
         pass                            # its cost is the harness's own estimate when no price is set
@@ -273,6 +282,9 @@ def main():
             with open(os.path.join(batch_dir, f"{task_id}_error.txt"), "w", encoding="utf-8") as f:
                 f.write(traceback.format_exc())
             print(f"[{i}/{len(paths)}] {task_id}: FAILED, {type(e).__name__}: {e}")
+            if agent_cfg.get("harness") == "codex-chatgpt":
+                write_all(batch_dir, scores, rows, failed, meta, a.full)
+                raise SystemExit("Batch paused. Review the failed episode before continuing.")
         write_all(batch_dir, scores, rows, failed, meta, a.full)
     write_all(batch_dir, scores, rows, failed, meta, a.full)
     print(f"summary: {os.path.join(batch_dir, 'summary.md')}")

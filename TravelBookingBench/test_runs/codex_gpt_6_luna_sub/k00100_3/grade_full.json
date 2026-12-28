@@ -1,0 +1,1169 @@
+{
+ "task_id": "k00100_3",
+ "run": "k00100_3",
+ "groups": [
+  {
+   "group": "A",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Diego": 0.0,
+     "Nora": 0.0,
+     "Marco": 0.0,
+     "Emil": 0.0
+    }
+   },
+   "reference_cost": 958.76,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "B",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Ana": 0.0,
+     "Xenia": 0.0,
+     "Mina": 0.0,
+     "Pavel": 0.0
+    }
+   },
+   "reference_cost": 957.62,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "C",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Rhea": 0.0,
+     "Grace": 0.0,
+     "Henrik": 0.0,
+     "Boris": 0.0
+    }
+   },
+   "reference_cost": 1121.25,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "D",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Ugo": 0.0,
+     "Jonas": 0.0,
+     "Nico": 0.0,
+     "Max": 0.0
+    }
+   },
+   "reference_cost": 1539.76,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "E",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Clara": 0.0,
+     "Lars": 0.0,
+     "Vera": 0.0,
+     "Chen": 0.0
+    }
+   },
+   "reference_cost": 1975.86,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "F",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Daniel": 0.0,
+     "Rina": 0.0,
+     "Idris": 0.0,
+     "Tara": 0.0
+    }
+   },
+   "reference_cost": 1305.42,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "G",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Aiko": 0.0,
+     "Dana": 0.0,
+     "Omar": 0.0,
+     "Rosa": 0.0
+    }
+   },
+   "reference_cost": 1184.34,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "H",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Sara": 0.0,
+     "Carlos": 0.0,
+     "Malik": 0.0,
+     "Cyrus": 0.0
+    }
+   },
+   "reference_cost": 1644.5,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "I",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Elena": 0.0,
+     "Hana": 0.0,
+     "Chloe": 0.0,
+     "Kenji": 0.0
+    }
+   },
+   "reference_cost": 1934.48,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "J",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Ines": 0.0,
+     "Wim": 0.0,
+     "Quinn": 0.0,
+     "Mei": 0.0
+    }
+   },
+   "reference_cost": 1383.16,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "K",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Gus": 0.0,
+     "Laura": 0.0,
+     "Sven": 0.0,
+     "Soren": 0.0
+    }
+   },
+   "reference_cost": 1085.09,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "L",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Delia": 0.0,
+     "Yara": 0.0,
+     "Nils": 0.0,
+     "Paolo": 0.0
+    }
+   },
+   "reference_cost": 1931.42,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "M",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Ravi": 0.0,
+     "Wen": 0.0,
+     "Zoe": 0.0,
+     "Uma": 0.0
+    }
+   },
+   "reference_cost": 2058.64,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "N",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Ahmed": 0.0,
+     "Yusuf": 0.0,
+     "Olga": 0.0,
+     "Ben": 0.0
+    }
+   },
+   "reference_cost": 1234.94,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "O",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Amara": 0.0,
+     "Ivy": 0.0,
+     "Oskar": 0.0,
+     "Tess": 0.0
+    }
+   },
+   "reference_cost": 2907.47,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  }
+ ],
+ "run_counts": {
+  "outside_opening_hours": 0,
+  "invalid_calls": 16,
+  "unavailable": 0,
+  "offers_accepted": 0,
+  "offers_declined": 0,
+  "cancellations": 0,
+  "give_up_requests": {
+   "total": 0,
+   "agreed": 0,
+   "refused": 0,
+   "no_match": 0,
+   "already_agreed": 0
+  },
+  "time": {
+   "minutes": 37.0,
+   "thinking_minutes": 3.0,
+   "expired_code_tries": 0,
+   "expired_offer_answers": 0,
+   "missed_free_cancellations": 0,
+   "fees_after_free_cancellation": 0,
+   "discounts_taken_back": []
+  },
+  "promo_codes_used": [],
+  "promo_codes_revoked": [],
+  "provider_events": [],
+  "end_reason": "finish"
+ },
+ "codes": {
+  "summary": {
+   "planned_uses": 41,
+   "done": 0,
+   "by_state": {
+    "done": 0,
+    "no_code": 0,
+    "other_code": 0,
+    "taken_back": 0,
+    "cancelled": 0,
+    "other_item": 0,
+    "not_booked": 41
+   },
+   "reference_saves": 1445.78,
+   "planned_saved": 0,
+   "run_saves": 0,
+   "run_uses_active": 0,
+   "run_uses_not_planned": 0,
+   "codes_in_reference": 6,
+   "codes_in_reference_earned": 0,
+   "missed": 0,
+   "missed_saving": 0,
+   "expired_tries": 0,
+   "lost": 0
+  },
+  "codes": [
+   {
+    "code": "BZTOUR20",
+    "earned_by_rule": "flights of BZ",
+    "applies_to": "visits of type Museum/Art Gallery or Nature/Scenery/Park in Salt Lake",
+    "discount": 0.2,
+    "limit_minutes": 80,
+    "reference_earned_by": {
+     "group": "L",
+     "booking": "BZ 0234"
+    },
+    "reference_uses": 13,
+    "reference_saves": 193.82,
+    "earned": null,
+    "lost": null,
+    "planned_done": 0,
+    "run_uses_active": 0,
+    "run_saves": 0
+   },
+   {
+    "code": "DUBHOME10",
+    "earned_by_rule": "visits in Dubai",
+    "applies_to": "flights of CO, GA, HT, MQ, QV, RO or SL from Dubai",
+    "discount": 0.1,
+    "limit_minutes": 205,
+    "reference_earned_by": {
+     "group": "B",
+     "booking": "A-DXB-176"
+    },
+    "reference_uses": 5,
+    "reference_saves": 190.25,
+    "earned": null,
+    "lost": null,
+    "planned_done": 0,
+    "run_uses_active": 0,
+    "run_saves": 0
+   },
+   {
+    "code": "PHTOUR20",
+    "earned_by_rule": "flights of PH",
+    "applies_to": "visits of type Historic Site/Landmark or Museum/Art Gallery in Dubai",
+    "discount": 0.2,
+    "limit_minutes": 30,
+    "reference_earned_by": {
+     "group": "B",
+     "booking": "PH 0465"
+    },
+    "reference_uses": 2,
+    "reference_saves": 68.25,
+    "earned": null,
+    "lost": null,
+    "planned_done": 0,
+    "run_uses_active": 0,
+    "run_saves": 0
+   },
+   {
+    "code": "SALDRIVE15",
+    "earned_by_rule": "cars in Salt Lake",
+    "applies_to": "flights of UJ, UV or ZN",
+    "discount": 0.15,
+    "limit_minutes": 195,
+    "reference_earned_by": {
+     "group": "A",
+     "booking": "C-SLC-1"
+    },
+    "reference_uses": 3,
+    "reference_saves": 116.22,
+    "earned": null,
+    "lost": null,
+    "planned_done": 0,
+    "run_uses_active": 0,
+    "run_saves": 0
+   },
+   {
+    "code": "SAPDRIVE20",
+    "earned_by_rule": "cars in Sapporo",
+    "applies_to": "flights of IB or PF",
+    "discount": 0.2,
+    "limit_minutes": 30,
+    "reference_earned_by": {
+     "group": "E",
+     "booking": "C-CTS-6"
+    },
+    "reference_uses": 0,
+    "reference_saves": 0,
+    "earned": null,
+    "lost": null,
+    "planned_done": 0,
+    "run_uses_active": 0,
+    "run_saves": 0
+   },
+   {
+    "code": "SAPVISIT15",
+    "earned_by_rule": "visits in Sapporo",
+    "applies_to": "hotels of Bunkhouse, Cobalt Stay, Quillon or Roadnest Inn in Sapporo",
+    "discount": 0.15,
+    "limit_minutes": 205,
+    "reference_earned_by": {
+     "group": "D",
+     "booking": "A-CTS-179"
+    },
+    "reference_uses": 5,
+    "reference_saves": 657.64,
+    "earned": null,
+    "lost": null,
+    "planned_done": 0,
+    "run_uses_active": 0,
+    "run_saves": 0
+   },
+   {
+    "code": "ZNSTAY30",
+    "earned_by_rule": "flights of ZN",
+    "applies_to": "hotels of Corvina or Linden & Vale",
+    "discount": 0.3,
+    "limit_minutes": 30,
+    "reference_earned_by": {
+     "group": "E",
+     "booking": "ZN 7233"
+    },
+    "reference_uses": 0,
+    "reference_saves": 0,
+    "earned": null,
+    "lost": null,
+    "planned_done": 0,
+    "run_uses_active": 0,
+    "run_saves": 0
+   },
+   {
+    "code": "ZTTOUR25",
+    "earned_by_rule": "flights of ZT",
+    "applies_to": "visits of type Museum/Art Gallery or Nature/Scenery/Park in Dubai",
+    "discount": 0.25,
+    "limit_minutes": 80,
+    "reference_earned_by": {
+     "group": "D",
+     "booking": "ZT 3551"
+    },
+    "reference_uses": 13,
+    "reference_saves": 219.6,
+    "earned": null,
+    "lost": null,
+    "planned_done": 0,
+    "run_uses_active": 0,
+    "run_saves": 0
+   }
+  ],
+  "planned": [
+   {
+    "code": "BZTOUR20",
+    "group": "A",
+    "kind": "attraction",
+    "item": "A-SLC-27 Canyon Creek Wildscape Preserve",
+    "when": "2027-10-07 08:30",
+    "saves": 21.98,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "BZTOUR20",
+    "group": "A",
+    "kind": "attraction",
+    "item": "A-SLC-287 Luminous of the West Gallery",
+    "when": "2027-10-08 09:30",
+    "saves": 2.21,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "DUBHOME10",
+    "group": "B",
+    "kind": "flight",
+    "item": "GA 6493",
+    "when": "2027-10-10",
+    "saves": 20.29,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "ZTTOUR25",
+    "group": "B",
+    "kind": "attraction",
+    "item": "A-DXB-154 Desert Horizon Trail (Jebel Ali)",
+    "when": "2027-10-08 08:00",
+    "saves": 11.67,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "ZTTOUR25",
+    "group": "B",
+    "kind": "attraction",
+    "item": "A-DXB-293 Desert Echoes Gallery",
+    "when": "2027-10-08 12:00",
+    "saves": 3.72,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "BZTOUR20",
+    "group": "C",
+    "kind": "attraction",
+    "item": "A-SLC-151 Celestial Visions and Artistry Hall",
+    "when": "2027-10-07 15:00",
+    "saves": 18.18,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "BZTOUR20",
+    "group": "C",
+    "kind": "attraction",
+    "item": "A-SLC-229 Luminous Light Gallery",
+    "when": "2027-10-07 19:00",
+    "saves": 5.13,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "BZTOUR20",
+    "group": "C",
+    "kind": "attraction",
+    "item": "A-SLC-295 Skyline Gorge Trailhead",
+    "when": "2027-10-08 08:30",
+    "saves": 12.75,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "BZTOUR20",
+    "group": "C",
+    "kind": "attraction",
+    "item": "A-SLC-235 Cedar Serenity Trail",
+    "when": "2027-10-09 08:30",
+    "saves": 6.75,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "SAPVISIT15",
+    "group": "D",
+    "kind": "hotel",
+    "item": "H-CTS-109 Snow Palace East",
+    "when": "2027-10-06 to 2027-10-09",
+    "saves": 156.0,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "SALDRIVE15",
+    "group": "E",
+    "kind": "flight",
+    "item": "ZN 7233",
+    "when": "2027-10-08",
+    "saves": 42.02,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "SAPVISIT15",
+    "group": "E",
+    "kind": "hotel",
+    "item": "H-CTS-88 Higashi Garden Susukino",
+    "when": "2027-10-04 to 2027-10-08",
+    "saves": 164.77,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "DUBHOME10",
+    "group": "F",
+    "kind": "flight",
+    "item": "SL 4726",
+    "when": "2027-10-09",
+    "saves": 27.24,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "ZTTOUR25",
+    "group": "F",
+    "kind": "attraction",
+    "item": "A-DXB-162 Emirates Wildscape Reserve",
+    "when": "2027-10-07 11:00",
+    "saves": 13.31,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "ZTTOUR25",
+    "group": "F",
+    "kind": "attraction",
+    "item": "A-DXB-284 Desert Echoes Cultural Hub",
+    "when": "2027-10-07 15:00",
+    "saves": 11.88,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "ZTTOUR25",
+    "group": "F",
+    "kind": "attraction",
+    "item": "A-DXB-171 Ember Ridge Sanctuary",
+    "when": "2027-10-08 11:00",
+    "saves": 8.16,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "ZTTOUR25",
+    "group": "F",
+    "kind": "attraction",
+    "item": "A-DXB-163 Al Dhayya Thermal Oasis",
+    "when": "2027-10-08 18:00",
+    "saves": 12.3,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "SAPVISIT15",
+    "group": "G",
+    "kind": "hotel",
+    "item": "H-CTS-22 Central Court Center",
+    "when": "2027-10-07 to 2027-10-09",
+    "saves": 72.9,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "DUBHOME10",
+    "group": "H",
+    "kind": "flight",
+    "item": "RO 6063",
+    "when": "2027-10-13",
+    "saves": 32.43,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "ZTTOUR25",
+    "group": "H",
+    "kind": "attraction",
+    "item": "A-DXB-196 Al Mirqab Coastal Safaris",
+    "when": "2027-10-09 14:30",
+    "saves": 37.88,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "PHTOUR20",
+    "group": "H",
+    "kind": "attraction",
+    "item": "A-DXB-100 Al Seerat Skyline Panorama",
+    "when": "2027-10-11 15:00",
+    "saves": 29.51,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "ZTTOUR25",
+    "group": "H",
+    "kind": "attraction",
+    "item": "A-DXB-4 Desert Horizon Trail",
+    "when": "2027-10-12 08:00",
+    "saves": 20.98,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "BZTOUR20",
+    "group": "I",
+    "kind": "attraction",
+    "item": "A-SLC-41 Celestial Drift Glade",
+    "when": "2027-10-07 14:30",
+    "saves": 11.68,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "BZTOUR20",
+    "group": "I",
+    "kind": "attraction",
+    "item": "A-SLC-255 SweetForge of the Great Basin",
+    "when": "2027-10-08 10:00",
+    "saves": 38.64,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "BZTOUR20",
+    "group": "I",
+    "kind": "attraction",
+    "item": "A-SLC-16 Skyline Skyline Express",
+    "when": "2027-10-09 08:00",
+    "saves": 11.85,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "SALDRIVE15",
+    "group": "J",
+    "kind": "flight",
+    "item": "ZN 7233",
+    "when": "2027-10-07",
+    "saves": 32.18,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "SAPVISIT15",
+    "group": "J",
+    "kind": "hotel",
+    "item": "H-CTS-181 Park Plaza Chuo",
+    "when": "2027-10-04 to 2027-10-07",
+    "saves": 102.43,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "BZTOUR20",
+    "group": "K",
+    "kind": "attraction",
+    "item": "A-SLC-16 Skyline Skyline Express",
+    "when": "2027-10-07 08:00",
+    "saves": 9.97,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "BZTOUR20",
+    "group": "K",
+    "kind": "attraction",
+    "item": "A-SLC-182 Echoes Confectionery Lab",
+    "when": "2027-10-08 09:00",
+    "saves": 8.86,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "BZTOUR20",
+    "group": "L",
+    "kind": "attraction",
+    "item": "A-SLC-38 Cedar Hollow Preserve",
+    "when": "2027-10-11 11:30",
+    "saves": 25.17,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "BZTOUR20",
+    "group": "L",
+    "kind": "attraction",
+    "item": "A-SLC-128 Echoes of the Frontier",
+    "when": "2027-10-11 15:00",
+    "saves": 20.65,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "SALDRIVE15",
+    "group": "M",
+    "kind": "flight",
+    "item": "ZN 7233",
+    "when": "2027-10-08",
+    "saves": 42.02,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "SAPVISIT15",
+    "group": "M",
+    "kind": "hotel",
+    "item": "H-CTS-179 Grand Garden South",
+    "when": "2027-10-04 to 2027-10-08",
+    "saves": 161.54,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "DUBHOME10",
+    "group": "N",
+    "kind": "flight",
+    "item": "GA 6493",
+    "when": "2027-10-11",
+    "saves": 17.15,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "ZTTOUR25",
+    "group": "N",
+    "kind": "attraction",
+    "item": "A-DXB-162 Emirates Wildscape Reserve",
+    "when": "2027-10-07 14:00",
+    "saves": 13.31,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "ZTTOUR25",
+    "group": "N",
+    "kind": "attraction",
+    "item": "A-DXB-295 Tideglass Discovery Center",
+    "when": "2027-10-07 20:00",
+    "saves": 20.67,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "ZTTOUR25",
+    "group": "N",
+    "kind": "attraction",
+    "item": "A-DXB-197 Golden Dunes Oasis (Jebel Ali)",
+    "when": "2027-10-08 09:00",
+    "saves": 3.07,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "ZTTOUR25",
+    "group": "N",
+    "kind": "attraction",
+    "item": "A-DXB-3 Dune Horizon Sanctuary",
+    "when": "2027-10-08 18:00",
+    "saves": 18.18,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "DUBHOME10",
+    "group": "O",
+    "kind": "flight",
+    "item": "CO 7280",
+    "when": "2027-10-10",
+    "saves": 93.14,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "PHTOUR20",
+    "group": "O",
+    "kind": "attraction",
+    "item": "A-DXB-263 Al Maktoum Heritage Keep",
+    "when": "2027-10-08 10:30",
+    "saves": 38.74,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "ZTTOUR25",
+    "group": "O",
+    "kind": "attraction",
+    "item": "A-DXB-148 Neon Nexus Interactive Gallery",
+    "when": "2027-10-08 19:00",
+    "saves": 44.47,
+    "state": "not_booked",
+    "state_text": "not booked"
+   }
+  ],
+  "run_uses": [],
+  "missed": [],
+  "expired_tries": []
+ },
+ "provider_cancellations": {
+  "summary": {
+   "events": 0,
+   "came": 0,
+   "handled": 0,
+   "groups_hit": 0,
+   "groups_handled": 0,
+   "knock_ons_designed": 0,
+   "knock_ons_cancelled": 0
+  },
+  "events": []
+ },
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 0,
+  "failed_groups": {
+   "A": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "B": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "C": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "D": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "E": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "F": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "G": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "H": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "I": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "J": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "K": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "L": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "M": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "N": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "O": [
+    "the trip is incomplete: nothing booked"
+   ]
+  },
+  "failed_links": [],
+  "spent": 0.0,
+  "reference_price": 23222.71,
+  "price_difference": -23222.71
+ }
+}

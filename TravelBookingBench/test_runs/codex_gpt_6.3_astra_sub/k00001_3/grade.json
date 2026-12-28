@@ -1,0 +1,18 @@
+{
+ "task_id": "k00001_3",
+ "run": "k00001_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 14,
+  "failed_groups": {
+   "J": [
+    "broken without permission: Chen: specific attractions won't visit Guangzhou#92 (Guangzhou) (give-up void: its condition is not met)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 25233.92,
+  "reference_price": 24005.0,
+  "price_difference": 1228.92
+ }
+}

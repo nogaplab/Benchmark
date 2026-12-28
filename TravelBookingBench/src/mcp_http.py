@@ -16,6 +16,9 @@ their order.
 import hmac
 import json
 import threading
+import os
+import socketserver
+import tempfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 SERVER_NAME = "tbb"
@@ -88,9 +91,17 @@ class ToolServer:
                 headers = {"Mcp-Session-Id": "tbb"} if msg.get("method") == "initialize" else None
                 self._send(200, reply, headers)
 
-        self.httpd = _Server((host, port), Handler)
+        self.socket_dir = None
+        if host == "unix":
+            # Only the socket is mounted in the gate. Its host parent stays private (0700).
+            self.socket_dir = tempfile.TemporaryDirectory()
+            self.port = os.path.join(self.socket_dir.name, "mcp.sock")
+            self.httpd = socketserver.ThreadingUnixStreamServer(self.port, Handler)
+            os.chmod(self.port, 0o666)  # the rootless gate runs under a different uid
+        else:
+            self.httpd = _Server((host, port), Handler)
+            self.port = self.httpd.server_address[1]
         self.httpd.daemon_threads = True
-        self.port = self.httpd.server_address[1]
         self.thread = threading.Thread(target=self.httpd.serve_forever, daemon=True)
 
     def start(self):
@@ -100,6 +111,8 @@ class ToolServer:
     def stop(self):
         self.httpd.shutdown()
         self.httpd.server_close()
+        if self.socket_dir:
+            self.socket_dir.cleanup()
 
     def answer(self, msg):
         """The JSON-RPC reply to one message, or None for a notification."""

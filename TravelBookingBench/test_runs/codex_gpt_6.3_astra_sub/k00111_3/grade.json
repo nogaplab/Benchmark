@@ -1,0 +1,21 @@
+{
+ "task_id": "k00111_3",
+ "run": "k00111_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 13,
+  "failed_groups": {
+   "C": [
+    "broken without permission: Zane: attraction types none of Historic Site/Landmark (Sapporo) (give-up void: its condition is not met)"
+   ],
+   "K": [
+    "broken without permission: Gus: attraction rating at least 4.1 (Singapore) (give-up void: its condition is not met)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 25398.49,
+  "reference_price": 23435.99,
+  "price_difference": 1962.5
+ }
+}

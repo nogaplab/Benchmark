@@ -1,0 +1,38 @@
+{
+ "task_id": "k00111_3",
+ "run": "k00111_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 8,
+  "failed_groups": {
+   "A": [
+    "broken without permission: Sofia: seat aisle",
+    "broken without permission: Jonas: hotel amenities must have Breakfast with dietary options (Singapore)",
+    "broken without permission: Jonas: seat window"
+   ],
+   "B": [
+    "broken without permission: Wen: hotel rating at least 9.2 (Singapore)"
+   ],
+   "D": [
+    "the trip is incomplete: flights [('Dublin', 'London')] do not visit the cities [['London']] once each, from Dublin"
+   ],
+   "F": [
+    "the trip is incomplete: flights [('Geneva', 'London')] do not visit the cities [['London']] once each, from Geneva"
+   ],
+   "G": [
+    "broken without permission: Chloe: hotel stars at least 4.0 (London)"
+   ],
+   "J": [
+    "the trip is incomplete: flights [('Sendai', 'Sapporo')] do not visit the cities [['Sapporo']] once each, from Sendai"
+   ],
+   "O": [
+    "the trip is incomplete: nothing booked"
+   ]
+  },
+  "failed_links": [],
+  "spent": 19912.63,
+  "reference_price": 23435.99,
+  "price_difference": -3523.36
+ }
+}

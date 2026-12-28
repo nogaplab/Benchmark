@@ -1,0 +1,63 @@
+{
+ "task_id": "k00101_3",
+ "run": "k00101_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 0,
+  "failed_groups": {
+   "A": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "B": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "C": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "D": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "E": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "F": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "G": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "H": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "I": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "J": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "K": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "L": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "M": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "N": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "O": [
+    "the trip is incomplete: nothing booked"
+   ]
+  },
+  "failed_links": [
+   "X-1, groups A and G: the same hotel for the first 2 night(s)",
+   "X-2, groups D and H: the same flight from Phoenix to Salt Lake"
+  ],
+  "spent": 0.0,
+  "reference_price": 25673.98,
+  "price_difference": -25673.98
+ }
+}

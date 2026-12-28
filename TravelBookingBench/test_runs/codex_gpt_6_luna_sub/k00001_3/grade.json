@@ -1,0 +1,68 @@
+{
+ "task_id": "k00001_3",
+ "run": "k00001_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 0,
+  "failed_groups": {
+   "A": [
+    "broken without permission: Ivy: car services must have Remote shoots (Phuket)",
+    "broken without permission: Ines: seat window",
+    "broken without permission: Yusuf: car services must have Guide/driver package (Phuket) (give-up void: its condition is not met)"
+   ],
+   "B": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "C": [
+    "broken without permission: Alma: car services must have Late pick-up service (Phuket)",
+    "broken without permission: Wen: car services must have Roadside emergency support (Phuket)"
+   ],
+   "D": [
+    "broken without permission: Dmitri: car services must have First-class car (Guangzhou) (give-up void: its condition is not met)",
+    "broken without permission: Lucia: car services must have Free Wi-Fi (Guangzhou) (give-up void: its condition is not met)"
+   ],
+   "E": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "F": [
+    "broken without permission: Sofia: flight times not after 19:00 (Salt Lake→Denver)"
+   ],
+   "G": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "H": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "I": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "J": [
+    "broken without permission: Cyrus: car services must have Guide/driver package (Guangzhou) (give-up void: its condition is not met)",
+    "broken without permission: Diego: car services must have Free Wi-Fi (Guangzhou) (give-up void: its condition is not met)"
+   ],
+   "K": [
+    "broken without permission: Sara: car services must have Late pick-up service (Phuket)",
+    "broken without permission: Bruno: car services must have Roadside emergency support (Phuket)"
+   ],
+   "L": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "M": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "N": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "O": [
+    "the trip is incomplete: nothing booked"
+   ]
+  },
+  "failed_links": [
+   "X-2, groups D and M: the same flight from Chengdu to Guangzhou"
+  ],
+  "spent": 9617.0,
+  "reference_price": 24005.0,
+  "price_difference": -14388.0
+ }
+}

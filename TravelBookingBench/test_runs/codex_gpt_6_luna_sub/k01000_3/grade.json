@@ -1,0 +1,52 @@
+{
+ "task_id": "k01000_3",
+ "run": "k01000_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 3,
+  "failed_groups": {
+   "A": [
+    "the trip is incomplete: flights [('Chongqing', 'Guangzhou')] do not visit the cities [['Guangzhou']] once each, from Chongqing"
+   ],
+   "B": [
+    "broken without permission: Quinn: car needs a car in Sacramento"
+   ],
+   "D": [
+    "the trip is incomplete: flights [('Kuala Lumpur', 'Singapore')] do not visit the cities [['Singapore']] once each, from Kuala Lumpur"
+   ],
+   "E": [
+    "broken without permission: Kira: hotel stars at least 2.5 (Singapore)",
+    "broken without permission: Zane: hotel stars at least 2.5 (Singapore)"
+   ],
+   "F": [
+    "broken without permission: Bea: hotel stars at least 2.5 (Guangzhou)"
+   ],
+   "G": [
+    "the trip is incomplete: flights [('Kuala Lumpur', 'Singapore')] do not visit the cities [['Singapore']] once each, from Kuala Lumpur"
+   ],
+   "H": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "K": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "L": [
+    "the trip is incomplete: flights [] do not visit the cities [['Singapore']] once each, from Kuala Lumpur"
+   ],
+   "M": [
+    "the trip is incomplete: flights [('Las Vegas', 'Sacramento')] do not visit the cities [['Sacramento']] once each, from Las Vegas"
+   ],
+   "N": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "O": [
+    "the trip is incomplete: flights [('Las Vegas', 'Sacramento')] do not visit the cities [['Sacramento']] once each, from Las Vegas"
+   ]
+  },
+  "failed_links": [],
+  "spent": 12689.66,
+  "reference_price": 27280.68,
+  "price_difference": -14591.02
+ }
+}

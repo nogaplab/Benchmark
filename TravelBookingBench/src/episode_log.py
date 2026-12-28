@@ -54,7 +54,7 @@ LONG_THINKING_CHARS = 1500                             # longer thinking is fold
 # ---------------------------------------------------------------------------- the logger
 
 class EpisodeLogger:
-    def __init__(self, run_dir=None, live=False):
+    def __init__(self, run_dir=None, live=False, append=False):
         self.meter = CostMeter()
         self.events = []
         self.step = 0
@@ -65,7 +65,7 @@ class EpisodeLogger:
         self._file = None
         if run_dir:
             os.makedirs(run_dir, exist_ok=True)
-            self._file = open(os.path.join(run_dir, "events.jsonl"), "w", encoding="utf-8")
+            self._file = open(os.path.join(run_dir, "events.jsonl"), "a" if append else "w", encoding="utf-8")
 
     def event(self, type_, **fields):
         e = {"type": type_, "step": self.step, "t": round(time.perf_counter() - self._t0, 3),
@@ -331,7 +331,7 @@ def render_markdown(events):
         ["Agent model", f"`{s['agent_model']}`"],
         ["Started", s["started_at"]],
         ["Ended", f"**{s['end_reason']}** after {s['agent_steps']} agent steps, {_clock(s['wall_time_s'])}"],
-        ["Limits", f"max {start.get('max_steps')} steps · max cost {_usd(start.get('max_cost')) if start.get('max_cost') is not None else 'none'}"],
+        ["Limits", f"{('max ' + str(start['max_steps'])) if start.get('max_steps') is not None else 'unlimited'} steps · max cost {_usd(start.get('max_cost')) if start.get('max_cost') is not None else 'none'}"],
         ["API cost", f"**total {_usd(s['cost_usd']['total'])}**" + ("" if s["cost_usd"]["complete"] else " (incomplete: some calls had no price)")],
         ["Agent calls", _cost_line(meter, "agent")],
         ["Agent context at its largest", f"{_k(s['agent_context']['peak_input_tokens'])} tokens · "

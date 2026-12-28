@@ -1,0 +1,60 @@
+{
+ "task_id": "k00100_3",
+ "run": "k00100_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 0,
+  "failed_groups": {
+   "A": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "B": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "C": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "D": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "E": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "F": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "G": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "H": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "I": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "J": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "K": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "L": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "M": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "N": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "O": [
+    "the trip is incomplete: nothing booked"
+   ]
+  },
+  "failed_links": [],
+  "spent": 0.0,
+  "reference_price": 23222.71,
+  "price_difference": -23222.71
+ }
+}

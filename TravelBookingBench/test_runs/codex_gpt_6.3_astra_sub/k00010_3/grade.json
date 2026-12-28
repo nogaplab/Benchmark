@@ -1,0 +1,18 @@
+{
+ "task_id": "k00010_3",
+ "run": "k00010_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 14,
+  "failed_groups": {
+   "G": [
+    "broken without permission: Sven: specific attractions won't visit Salt Lake#262 (Salt Lake) (give-up void: its condition is not met)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 28306.45,
+  "reference_price": 23298.53,
+  "price_difference": 5007.92
+ }
+}

@@ -46,6 +46,7 @@ environment or in src/.env; or ANTHROPIC_API_KEY with auth_env set to it in mode
 
 import json
 import os
+import re
 import secrets
 import shutil
 import socket
@@ -59,6 +60,7 @@ import traceback
 import urllib.parse
 
 import clock
+import codex_checkpoint as cp
 import models
 from booking_env import BookingEnv
 from episode_log import EpisodeLogger, summarize
@@ -77,6 +79,9 @@ WAIT_FOR_MESSAGE = 30           # seconds a call waits for its message to end be
 GATE_IMAGE = "tbb-gate"
 GATE_PROXY_PORT, GATE_MCP_PORT = 8888, 8800
 HARNESS_RESULT_CHARS = 4000     # of a harness tool's result, in the log
+CODEX_LIMIT_WAIT = 600
+# No live limit trace in this checkout. The CLI's simulated 429 says "hit your usage limit".
+CODEX_LIMIT = re.compile(r"usage limit|rate limit|quota|\b429\b|limit reached|try again (?:at|in)\b", re.I)
 STOP_GRACE = 60                 # seconds the CLI gets after the episode stops to end its run and report its cost
 SIBLING_WAIT = 0.3              # Codex, Gemini: seconds a call waits for the other calls of its message to show up
 STREAM_WAIT = 3                 # ... and for the stream to show the call at all, before it runs on its own
@@ -289,7 +294,7 @@ class CodexHarness(_Segments):
 
     def files(self, mcp_url, key, prompt_extra):
         os.environ[MCP_KEY_ENV] = key
-        if os.environ.get(self.auth_env):       # codex exec reads its key from CODEX_API_KEY
+        if self.auth_env and os.environ.get(self.auth_env):       # codex exec reads its key from CODEX_API_KEY
             os.environ["CODEX_API_KEY"] = os.environ[self.auth_env]
         q = lambda x: json.dumps(x, ensure_ascii=False)             # a JSON string is a TOML string
         top = [f"developer_instructions = {q(prompt_extra.strip())}", 'web_search = "disabled"',
@@ -309,6 +314,14 @@ class CodexHarness(_Segments):
 
     def login_hint(self):
         return "For Codex: an OpenAI API key, as OPENAI_API_KEY=... in src/.env"
+
+    def failed(self, message):
+        message = message or "; ".join(self.errors[-3:])
+        if CODEX_LIMIT.search(message):
+            # _end normally emits a stop, which would execute an incomplete batch
+            # or count a fragment as a text-only step before run() sees the error.
+            self.cur, self.text = None, ""
+        return self._end(True, None, message)
 
     def parse(self, d):
         t = d.get("type")
@@ -347,9 +360,13 @@ class CodexHarness(_Segments):
             return self._end(False, {"input": u.get("input_tokens"), "output": u.get("output_tokens"),
                                      "cached": u.get("cached_input_tokens"), "reasoning": u.get("reasoning_output_tokens")})
         if t == "turn.failed":
-            return self._end(True, None, (d.get("error") or {}).get("message"))
+            error = d.get("error") or {}
+            if not isinstance(error, dict):
+                return self.failed(str(error))
+            details = [error.get(k) for k in ("code", "status", "message")]
+            return self.failed(" ".join(str(x) for x in details if x))
         if t == "error":
-            self.errors.append(str(d.get("message")))
+            self.errors.append(str(d.get("message") or d.get("code") or d.get("status") or ""))
         return []
 
 
@@ -504,7 +521,53 @@ class HermesHarness(Harness):
         return []
 
 
-HARNESSES = {"claude-code": ClaudeCodeHarness, "codex": CodexHarness, "gemini": GeminiHarness, "hermes": HermesHarness}
+def _cloud_tls():
+    if not os.environ.get("CODEX_PROXY_CERT"):
+        return []
+    return ["-e", "SSL_CERT_FILE=/tmp/cloud-ca.pem", "-e", "CODEX_CA_CERTIFICATE=/tmp/cloud-ca.pem"]
+
+
+class ChatGPTCodex(CodexHarness):
+    """A fresh Codex home per episode. Only the dedicated login persists."""
+    name = "codex-chatgpt"
+    auth_env = None
+    allow_hosts = ("chatgpt.com", "auth.openai.com")
+    volume = "tbb-codex-chatgpt-login"
+
+    def container_env(self):
+        return [MCP_KEY_ENV]
+
+    def files(self, mcp_url, key, prompt_extra):
+        files = super().files(mcp_url, key, prompt_extra)
+        path = f"{HOME}/.codex/config.toml"
+        files[path] = 'forced_login_method = "chatgpt"\ncli_auth_credentials_store = "file"\n' + files[path]
+        return files
+
+    @classmethod
+    def login(cls, action):
+        # This helper has no repo mounts, no tasks and no forwarded host credentials.
+        args = {"login": ["login", "--device-auth"], "status": ["login", "status"],
+                "logout": ["logout"]}[action]
+        tls = _cloud_tls()
+        if tls:
+            tls += ["--mount", "type=bind,src=/etc/ssl/certs/ca-certificates.crt,dst=/tmp/cloud-ca.pem,readonly"]
+        return subprocess.call([_docker_exe(), "run", "--rm", "-i", *tls,
+                                "--mount", f"type=volume,src={cls.volume},dst=/work",
+                                "-e", "CODEX_HOME=/work", cls.image, "codex",
+                                "-c", 'forced_login_method="chatgpt"',
+                                "-c", 'cli_auth_credentials_store="file"', *args])
+
+    def prepare_login(self, box):
+        # Refreshes and session files stay in the disposable container.
+        copied = _docker("exec", box, "cp", "/login/auth.json", f"{HOME}/.codex/auth.json", check=False)
+        if not copied.returncode:
+            status = _docker("exec", box, "codex", "login", "status", check=False)
+            if not status.returncode and "logged in using chatgpt" in (status.stdout + status.stderr).lower():
+                return
+        raise SystemExit("ChatGPT login required. Run python src/harness_agent.py login codex-chatgpt")
+
+
+HARNESSES = {"hermes": HermesHarness, "codex-chatgpt": ChatGPTCodex, "claude-code": ClaudeCodeHarness, "codex": CodexHarness, "gemini": GeminiHarness}
 
 
 # ---------------------------------------------------------------------------------------------------- container
@@ -578,6 +641,14 @@ class _Relay:
         self.server.server_close()
 
 
+def _tool_host(harness):
+    if not isinstance(harness, CodexHarness):
+        return "0.0.0.0"
+    if sys.platform == "linux" and "name=rootless" in _docker("info", "--format", "{{json .SecurityOptions}}").stdout:
+        return "unix"
+    return "0.0.0.0"
+
+
 class DockerSandbox:
     """The agent's container on an internal network, and the gate container that is its only way out."""
 
@@ -596,15 +667,25 @@ class DockerSandbox:
         _docker("network", "create", "--internal", self.net)
         self.started.append(("network", self.net))
         upstream, ca = host_proxy(), host_ca()
-        if upstream and upstream[0] in ("127.0.0.1", "localhost", "::1"):
+        if isinstance(self.harness, ChatGPTCodex) and _cloud_tls():
+            # Docker supplies its own reachable Cloud proxy address to the gate.
+            upstream, ca = None, None
+        elif upstream and upstream[0] in ("127.0.0.1", "localhost", "::1"):
             self.relay = _Relay(upstream)
             upstream = ("host.docker.internal", self.relay.port)
-        _docker("run", "-d", "--rm", "--name", self.gate, "--add-host", "host.docker.internal:host-gateway",
-                *(["-e", f"UPSTREAM={upstream[0]}:{upstream[1]}"] if upstream else []), "-e", f"MCP_PORT={self.mcp_port}", "-e", "ALLOW=" + ",".join(self.harness.allow_hosts), GATE_IMAGE)
+        bridge = (["--mount", f"type=bind,src={self.mcp_port},dst=/mcp.sock,readonly"]
+                  if isinstance(self.mcp_port, str) else
+                  ["--add-host", "host.docker.internal:host-gateway", "-e", f"MCP_PORT={self.mcp_port}"])
+        _docker("run", "-d", "--rm", "--name", self.gate, *bridge,
+                *(["-e", f"UPSTREAM={upstream[0]}:{upstream[1]}"] if upstream else []),
+                "-e", "ALLOW=" + ",".join(self.harness.allow_hosts), GATE_IMAGE)
         self.started.append(("container", self.gate))
         _docker("network", "connect", self.net, self.gate)
         proxy = f"http://{self.gate}:{GATE_PROXY_PORT}"
-        _docker("run", "-d", "--rm", "--name", self.box, "--network", self.net,
+        mounts = []
+        if isinstance(self.harness, ChatGPTCodex):
+            mounts = [*_cloud_tls(), "--mount", f"type=volume,src={self.harness.volume},dst=/login,readonly"]
+        _docker("run", "-d", "--rm", "--name", self.box, "--network", self.net, *mounts,
                 "--memory", "4g", "--cpus", "2", "--pids-limit", "512",
                 "-e", f"HTTPS_PROXY={proxy}", "-e", f"HTTP_PROXY={proxy}", "-e", f"https_proxy={proxy}",
                 "-e", f"http_proxy={proxy}", "-e", f"NO_PROXY={self.gate}", "-e", f"no_proxy={self.gate}",
@@ -615,6 +696,9 @@ class DockerSandbox:
         if ca:
             with open(ca, encoding="utf-8") as f:
                 self.write(f"{HOME}/.proxy-ca.crt", f.read())
+        if isinstance(self.harness, ChatGPTCodex) and _cloud_tls():
+            with open("/etc/ssl/certs/ca-certificates.crt") as certs:
+                self.write("/tmp/cloud-ca.pem", certs.read())
         return self
 
     def write(self, path, text):
@@ -659,7 +743,13 @@ def build_images(harness="claude-code", version=None):
         out = h.version() or ""
         version = out.split()[0] if out and out[0].isdigit() else "latest"
     version = version or h.default_version
-    _build(h.image, harness, "--build-arg", f"{h.build_arg}={version}")
+    if harness != "codex":
+        _build(h.image, harness, "--build-arg", f"{h.build_arg}={version}")
+    else:
+        ca = "/etc/ssl/certs/ca-certificates.crt"
+        build_tls = ["--secret", f"id=ca,src={ca}"] if os.path.isfile(ca) else []
+        _docker("build", *build_tls, "-t", h.image, "--build-arg", f"{h.build_arg}={version}",
+                os.path.join(CONTAINERS, harness), check=True)
     print(f"built {GATE_IMAGE} and {h.image} ({harness} {version})")
 
 
@@ -691,7 +781,9 @@ class HarnessRun:
         self.unpriced_in_run = 0
         self.untokened_in_run = 0           # messages whose tokens come only with the run's total (usage_at_end)
         self.served = set()                 # tool-use ids whose call the tool server has answered (calls without ids)
+        self.checkpoint = None
         self.proc = None
+        self.live_budget = False
         self.max_steps = self.max_cost = None
 
     # ----------------------------------------------------------- MCP side (server threads)
@@ -862,6 +954,8 @@ class HarnessRun:
     def _step(self, blocks, usage, parent, mid, bench, own, latency=0.0, all_calls=None, unmatched=False):
         """One assistant message (or a call run on its own): log it, run its benchmark calls, check the stops."""
         env, log = self.env, self.log
+        if self.checkpoint:
+            self.checkpoint.begin(blocks)
         self.steps += 1
         log.step = self.travellers.step = self.steps
         if parent is None:
@@ -896,7 +990,7 @@ class HarnessRun:
         log.event("step_end", **_state(env, log))
         if env.finished:
             self._stop("finish")
-        elif self.steps >= self.max_steps:
+        elif self.max_steps is not None and self.steps >= self.max_steps:
             self._stop("max_steps")
         elif self.max_cost is not None and log.meter.cost() >= self.max_cost:
             self._stop("max_cost")
@@ -912,6 +1006,9 @@ class HarnessRun:
         args = self.harness.args(mcp_url, key, self.system_prompt + CLI_DATE_NOTE, session)
         work = None
         if sandbox:
+            if self.live_budget:
+                with open(os.path.join(HERE, "codex_usage.py"), encoding="utf-8") as relay:
+                    args = ["python3", "-I", "-c", relay.read(), *args]
             args, cwd, env = sandbox.exec_args(args), None, None
         else:
             work = tempfile.mkdtemp(prefix="tbb_harness_")
@@ -921,7 +1018,8 @@ class HarnessRun:
             self.proc = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                          cwd=cwd, env=env, text=True, encoding="utf-8", errors="replace")
             err_lines = []
-            threading.Thread(target=lambda: err_lines.extend(self.proc.stderr), daemon=True).start()
+            reader = threading.Thread(target=err_lines.extend, args=(self.proc.stderr,), daemon=True)
+            reader.start()
             self.proc.stdin.write(prompt)
             self.proc.stdin.close()
             for line in self.proc.stdout:
@@ -933,15 +1031,26 @@ class HarnessRun:
                 except json.JSONDecodeError:
                     continue
                 with self.cond:
+                    if self.live_budget and d.get("type") == "tbb.usage":
+                        self._usage(d["totals"])
+                        if self.stopping:
+                            break
+                        continue
                     for ev in self.harness.parse(d):
                         if ev[0] == "result":
                             result = ev[1]
                         elif ev[0] == "init":
+                            if self.checkpoint and session and ev[1].get("session_id") != session:
+                                raise cp.Review("Codex resumed a different thread")
                             self.log.event("harness_init", session_id=ev[1].get("session_id"), tools=ev[1].get("tools"),
                                            mcp_servers=ev[1].get("mcp_servers"), model=ev[1].get("model"),
                                            cli_version=ev[1].get("claude_code_version"))
                         else:
                             self._on_event(ev)
+                            if self.checkpoint and ev[0] == "tool_result":
+                                self.checkpoint.pending.discard(ev[1])
+                                if not self.checkpoint.pending and self.steps > self.checkpoint.saved_step:
+                                    self.checkpoint.save_live()
                     stopping = self.stopping
                 if stopping and killer is None:     # let the CLI end its run, to get its cost, but not for long
                     killer = threading.Timer(STOP_GRACE, lambda: self.proc.poll() is None and self.proc.kill())
@@ -959,12 +1068,44 @@ class HarnessRun:
             if work:
                 shutil.rmtree(work, ignore_errors=True)
         if result is None and not self.stopping:
+            if isinstance(self.harness, CodexHarness):
+                reader.join(timeout=1)
+                message = "; ".join(self.harness.errors[-3:]) or "".join(err_lines)[-1500:]
+                if CODEX_LIMIT.search(message):
+                    return self.harness.failed(message)[-1][1]
             raise RuntimeError(f"{self.harness.name} ended with no result (exit {self.proc.returncode}): "
                                + "".join(err_lines)[-1500:])
         return result
 
+    def _usage(self, totals):
+        # Codex session counters already include previous invocations on resume.
+        t = self.log.meter.totals["agent"]
+        for k in ("input", "output", "cached", "reasoning"):
+            if type(totals[k]) is not int or totals[k] < t[k]:
+                raise RuntimeError("Invalid cumulative Codex usage")
+        if totals["cached"] > totals["input"]:
+            raise RuntimeError("Invalid Codex cache count")
+        cost, _ = call_cost(dict(totals, api_cost=None), self.price)
+        if cost < t["cost"]:
+            raise RuntimeError("Codex usage decreased")
+        t.update(totals, cost=cost)
+        self.log.event("codex_usage", tokens=totals, estimated_usd=cost)
+        if self.log.meter.cost() >= self.max_cost:
+            self._stop("max_cost")
+            self.cond.notify_all()
+
     def _settle(self, result):
         """The end of a CLI run: its own cost, and the messages it left unpriced."""
+        if self.live_budget:
+            t = self.log.meter.totals["agent"]
+            if not t["input"] and result and not result.get("is_error") and not self.stopping:
+                raise RuntimeError("Missing Codex session usage")
+            rec = dict(session_id=self.harness.session, is_error=(result or {}).get("is_error"),
+                       cumulative_cost_usd=t["cost"], subtype=(result or {}).get("subtype"))
+            self.runs.append(rec)
+            self.log.event("harness_run_end", **rec)
+            self.unpriced_in_run = self.untokened_in_run = 0
+            return
         usd = result.get("total_cost_usd") if result else None
         total = (result or {}).get("usage_total")
         t = self.log.meter.totals["agent"]
@@ -987,11 +1128,33 @@ class HarnessRun:
         self.runs.append(rec)
         self.log.event("harness_run_end", **rec)
 
+    def _wait_codex(self, error, session, waited, spent=0):
+        """Called outside the condition. The same sandbox and MCP server stay alive."""
+        seconds = self.cfg.get("limit_wait_seconds", CODEX_LIMIT_WAIT)
+        prompt = "Continue." if session else self.opening
+        hint = ""
+        if "insufficient_quota" in error.lower() and self.harness.auth_env:
+            hint = " API balance or budget exhausted. Top up or increase the budget to continue."
+        self.log.event("harness_waiting", seconds=seconds, error=error, session_id=session,
+                       total_wait_seconds=waited, resume_prompt=prompt if session else None)
+        print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] Codex usage limit. "
+              f"Retrying in {seconds}s. Total waited {waited}s.{hint}", flush=True)
+        if self.checkpoint:
+            self.checkpoint.waited = waited + seconds
+            self.checkpoint.not_before = time.time() + seconds
+            self.checkpoint.save_live(prompt, spent)
+        time.sleep(seconds)
+        return prompt, waited + seconds
+
     def run(self, max_steps, max_cost):
         self.max_steps, self.max_cost = max_steps, max_cost
+        if max_steps is None:
+            if not (isinstance(self.harness, ChatGPTCodex) and self.price and max_cost and 0 < max_cost < float("inf")):
+                raise ValueError("Unlimited steps require a metered subscription budget")
+            self.live_budget = True
         log, env = self.log, self.env
         key = secrets.token_urlsafe(24)
-        server = ToolServer(self.harness.served_tools(self.tools), self.on_call, key, host="127.0.0.1" if self.local else "0.0.0.0").start()
+        server = ToolServer(self.harness.served_tools(self.tools), self.on_call, key, host="127.0.0.1" if self.local else _tool_host(self.harness)).start()
         sandbox, stream_file = None, None
         try:
             if not self.local:
@@ -1000,43 +1163,84 @@ class HarnessRun:
                 sandbox.start()
                 for path, text in files.items():
                     sandbox.write(path, text)
+                if isinstance(self.harness, ChatGPTCodex):
+                    self.harness.prepare_login(sandbox.box)
                 mcp_url = sandbox.mcp_url
             else:
                 mcp_url = f"http://127.0.0.1:{server.port}/mcp"
+            restored = None
+            if log.run_dir and isinstance(self.harness, ChatGPTCodex) and sandbox:
+                root = os.environ.get("TBB_CHECKPOINT_DIR", os.path.join(os.path.dirname(os.path.dirname(HERE)), ".tbb-checkpoints"))
+                self.checkpoint = cp.Checkpoint(self, cp.Files(sandbox.box, _docker_exe()), root)
+                restored = self.checkpoint.load()
             if log.run_dir:
-                stream_file = open(os.path.join(log.run_dir, "harness_stream.jsonl"), "w", encoding="utf-8")
-            log.event("episode_start", task_id=self.task["task_id"], agent_model=self.cfg["name"],
-                      max_steps=max_steps, max_cost=max_cost, prices={"agent": self.price},
-                      today=clock.today(self.task), clock_start=clock.show(env.now),
-                      tools=[t["function"]["name"] for t in self.tools],
-                      groups=[{"id": g["group_id"], "request": g.get("request", ""),
-                               "members": [member_label(u) for u in g["users"]]} for g in self.task["groups"]],
-                      system_prompt=self.system_prompt, opening_message=self.opening,
-                      harness={"name": self.harness.name, "model": self.cfg["model"], "effort": self.cfg.get("effort"),
-                               "container": None if self.local else self.harness.image,
-                               "check_mode_no_container": self.local, "version": self.harness.version()})
-            prompt, session = self.opening, None
+                stream_file = open(os.path.join(log.run_dir, "harness_stream.jsonl"),
+                                   "a" if self.checkpoint else "w", encoding="utf-8")
+            if restored:
+                prompt, session, spent = restored
+                waited = self.checkpoint.waited
+                remaining = self.checkpoint.not_before - time.time()
+                if remaining > 0:
+                    time.sleep(remaining)
+            else:
+                log.event("episode_start", task_id=self.task["task_id"], agent_model=self.cfg["name"],
+                          max_steps=max_steps, max_cost=max_cost, prices={"agent": self.price},
+                          today=clock.today(self.task), clock_start=clock.show(env.now),
+                          tools=[t["function"]["name"] for t in self.tools],
+                          groups=[{"id": g["group_id"], "request": g.get("request", ""),
+                                   "members": [member_label(u) for u in g["users"]]} for g in self.task["groups"]],
+                          system_prompt=self.system_prompt, opening_message=self.opening,
+                          harness={"name": self.harness.name, "model": self.cfg["model"], "effort": self.cfg.get("effort"),
+                                   "container": None if self.local else self.harness.image,
+                                   "check_mode_no_container": self.local, "version": self.harness.version()})
+                prompt, session = self.opening, None
+                waited, spent = 0, None
+                if self.checkpoint:
+                    self.checkpoint.save(prompt, 0)
             self.mark = time.perf_counter()
             while not self.stopping:
+                before = self.steps
+                if spent is not None:
+                    self.mark = time.perf_counter() - spent
                 result = self._one_run(prompt, session, mcp_url, key, sandbox, stream_file)
+                limit = (isinstance(self.harness, CodexHarness) and result and result.get("is_error")
+                         and CODEX_LIMIT.search(result.get("result") or ""))
                 with self.cond:
                     self._settle(result)
                     if self.stopping:
+                        if self.checkpoint and self.reason != "error":
+                            self.checkpoint.save_live()
                         break
-                    if result.get("is_error"):
+                    if limit:
+                        session = result.get("session_id") or self.harness.session or session
+                        if spent is None or self.steps != before:
+                            spent = time.perf_counter() - self.mark
+                        # Unfinished blocks must not match a later MCP request.
+                        for mid, msg in list(self.msgs.items()):
+                            if not msg["done"]:
+                                for block in msg["blocks"]:
+                                    self.call_msg.pop(block.get("id"), None)
+                                del self.msgs[mid]
+                    elif result.get("is_error"):
                         self._stop("error", f"{self.harness.name}: {result.get('result') or result.get('subtype')}")
                         log.event("error", error=self.error, traceback="")
                         break
-                    if max_cost is not None and log.meter.cost() >= max_cost:
-                        self._stop("max_cost")
-                        break
-                    session = result.get("session_id") or session
-                    if self.reminder is None:       # the run ended without a message of text only (cut short)
-                        env.think(time.perf_counter() - self.mark)
-                        self.reminder = env.respond(AGENT_VIEW["text_outside_tools"])
-                        log.event("reminder", text=self.reminder)
-                        self.mark = time.perf_counter()
-                    prompt, self.reminder = self.reminder, None
+                    else:
+                        spent = None
+                        if max_cost is not None and log.meter.cost() >= max_cost:
+                            self._stop("max_cost")
+                            break
+                        session = result.get("session_id") or session
+                        if self.reminder is None:       # the run ended without a message of text only (cut short)
+                            env.think(time.perf_counter() - self.mark)
+                            self.reminder = env.respond(AGENT_VIEW["text_outside_tools"])
+                            log.event("reminder", text=self.reminder)
+                            self.mark = time.perf_counter()
+                        prompt, self.reminder = self.reminder, None
+                        if self.checkpoint:
+                            self.checkpoint.save_live(prompt, 0)
+                if limit:
+                    prompt, waited = self._wait_codex(result["result"], session, waited, spent)
         except Exception as e:
             with self.cond:
                 self._stop("error", f"{type(e).__name__}: {e}")
@@ -1046,6 +1250,8 @@ class HarnessRun:
                 self.stopping = True
                 self.cond.notify_all()
             server.stop()
+            if self.checkpoint:
+                self.checkpoint.db.close()
             if sandbox:
                 sandbox.stop()
             if stream_file:
@@ -1096,12 +1302,12 @@ def smoke(harness):
         cfg = {**mine[0], "allow_hosts": sorted({x for c in mine for x in c["allow_hosts"]})}
     h = HARNESSES[harness](cfg)
     for v in h.container_env():
-        os.environ.setdefault(v, "smoke-test-no-key")
+        os.environ[v] = "smoke-test-no-key"
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     key = secrets.token_urlsafe(24)
     tool = {"type": "function", "function": {"name": "ping", "description": "Answer.", "parameters": {"type": "object", "properties": {}}}}
     calls = []
-    server = ToolServer([tool], lambda n, a, m: (calls.append(n) or "pong", False), key, host="0.0.0.0").start()
+    server = ToolServer([tool], lambda n, a, m: (calls.append(n) or "pong", False), key, host=_tool_host(h)).start()
     box = DockerSandbox(h, server.port)
     ok = True
 
@@ -1117,16 +1323,34 @@ def smoke(harness):
         box.start()
         for path, text in files.items():
             box.write(path, text)
+        if isinstance(h, CodexHarness):
+            mounts = json.loads(_docker("inspect", "--format", "{{json .Mounts}}", box.box).stdout)
+            if isinstance(h, ChatGPTCodex):
+                if len(mounts) != 1 or any(mounts[0].get(k) != v for k, v in
+                        {"Type": "volume", "Name": h.volume, "Destination": "/login", "RW": False}.items()):
+                    raise RuntimeError("Expected only the read-only ChatGPT login volume")
+                sh("no API keys", 'test -z "$OPENAI_API_KEY$CODEX_API_KEY"')
+            elif mounts:
+                raise RuntimeError("Unexpected mounts in Codex container")
+            sh("empty workspace, no host checkout or Docker socket",
+               'test -z "$(ls -A /work)" && test ! -e /workspace && test ! -e /var/run/docker.sock')
         sh("the CLI is installed", f"{h.smoke_cmd[0] if getattr(h, 'smoke_cmd', None) else h.args(box.mcp_url, key, '')[0]} --version", show=True)
         body = '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"ping","arguments":{}}}'
         sh("the tool server answers through the gate",
            f"curl -sf -m 20 -H 'Content-Type: application/json' -H 'Authorization: Bearer {key}' -d '{body}' {box.mcp_url} | grep -q pong")
         sh("without the key it refuses", f"curl -sf -m 20 -H 'Content-Type: application/json' -d '{body}' {box.mcp_url}", want=False)
-        for host in h.allow_hosts:
-            sh(f"{host} is reachable through the gate", f"curl -s -m 30 -o /dev/null https://{host}/")
+        if isinstance(h, ChatGPTCodex):
+            for endpoint, expected in [
+                ("auth.openai.com/.well-known/openid-configuration", "200"),
+                ("chatgpt.com/backend-api/codex/models", "401"),
+            ]:
+                sh(f"{endpoint} gives expected HTTP {expected}",
+                   f"curl -sS -m 30 -o /dev/null -w '%{{http_code}}' https://{endpoint} | grep -x {expected}")
+        else:
+            for host in h.allow_hosts:
+                sh(f"{host} is reachable through the gate", f"curl -s -m 30 -o /dev/null https://{host}/")
         sh("another host is blocked (example.com)", "curl -s -m 20 -o /dev/null https://example.com/", want=False)
         sh("with no proxy there is no way out", "curl -s -m 10 --noproxy '*' -o /dev/null https://example.com/", want=False)
-        sh("the working folder and home hold only the settings", "find /work /home/agent -type f | grep -v -e '^/home/agent/\\.[a-z]' ; true", show=True)
         if getattr(h, "smoke_cmd", None):
             sh("the CLI lists the benchmark's tool server", " ".join(h.smoke_cmd), show=True)
     finally:
@@ -1137,6 +1361,11 @@ def smoke(harness):
 
 
 def main(argv):
+    if len(argv) == 2 and argv[1] == "codex-chatgpt":
+        if argv[0] in ("login", "status", "logout"):
+            return ChatGPTCodex.login(argv[0])
+        if argv[0] == "build":
+            argv[1] = "codex"
     if len(argv) >= 2 and argv[0] == "build":
         build_images(argv[1], argv[2] if len(argv) > 2 else None)
         return 0

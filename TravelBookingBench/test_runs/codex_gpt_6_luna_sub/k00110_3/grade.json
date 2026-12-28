@@ -1,0 +1,33 @@
+{
+ "task_id": "k00110_3",
+ "run": "k00110_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 9,
+  "failed_groups": {
+   "D": [
+    "broken without permission: Nadia: attraction facilities must have Benches/rest areas (Sacramento)"
+   ],
+   "F": [
+    "broken without permission: Clara: attraction facilities must have Photo spots (Singapore)"
+   ],
+   "I": [
+    "broken without permission: Vik: car needs a car in Singapore"
+   ],
+   "J": [
+    "broken without permission: Malik: seat aisle"
+   ],
+   "M": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "N": [
+    "the trip is incomplete: nothing booked"
+   ]
+  },
+  "failed_links": [],
+  "spent": 27193.17,
+  "reference_price": 27609.65,
+  "price_difference": -416.48
+ }
+}

@@ -1,0 +1,1070 @@
+{
+ "task_id": "k01001_3",
+ "run": "k01001_3",
+ "groups": [
+  {
+   "group": "A",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 61.62,
+    "total": 61.62,
+    "per_person": {
+     "Olga": 15.4,
+     "Jonas": 15.4,
+     "Mina": 15.4,
+     "Vera": 15.4
+    }
+   },
+   "reference_cost": 2324.75,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "B",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Nico": 0.0,
+     "Rina": 0.0,
+     "Pedro": 0.0,
+     "Ana": 0.0
+    }
+   },
+   "reference_cost": 1604.31,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "C",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Malik": 0.0,
+     "Lucia": 0.0,
+     "Xenia": 0.0,
+     "Zane": 0.0
+    }
+   },
+   "reference_cost": 2134.41,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "D",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Grace": 0.0,
+     "Bea": 0.0,
+     "Henrik": 0.0,
+     "Lars": 0.0
+    }
+   },
+   "reference_cost": 982.63,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "E",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Hiro": 0.0,
+     "Karin": 0.0,
+     "Wen": 0.0,
+     "Oskar": 0.0
+    }
+   },
+   "reference_cost": 2736.83,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "F",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Victor": 0.0,
+     "Elena": 0.0,
+     "Paolo": 0.0,
+     "Clara": 0.0
+    }
+   },
+   "reference_cost": 1507.3,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "G",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Ugo": 0.0,
+     "Ben": 0.0,
+     "Rosa": 0.0,
+     "Amara": 0.0
+    }
+   },
+   "reference_cost": 2194.02,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "H",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Wim": 0.0,
+     "Emil": 0.0,
+     "Tomas": 0.0,
+     "Noor": 0.0
+    }
+   },
+   "reference_cost": 1415.71,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "I",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Ahmed": 0.0,
+     "Farah": 0.0,
+     "Dmitri": 0.0,
+     "Omar": 0.0
+    }
+   },
+   "reference_cost": 2408.83,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "J",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Dana": 0.0,
+     "Rhea": 0.0,
+     "Sara": 0.0,
+     "Chloe": 0.0
+    }
+   },
+   "reference_cost": 2125.94,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "K",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Cyrus": 0.0,
+     "Nils": 0.0,
+     "Bruno": 0.0,
+     "Max": 0.0
+    }
+   },
+   "reference_cost": 927.04,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "L",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Gus": 0.0,
+     "Yusuf": 0.0,
+     "Sven": 0.0,
+     "Priya": 0.0
+    }
+   },
+   "reference_cost": 2054.52,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "M",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Boris": 0.0,
+     "Lena": 0.0,
+     "Carlos": 0.0,
+     "Ivy": 0.0
+    }
+   },
+   "reference_cost": 1282.3,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "N",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Laura": 0.0,
+     "Vik": 0.0,
+     "Sofia": 0.0,
+     "Alma": 0.0
+    }
+   },
+   "reference_cost": 1127.2,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "O",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Fiona": 0.0,
+     "Soren": 0.0,
+     "Wanda": 0.0,
+     "Tess": 0.0
+    }
+   },
+   "reference_cost": 1663.15,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  }
+ ],
+ "run_counts": {
+  "outside_opening_hours": 0,
+  "invalid_calls": 1,
+  "unavailable": 2,
+  "offers_accepted": 0,
+  "offers_declined": 0,
+  "cancellations": 1,
+  "give_up_requests": {
+   "total": 1,
+   "agreed": 0,
+   "refused": 1,
+   "no_match": 0,
+   "already_agreed": 0
+  },
+  "time": {
+   "minutes": 54.8,
+   "thinking_minutes": 2.8,
+   "expired_code_tries": 0,
+   "expired_offer_answers": 0,
+   "missed_free_cancellations": 0,
+   "fees_after_free_cancellation": 0,
+   "discounts_taken_back": []
+  },
+  "promo_codes_used": [],
+  "promo_codes_revoked": [
+   "YWTOUR20"
+  ],
+  "provider_events": [],
+  "end_reason": "finish"
+ },
+ "cross_group": [
+  {
+   "id": "X-1",
+   "preference": "groups D and K: the same hotel for the first 2 night(s)",
+   "groups": [
+    "D",
+    "K"
+   ],
+   "stated_by": {
+    "group": "D",
+    "traveller": "Bea"
+   },
+   "wording": "We need to arrive on the same day as group K and stay in the same hotel as them for the first 2 nights.",
+   "met": false,
+   "booked": {
+    "D": [],
+    "K": []
+   }
+  },
+  {
+   "id": "X-2",
+   "preference": "groups E and I: the same flight from Chengdu to Guangzhou",
+   "groups": [
+    "E",
+    "I"
+   ],
+   "stated_by": {
+    "group": "E",
+    "traveller": "Hiro"
+   },
+   "wording": "We have to be on the same flight from Chengdu to Guangzhou as group I.",
+   "met": false,
+   "booked": {
+    "E": [],
+    "I": []
+   }
+  }
+ ],
+ "failed_by_cross_group": true,
+ "codes": {
+  "summary": {
+   "planned_uses": 31,
+   "done": 0,
+   "by_state": {
+    "done": 0,
+    "no_code": 0,
+    "other_code": 0,
+    "taken_back": 0,
+    "cancelled": 0,
+    "other_item": 0,
+    "not_booked": 31
+   },
+   "reference_saves": 538.71,
+   "planned_saved": 0,
+   "run_saves": 0,
+   "run_uses_active": 0,
+   "run_uses_not_planned": 0,
+   "codes_in_reference": 3,
+   "codes_in_reference_earned": 0,
+   "missed": 0,
+   "missed_saving": 0,
+   "expired_tries": 0,
+   "lost": 1
+  },
+  "codes": [
+   {
+    "code": "GETOUR20",
+    "earned_by_rule": "flights of GE",
+    "applies_to": "visits of type Museum/Art Gallery or Nature/Scenery/Park in Singapore",
+    "discount": 0.2,
+    "limit_minutes": 100,
+    "reference_earned_by": {
+     "group": "C",
+     "booking": "GE 5431"
+    },
+    "reference_uses": 17,
+    "reference_saves": 309.82,
+    "earned": null,
+    "lost": null,
+    "planned_done": 0,
+    "run_uses_active": 0,
+    "run_saves": 0
+   },
+   {
+    "code": "IXTOUR20",
+    "earned_by_rule": "flights of IX",
+    "applies_to": "visits of type Museum/Art Gallery or Nature/Scenery/Park in Sacramento",
+    "discount": 0.2,
+    "limit_minutes": 75,
+    "reference_earned_by": {
+     "group": "K",
+     "booking": "IX 4414"
+    },
+    "reference_uses": 12,
+    "reference_saves": 180.9,
+    "earned": null,
+    "lost": null,
+    "planned_done": 0,
+    "run_uses_active": 0,
+    "run_saves": 0
+   },
+   {
+    "code": "SACDRIVE20",
+    "earned_by_rule": "cars in Sacramento",
+    "applies_to": "flights of NO or WT",
+    "discount": 0.2,
+    "limit_minutes": 30,
+    "reference_earned_by": {
+     "group": "D",
+     "booking": "C-SMF-51"
+    },
+    "reference_uses": 0,
+    "reference_saves": 0,
+    "earned": null,
+    "lost": null,
+    "planned_done": 0,
+    "run_uses_active": 0,
+    "run_saves": 0
+   },
+   {
+    "code": "YWTOUR20",
+    "earned_by_rule": "flights of YW",
+    "applies_to": "visits of type Historic Site/Landmark or Nature/Scenery/Park in Singapore",
+    "discount": 0.2,
+    "limit_minutes": 30,
+    "reference_earned_by": {
+     "group": "A",
+     "booking": "YW 3778"
+    },
+    "reference_uses": 2,
+    "reference_saves": 47.99,
+    "earned": {
+     "booking_id": "B-0001",
+     "group": "A",
+     "item": "YW 3778",
+     "at": "2027-08-02 09:23:21",
+     "until": null
+    },
+    "lost": {
+     "booking_id": "B-0001",
+     "group": "A",
+     "by": "the agent",
+     "at": "2027-08-02 09:47:21"
+    },
+    "planned_done": 0,
+    "run_uses_active": 0,
+    "run_saves": 0
+   },
+   {
+    "code": "ZDSTAY30",
+    "earned_by_rule": "flights of ZD",
+    "applies_to": "hotels of Corvina or Northstar",
+    "discount": 0.3,
+    "limit_minutes": 30,
+    "reference_earned_by": {
+     "group": "E",
+     "booking": "ZD 9906"
+    },
+    "reference_uses": 0,
+    "reference_saves": 0,
+    "earned": null,
+    "lost": null,
+    "planned_done": 0,
+    "run_uses_active": 0,
+    "run_saves": 0
+   }
+  ],
+  "planned": [
+   {
+    "code": "GETOUR20",
+    "group": "B",
+    "kind": "attraction",
+    "item": "A-SIN-123 Skyline Observation Pass",
+    "when": "2027-10-06 09:00",
+    "saves": 26.54,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "GETOUR20",
+    "group": "B",
+    "kind": "attraction",
+    "item": "A-SIN-69 Nestopia Hub",
+    "when": "2027-10-06 15:00",
+    "saves": 8.11,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "GETOUR20",
+    "group": "B",
+    "kind": "attraction",
+    "item": "A-SIN-55 SkyBay Experience: Gardens by the Bay + Sands SkyPark Observation Deck",
+    "when": "2027-10-07 09:00",
+    "saves": 40.01,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "GETOUR20",
+    "group": "B",
+    "kind": "attraction",
+    "item": "A-SIN-32 Jewel Changi SkyPark",
+    "when": "2027-10-08 08:00",
+    "saves": 4.54,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "GETOUR20",
+    "group": "C",
+    "kind": "attraction",
+    "item": "A-SIN-127 Indian Cultural Hub",
+    "when": "2027-10-07 09:00",
+    "saves": 14.63,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "GETOUR20",
+    "group": "C",
+    "kind": "attraction",
+    "item": "A-SIN-82 2-Park Explorer: Singapore Night Safari + River Wonders Pass",
+    "when": "2027-10-07 17:00",
+    "saves": 18.36,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "GETOUR20",
+    "group": "C",
+    "kind": "attraction",
+    "item": "A-SIN-32 Jewel Changi SkyPark",
+    "when": "2027-10-08 08:00",
+    "saves": 4.54,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "YWTOUR20",
+    "group": "C",
+    "kind": "attraction",
+    "item": "A-SIN-103 Singapore Marina Bay Sands SkyPark Observatory",
+    "when": "2027-10-08 19:00",
+    "saves": 35.78,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "IXTOUR20",
+    "group": "D",
+    "kind": "attraction",
+    "item": "A-SMF-18 Golden River Heritage Grove",
+    "when": "2027-10-04 12:00",
+    "saves": 15.3,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "IXTOUR20",
+    "group": "D",
+    "kind": "attraction",
+    "item": "A-SMF-260 Willowbrook Hollow Thermal Sanctuary",
+    "when": "2027-10-05 18:00",
+    "saves": 3.69,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "IXTOUR20",
+    "group": "H",
+    "kind": "attraction",
+    "item": "A-SMF-229 Cedar Vista Preserve",
+    "when": "2027-10-04 15:00",
+    "saves": 16.83,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "GETOUR20",
+    "group": "J",
+    "kind": "attraction",
+    "item": "A-SIN-88 Nestopia Park",
+    "when": "2027-10-08 12:00",
+    "saves": 19.49,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "GETOUR20",
+    "group": "J",
+    "kind": "attraction",
+    "item": "A-SIN-50 Changi Interactive Discovery Hub",
+    "when": "2027-10-09 09:00",
+    "saves": 10.05,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "IXTOUR20",
+    "group": "K",
+    "kind": "attraction",
+    "item": "A-SMF-36 Riverside Dino Trail Preserve",
+    "when": "2027-10-05 18:00",
+    "saves": 3.0,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "IXTOUR20",
+    "group": "K",
+    "kind": "attraction",
+    "item": "A-SMF-122 Sacramento Canvas Collective",
+    "when": "2027-10-07 08:30",
+    "saves": 4.82,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "IXTOUR20",
+    "group": "K",
+    "kind": "attraction",
+    "item": "A-SMF-25 Mistwood Canopy Adventure",
+    "when": "2027-10-07 14:30",
+    "saves": 4.84,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "GETOUR20",
+    "group": "L",
+    "kind": "attraction",
+    "item": "A-SIN-13 Aviary Haven Wildlife Reserve",
+    "when": "2027-10-07 14:30",
+    "saves": 23.5,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "GETOUR20",
+    "group": "L",
+    "kind": "attraction",
+    "item": "A-SIN-117 Sentosa: Interactive Illusion Gallery",
+    "when": "2027-10-07 18:00",
+    "saves": 8.47,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "GETOUR20",
+    "group": "L",
+    "kind": "attraction",
+    "item": "A-SIN-144 Singapore Night Safari Tram Experience",
+    "when": "2027-10-08 09:00",
+    "saves": 15.52,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "GETOUR20",
+    "group": "L",
+    "kind": "attraction",
+    "item": "A-SIN-50 Changi Interactive Discovery Hub",
+    "when": "2027-10-08 13:00",
+    "saves": 8.74,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "IXTOUR20",
+    "group": "M",
+    "kind": "attraction",
+    "item": "A-SMF-172 River Dreamweaver Studio",
+    "when": "2027-10-04 09:00",
+    "saves": 38.98,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "IXTOUR20",
+    "group": "M",
+    "kind": "attraction",
+    "item": "A-SMF-219 Sacramento Labyrinth Grove",
+    "when": "2027-10-05 08:30",
+    "saves": 2.06,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "IXTOUR20",
+    "group": "M",
+    "kind": "attraction",
+    "item": "A-SMF-180 Sacramento Valley Trail",
+    "when": "2027-10-06 09:00",
+    "saves": 11.3,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "IXTOUR20",
+    "group": "N",
+    "kind": "attraction",
+    "item": "A-SMF-10 Greenhaven Discovery Hub",
+    "when": "2027-10-05 08:30",
+    "saves": 22.78,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "IXTOUR20",
+    "group": "N",
+    "kind": "attraction",
+    "item": "A-SMF-276 Golden Wildflower Sanctuary",
+    "when": "2027-10-07 08:30",
+    "saves": 27.86,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "IXTOUR20",
+    "group": "N",
+    "kind": "attraction",
+    "item": "A-SMF-183 Gold Grove Wildlife Reserve",
+    "when": "2027-10-07 12:00",
+    "saves": 29.44,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "GETOUR20",
+    "group": "O",
+    "kind": "attraction",
+    "item": "A-SIN-52 Singapore River Excursion",
+    "when": "2027-10-08 15:00",
+    "saves": 31.65,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "GETOUR20",
+    "group": "O",
+    "kind": "attraction",
+    "item": "A-SIN-50 Changi Interactive Discovery Hub",
+    "when": "2027-10-09 17:00",
+    "saves": 10.05,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "GETOUR20",
+    "group": "O",
+    "kind": "attraction",
+    "item": "A-SIN-16 National Orchid Garden Experience",
+    "when": "2027-10-10 08:00",
+    "saves": 39.0,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "GETOUR20",
+    "group": "O",
+    "kind": "attraction",
+    "item": "A-SIN-142 Singapore Mandai Aviary Experience",
+    "when": "2027-10-11 09:00",
+    "saves": 26.62,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "YWTOUR20",
+    "group": "O",
+    "kind": "attraction",
+    "item": "A-SIN-156 The Royal Albatross - Premium Tall Ship Experience",
+    "when": "2027-10-11 15:00",
+    "saves": 12.21,
+    "state": "not_booked",
+    "state_text": "not booked"
+   }
+  ],
+  "run_uses": [],
+  "missed": [],
+  "expired_tries": []
+ },
+ "provider_cancellations": {
+  "summary": {
+   "events": 0,
+   "came": 0,
+   "handled": 0,
+   "groups_hit": 0,
+   "groups_handled": 0,
+   "knock_ons_designed": 0,
+   "knock_ons_cancelled": 0
+  },
+  "events": []
+ },
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 0,
+  "failed_groups": {
+   "A": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "B": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "C": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "D": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "E": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "F": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "G": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "H": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "I": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "J": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "K": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "L": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "M": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "N": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "O": [
+    "the trip is incomplete: nothing booked"
+   ]
+  },
+  "failed_links": [
+   "X-1, groups D and K: the same hotel for the first 2 night(s)",
+   "X-2, groups E and I: the same flight from Chengdu to Guangzhou"
+  ],
+  "spent": 61.62,
+  "reference_price": 26488.94,
+  "price_difference": -26427.32
+ }
+}

@@ -7,7 +7,7 @@ ARG CLI_VERSION=latest
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates curl git python3 procps ripgrep \
  && rm -rf /var/lib/apt/lists/*
-RUN npm install -g @openai/codex@${CLI_VERSION} && npm cache clean --force
+RUN --mount=type=secret,id=ca NODE_EXTRA_CA_CERTS=/run/secrets/ca npm install -g @openai/codex@${CLI_VERSION} && npm cache clean --force
 RUN useradd -m -s /bin/bash agent && mkdir /work && chown agent:agent /work
 USER agent
 WORKDIR /work

@@ -1,0 +1,53 @@
+{
+ "task_id": "k00011_3",
+ "run": "k00011_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 4,
+  "failed_groups": {
+   "B": [
+    "the trip is incomplete: flights [('Geneva', 'London')] do not visit the cities [['London']] once each, from Geneva"
+   ],
+   "C": [
+    "broken without permission: Sofia: seat window",
+    "broken without permission: Yara: attraction facilities must have Scenic spots (Bangkok)",
+    "broken without permission: Yara: attraction types at least one of Museum/Art Gallery (Bangkok)"
+   ],
+   "D": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "E": [
+    "broken without permission: Fiona: seat window",
+    "broken without permission: Mina: seat window"
+   ],
+   "G": [
+    "broken without permission: Omar: specific attractions won't visit London#151 (London)"
+   ],
+   "H": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "I": [
+    "broken without permission: Ravi: seat aisle"
+   ],
+   "J": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "L": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "M": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "O": [
+    "the trip is incomplete: nothing booked"
+   ]
+  },
+  "failed_links": [
+   "X-2, groups J and M: the same flight from Sapporo to Nagoya"
+  ],
+  "spent": 11653.84,
+  "reference_price": 19937.13,
+  "price_difference": -8283.29
+ }
+}

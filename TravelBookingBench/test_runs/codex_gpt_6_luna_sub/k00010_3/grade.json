@@ -1,0 +1,42 @@
+{
+ "task_id": "k00010_3",
+ "run": "k00010_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 7,
+  "failed_groups": {
+   "A": [
+    "broken without permission: Yusuf: hotel stars at least 4.5 (Phuket)"
+   ],
+   "E": [
+    "broken without permission: Mateo: car services must have Remote shoots (Phuket) (give-up void: its condition is not met)",
+    "broken without permission: Daniel: car services must have Chauffeured car (Phuket) (give-up void: its condition is not met)"
+   ],
+   "G": [
+    "broken without permission: Fiona: hotel rating at least 9.2 (Salt Lake)"
+   ],
+   "H": [
+    "broken without permission: Marco: car services must have Roadside emergency support (Guangzhou) (give-up void: its condition is not met)",
+    "broken without permission: Gus: car services must have Advanced driving assistance systems (Guangzhou) (give-up void: its condition is not met)",
+    "broken without permission: Rina: hotel stars at least 3.0 (Guangzhou)"
+   ],
+   "J": [
+    "broken without permission: Cyrus: specific attractions won't visit Phuket#111 (Phuket) (give-up void: its condition is not met)"
+   ],
+   "K": [
+    "broken without permission: Elena: hotel amenities must have EV charging for electric vehicles (Guangzhou)"
+   ],
+   "L": [
+    "broken without permission: Ugo: hotel rating at least 8.8 (Phuket)"
+   ],
+   "N": [
+    "broken without permission: Carlos: attraction facilities must have Self-guided tours (Salt Lake)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 25448.39,
+  "reference_price": 23298.53,
+  "price_difference": 2149.86
+ }
+}
