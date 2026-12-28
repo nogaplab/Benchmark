@@ -1,14 +1,14 @@
 # Batch hermes_qwen4_max
 
-Agent `hermes-qwen4-max`, scripted travellers, cost cap $250.0 per task, max 1000000 agent steps. Started 2026-12-28 21:02.
+Agent `hermes-qwen4-max`, scripted travellers, cost cap $250.0 per task, max 1000000 agent steps. Started 2026-12-28 22:51.
 
-- Tasks run: 11; failed to run: 0
-- API cost: $216.61
-- Groups with a complete trip: 159 of 165
-- Groups judged (complete trips only): 159; with a hard constraint broken: 67
-- Constraints met, in the judged groups: 5269 of 6054
-- Groups with bookings that should have been cancelled: 34; not checked: 6
-- Tasks failed by a preference that links two groups: 1 of the 5 that have one (k01001_3)
+- Tasks run: 12; failed to run: 0
+- API cost: $247.81
+- Groups with a complete trip: 174 of 180
+- Groups judged (complete trips only): 174; with a hard constraint broken: 72
+- Constraints met, in the judged groups: 5769 of 6622
+- Groups with bookings that should have been cancelled: 38; not checked: 6
+- Tasks failed by a preference that links two groups: 1 of the 6 that have one (k01001_3)
 - Stopped by the cost cap: 0 task(s); by the step limit: 0
 
 | Task | Group | Ended | Complete | Met | Hard broken | Negotiable broken (agreed) | In return broken | Target met | Travel problems | Spent | Reference | Steps | Task cost |
@@ -163,6 +163,21 @@ Agent `hermes-qwen4-max`, scripted travellers, cost cap $250.0 per task, max 100
 | k01100_3 | M | finish | no | not judged | — | — | — | — | — | — | — | 61 | $13.40 |
 | k01100_3 | N | finish | yes | 30/37 | 4 | 3 (2) | 1 | yes | 0 | $2876.84 | $2325.71 | 61 | $13.40 |
 | k01100_3 | O | finish | yes | 33/37 | 0 | 4 (3) | 1 | no | 0 | $1622.60 | $1333.65 | 61 | $13.40 |
+| k01101_3 | A | finish | yes | 36/37 | 0 | 1 (0) | 1 | yes | 0 | $1127.09 | $1050.38 | 175 | $31.20 |
+| k01101_3 | B | finish | yes | 35/39 | 0 | 4 (3) | 1 | no | 0 | $1465.79 | $1155.83 | 175 | $31.20 |
+| k01101_3 | C | finish | yes | 36/38 | 0 | 2 (0) | 2 | yes | 0 | $2328.62 | $2240.19 | 175 | $31.20 |
+| k01101_3 | D | finish | yes | 34/39 | 4 | 1 (0) | 1 | yes | 0 | $3276.76 | $2501.32 | 175 | $31.20 |
+| k01101_3 | E | finish | yes | 35/38 | 0 | 3 (0) | 3 | no | 0 | $1173.38 | $843.97 | 175 | $31.20 |
+| k01101_3 | F | finish | yes | 32/37 | 0 | 5 (4) | 1 | no | 1 | $2368.19 | $1825.10 | 175 | $31.20 |
+| k01101_3 | G | finish | yes | 27/37 | 4 | 6 (6) | 0 | no | 0 | $1270.89 | $927.25 | 175 | $31.20 |
+| k01101_3 | H | finish | yes | 33/37 | 0 | 4 (3) | 1 | yes | 0 | $2084.46 | $1834.32 | 175 | $31.20 |
+| k01101_3 | I | finish | yes | 32/37 | 0 | 5 (4) | 0 | no | 2 | $1890.87 | $1353.59 | 175 | $31.20 |
+| k01101_3 | J | finish | yes | 28/38 | 4 | 6 (6) | 0 | no | 0 | $1693.88 | $1415.77 | 175 | $31.20 |
+| k01101_3 | K | finish | yes | 32/37 | 4 | 1 (0) | 1 | yes | 0 | $1488.97 | $1348.70 | 175 | $31.20 |
+| k01101_3 | L | finish | yes | 31/38 | 4 | 3 (3) | 0 | yes | 2 | $2665.79 | $1387.59 | 175 | $31.20 |
+| k01101_3 | M | finish | yes | 35/38 | 0 | 3 (2) | 1 | yes | 0 | $2233.39 | $1526.24 | 175 | $31.20 |
+| k01101_3 | N | finish | yes | 39/40 | 0 | 1 (0) | 1 | yes | 0 | $1620.99 | $1535.87 | 175 | $31.20 |
+| k01101_3 | O | finish | yes | 35/38 | 0 | 3 (2) | 1 | no | 0 | $1773.25 | $915.81 | 175 | $31.20 |
 | k01110_3 | A | finish | yes | 35/39 | 0 | 4 (3) | 0 | no | 0 | $1395.60 | $884.57 | 98 | $16.67 |
 | k01110_3 | B | finish | yes | 31/38 | 4 | 3 (2) | 1 | yes | 1 | $1635.29 | $1077.31 | 98 | $16.67 |
 | k01110_3 | C | finish | yes | 31/38 | 4 | 3 (0) | 2 | no | 0 | $1542.25 | $1462.69 | 98 | $16.67 |
