@@ -31,7 +31,7 @@ test_runs/
   Running it again with more tasks keeps the runs already there; list every task so that `summary.md` covers them all.
 - Several models one after another, each into its own folder here (the folder is the model's name in `src/models.json` with `-` turned to `_`, or its `folder` there):
   `python src/run_lineup.py --models glm-5.4 kimi-k3 --tasks test_tasks/<task>/<task>.json ... --test-runs --full --max-cost N`
-- Every run is capped at 80 agent steps (user, 2026-12-21; the default of `run_batch.py`). The first two Opus runs were made before that, with a cap of 150. The `hermes_qwen4_max` runs have no step cap since 2026-12-28 (user), only the cost cap of $250 (`--max-steps 1000000`, which its summary files show as the cap); its first five runs (`k00000_3`, `k00001_3`, `k00010_3`, `k00011_3`, `k00100_3`) had the cap of 80, and `k00000_3`, `k00001_3` and `k00100_3` were stopped by it.
+- Every run is capped at 80 agent steps (user, 2026-12-21; the default of `run_batch.py`). The first two Opus runs were made before that, with a cap of 150. The `hermes_qwen4_max` runs have no step cap since 2026-12-28 (user), only the cost cap of $250 (`--max-steps 1000000`, which its summary files show as the cap); its first five runs (`k00000_3`, `k00001_3`, `k00010_3`, `k00011_3`, `k00100_3`) had the cap of 80, and `k00000_3`, `k00001_3` and `k00100_3` were stopped by it. Those three are run again without it, at the end of the queue (user, 2026-12-28); the stopped runs and their summary are in `hermes_qwen4_max/_old_runs/step_cap_80/`.
 
 | Folder | Model in `src/models.json` | What it is |
 |---|---|---|
