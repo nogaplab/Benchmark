@@ -11,7 +11,7 @@ The run: 98 steps, 1,107 tool calls, 92 minutes, estimated $16.67 at pay-as-you-
 What the fifteen groups failed on:
 - **Budget** (B, D, G, H, J, K, L, M, N), hard for all four travellers in each.
 - **Pace** (C, H, I, J, L, N), hard for all four.
-- **One give-up that does not hold**: the only failure of E, F and O (point 3). Ten other groups have void ones too.
+- **One give-up that does not hold**: the only failure of E, F and O (point 3). Nine other groups have void ones too.
 - **One hotel feature** (A): the hotel has fewer than 5 stars and Tara did not give that up. It is A's only failure.
 - **Visits too close together** (B, I): not enough time to get from one to the next.
 - **Two cars instead of one** (H): neither has everything asked for. H also fails on budget and pace.
