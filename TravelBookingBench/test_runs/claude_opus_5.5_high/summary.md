@@ -1,10 +1,10 @@
 # Batch claude_opus_5.5_high
 
-Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 2026-12-27 23:31.
+Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 2026-12-28 04:31.
 
-- Tasks run: 4; failed to run: 0
-- **Passed: 2 of 4** (every group has a full trip that fits its requirements)
-- **Price difference from the reference price, over the tasks passed:** $3,777.13 in all, $1,888.57 a task
+- Tasks run: 5; failed to run: 0
+- **Passed: 3 of 5** (every group has a full trip that fits its requirements)
+- **Price difference from the reference price, over the tasks passed:** $7,016.82 in all, $2,338.94 a task
 
 | Task | Result | Groups passed | Spent | Reference price | Price difference | Ended | Failed on |
 |---|---|---|---|---|---|---|---|
@@ -12,3 +12,4 @@ Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 202
 | k00001_3 | passed | 15 of 15 | $26,091.32 | $24,005.00 | +$2,086.32 | finish | — |
 | k00010_3 | **failed** | 14 of 15 | $27,022.03 | $23,298.53 | +$3,723.50 | finish | A: broken without permission: Malik: hotel amenities must have Late room service (Phuket) (give-up void: its condition is not met) |
 | k00011_3 | **failed** | 13 of 15 | $19,897.17 | $19,937.13 | -$39.96 | finish | D: the trip is incomplete: nothing booked<br>M: broken without permission: Dmitri: hotel stars at least 3.5 (Nagoya) (give-up void: its condition is not met) |
+| k00100_3 | passed | 15 of 15 | $26,462.40 | $23,222.71 | +$3,239.69 | finish | — |
