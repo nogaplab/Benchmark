@@ -1,0 +1,43 @@
+{
+ "task_id": "k01100_3",
+ "run": "k01100_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 7,
+  "failed_groups": {
+   "B": [
+    "broken without permission: Cyrus: car services must have Remote shoots (Dubai) (give-up void: its condition is not met)"
+   ],
+   "D": [
+    "broken without permission: Fiona: hotel amenities must have High-speed Wi-Fi (Dubai)"
+   ],
+   "E": [
+    "broken without permission: Tara: hotel amenities must have Double locks on doors (Nagoya) (give-up void: its condition is not met)"
+   ],
+   "H": [
+    "broken without permission: Quinn: hotel amenities must have Surveillance cameras (Nagoya) (give-up void: its condition is not met)"
+   ],
+   "J": [
+    "the trip is incomplete: no hotel for everyone in Dubai on the night of 2027-10-05"
+   ],
+   "M": [
+    "the trip is incomplete: the trip lasts 5 days, not 4"
+   ],
+   "N": [
+    "broken without permission: Vik: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Mina: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Pedro: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Lars: attraction facilities must have Group tours (Singapore) (give-up void: its condition is not met)",
+    "broken without permission: Lars: pace moderate (4-6 h of visits a day)"
+   ],
+   "O": [
+    "broken without permission: Nils: hotel amenities must have Ramps (Singapore) (give-up void: its condition is not met)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 33175.64,
+  "reference_price": 27905.74,
+  "price_difference": 5269.9
+ }
+}
