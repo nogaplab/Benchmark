@@ -36,4 +36,4 @@ test_runs/
 | Folder | Model in `src/models.json` | What it is |
 |---|---|---|
 | `claude_opus_5.5_high` | `opus-high-sub` | Claude Opus 5.5, high effort, on the subscription (`ClaudeCodeLLM`: only the prompt and the tool results) |
-| `hermes_qwen4_max` | `hermes-qwen4-max` | Qwen4 Max in Hermes Agent (Nous Research's harness, 0.19.0), on the Qwen Cloud Token Plan. Run 4 tasks at a time; costs are estimates at pay-as-you-go prices. These runs have no `replies.jsonl`; the harness's own stream is `harness_stream.jsonl` |
+| `hermes_qwen4_max` | `hermes-qwen4-max` | Qwen4 Max in Hermes Agent (Nous Research's harness, 0.19.0), on the Qwen Cloud Token Plan. Run 4 tasks at a time, 8 since 2026-12-28 15:02 UTC; costs are estimates at pay-as-you-go prices. These runs have no `replies.jsonl`; the harness's own stream is `harness_stream.jsonl` |
