@@ -31,8 +31,9 @@ test_runs/
   Running it again with more tasks keeps the runs already there; list every task so that `summary.md` covers them all.
 - Several models one after another, each into its own folder here (the folder is the model's name in `src/models.json` with `-` turned to `_`, or its `folder` there):
   `python src/run_lineup.py --models glm-5.4 kimi-k3 --tasks test_tasks/<task>/<task>.json ... --test-runs --full --max-cost N`
-- Every run is capped at 80 agent steps (user, 2026-12-21; the default of `run_batch.py`). The first two Opus runs were made before that, with a cap of 150.
+- Every run is capped at 80 agent steps (user, 2026-12-21; the default of `run_batch.py`), except `hermes_kimi_k3`: no step cap and no cost cap (user, 2026-12-28). The first two Opus runs were made before that, with a cap of 150.
 
 | Folder | Model in `src/models.json` | What it is |
 |---|---|---|
 | `claude_opus_5.5_high` | `opus-high-sub` | Claude Opus 5.5, high effort, on the subscription (`ClaudeCodeLLM`: only the prompt and the tool results) |
+| `hermes_kimi_k3` | `hermes-kimi-k3-plan` | Kimi K3 on a Kimi membership, with Hermes Agent 0.19.0 as the agent; no step cap and no cost cap, 4 tasks at a time |

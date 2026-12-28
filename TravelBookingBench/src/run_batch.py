@@ -3,7 +3,7 @@ run_batch.py — run the agent on a batch of tasks, grade each run, and write on
 
 Usage:
   python src/run_batch.py --agent NAME [--tasks tasks/task_00*.json ...] [--max-cost 5]
-                      [--max-steps N] [--out runs] [--resume runs/batch_...] [--quiet]
+                      [--max-steps N] [--out runs] [--resume runs/batch_...] [--quiet] [--no-caps] [--jobs N]
 
 - The agent's model is chosen per batch by name (models.json, or PROVIDER:MODEL_ID; see models.py).
   The travellers are scripted (travellers.py; since 2026-11-19 there is no user model, --users is gone).
@@ -21,6 +21,9 @@ Usage:
   result.json, grade.md, grade.json). The batch folder gets summary.csv and summary.md: one row per
   task with the grade (user, 2026-12-21): passed or failed, what failed, and the price difference from
   the reference price. All by code, no model.
+- --no-caps: no step cap and no cost cap (user, 2026-12-28, for the Kimi runs).
+- --jobs N: N tasks at a time (user, 2026-12-28), each in a process of its own; what a run prints goes to
+  --log-dir (one file per task). At a usage limit no new task is started. Only this process writes the summaries.
 - --full: also the detailed reports of every run (grade.py --full) and the summary with one row per
   group (summary_full.csv, summary_full.md).
 """
@@ -32,7 +35,9 @@ import glob
 import json
 import os
 import re
+import subprocess
 import sys
+import tempfile
 import time
 import traceback
 
@@ -118,6 +123,45 @@ def score_row(task_id, result, report):
             "agent_steps": result["agent_steps"], "task_api_cost": round(m["cost_usd"]["total"], 4)}
 
 
+def caps_text(meta):
+    return ((f"cost cap ${meta['max_cost']} per task" if meta["max_cost"] is not None else "no cost cap") + ", "
+            + (f"max {meta['max_steps']} agent steps" if meta["max_steps"] is not None else "no step cap"))
+
+
+def run_parallel(paths, batch_dir, a):
+    """--jobs: run the tasks with no result yet, a.jobs at a time, each as this script with --one in its own process.
+    Yields (task id, path, exit code, log file) as each one ends."""
+    os.makedirs(a.log_dir, exist_ok=True)
+    waiting, running, stop = list(paths), {}, False
+    while running or (waiting and not stop):
+        while waiting and not stop and len(running) < a.jobs:
+            path = waiting.pop(0)
+            task_id = os.path.splitext(os.path.basename(path))[0]
+            log_file = os.path.join(a.log_dir, f"{task_id}.log")
+            cmd = [sys.executable, "-u", os.path.abspath(__file__), "--one", "--agent", a.agent, "--tasks", path, "--resume", batch_dir]
+            cmd += ["--no-caps"] if a.no_caps else ["--max-cost", str(a.max_cost), "--max-steps", str(a.max_steps)]
+            cmd += (["--full"] if a.full else []) + (["--agent-price", a.agent_price] if a.agent_price else [])
+            with open(log_file, "w", encoding="utf-8") as f:
+                running[subprocess.Popen(cmd, stdout=f, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)] = (task_id, path, log_file)
+            print(f"{task_id}: running ({len(running)} at a time, {len(waiting)} waiting)", flush=True)
+        for p in [p for p in running if p.poll() is not None]:
+            task_id, path, log_file = running.pop(p)
+            r = load_result(os.path.join(batch_dir, task_id))
+            if r and r["end_reason"] == "error" and USAGE_LIMIT.search(r.get("error") or ""):
+                stop = True
+                print(f"{task_id}: usage limit; no new task is started ({r['error'][:200]})", flush=True)
+            yield task_id, path, p.returncode, log_file
+        time.sleep(2)
+
+
+def load_result(run_dir):
+    try:
+        with open(os.path.join(run_dir, "result.json"), encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return None
+
+
 def write_scores(batch_dir, scores, failed, meta):
     with open(os.path.join(batch_dir, "summary.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["task", "passed", "groups_passed", "groups", "failed_on", "spent", "reference_price",
@@ -128,7 +172,7 @@ def write_scores(batch_dir, scores, failed, meta):
     passed = [r for r in scores if r["passed"]]
     diffs = [r["price_difference"] for r in passed if r["price_difference"] is not None]
     out = [f"# Batch {os.path.basename(batch_dir)}", "",
-           f"Agent `{meta['agent']}`, cost cap ${meta['max_cost']} per task, max {meta['max_steps']} agent steps. "
+           f"Agent `{meta['agent']}`, {caps_text(meta)}. "
            f"Started {meta['started']}.", "",
            f"- Tasks run: {len(scores)}; failed to run: {len(failed)}",
            f"- **Passed: {len(passed)} of {len(scores)}** (every group has a full trip that fits its requirements)",
@@ -172,8 +216,7 @@ def write_summary(batch_dir, rows, failed, meta):
     linked = {t: r for t, r in tasks.items() if r["failed_by_cross_group"] is not None}
     lost = [t for t, r in linked.items() if r["failed_by_cross_group"]]
     out = [f"# Batch {os.path.basename(batch_dir)}", "",
-           f"Agent `{meta['agent']}`, scripted travellers, cost cap ${meta['max_cost']} per task, "
-           f"max {meta['max_steps']} agent steps. Started {meta['started']}.", "",
+           f"Agent `{meta['agent']}`, scripted travellers, {caps_text(meta)}. Started {meta['started']}.", "",
            f"- Tasks run: {len(tasks)}; failed to run: {len(failed)}",
            f"- API cost: ${total_cost:.2f}" + ("" if all(r["cost_complete"] for r in rows) else " (some calls unpriced)"),
            f"- Groups with a complete trip: {sum(1 for r in rows if r['complete'])} of {len(rows)}",
@@ -209,6 +252,10 @@ def main():
     ap.add_argument("--tasks", nargs="+", default=None, help="task files (default: tasks/task_*.json)")
     ap.add_argument("--max-cost", type=float, default=DEFAULT_MAX_COST, help="USD per task (default 40)")
     ap.add_argument("--max-steps", type=int, default=DEFAULT_MAX_STEPS)
+    ap.add_argument("--no-caps", action="store_true", help="no step cap and no cost cap")
+    ap.add_argument("--jobs", type=int, default=1, help="tasks at a time, each in its own process")
+    ap.add_argument("--log-dir", default=os.path.join(tempfile.gettempdir(), "tbb_batch_logs"), help="with --jobs: what each run prints")
+    ap.add_argument("--one", action="store_true", help=argparse.SUPPRESS)      # one task of a --jobs batch: no summary
     ap.add_argument("--agent-price")
     ap.add_argument("--out", default=os.path.join(ROOT, "runs"))
     ap.add_argument("--resume", help="an earlier batch folder: run only its tasks with no result yet")
@@ -217,6 +264,8 @@ def main():
     ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--full", action="store_true", help="also the detailed reports of every run and the summary per group")
     a = ap.parse_args()
+    if a.no_caps:
+        a.max_steps = a.max_cost = None
 
     agent_cfg = models.resolve(a.agent, "agent")
     models.api_key(agent_cfg)          # stop now if the key is missing
@@ -224,9 +273,13 @@ def main():
         pass                            # its cost is the harness's own estimate when no price is set
     elif not priced(agent_cfg, a.agent_price):
         print(f"WARNING: no price for the agent model {agent_cfg['model']}: its cost is not counted, so the "
-              f"${a.max_cost} cap does not cover it. Add a price in models.json.")
+              f"cost cap ({a.max_cost}) does not cover it. Add a price in models.json.")
     paths = a.tasks or sorted(glob.glob(os.path.join(ROOT, "tasks", "task_*.json")))
     started = f"{dt.datetime.now():%Y-%m-%d %H:%M}"
+    if a.one:
+        path = paths[0]
+        run_one(path, os.path.join(a.resume, os.path.splitext(os.path.basename(path))[0]), agent_cfg, a, KnowledgeBase())
+        return
     batch_dir = a.resume or os.path.join(a.out, f"batch_{dt.datetime.now():%Y%m%d_%H%M%S}_{safe(agent_cfg['name'])}")
     os.makedirs(batch_dir, exist_ok=True)
     meta = {"agent": agent_cfg["name"], "users": "scripted", "max_cost": a.max_cost, "max_steps": a.max_steps,
@@ -236,6 +289,43 @@ def main():
 
     kb = KnowledgeBase()
     rows, scores, failed = [], [], []
+    if a.jobs > 1:
+        def task_id_of(path):
+            return os.path.splitext(os.path.basename(path))[0]
+
+        def finished(path):
+            r = load_result(os.path.join(batch_dir, task_id_of(path)))
+            return r is not None and r["end_reason"] != "error"
+
+        graded, errors = {}, {}
+        def add(path):
+            r = load_result(os.path.join(batch_dir, task_id_of(path)))
+            rep = grade(os.path.join(batch_dir, task_id_of(path)), path, kb, full=a.full)
+            graded[path] = (summary_rows(task_id_of(path), r, rep), score_row(task_id_of(path), r, rep))
+
+        def write():
+            order = [p for p in paths if p in graded]
+            write_all(batch_dir, [graded[p][1] for p in order], [x for p in order for x in graded[p][0]],
+                      list(errors.items()), meta, a.full)
+
+        for path in paths:
+            if finished(path):
+                add(path)
+                print(f"{task_id_of(path)}: already run, graded again", flush=True)
+        write()
+        for task_id, path, code, log_file in run_parallel([p for p in paths if p not in graded], batch_dir, a):
+            r = load_result(os.path.join(batch_dir, task_id))
+            if code or r is None:
+                with open(log_file, encoding="utf-8", errors="replace") as f:
+                    errors[task_id] = (f.read().strip().splitlines() or ["no output"])[-1][:300]
+                print(f"{task_id}: FAILED (exit code {code}), {errors[task_id]}", flush=True)
+            else:
+                add(path)
+                print(f"DONE {task_id}: {r['end_reason']} after {r['agent_steps']} steps, "
+                      f"${r['metrics']['cost_usd']['total']:.2f}" + (f", {r['error'][:200]}" if r.get("error") else ""), flush=True)
+            write()
+        print(f"summary: {os.path.join(batch_dir, 'summary.md')}")
+        return
     for i, path in enumerate(paths, 1):
         task_id = os.path.splitext(os.path.basename(path))[0]
         run_dir = os.path.join(batch_dir, task_id)

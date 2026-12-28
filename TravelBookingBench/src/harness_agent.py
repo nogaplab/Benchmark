@@ -896,7 +896,7 @@ class HarnessRun:
         log.event("step_end", **_state(env, log))
         if env.finished:
             self._stop("finish")
-        elif self.steps >= self.max_steps:
+        elif self.max_steps is not None and self.steps >= self.max_steps:
             self._stop("max_steps")
         elif self.max_cost is not None and log.meter.cost() >= self.max_cost:
             self._stop("max_cost")

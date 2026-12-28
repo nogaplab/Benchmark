@@ -206,7 +206,7 @@ def run_episode(task, agent_llm, kb=None, max_steps=DEFAULT_MAX_STEPS, max_cost=
 
     steps, reason, error = 0, "max_steps", None
     try:
-        while steps < max_steps:
+        while max_steps is None or steps < max_steps:
             steps += 1
             log.step = travellers.step = steps
             out = agent.act()
