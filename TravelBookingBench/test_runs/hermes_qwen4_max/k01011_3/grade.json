@@ -1,0 +1,46 @@
+{
+ "task_id": "k01011_3",
+ "run": "k01011_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 9,
+  "failed_groups": {
+   "A": [
+    "broken without permission: Cyrus: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Quinn: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Chloe: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Dana: pace moderate (4-6 h of visits a day)"
+   ],
+   "B": [
+    "broken without permission: Farah: budget at most 1270",
+    "broken without permission: Olga: budget at most 1275",
+    "broken without permission: Hana: budget at most 1280",
+    "broken without permission: Grace: budget at most 1285"
+   ],
+   "E": [
+    "broken without permission: Max: specific attractions won't visit Guangzhou#69 (Guangzhou) (give-up void: its condition is not met)"
+   ],
+   "G": [
+    "broken without permission: Ugo: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Ugo: budget at most 645",
+    "broken without permission: Alma: attraction facilities must have Photo spots (Guangzhou) (give-up void: its condition is not met)",
+    "broken without permission: Alma: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Alma: budget at most 650",
+    "broken without permission: Pedro: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Uma: pace moderate (4-6 h of visits a day)"
+   ],
+   "J": [
+    "broken without permission: Zane: car services must have Roadside emergency support (Sacramento)"
+   ],
+   "L": [
+    "broken without permission: Mateo: car services must have Roadside emergency support (Singapore)",
+    "broken without permission: Lars: car services must have Guide/driver package (Singapore)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 35087.9,
+  "reference_price": 28777.18,
+  "price_difference": 6310.72
+ }
+}
