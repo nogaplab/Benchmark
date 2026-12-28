@@ -1,0 +1,97 @@
+{
+ "task_id": "k01001_3",
+ "run": "k01001_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 5,
+  "failed_groups": {
+   "B": [
+    "broken without permission: Ana: car services must have First-class car (Singapore) (give-up void: its condition is not met)"
+   ],
+   "D": [
+    "broken without permission: Grace: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Grace: budget at most 315",
+    "broken without permission: Bea: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Bea: budget at most 320",
+    "broken without permission: Henrik: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Henrik: budget at most 325",
+    "broken without permission: Lars: car services must have Roadside emergency support (Sacramento) (give-up void: its condition is not met)",
+    "broken without permission: Lars: flight times not before 20:15 (Sacramento→Las Vegas) (give-up void: its condition is not met)",
+    "broken without permission: Lars: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Lars: budget at most 330"
+   ],
+   "H": [
+    "broken without permission: Wim: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Wim: budget at most 480",
+    "broken without permission: Emil: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Emil: budget at most 485",
+    "broken without permission: Tomas: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Tomas: budget at most 490",
+    "broken without permission: Noor: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Noor: budget at most 495"
+   ],
+   "I": [
+    "broken without permission: Ahmed: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Ahmed: budget at most 625",
+    "broken without permission: Farah: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Farah: budget at most 630",
+    "broken without permission: Dmitri: attraction rating at least 4.2 (Guangzhou) (give-up void: its condition is not met)",
+    "broken without permission: Dmitri: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Dmitri: budget at most 635",
+    "broken without permission: Omar: specific attractions won't visit Guangzhou#54 (Guangzhou) (give-up void: its condition is not met)",
+    "broken without permission: Omar: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Omar: budget at most 640"
+   ],
+   "J": [
+    "broken without permission: Dana: budget at most 615",
+    "broken without permission: Rhea: budget at most 620",
+    "broken without permission: Sara: attraction rating at least 4.2 (Singapore) (give-up void: its condition is not met)",
+    "broken without permission: Sara: budget at most 625",
+    "broken without permission: Chloe: flight times not before 12:00 (Singapore→Denpasar) (give-up void: its condition is not met)",
+    "broken without permission: Chloe: budget at most 630"
+   ],
+   "K": [
+    "broken without permission: Cyrus: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Nils: attraction facilities must have Night markets (Sacramento) (give-up void: its condition is not met)",
+    "broken without permission: Nils: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Bruno: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Max: pace relaxed (2-4 h of visits a day)"
+   ],
+   "L": [
+    "broken without permission: Sven: hotel amenities must have Accessible entrances (Singapore) (give-up void: its condition is not met)",
+    "broken without permission: Priya: hotel amenities must have Meeting rooms (Singapore) (give-up void: its condition is not met)"
+   ],
+   "M": [
+    "broken without permission: Ivy: hotel amenities must have Surveillance cameras (Sacramento) (give-up void: its condition is not met)"
+   ],
+   "N": [
+    "broken without permission: Laura: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Laura: budget at most 340",
+    "broken without permission: Vik: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Vik: budget at most 345",
+    "broken without permission: Sofia: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Sofia: budget at most 350",
+    "broken without permission: Alma: specific attractions won't visit Sacramento#45 (Sacramento) (give-up void: its condition is not met)",
+    "broken without permission: Alma: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Alma: budget at most 355"
+   ],
+   "O": [
+    "broken without permission: Fiona: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Fiona: budget at most 630",
+    "broken without permission: Soren: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Soren: budget at most 635",
+    "broken without permission: Wanda: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Wanda: budget at most 640",
+    "broken without permission: Tess: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Tess: budget at most 645"
+   ]
+  },
+  "failed_links": [
+   "X-1, groups D and K: the same hotel for the first 2 night(s)"
+  ],
+  "spent": 32948.62,
+  "reference_price": 26488.94,
+  "price_difference": 6459.68
+ }
+}
