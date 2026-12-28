@@ -6,7 +6,7 @@ benchmark: the benchmark's tools reach Hermes as an MCP server, set in ~/.hermes
 
 Usage: python /opt/tbb_hermes.py SETTINGS.json [--resume]      (the prompt comes on stdin)
 SETTINGS: {"model", "provider", "base_url", "key_env", "effort", "max_tokens", "toolsets", "server", "prompt_file",
-           "history_file", "over_text", "limit_waits"}
+           "history_file", "over_text", "limit_waits", "replay_file"}
 --resume goes on with the conversation the last run left in history_file, so one task is one Hermes session.
 
 The lines:
@@ -19,15 +19,20 @@ The lines:
   {"type": "side_call", "task", "model", "usage"}      a model call Hermes makes for itself (summing up a long session)
   {"type": "waiting", "seconds", "error"}      waited at the maker's usage limit (error 429) before trying again
   {"type": "result", "session_id", "is_error", "result", "num_turns"}
+  {"type": "reply", "kind", "reply"}      every reply of the model as it came, so that a stopped run can go on (user,
+      2026-12-28). kind: "main", "side" (summing up) or "sub_<digest>" (a subagent). The replies in replay_file are
+      given again in the same order, without calling the model; the run is live after the last one.
 Every benchmark call carries the id of its line above (MCP _meta "tbb/callId").
 """
 
 import contextvars
+import hashlib
 import json
 import os
 import sys
 import threading
 import time
+from types import SimpleNamespace
 
 OUT = os.fdopen(os.dup(1), "w", encoding="utf-8")       # our lines; whatever Hermes prints goes to stderr
 os.dup2(2, 1)
@@ -60,6 +65,71 @@ def usage_of(u):
             "output_tokens_details": {"thinking_tokens": get("reasoning_tokens") or 0}}
 
 
+def plain(x):
+    """An SDK object or namespace -> plain JSON data."""
+    if hasattr(x, "model_dump"):
+        return x.model_dump(exclude_none=True)
+    if isinstance(x, SimpleNamespace):
+        return {k: plain(v) for k, v in vars(x).items() if v is not None}
+    if isinstance(x, dict):
+        return {k: plain(v) for k, v in x.items() if v is not None}
+    return [plain(v) for v in x] if isinstance(x, (list, tuple)) else x
+
+
+def spaces(x):
+    if isinstance(x, dict):
+        return SimpleNamespace(**{k: spaces(v) for k, v in x.items()})
+    return [spaces(v) for v in x] if isinstance(x, list) else x
+
+
+class Replies:
+    """Saves every reply (a "reply" line) and gives the saved ones again. How many were given is kept in a file, since
+    one task can take several runs of this program (--resume)."""
+
+    def __init__(self, path):
+        self.saved, self.pos, self.pos_file = {}, {}, f"{path}.given"
+        if path and os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                for line in f:
+                    d = json.loads(line)
+                    self.saved.setdefault(d["kind"], []).append(d["reply"])
+            if os.path.exists(self.pos_file):
+                with open(self.pos_file, encoding="utf-8") as f:
+                    self.pos = json.load(f)
+
+    def next(self, kind):
+        with LOCK:
+            if kind not in self.saved and kind.startswith("sub_"):
+                kind = "sub"            # made from a trace that does not say which subagent
+            i, all_ = self.pos.get(kind, 0), self.saved.get(kind, [])
+            if i >= len(all_):
+                return None
+            self.pos[kind] = i + 1
+            with open(self.pos_file, "w", encoding="utf-8") as f:
+                json.dump(self.pos, f)
+            return all_[i]
+
+    @staticmethod
+    def save(kind, response, seconds):
+        c = response.choices[0]
+        m = c.message
+        reasoning = getattr(m, "reasoning_content", None) or getattr(m, "reasoning", None)
+        emit(type="reply", kind=kind, reply={
+            "id": getattr(response, "id", None), "model": getattr(response, "model", None), "finish_reason": c.finish_reason,
+            "content": m.content, "reasoning_content": reasoning, "tool_calls": plain(getattr(m, "tool_calls", None) or []),
+            "usage": plain(getattr(response, "usage", None)), "seconds": round(seconds, 3)})
+
+    @staticmethod
+    def response(r):
+        calls = [SimpleNamespace(id=c["id"], type=c.get("type") or "function", extra_content=c.get("extra_content"),
+                                 function=SimpleNamespace(name=c["function"]["name"], arguments=c["function"]["arguments"]))
+                 for c in r.get("tool_calls") or []]
+        message = SimpleNamespace(role="assistant", content=r.get("content"), tool_calls=calls or None,
+                                  reasoning_content=r.get("reasoning_content"))
+        return SimpleNamespace(id=r.get("id"), model=r.get("model"), usage=spaces(r["usage"]) if r.get("usage") else None,
+                               choices=[SimpleNamespace(index=0, message=message, finish_reason=r.get("finish_reason"))])
+
+
 class Reporter:
     """Turns what Hermes does into the lines above."""
 
@@ -71,6 +141,7 @@ class Reporter:
         self.ids = {}               # (session id, Hermes's call id) -> the id we gave the call
         self.delegate = None        # the delegate_task call that is running
         self.replies = 0
+        self.took = {}              # session id -> the seconds a saved reply took when it was made
 
     # a reply arrives (Hermes's hook after every model call): keep it until we know what becomes of it
     def on_reply(self, session_id="", assistant_message=None, usage=None, api_duration=0, **_):
@@ -81,7 +152,7 @@ class Reporter:
             reasoning = getattr(m, "reasoning_content", None) or getattr(m, "reasoning", None) or ""
             self.waiting[session_id] = {"text": m.content or "", "reasoning": reasoning if isinstance(reasoning, str) else str(reasoning),
                                         "calls": list(m.tool_calls or []), "usage": usage_of(usage),
-                                        "seconds": round(api_duration or 0, 3)}
+                                        "seconds": round(self.took.pop(session_id, None) or api_duration or 0, 3)}
 
     def is_main(self, session_id):
         return self.agent is None or session_id == self.agent.session_id
@@ -199,28 +270,71 @@ def install(rep, cfg):
     # at a usage limit (429: too many requests, or a plan's credits are used up) the run waits and tries again, with no
     # end, so the task goes on where it was; the runner does not count the wait as the agent's time
     waits = cfg.get("limit_waits") or [60, 600]
+    replies, inside = Replies(cfg.get("replay_file")), threading.local()
+
+    def at_limit(e):
+        code, text = getattr(e, "status_code", None), str(e).lower()
+        return code == 429 or (code == 403 and "usage limit" in text and "billing cycle" not in text)
+
+    def wait_at_limit(e, tries, interrupted):
+        """Wait before the next try; False if the episode ended meanwhile."""
+        start, pause = time.time(), waits[min(tries, len(waits) - 1)]
+        while time.time() - start < pause and not interrupted():
+            time.sleep(0.5)
+        emit(type="waiting", seconds=round(time.time() - start, 3), error=str(e)[:300])
+        return not interrupted()
 
     def patient(name):
         call = getattr(run_agent.AIAgent, name)
 
         def wrapped(self, *a, **k):
+            if getattr(inside, "call", False):      # one of the two calls the other: the outer one waits and saves
+                return call(self, *a, **k)
+            kind = "main"
+            if getattr(self, "_delegate_depth", 0):
+                messages = (a[0] if a else k.get("api_kwargs") or {}).get("messages") or []
+                first = next((m.get("content") for m in messages if m.get("role") == "user"), "")
+                kind = "sub_" + hashlib.sha256(json.dumps(first, default=str).encode()).hexdigest()[:16]
+            saved = replies.next(kind)
+            if saved:
+                rep.took[self.session_id or ""] = saved.get("seconds")
+                return Replies.response(saved)
             tries = 0
             while True:
+                start, inside.call = time.time(), True
                 try:
-                    return call(self, *a, **k)
+                    out = call(self, *a, **k)
+                    replies.save(kind, out, time.time() - start)
+                    return out
                 except Exception as e:
-                    if getattr(e, "status_code", None) != 429:
+                    if not at_limit(e) or not wait_at_limit(e, tries, lambda: getattr(self, "_interrupt_requested", False)):
                         raise
-                    start, pause = time.time(), waits[min(tries, len(waits) - 1)]
                     tries += 1
-                    while time.time() - start < pause and not getattr(self, "_interrupt_requested", False):
-                        time.sleep(0.5)
-                    emit(type="waiting", seconds=round(time.time() - start, 3), error=str(e)[:300])
-                    if getattr(self, "_interrupt_requested", False):
-                        raise
+                finally:
+                    inside.call = False
         setattr(run_agent.AIAgent, name, wrapped)
     patient("_interruptible_api_call")
     patient("_interruptible_streaming_api_call")
+
+    # the call that sums up a long session: saved and given again too, and it also waits at the limit (in create, below:
+    # Hermes would else turn to another way at once and keep a poorer summary)
+    import agent.context_compressor as compressor
+    call_llm = compressor.call_llm
+
+    def side_call(*a, **k):
+        saved = replies.next("side")
+        if saved:
+            out = Replies.response(saved)
+            rep.on_side_call(out, k.get("task") or "compression")
+            return out
+        start, inside.side = time.time(), True
+        try:
+            out = call_llm(*a, **k)
+        finally:
+            inside.side = False
+        replies.save("side", out, time.time() - start)
+        return out
+    compressor.call_llm = side_call
 
     # Hermes may turn to another model for its own calls when one fails; here only the tested model is ever called
     for cls in (Completions, AsyncCompletions):
@@ -230,7 +344,15 @@ def install(rep, cfg):
                     raise RuntimeError(f"blocked a call to another model: {k.get('model')}")
                 if cfg.get("user_agent"):       # Hermes 0.19.0 calls itself Claude Code at api.kimi.com: say what it is
                     k["extra_headers"] = {**(k.get("extra_headers") or {}), "User-Agent": cfg["user_agent"]}
-                return create(self, *a, **k)
+                tries = 0
+                while True:
+                    try:
+                        return create(self, *a, **k)
+                    except Exception as e:
+                        if not getattr(inside, "side", False) or not at_limit(e) or not wait_at_limit(
+                                e, tries, lambda: getattr(rep.agent, "_interrupt_requested", False)):
+                            raise
+                        tries += 1
             return wrapped
         cls.create = only_this_model()
 

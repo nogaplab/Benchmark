@@ -428,6 +428,7 @@ class HermesHarness(Harness):
         self.cfg, self.model, self.effort, self.local = cfg, cfg["model"], cfg.get("effort"), local
         self.image = cfg.get("image", self.image)
         self.auth_env, self.allow_hosts = cfg.get("auth_env"), cfg.get("allow_hosts", [])
+        self.replay = []            # saved replies of a stopped run (SavedRun), given again before the first live call
 
     def served_tools(self, tools):
         """The benchmark's tools, with every object of free fields (the rows of plan_trip) marked as taking any field.
@@ -463,10 +464,12 @@ class HermesHarness(Harness):
                     "key_env": self.auth_env, "effort": self.effort, "max_tokens": c.get("max_tokens"),
                     "toolsets": list(self.toolsets), "server": SERVER, "prompt_file": f"{self.home}/tbb_prompt.md",
                     "history_file": f"{self.home}/tbb_history.json", "over_text": ENV_TEXT["episode_over"],
-                    "limit_waits": c.get("limit_waits"), "user_agent": c.get("user_agent")}
+                    "limit_waits": c.get("limit_waits"), "user_agent": c.get("user_agent"),
+                    "replay_file": f"{self.home}/tbb_replay.jsonl"}
         return {f"{self.home}/config.yaml": json.dumps(config, indent=1),       # JSON is YAML
                 f"{self.home}/tbb.json": json.dumps(settings, indent=1),
-                f"{self.home}/tbb_prompt.md": prompt_extra.strip() + "\n"}
+                f"{self.home}/tbb_prompt.md": prompt_extra.strip() + "\n",
+                **({f"{self.home}/tbb_replay.jsonl": "".join(json.dumps(r) + "\n" for r in self.replay)} if self.replay else {})}
 
     def container_env(self):
         return [self.auth_env] if self.auth_env else []
@@ -668,8 +671,76 @@ def _canon(args):
     return json.dumps(args or {}, sort_keys=True, ensure_ascii=False)
 
 
+class SavedRun:
+    """What a stopped run of Hermes left in its folder, so that it goes on where it was (user, 2026-12-28: "make sure
+    nothing is lost ... and it picks up where it stopped"). Read BEFORE the EpisodeLogger opens events.jsonl again.
+      replies.jsonl     every reply of the model, saved as it came; for a run from before this was built, made from
+                        harness_stream.jsonl (without the summing up, which is then made again)
+      saved_run.json    the seconds the clock counted for each step, and the tool results, from events.jsonl
+    A new Hermes in a new container gets the replies again without calling the model; the clock counts the saved seconds.
+    Every tool result is compared with the saved one: if one differs, the run stops with an error."""
+
+    def __init__(self, run_dir):
+        self.path, self.times, self.results = os.path.join(run_dir, "saved_run.json"), [], []
+        replies_file, stream = os.path.join(run_dir, "replies.jsonl"), os.path.join(run_dir, "harness_stream.jsonl")
+        self.replies = self._lines(replies_file)
+        if not self.replies:
+            self.replies = self._from_stream(self._lines(stream))
+        if self.replies:                # also drops a last line cut off by the stop
+            with open(replies_file + ".new", "w", encoding="utf-8") as f:
+                f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in self.replies)
+            os.replace(replies_file + ".new", replies_file)
+        events = self._lines(os.path.join(run_dir, "events.jsonl"))
+        times = [e["clock"]["seconds"] for e in events if e["type"] == "agent_turn" and e.get("clock")]
+        results = [[e["name"], e["result"]] for e in events if e["type"] == "tool_call"]
+        if os.path.exists(self.path):
+            with open(self.path, encoding="utf-8") as f:
+                old = json.load(f)
+            self.times, self.results = old["times"], old["results"]
+        if len(results) > len(self.results) or len(times) > len(self.times):
+            self.times, self.results = times, results
+        if self.replies:
+            with open(self.path + ".new", "w", encoding="utf-8") as f:
+                json.dump({"times": self.times, "results": self.results}, f, ensure_ascii=False)
+            os.replace(self.path + ".new", self.path)
+
+    @staticmethod
+    def _lines(path):
+        if not os.path.exists(path):
+            return []
+        with open(path, "rb") as f:
+            data = f.read()
+        return [json.loads(x) for x in data[:data.rfind(b"\n") + 1].decode("utf-8").splitlines() if x.strip()]
+
+    @staticmethod
+    def _from_stream(lines):
+        out, n = [], 0
+        for d in lines:
+            if d.get("type") != "message":
+                continue
+            calls = []
+            for c in d.get("calls") or []:
+                name, args = c["name"], c["input"]
+                if name == "hermes_continued":
+                    continue
+                if name == "hermes_rejected_call":
+                    name, args = args["tool"], args["arguments"]
+                args = args if isinstance(args, str) else args["_raw"] if "_raw" in args else json.dumps(args, ensure_ascii=False)
+                calls.append({"id": f"functions.{name}:{n}", "type": "function", "function": {"name": name, "arguments": args}})
+                n += 1
+            u = d.get("usage") or {}
+            cached, new, wrote = (u.get(k) or 0 for k in ("cache_read_input_tokens", "input_tokens", "output_tokens"))
+            usage = {"prompt_tokens": cached + new, "completion_tokens": wrote, "total_tokens": cached + new + wrote,
+                     "prompt_tokens_details": {"cached_tokens": cached},
+                     "completion_tokens_details": {"reasoning_tokens": (u.get("output_tokens_details") or {}).get("thinking_tokens") or 0}}
+            out.append({"type": "reply", "kind": "sub" if d.get("parent") else "main", "reply": {
+                "id": d["id"], "model": None, "finish_reason": "tool_calls" if calls else "stop", "content": d.get("text") or None,
+                "reasoning_content": d.get("reasoning") or None, "tool_calls": calls, "usage": usage, "seconds": d.get("seconds") or 0}})
+        return out
+
+
 class HarnessRun:
-    def __init__(self, task, cfg, kb, log, price, joint_planner, local, thinking=None):
+    def __init__(self, task, cfg, kb, log, price, joint_planner, local, thinking=None, saved=None):
         self.task, self.cfg, self.log, self.price, self.local = task, cfg, log, price, local
         self.harness = HARNESSES[cfg["harness"]](cfg, local)
         self.env = BookingEnv(task, kb, joint_planner=joint_planner)
@@ -693,6 +764,11 @@ class HarnessRun:
         self.served = set()                 # tool-use ids whose call the tool server has answered (calls without ids)
         self.proc = None
         self.max_steps = self.max_cost = None
+        self.saved = saved if saved and saved.replies else None
+        self.saved_times = list(self.saved.times) if self.saved else []
+        self.checked = 0                    # tool results compared with the saved run
+        if self.saved:
+            self.harness.replay = self.saved.replies
 
     # ----------------------------------------------------------- MCP side (server threads)
     def _find(self, name, args=None):
@@ -878,7 +954,13 @@ class HarnessRun:
         text_only = parent is None and not bench and not own
         if bench or text_only:
             seconds = time.perf_counter() - self.mark
-            thinking = env.think(self.thinking(seconds) if self.thinking else seconds)
+            if self.saved and self.saved_times:             # a step of the stopped run: the seconds counted then
+                seconds = self.saved_times.pop(0)
+            else:
+                if self.saved and self.steps <= len(self.saved.replies):    # its reply was saved, its step was not
+                    seconds = max(seconds, latency)
+                seconds = self.thinking(seconds) if self.thinking else seconds
+            thinking = env.think(seconds)
             meter["reply_seconds"] = thinking["seconds"]
             log.event("agent_turn", **fields, clock=thinking)
             if bench:
@@ -894,6 +976,13 @@ class HarnessRun:
         else:   # the harness's own calls: their time counts in the next message's thinking (decision 3)
             log.event("agent_turn", **fields)
         log.event("step_end", **_state(env, log))
+        if self.saved and self.checked < len(self.saved.results):
+            now = [[e["name"], e["result"]] for e in log.events if e["type"] == "tool_call"][self.checked:]
+            old = self.saved.results[self.checked:self.checked + len(now)]
+            self.checked += len(now)
+            if json.loads(json.dumps(now[:len(old)], default=str)) != old:
+                self._stop("error", f"saved run differs at step {self.steps}")
+                log.event("error", error=self.error, traceback="")
         if env.finished:
             self._stop("finish")
         elif self.max_steps is not None and self.steps >= self.max_steps:
@@ -925,6 +1014,13 @@ class HarnessRun:
             self.proc.stdin.write(prompt)
             self.proc.stdin.close()
             for line in self.proc.stdout:
+                if line.startswith('{"type": "reply"'):     # Hermes: a reply as it came, to go on from if the run is stopped
+                    if self.log.run_dir:
+                        with open(os.path.join(self.log.run_dir, "replies.jsonl"), "a", encoding="utf-8") as f:
+                            f.write(line)
+                            f.flush()
+                            os.fsync(f.fileno())
+                    continue
                 if stream_file:
                     stream_file.write(line)
                     stream_file.flush()
@@ -1015,6 +1111,9 @@ class HarnessRun:
                       harness={"name": self.harness.name, "model": self.cfg["model"], "effort": self.cfg.get("effort"),
                                "container": None if self.local else self.harness.image,
                                "check_mode_no_container": self.local, "version": self.harness.version()})
+            if self.saved:
+                log.event("harness_resumed", saved_replies=len(self.saved.replies), saved_tool_results=len(self.saved.results))
+                print(f"{self.task['task_id']}: going on after {len(self.saved.replies)} saved replies", flush=True)
             prompt, session = self.opening, None
             self.mark = time.perf_counter()
             while not self.stopping:
@@ -1074,14 +1173,14 @@ class HarnessRun:
 
 
 def run_harness_episode(task, cfg, kb=None, max_steps=DEFAULT_MAX_STEPS, max_cost=None, logger=None, agent_price=None,
-                        joint_planner=False, local=False, thinking=None):
+                        joint_planner=False, local=False, thinking=None, saved=None):
     """Run one task with a harness as the agent. cfg: a models.json entry of a harness provider (models.resolve).
     local: the check mode without a container (only the benchmark's tools). Returns what run_episode returns."""
     log = logger or EpisodeLogger()
     if local and HARNESSES[cfg["harness"]].container_only:
         raise SystemExit(f"{cfg['name']}: the {cfg['harness']} harness runs only in a container (no --no-container): "
                          f"on this computer its shell and file tools would reach your files")
-    return HarnessRun(task, cfg, kb, log, agent_price, joint_planner, local, thinking).run(max_steps, max_cost)
+    return HarnessRun(task, cfg, kb, log, agent_price, joint_planner, local, thinking, saved).run(max_steps, max_cost)
 
 
 def smoke(harness):

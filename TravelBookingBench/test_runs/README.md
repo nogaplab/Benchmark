@@ -21,6 +21,7 @@ test_runs/
       timeline.csv              the simulated clock
       result.json               the raw result everything above is computed from
       replies.jsonl             every reply of the model, saved as it came: a stopped run goes on from it (since 2026-12-27)
+      harness_stream.jsonl      runs with a harness (Hermes) only: everything the harness reported, with its own tools' full results
 ```
 
 - `<model>/_old_runs/` holds runs that are not results and are not in `summary.md`. In `claude_opus_5.5_high`: `prompt_before_20261227/` (`k00000_3`, `k11111_3`, `k00001_3` of 2026-12-21/22 with their score tables and run reports, made before the prompt stated the goal of the lowest total cost and before the same-hotel sentence said "arrive on the same day"), and `interrupted_k11111_3_20261221_usage_limit/` (stopped at step 47 by the subscription's 5-hour limit; since 2026-12-22 a run waits for the limit to reset and goes on).
