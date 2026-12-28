@@ -900,7 +900,7 @@ The user (2026-12-27): "for the other models, i want to run them with hermes as 
 
 **How it works:** the five decisions of "Agents in a harness" hold. `HermesHarness` in `src/harness_agent.py`; the image and the script that runs Hermes in it are in `src/containers/hermes/`.
 - Hermes's command line has no event stream, so `tbb_hermes.py` runs its Python class and writes one line per message: text, thinking text, calls with an id each, tokens, seconds.
-- A fresh container, so a fresh Hermes, for every task; within a task its session goes on up to our step cap (80). Memory, skills and the search of earlier sessions are off, so nothing passes between tasks.
+- A fresh container, so a fresh Hermes, for every task; within a task its session goes on up to our step cap (80; none for the Qwen test runs since 2026-12-28, by the user's decision, except the first five). Memory, skills and the search of earlier sessions are off, so nothing passes between tasks.
 - It keeps the shell, files, code, the to-do list and subagents. The web, browser, media and messaging tools are off, and the gate lets through only the maker's API.
 - Its own extra calls (summing up a long session) go only to the model being tested, are logged (`harness_side_call`) and count in the cost. A call to any other model is blocked.
 - The version is fixed for all models: 0.19.0.
