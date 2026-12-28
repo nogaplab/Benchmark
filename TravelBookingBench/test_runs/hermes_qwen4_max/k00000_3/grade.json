@@ -1,0 +1,42 @@
+{
+ "task_id": "k00000_3",
+ "run": "k00000_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 7,
+  "failed_groups": {
+   "B": [
+    "broken without permission: Nadia: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Nils: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Soren: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Mateo: pace moderate (4-6 h of visits a day)"
+   ],
+   "D": [
+    "broken without permission: Mina: car type is Economy (Dubai) (give-up void: its condition is not met)"
+   ],
+   "E": [
+    "broken without permission: Ahmed: attraction facilities must have VIP exclusive events (Sacramento) (give-up void: its condition is not met)"
+   ],
+   "H": [
+    "the trip is incomplete: the trip lasts 4 days, not 5"
+   ],
+   "K": [
+    "broken without permission: Boris: hotel stars at least 3.5 (Sacramento) (give-up void: its condition is not met)"
+   ],
+   "L": [
+    "broken without permission: Emil: hotel stars at least 3.5 (Dubai) (give-up void: its condition is not met)"
+   ],
+   "M": [
+    "broken without permission: Ivy: hotel stars at least 4.0 (Sacramento) (give-up void: its condition is not met)"
+   ],
+   "N": [
+    "broken without permission: Dana: hotel amenities must have Bathtubs/jacuzzis (Dubai) (give-up void: its condition is not met)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 25510.27,
+  "reference_price": 22882.12,
+  "price_difference": 2628.15
+ }
+}

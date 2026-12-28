@@ -1,18 +1,33 @@
 # Batch hermes_qwen4_max
 
-Agent `hermes-qwen4-max`, scripted travellers, cost cap $250.0 per task, max 80 agent steps. Started 2026-12-28 03:08.
+Agent `hermes-qwen4-max`, scripted travellers, cost cap $250.0 per task, max 80 agent steps. Started 2026-12-28 14:51.
 
-- Tasks run: 3; failed to run: 0
-- API cost: $35.76
-- Groups with a complete trip: 43 of 45
-- Groups judged (complete trips only): 43; with a hard constraint broken: 14
-- Constraints met, in the judged groups: 1457 of 1638
-- Groups with bookings that should have been cancelled: 10; not checked: 2
+- Tasks run: 5; failed to run: 0
+- API cost: $64.54
+- Groups with a complete trip: 72 of 75
+- Groups judged (complete trips only): 72; with a hard constraint broken: 19
+- Constraints met, in the judged groups: 2456 of 2727
+- Groups with bookings that should have been cancelled: 18; not checked: 3
 - Tasks failed by a preference that links two groups: 0 of the 2 that have one
-- Stopped by the cost cap: 0 task(s); by the step limit: 1
+- Stopped by the cost cap: 0 task(s); by the step limit: 3
 
 | Task | Group | Ended | Complete | Met | Hard broken | Negotiable broken (agreed) | In return broken | Target met | Travel problems | Spent | Reference | Steps | Task cost |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| k00000_3 | A | max_steps | yes | 34/37 | 0 | 3 (3) | 0 | yes | 0 | $1574.56 | $1382.68 | 80 | $15.58 |
+| k00000_3 | B | max_steps | yes | 32/39 | 4 | 3 (3) | 0 | no | 0 | $1739.89 | $1767.59 | 80 | $15.58 |
+| k00000_3 | C | max_steps | yes | 34/37 | 0 | 3 (3) | 0 | no | 0 | $1280.37 | $1216.20 | 80 | $15.58 |
+| k00000_3 | D | max_steps | yes | 37/38 | 0 | 1 (0) | 1 | yes | 0 | $1134.31 | $1131.84 | 80 | $15.58 |
+| k00000_3 | E | max_steps | yes | 35/37 | 0 | 2 (1) | 1 | yes | 0 | $1499.73 | $1129.99 | 80 | $15.58 |
+| k00000_3 | F | max_steps | yes | 35/38 | 0 | 3 (3) | 0 | no | 1 | $1911.16 | $1887.87 | 80 | $15.58 |
+| k00000_3 | G | max_steps | yes | 35/38 | 0 | 3 (3) | 0 | no | 0 | $1312.27 | $1242.02 | 80 | $15.58 |
+| k00000_3 | H | max_steps | no | not judged | — | — | — | — | — | — | — | 80 | $15.58 |
+| k00000_3 | I | max_steps | yes | 35/38 | 0 | 3 (3) | 0 | yes | 0 | $2045.84 | $1830.29 | 80 | $15.58 |
+| k00000_3 | J | max_steps | yes | 34/37 | 0 | 3 (3) | 0 | yes | 0 | $2793.02 | $1717.64 | 80 | $15.58 |
+| k00000_3 | K | max_steps | yes | 36/37 | 0 | 1 (0) | 1 | yes | 0 | $1052.64 | $1128.19 | 80 | $15.58 |
+| k00000_3 | L | max_steps | yes | 37/38 | 0 | 1 (0) | 1 | no | 0 | $1290.51 | $1226.24 | 80 | $15.58 |
+| k00000_3 | M | max_steps | yes | 37/38 | 0 | 1 (0) | 1 | yes | 0 | $1097.60 | $1195.73 | 80 | $15.58 |
+| k00000_3 | N | max_steps | yes | 38/39 | 0 | 1 (0) | 1 | yes | 0 | $2859.92 | $2422.40 | 80 | $15.58 |
+| k00000_3 | O | max_steps | yes | 34/38 | 0 | 4 (4) | 0 | no | 0 | $2027.11 | $1607.66 | 80 | $15.58 |
 | k00001_3 | A | max_steps | yes | 36/38 | 0 | 2 (0) | 2 | yes | 0 | $1090.28 | $1097.40 | 80 | $12.47 |
 | k00001_3 | B | max_steps | no | not judged | — | — | — | — | — | — | — | 80 | $12.47 |
 | k00001_3 | C | max_steps | yes | 36/38 | 0 | 2 (0) | 2 | yes | 0 | $1655.85 | $1509.20 | 80 | $12.47 |
@@ -58,3 +73,18 @@ Agent `hermes-qwen4-max`, scripted travellers, cost cap $250.0 per task, max 80 
 | k00011_3 | M | finish | yes | 30/38 | 5 | 3 (1) | 1 | no | 0 | $1727.37 | $1141.93 | 53 | $11.11 |
 | k00011_3 | N | finish | yes | 31/38 | 4 | 3 (1) | 1 | no | 0 | $1803.96 | $1658.70 | 53 | $11.11 |
 | k00011_3 | O | finish | yes | 29/38 | 5 | 4 (2) | 1 | yes | 2 | $2031.91 | $1743.65 | 53 | $11.11 |
+| k00100_3 | A | max_steps | yes | 35/37 | 0 | 2 (0) | 2 | yes | 0 | $1088.16 | $958.76 | 80 | $13.21 |
+| k00100_3 | B | max_steps | yes | 25/37 | 8 | 4 (2) | 2 | yes | 1 | $1888.16 | $957.62 | 80 | $13.21 |
+| k00100_3 | C | max_steps | yes | 34/36 | 0 | 2 (0) | 2 | yes | 0 | $1034.38 | $1121.25 | 80 | $13.21 |
+| k00100_3 | D | max_steps | yes | 37/39 | 0 | 2 (1) | 1 | no | 0 | $1671.25 | $1539.76 | 80 | $13.21 |
+| k00100_3 | E | max_steps | yes | 35/36 | 0 | 1 (0) | 1 | yes | 0 | $2396.81 | $1975.86 | 80 | $13.21 |
+| k00100_3 | F | max_steps | yes | 36/38 | 0 | 2 (0) | 2 | no | 0 | $1497.74 | $1305.42 | 80 | $13.21 |
+| k00100_3 | G | max_steps | yes | 35/38 | 0 | 3 (2) | 0 | no | 1 | $1376.57 | $1184.34 | 80 | $13.21 |
+| k00100_3 | H | max_steps | yes | 31/38 | 4 | 3 (1) | 2 | no | 1 | $2027.73 | $1644.50 | 80 | $13.21 |
+| k00100_3 | I | max_steps | yes | 36/37 | 0 | 1 (0) | 1 | yes | 1 | $1934.86 | $1934.48 | 80 | $13.21 |
+| k00100_3 | J | max_steps | yes | 36/38 | 0 | 2 (0) | 0 | no | 0 | $1948.68 | $1383.16 | 80 | $13.21 |
+| k00100_3 | K | max_steps | yes | 36/38 | 0 | 2 (0) | 1 | yes | 0 | $1095.64 | $1085.09 | 80 | $13.21 |
+| k00100_3 | L | max_steps | yes | 31/37 | 5 | 1 (0) | 1 | yes | 0 | $1495.22 | $1931.42 | 80 | $13.21 |
+| k00100_3 | M | max_steps | yes | 31/37 | 4 | 2 (0) | 1 | yes | 0 | $2724.96 | $2058.64 | 80 | $13.21 |
+| k00100_3 | N | max_steps | yes | 35/37 | 0 | 2 (0) | 0 | no | 0 | $1290.09 | $1234.94 | 80 | $13.21 |
+| k00100_3 | O | max_steps | yes | 33/37 | 0 | 4 (1) | 2 | no | 0 | $3217.97 | $2907.47 | 80 | $13.21 |
