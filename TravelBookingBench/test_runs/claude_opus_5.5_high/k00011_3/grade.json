@@ -1,0 +1,21 @@
+{
+ "task_id": "k00011_3",
+ "run": "k00011_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 13,
+  "failed_groups": {
+   "D": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "M": [
+    "broken without permission: Dmitri: hotel stars at least 3.5 (Nagoya) (give-up void: its condition is not met)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 19897.17,
+  "reference_price": 19937.13,
+  "price_difference": -39.96
+ }
+}

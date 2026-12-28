@@ -2,3 +2,4 @@ task,passed,groups_passed,groups,failed_on,spent,reference_price,price_differenc
 k00000_3,True,15,15,,24572.93,22882.12,1690.81,finish,48,150.2926
 k00001_3,True,15,15,,26091.32,24005.0,2086.32,finish,37,96.7934
 k00010_3,False,14,15,A: broken without permission: Malik: hotel amenities must have Late room service (Phuket) (give-up void: its condition is not met),27022.03,23298.53,3723.5,finish,36,95.5594
+k00011_3,False,13,15,D: the trip is incomplete: nothing booked | M: broken without permission: Dmitri: hotel stars at least 3.5 (Nagoya) (give-up void: its condition is not met),19897.17,19937.13,-39.96,finish,43,134.4476
