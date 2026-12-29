@@ -1,0 +1,25 @@
+{
+ "task_id": "k00010_3",
+ "run": "k00010_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 13,
+  "failed_groups": {
+   "H": [
+    "broken without permission: Rina: car type is Luxury (Guangzhou) (give-up void: its condition is not met)"
+   ],
+   "L": [
+    "broken without permission: Victor: budget at most 415",
+    "broken without permission: Boris: budget at most 420",
+    "broken without permission: Xenia: budget at most 425",
+    "broken without permission: Xenia: hotel stars at least 2.5 (Phuket)",
+    "broken without permission: Ugo: budget at most 430"
+   ]
+  },
+  "failed_links": [],
+  "spent": 28547.71,
+  "reference_price": 23298.53,
+  "price_difference": 5249.18
+ }
+}
