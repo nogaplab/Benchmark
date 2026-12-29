@@ -1,6 +1,6 @@
 # Runs cut off before they finished
 
-The traces of 32 runs of 2026-12-28 and 2026-12-29 that were cut off. They are not results and have no grade: each task was started over. The traces are kept only for analysis (user, 2026-12-28).
+The traces of 35 runs of 2026-12-28 and 2026-12-29 that were cut off. They are not results and have no grade: each task was started over. The traces are kept only for analysis (user, 2026-12-28).
 
 | Folder | Runs | Why they were cut off (times in UTC) |
 |---|---|---|
@@ -9,6 +9,7 @@ The traces of 32 runs of 2026-12-28 and 2026-12-29 that were cut off. They are n
 | `3_container_1526` | 8 | the cloud container stopped at about 15:26 |
 | `4_container_2147` | 8 | the cloud container stopped at about 21:47 |
 | `5_container_0825` | 8 | the plan's monthly credits ran out at about 01:00 on 2026-12-29; the runs waited, and the cloud container stopped at about 08:25 |
+| `6_container_1330` | 3 | the cloud container stopped at about 13:30 on 2026-12-29 |
 
 `<folder>/<task>/` has, for each run:
 - `events.jsonl.gz`: every tool call and result, and every reply with its reasoning, up to the stop
