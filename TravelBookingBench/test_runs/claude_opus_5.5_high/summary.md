@@ -1,9 +1,9 @@
 # Batch claude_opus_5.5_high
 
-Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 2026-12-28 23:21.
+Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 2026-12-29 04:00.
 
-- Tasks run: 11; failed to run: 0
-- **Passed: 6 of 11** (every group has a full trip that fits its requirements)
+- Tasks run: 12; failed to run: 0
+- **Passed: 6 of 12** (every group has a full trip that fits its requirements)
 - **Price difference from the reference price, over the tasks passed:** $16,383.72 in all, $2,730.62 a task
 
 | Task | Result | Groups passed | Spent | Reference price | Price difference | Ended | Failed on |
@@ -19,3 +19,4 @@ Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 202
 | k01000_3 | **failed** | 14 of 15 | $30,484.82 | $27,280.68 | +$3,204.14 | finish | D: broken without permission: Tess: attraction rating at least 4.3 (Singapore) (give-up void: its condition is not met) |
 | k01001_3 | **failed** | 14 of 15 | $29,075.84 | $26,488.94 | +$2,586.90 | finish | D: the trip is incomplete: the trip lasts 3 days, not 4 |
 | k01010_3 | passed | 15 of 15 | $28,462.84 | $24,591.19 | +$3,871.65 | finish | — |
+| k01011_3 | **failed** | 13 of 15 | $33,792.25 | $28,777.18 | +$5,015.07 | finish | F: broken without permission: Laura: attraction types none of Historic Site/Landmark (Guangzhou) (give-up void: its condition is not met); broken without permission: Laura: budget at most 750; broken without permission: Hiro: budget at most 755; broken without permission: Nico: budget at most 760; broken without permission: Mina: budget at most 765<br>H: broken without permission: Tess: attraction facilities must have Benches/rest areas (Singapore) (give-up void: its condition is not met) |

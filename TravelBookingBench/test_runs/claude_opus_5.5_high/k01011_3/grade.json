@@ -1,0 +1,25 @@
+{
+ "task_id": "k01011_3",
+ "run": "k01011_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 13,
+  "failed_groups": {
+   "F": [
+    "broken without permission: Laura: attraction types none of Historic Site/Landmark (Guangzhou) (give-up void: its condition is not met)",
+    "broken without permission: Laura: budget at most 750",
+    "broken without permission: Hiro: budget at most 755",
+    "broken without permission: Nico: budget at most 760",
+    "broken without permission: Mina: budget at most 765"
+   ],
+   "H": [
+    "broken without permission: Tess: attraction facilities must have Benches/rest areas (Singapore) (give-up void: its condition is not met)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 33792.25,
+  "reference_price": 28777.18,
+  "price_difference": 5015.07
+ }
+}
