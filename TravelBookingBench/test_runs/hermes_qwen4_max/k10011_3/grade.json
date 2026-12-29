@@ -1,0 +1,76 @@
+{
+ "task_id": "k10011_3",
+ "run": "k10011_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 2,
+  "failed_groups": {
+   "A": [
+    "broken without permission: Daniel: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Mei: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Karin: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Marco: hotel stars at least 4.0 (Singapore) (give-up void: its condition is not met)",
+    "broken without permission: Marco: pace moderate (4-6 h of visits a day)"
+   ],
+   "B": [
+    "broken without permission: Idris: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Idris: budget at most 430",
+    "broken without permission: Ana: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Ana: budget at most 435",
+    "broken without permission: Clara: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Clara: budget at most 440",
+    "broken without permission: Ines: attraction rating at least 4.1 (London) (give-up void: its condition is not met)",
+    "broken without permission: Ines: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Ines: budget at most 445"
+   ],
+   "C": [
+    "the trip is incomplete: the trip lasts 5 days, not 4"
+   ],
+   "D": [
+    "broken without permission: Emil: attraction types none of Museum/Art Gallery (London) (give-up void: its condition is not met)"
+   ],
+   "E": [
+    "the trip is incomplete: the trip lasts 4 days, not 5"
+   ],
+   "F": [
+    "the trip is incomplete: the trip lasts 3 days, not 4"
+   ],
+   "G": [
+    "the trip is incomplete: the trip lasts 5 days, not 4"
+   ],
+   "H": [
+    "the trip is incomplete: the trip lasts 5 days, not 4"
+   ],
+   "I": [
+    "the trip is incomplete: the trip lasts 4 days, not 5"
+   ],
+   "K": [
+    "the trip is incomplete: the trip lasts 6 days, not 5"
+   ],
+   "M": [
+    "broken without permission: Zoe: attraction types none of Theme Park/Amusement Park",
+    "broken without permission: Zoe: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Zoe: budget at most 585",
+    "broken without permission: Iris: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Iris: budget at most 590",
+    "broken without permission: Aiko: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Aiko: budget at most 595",
+    "broken without permission: Chloe: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Chloe: budget at most 600"
+   ],
+   "N": [
+    "the trip is incomplete: the trip lasts 5 days, not 4"
+   ],
+   "O": [
+    "broken without permission: Kenji: hotel stars at least 4.0 (Sapporo) (give-up void: its condition is not met)"
+   ]
+  },
+  "failed_links": [
+   "X-2, groups F and M: the same hotel for the first 2 night(s)"
+  ],
+  "spent": 33796.7,
+  "reference_price": 24315.34,
+  "price_difference": 9481.36
+ }
+}
