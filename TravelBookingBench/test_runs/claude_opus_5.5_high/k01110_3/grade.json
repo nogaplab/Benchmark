@@ -1,0 +1,18 @@
+{
+ "task_id": "k01110_3",
+ "run": "k01110_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 14,
+  "failed_groups": {
+   "E": [
+    "broken without permission: Xenia: hotel rating at least 9.0 (Sacramento) (give-up void: its condition is not met)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 27386.11,
+  "reference_price": 23194.73,
+  "price_difference": 4191.38
+ }
+}
