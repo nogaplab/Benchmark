@@ -1,0 +1,31 @@
+{
+ "task_id": "k00110_3",
+ "run": "k00110_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 11,
+  "failed_groups": {
+   "E": [
+    "broken without permission: Daniel: attraction facilities must have Benches/rest areas (Singapore)"
+   ],
+   "F": [
+    "broken without permission: Yuki: car services must have Roadside emergency support (Singapore) (give-up void: its condition is not met)",
+    "broken without permission: Mina: car services must have Guide/driver package (Singapore) (give-up void: its condition is not met)"
+   ],
+   "G": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "I": [
+    "broken without permission: Vik: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Idris: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Mei: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Fiona: pace moderate (4-6 h of visits a day)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 29375.59,
+  "reference_price": 27609.65,
+  "price_difference": 1765.94
+ }
+}
