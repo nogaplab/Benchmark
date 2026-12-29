@@ -1,0 +1,69 @@
+{
+ "task_id": "k00100_3",
+ "run": "k00100_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 5,
+  "failed_groups": {
+   "A": [
+    "broken without permission: Diego: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Nora: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Marco: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Emil: pace relaxed (2-4 h of visits a day)"
+   ],
+   "D": [
+    "broken without permission: Ugo: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Jonas: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Nico: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Max: pace relaxed (2-4 h of visits a day)"
+   ],
+   "E": [
+    "broken without permission: Clara: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Lars: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Vera: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Chen: pace relaxed (2-4 h of visits a day)"
+   ],
+   "H": [
+    "broken without permission: Cyrus: hotel rating at least 9.2 (Dubai) (give-up void: its condition is not met)"
+   ],
+   "I": [
+    "broken without permission: Elena: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Hana: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Chloe: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Kenji: pace relaxed (2-4 h of visits a day)"
+   ],
+   "J": [
+    "broken without permission: Ines: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Wim: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Quinn: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Mei: pace relaxed (2-4 h of visits a day)"
+   ],
+   "K": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "L": [
+    "broken without permission: Delia: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Yara: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Nils: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Paolo: pace moderate (4-6 h of visits a day)"
+   ],
+   "M": [
+    "broken without permission: Ravi: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Wen: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Zoe: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Uma: pace moderate (4-6 h of visits a day)"
+   ],
+   "N": [
+    "broken without permission: Ahmed: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Yusuf: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Olga: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Ben: pace moderate (4-6 h of visits a day)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 24696.96,
+  "reference_price": 23222.71,
+  "price_difference": 1474.25
+ }
+}
