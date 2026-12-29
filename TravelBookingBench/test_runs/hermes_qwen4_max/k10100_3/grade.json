@@ -1,0 +1,101 @@
+{
+ "task_id": "k10100_3",
+ "run": "k10100_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 2,
+  "failed_groups": {
+   "A": [
+    "broken without permission: Victor: hotel stars at least 4.5 (Phuket) (give-up void: its condition is not met)"
+   ],
+   "B": [
+    "broken without permission: Mina: car services must have Roadside emergency support (Guangzhou)",
+    "broken without permission: Wanda: car services must have Advanced driving assistance systems (Guangzhou)"
+   ],
+   "C": [
+    "broken without permission: Olga: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Sara: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Lena: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Cyrus: pace moderate (4-6 h of visits a day)"
+   ],
+   "D": [
+    "broken without permission: Aiko: car services must have Airport safe waiting areas (Phuket) (give-up void: its condition is not met)"
+   ],
+   "E": [
+    "broken without permission: Wen: budget at most 570",
+    "broken without permission: Wim: budget at most 575",
+    "broken without permission: Chloe: budget at most 580",
+    "broken without permission: Daniel: budget at most 585"
+   ],
+   "F": [
+    "broken without permission: Iris: hotel stars at least 4.0 (Salt Lake) (give-up void: its condition is not met)"
+   ],
+   "G": [
+    "broken without permission: Carlos: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Carlos: attraction types at least one of Nature/Scenery/Park (Phuket)",
+    "broken without permission: Jun: attraction types none of Museum/Art Gallery (Phuket) (give-up void: its condition is not met)",
+    "broken without permission: Jun: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Ben: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Ben: attraction types at least one of Nature/Scenery/Park (Phuket)",
+    "broken without permission: Ben: specific attractions must visit Phuket#87 (Phuket)",
+    "broken without permission: Tara: pace relaxed (2-4 h of visits a day)"
+   ],
+   "I": [
+    "broken without permission: Sami: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Laura: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Kenji: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Kenji: hotel amenities must have Sunrise calls (Guangzhou)",
+    "broken without permission: Vera: pace relaxed (2-4 h of visits a day)"
+   ],
+   "J": [
+    "broken without permission: Hana: budget at most 490",
+    "broken without permission: Delia: budget at most 495",
+    "broken without permission: Quinn: budget at most 500",
+    "broken without permission: Malik: budget at most 505"
+   ],
+   "K": [
+    "broken without permission: Rosa: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Rosa: budget at most 445",
+    "broken without permission: Karin: specific attractions won't visit Salt Lake#214 (Salt Lake) (give-up void: its condition is not met)",
+    "broken without permission: Karin: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Gus: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Rhea: pace relaxed (2-4 h of visits a day)"
+   ],
+   "L": [
+    "broken without permission: Tess: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Tess: specific attractions must visit Phuket#72 (Phuket)",
+    "broken without permission: Sven: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Vik: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Ines: hotel amenities must have Privacy-conscious check-in (Phuket) (give-up void: its condition is not met)",
+    "broken without permission: Ines: specific attractions won't visit Phuket#86 (Phuket) (give-up void: its condition is not met)",
+    "broken without permission: Ines: pace moderate (4-6 h of visits a day)"
+   ],
+   "N": [
+    "broken without permission: Grace: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Grace: budget at most 425",
+    "broken without permission: Lucia: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Lucia: budget at most 430",
+    "broken without permission: Boris: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Boris: budget at most 435",
+    "broken without permission: Boris: hotel amenities must have Scenic rooms (Salt Lake)",
+    "broken without permission: Emil: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Emil: budget at most 440"
+   ],
+   "O": [
+    "broken without permission: Diego: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Diego: budget at most 650",
+    "broken without permission: Felix: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Felix: budget at most 655",
+    "broken without permission: Paolo: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Paolo: budget at most 660",
+    "broken without permission: Pavel: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Pavel: budget at most 665"
+   ]
+  },
+  "failed_links": [],
+  "spent": 30741.22,
+  "reference_price": 23789.04,
+  "price_difference": 6952.18
+ }
+}

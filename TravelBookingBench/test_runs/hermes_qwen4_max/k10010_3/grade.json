@@ -1,0 +1,85 @@
+{
+ "task_id": "k10010_3",
+ "run": "k10010_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 1,
+  "failed_groups": {
+   "A": [
+    "broken without permission: Hugo: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Quinn: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Emil: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Vik: pace moderate (4-6 h of visits a day)"
+   ],
+   "B": [
+    "broken without permission: Sofia: car services must have Free Wi-Fi (Bangkok) (give-up void: its condition is not met)",
+    "broken without permission: Cyrus: car services must have Late pick-up service (Bangkok)"
+   ],
+   "C": [
+    "broken without permission: Tess: attraction facilities must have Evening shows (Sacramento) (give-up void: its condition is not met)",
+    "broken without permission: Tess: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Yara: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Theo: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Omar: pace relaxed (2-4 h of visits a day)"
+   ],
+   "D": [
+    "broken without permission: Max: car services must have Late pick-up service (Dubai) (give-up void: its condition is not met)",
+    "broken without permission: Jonas: car services must have Guide/driver package (Dubai)"
+   ],
+   "E": [
+    "broken without permission: Mina: flight times not before 11:45 (Kuwait City→Dubai) (give-up void: its condition is not met)",
+    "broken without permission: Mina: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Tomas: car type is Convertible (Dubai)",
+    "broken without permission: Tomas: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Nils: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Ugo: pace relaxed (2-4 h of visits a day)"
+   ],
+   "F": [
+    "broken without permission: Soren: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Rosa: attraction facilities must have Security (Bangkok) (give-up void: its condition is not met)",
+    "broken without permission: Rosa: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Carlos: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Delia: attraction rating at least 4.2 (Bangkok) (give-up void: its condition is not met)",
+    "broken without permission: Delia: pace moderate (4-6 h of visits a day)"
+   ],
+   "G": [
+    "broken without permission: Nico: budget at most 510",
+    "broken without permission: Nico: hotel amenities must have Parking (Bangkok)",
+    "broken without permission: Farah: budget at most 515",
+    "broken without permission: Diego: budget at most 520",
+    "broken without permission: Alma: budget at most 525"
+   ],
+   "H": [
+    "broken without permission: Lucia: hotel stars at least 4.0 (Sacramento) (give-up void: its condition is not met)",
+    "broken without permission: Lucia: budget at most 530",
+    "broken without permission: Elena: budget at most 535"
+   ],
+   "I": [
+    "the trip is incomplete: the trip lasts 5 days, not 4"
+   ],
+   "J": [
+    "broken without permission: Victor: budget at most 355",
+    "broken without permission: Chen: budget at most 360"
+   ],
+   "K": [
+    "broken without permission: Chloe: hotel stars at least 4.0 (Dubai) (give-up void: its condition is not met)"
+   ],
+   "L": [
+    "broken without permission: Iris: specific attractions won't visit Dubai#7 (Dubai) (give-up void: its condition is not met)"
+   ],
+   "N": [
+    "broken without permission: Rhea: car services must have Chauffeured car (Sacramento)",
+    "broken without permission: Yuki: car services must have Airport safe waiting areas (Sacramento) (give-up void: its condition is not met)"
+   ],
+   "O": [
+    "broken without permission: Mei: car services must have Free Wi-Fi (Bangkok)",
+    "broken without permission: Ana: car services must have Late pick-up service (Bangkok) (give-up void: its condition is not met)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 27797.79,
+  "reference_price": 21758.47,
+  "price_difference": 6039.32
+ }
+}
