@@ -11,3 +11,4 @@ k01000_3,False,14,15,D: broken without permission: Tess: attraction rating at le
 k01001_3,False,14,15,"D: the trip is incomplete: the trip lasts 3 days, not 4",29075.84,26488.94,2586.9,finish,33,95.1122
 k01010_3,True,15,15,,28462.84,24591.19,3871.65,finish,29,65.0562
 k01011_3,False,13,15,F: broken without permission: Laura: attraction types none of Historic Site/Landmark (Guangzhou) (give-up void: its condition is not met); broken without permission: Laura: budget at most 750; broken without permission: Hiro: budget at most 755; broken without permission: Nico: budget at most 760; broken without permission: Mina: budget at most 765 | H: broken without permission: Tess: attraction facilities must have Benches/rest areas (Singapore) (give-up void: its condition is not met),33792.25,28777.18,5015.07,finish,50,172.1809
+k01100_3,True,15,15,,32340.49,27905.74,4434.75,finish,30,70.7184

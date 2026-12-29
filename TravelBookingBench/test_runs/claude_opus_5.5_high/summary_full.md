@@ -2,11 +2,11 @@
 
 Agent `opus-high-sub`, scripted travellers, cost cap $250.0 per task, max 80 agent steps. Started 2026-12-29 04:00.
 
-- Tasks run: 12; failed to run: 0
-- API cost: $1292.28
-- Groups with a complete trip: 178 of 180
-- Groups judged (complete trips only): 178; with a hard constraint broken: 1
-- Constraints met, in the judged groups: 6218 of 6757
+- Tasks run: 13; failed to run: 0
+- API cost: $1363.00
+- Groups with a complete trip: 193 of 195
+- Groups judged (complete trips only): 193; with a hard constraint broken: 1
+- Constraints met, in the judged groups: 6742 of 7327
 - Groups with bookings that should have been cancelled: 0; not checked: 1
 - Tasks failed by a preference that links two groups: 0 of the 6 that have one
 - Stopped by the cost cap: 0 task(s); by the step limit: 0
@@ -193,3 +193,18 @@ Agent `opus-high-sub`, scripted travellers, cost cap $250.0 per task, max 80 age
 | k01011_3 | M | finish | yes | 34/37 | 0 | 3 (3) | 0 | yes | 0 | $2899.46 | $2856.30 | 50 | $172.18 |
 | k01011_3 | N | finish | yes | 35/38 | 0 | 3 (3) | 0 | yes | 0 | $1869.49 | $1449.94 | 50 | $172.18 |
 | k01011_3 | O | finish | yes | 37/40 | 0 | 3 (3) | 0 | no | 0 | $1758.02 | $1513.94 | 50 | $172.18 |
+| k01100_3 | A | finish | yes | 34/37 | 0 | 3 (3) | 0 | no | 0 | $1542.22 | $1555.09 | 30 | $70.72 |
+| k01100_3 | B | finish | yes | 35/38 | 0 | 3 (3) | 0 | no | 0 | $1673.24 | $1479.21 | 30 | $70.72 |
+| k01100_3 | C | finish | yes | 34/37 | 0 | 3 (3) | 0 | yes | 0 | $2440.03 | $2234.98 | 30 | $70.72 |
+| k01100_3 | D | finish | yes | 35/38 | 0 | 3 (3) | 0 | no | 0 | $1662.74 | $1435.32 | 30 | $70.72 |
+| k01100_3 | E | finish | yes | 37/40 | 0 | 3 (3) | 0 | no | 0 | $1819.02 | $1808.33 | 30 | $70.72 |
+| k01100_3 | F | finish | yes | 37/40 | 0 | 3 (3) | 0 | yes | 0 | $2318.91 | $2033.00 | 30 | $70.72 |
+| k01100_3 | G | finish | yes | 34/37 | 0 | 3 (3) | 0 | yes | 0 | $1889.53 | $1858.73 | 30 | $70.72 |
+| k01100_3 | H | finish | yes | 37/40 | 0 | 3 (3) | 0 | yes | 0 | $2565.23 | $2169.27 | 30 | $70.72 |
+| k01100_3 | I | finish | yes | 36/39 | 0 | 3 (3) | 0 | yes | 0 | $2065.92 | $1687.63 | 30 | $70.72 |
+| k01100_3 | J | finish | yes | 32/36 | 0 | 4 (4) | 0 | yes | 0 | $2282.68 | $1604.73 | 30 | $70.72 |
+| k01100_3 | K | finish | yes | 34/37 | 0 | 3 (3) | 0 | no | 0 | $1820.23 | $1455.42 | 30 | $70.72 |
+| k01100_3 | L | finish | yes | 37/40 | 0 | 3 (3) | 0 | yes | 0 | $3543.75 | $3356.55 | 30 | $70.72 |
+| k01100_3 | M | finish | yes | 34/37 | 0 | 3 (3) | 0 | no | 0 | $1814.58 | $1568.12 | 30 | $70.72 |
+| k01100_3 | N | finish | yes | 34/37 | 0 | 3 (3) | 0 | yes | 0 | $2506.07 | $2325.71 | 30 | $70.72 |
+| k01100_3 | O | finish | yes | 34/37 | 0 | 3 (3) | 0 | yes | 0 | $2396.34 | $1333.65 | 30 | $70.72 |
