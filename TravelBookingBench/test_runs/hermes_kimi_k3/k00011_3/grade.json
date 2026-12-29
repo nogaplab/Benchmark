@@ -1,0 +1,46 @@
+{
+ "task_id": "k00011_3",
+ "run": "k00011_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 7,
+  "failed_groups": {
+   "B": [
+    "the trip is incomplete: no hotel for everyone in London on the night of 2027-10-06"
+   ],
+   "C": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "D": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "F": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "I": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "K": [
+    "broken without permission: Quinn: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Quinn: car needs a car in London",
+    "broken without permission: Quinn: attraction types at least one of Nature/Scenery/Park (London)",
+    "broken without permission: Malik: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Bea: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Bea: specific attractions must visit London#43 (London)",
+    "broken without permission: Bea: attraction types at least one of Historic Site/Landmark (London)",
+    "broken without permission: Nils: pace relaxed (2-4 h of visits a day)"
+   ],
+   "L": [
+    "the trip is incomplete: no hotel for everyone in Bangkok on the night of 2027-10-03"
+   ],
+   "O": [
+    "the trip is incomplete: nothing booked"
+   ]
+  },
+  "failed_links": [],
+  "spent": 14002.49,
+  "reference_price": 19937.13,
+  "price_difference": -5934.64
+ }
+}
