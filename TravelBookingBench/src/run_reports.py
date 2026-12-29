@@ -365,7 +365,7 @@ def event_report(task, result, graded):
                "set_off_at": e.get("set_off_at"), "came_at": e.get("came_at"), "at_finish": bool(e.get("at_finish")),
                "design": spec.get("design"), "groups": []}
         if state != "came":
-            row["verdict"] = "did not happen" if state == "never set off" else "set off, never came"
+            row["verdict"] = "did not happen" if state in ("never set off", "waiting") else "set off, never came"
             out.append(row)
             continue
         came = _t(e["came_at"])
