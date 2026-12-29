@@ -37,4 +37,4 @@ test_runs/
 | Folder | Model in `src/models.json` | What it is |
 |---|---|---|
 | `claude_opus_5.5_high` | `opus-high-sub` | Claude Opus 5.5, high effort, on the subscription (`ClaudeCodeLLM`: only the prompt and the tool results) |
-| `hermes_kimi_k3` | `hermes-kimi-k3-plan` | Kimi K3 on a Kimi membership, with Hermes Agent 0.19.0 as the agent; no step cap and no cost cap, 2 tasks at a time |
+| `hermes_kimi_k3` | `hermes-kimi-k3-plan` | Kimi K3 on a Kimi membership, with Hermes Agent 0.19.0 as the agent; no step cap and no cost cap, 1 task at a time since the first 5-hour limit (2 before) |
