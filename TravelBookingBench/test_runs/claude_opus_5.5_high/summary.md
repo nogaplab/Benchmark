@@ -1,24 +1,11 @@
 # Batch claude_opus_5.5_high
 
-Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 2026-12-29 04:00.
+Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 2026-12-29 23:10.
 
-- Tasks run: 14; failed to run: 0
-- **Passed: 8 of 14** (every group has a full trip that fits its requirements)
-- **Price difference from the reference price, over the tasks passed:** $24,631.15 in all, $3,078.89 a task
+- Tasks run: 1; failed to run: 0
+- **Passed: 0 of 1** (every group has a full trip that fits its requirements)
+- **Price difference from the reference price, over the tasks passed:** —
 
 | Task | Result | Groups passed | Spent | Reference price | Price difference | Ended | Failed on |
 |---|---|---|---|---|---|---|---|
-| k00000_3 | passed | 15 of 15 | $24,572.93 | $22,882.12 | +$1,690.81 | finish | — |
-| k00001_3 | passed | 15 of 15 | $26,091.32 | $24,005.00 | +$2,086.32 | finish | — |
-| k00010_3 | **failed** | 14 of 15 | $27,022.03 | $23,298.53 | +$3,723.50 | finish | A: broken without permission: Malik: hotel amenities must have Late room service (Phuket) (give-up void: its condition is not met) |
-| k00011_3 | **failed** | 13 of 15 | $19,897.17 | $19,937.13 | -$39.96 | finish | D: the trip is incomplete: nothing booked<br>M: broken without permission: Dmitri: hotel stars at least 3.5 (Nagoya) (give-up void: its condition is not met) |
-| k00100_3 | passed | 15 of 15 | $26,462.40 | $23,222.71 | +$3,239.69 | finish | — |
-| k00101_3 | **failed** | 14 of 15 | $29,066.58 | $25,673.98 | +$3,392.60 | finish | L: broken without permission: Yusuf: hotel rating at least 9.2 (Sapporo) (give-up void: its condition is not met) |
-| k00110_3 | passed | 15 of 15 | $29,819.37 | $27,609.65 | +$2,209.72 | finish | — |
-| k00111_3 | passed | 15 of 15 | $26,721.52 | $23,435.99 | +$3,285.53 | finish | — |
-| k01000_3 | **failed** | 14 of 15 | $30,484.82 | $27,280.68 | +$3,204.14 | finish | D: broken without permission: Tess: attraction rating at least 4.3 (Singapore) (give-up void: its condition is not met) |
-| k01001_3 | **failed** | 14 of 15 | $29,075.84 | $26,488.94 | +$2,586.90 | finish | D: the trip is incomplete: the trip lasts 3 days, not 4 |
-| k01010_3 | passed | 15 of 15 | $28,462.84 | $24,591.19 | +$3,871.65 | finish | — |
-| k01011_3 | **failed** | 13 of 15 | $33,792.25 | $28,777.18 | +$5,015.07 | finish | F: broken without permission: Laura: attraction types none of Historic Site/Landmark (Guangzhou) (give-up void: its condition is not met); broken without permission: Laura: budget at most 750; broken without permission: Hiro: budget at most 755; broken without permission: Nico: budget at most 760; broken without permission: Mina: budget at most 765<br>H: broken without permission: Tess: attraction facilities must have Benches/rest areas (Singapore) (give-up void: its condition is not met) |
-| k01100_3 | passed | 15 of 15 | $32,340.49 | $27,905.74 | +$4,434.75 | finish | — |
-| k01101_3 | passed | 15 of 15 | $25,674.61 | $21,861.93 | +$3,812.68 | finish | — |
+| k10111_3 | **failed** | 14 of 15 | $28,017.93 | $24,496.41 | +$3,521.52 | finish | N: the trip is incomplete: the trip lasts 5 days, not 4 |

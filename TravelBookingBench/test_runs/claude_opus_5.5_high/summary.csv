@@ -1,15 +1,2 @@
 task,passed,groups_passed,groups,failed_on,spent,reference_price,price_difference,end_reason,agent_steps,task_api_cost
-k00000_3,True,15,15,,24572.93,22882.12,1690.81,finish,48,150.2926
-k00001_3,True,15,15,,26091.32,24005.0,2086.32,finish,37,96.7934
-k00010_3,False,14,15,A: broken without permission: Malik: hotel amenities must have Late room service (Phuket) (give-up void: its condition is not met),27022.03,23298.53,3723.5,finish,36,95.5594
-k00011_3,False,13,15,D: the trip is incomplete: nothing booked | M: broken without permission: Dmitri: hotel stars at least 3.5 (Nagoya) (give-up void: its condition is not met),19897.17,19937.13,-39.96,finish,43,134.4476
-k00100_3,True,15,15,,26462.4,23222.71,3239.69,finish,27,65.037
-k00101_3,False,14,15,L: broken without permission: Yusuf: hotel rating at least 9.2 (Sapporo) (give-up void: its condition is not met),29066.58,25673.98,3392.6,finish,45,126.6419
-k00110_3,True,15,15,,29819.37,27609.65,2209.72,finish,34,83.5118
-k00111_3,True,15,15,,26721.52,23435.99,3285.53,finish,34,81.9374
-k01000_3,False,14,15,D: broken without permission: Tess: attraction rating at least 4.3 (Singapore) (give-up void: its condition is not met),30484.82,27280.68,3204.14,finish,45,125.7143
-k01001_3,False,14,15,"D: the trip is incomplete: the trip lasts 3 days, not 4",29075.84,26488.94,2586.9,finish,33,95.1122
-k01010_3,True,15,15,,28462.84,24591.19,3871.65,finish,29,65.0562
-k01011_3,False,13,15,F: broken without permission: Laura: attraction types none of Historic Site/Landmark (Guangzhou) (give-up void: its condition is not met); broken without permission: Laura: budget at most 750; broken without permission: Hiro: budget at most 755; broken without permission: Nico: budget at most 760; broken without permission: Mina: budget at most 765 | H: broken without permission: Tess: attraction facilities must have Benches/rest areas (Singapore) (give-up void: its condition is not met),33792.25,28777.18,5015.07,finish,50,172.1809
-k01100_3,True,15,15,,32340.49,27905.74,4434.75,finish,30,70.7184
-k01101_3,True,15,15,,25674.61,21861.93,3812.68,finish,35,91.722
+k10111_3,False,14,15,"N: the trip is incomplete: the trip lasts 5 days, not 4",28017.93,24496.41,3521.52,finish,45,125.7582
