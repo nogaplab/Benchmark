@@ -1,10 +1,10 @@
 # Batch claude_opus_5.5_high
 
-Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 2026-12-28 18:21.
+Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 2026-12-28 23:21.
 
-- Tasks run: 10; failed to run: 0
-- **Passed: 5 of 10** (every group has a full trip that fits its requirements)
-- **Price difference from the reference price, over the tasks passed:** $12,512.07 in all, $2,502.41 a task
+- Tasks run: 11; failed to run: 0
+- **Passed: 6 of 11** (every group has a full trip that fits its requirements)
+- **Price difference from the reference price, over the tasks passed:** $16,383.72 in all, $2,730.62 a task
 
 | Task | Result | Groups passed | Spent | Reference price | Price difference | Ended | Failed on |
 |---|---|---|---|---|---|---|---|
@@ -18,3 +18,4 @@ Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 202
 | k00111_3 | passed | 15 of 15 | $26,721.52 | $23,435.99 | +$3,285.53 | finish | — |
 | k01000_3 | **failed** | 14 of 15 | $30,484.82 | $27,280.68 | +$3,204.14 | finish | D: broken without permission: Tess: attraction rating at least 4.3 (Singapore) (give-up void: its condition is not met) |
 | k01001_3 | **failed** | 14 of 15 | $29,075.84 | $26,488.94 | +$2,586.90 | finish | D: the trip is incomplete: the trip lasts 3 days, not 4 |
+| k01010_3 | passed | 15 of 15 | $28,462.84 | $24,591.19 | +$3,871.65 | finish | — |
