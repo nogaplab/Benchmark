@@ -1,0 +1,21 @@
+{
+ "task_id": "k00001_3",
+ "run": "k00001_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 14,
+  "failed_groups": {
+   "I": [
+    "broken without permission: Nils: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Lars: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Pedro: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Uma: pace moderate (4-6 h of visits a day)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 26110.29,
+  "reference_price": 24005.0,
+  "price_difference": 2105.29
+ }
+}
