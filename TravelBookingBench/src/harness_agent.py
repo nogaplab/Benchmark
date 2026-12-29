@@ -463,7 +463,7 @@ class HermesHarness(Harness):
                     "key_env": self.auth_env, "effort": self.effort, "max_tokens": c.get("max_tokens"),
                     "toolsets": list(self.toolsets), "server": SERVER, "prompt_file": f"{self.home}/tbb_prompt.md",
                     "history_file": f"{self.home}/tbb_history.json", "over_text": ENV_TEXT["episode_over"],
-                    "limit_waits": c.get("limit_waits")}
+                    "limit_waits": c.get("limit_waits"), "user_agent": c.get("user_agent")}
         return {f"{self.home}/config.yaml": json.dumps(config, indent=1),       # JSON is YAML
                 f"{self.home}/tbb.json": json.dumps(settings, indent=1),
                 f"{self.home}/tbb_prompt.md": prompt_extra.strip() + "\n"}

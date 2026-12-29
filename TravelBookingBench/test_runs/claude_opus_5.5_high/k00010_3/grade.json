@@ -1,0 +1,18 @@
+{
+ "task_id": "k00010_3",
+ "run": "k00010_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 14,
+  "failed_groups": {
+   "A": [
+    "broken without permission: Malik: hotel amenities must have Late room service (Phuket) (give-up void: its condition is not met)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 27022.03,
+  "reference_price": 23298.53,
+  "price_difference": 3723.5
+ }
+}

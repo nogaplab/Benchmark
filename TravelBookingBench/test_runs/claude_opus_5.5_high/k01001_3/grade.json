@@ -1,0 +1,18 @@
+{
+ "task_id": "k01001_3",
+ "run": "k01001_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 14,
+  "failed_groups": {
+   "D": [
+    "the trip is incomplete: the trip lasts 3 days, not 4"
+   ]
+  },
+  "failed_links": [],
+  "spent": 29075.84,
+  "reference_price": 26488.94,
+  "price_difference": 2586.9
+ }
+}

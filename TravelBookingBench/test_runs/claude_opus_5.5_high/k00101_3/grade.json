@@ -1,0 +1,18 @@
+{
+ "task_id": "k00101_3",
+ "run": "k00101_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 14,
+  "failed_groups": {
+   "L": [
+    "broken without permission: Yusuf: hotel rating at least 9.2 (Sapporo) (give-up void: its condition is not met)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 29066.58,
+  "reference_price": 25673.98,
+  "price_difference": 3392.6
+ }
+}

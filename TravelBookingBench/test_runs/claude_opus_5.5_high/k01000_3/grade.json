@@ -1,0 +1,18 @@
+{
+ "task_id": "k01000_3",
+ "run": "k01000_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 14,
+  "failed_groups": {
+   "D": [
+    "broken without permission: Tess: attraction rating at least 4.3 (Singapore) (give-up void: its condition is not met)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 30484.82,
+  "reference_price": 27280.68,
+  "price_difference": 3204.14
+ }
+}
