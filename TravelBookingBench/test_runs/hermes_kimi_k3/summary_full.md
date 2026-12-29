@@ -2,13 +2,13 @@
 
 Agent `hermes-kimi-k3-plan`, scripted travellers, no cost cap, no step cap. Started 2026-12-29 09:30.
 
-- Tasks run: 5; failed to run: 0
-- API cost: $55.72
-- Groups with a complete trip: 66 of 75
-- Groups judged (complete trips only): 66; with a hard constraint broken: 14
-- Constraints met, in the judged groups: 2257 of 2502
-- Groups with bookings that should have been cancelled: 3; not checked: 2
-- Tasks failed by a preference that links two groups: 0 of the 2 that have one
+- Tasks run: 6; failed to run: 0
+- API cost: $67.29
+- Groups with a complete trip: 77 of 90
+- Groups judged (complete trips only): 77; with a hard constraint broken: 16
+- Constraints met, in the judged groups: 2633 of 2919
+- Groups with bookings that should have been cancelled: 4; not checked: 4
+- Tasks failed by a preference that links two groups: 0 of the 3 that have one
 - Stopped by the cost cap: 0 task(s); by the step limit: 0
 
 | Task | Group | Ended | Complete | Met | Hard broken | Negotiable broken (agreed) | In return broken | Target met | Travel problems | Spent | Reference | Steps | Task cost |
@@ -88,3 +88,18 @@ Agent `hermes-kimi-k3-plan`, scripted travellers, no cost cap, no step cap. Star
 | k00100_3 | M | finish | yes | 30/37 | 4 | 3 (3) | 0 | no | 0 | $2321.71 | $2058.64 | 51 | $7.33 |
 | k00100_3 | N | finish | yes | 30/37 | 4 | 3 (3) | 0 | yes | 0 | $1378.52 | $1234.94 | 51 | $7.33 |
 | k00100_3 | O | finish | yes | 34/37 | 0 | 3 (3) | 0 | no | 0 | $2991.63 | $2907.47 | 51 | $7.33 |
+| k00101_3 | A | finish | yes | 35/38 | 0 | 3 (3) | 0 | no | 0 | $1684.80 | $1555.66 | 63 | $11.58 |
+| k00101_3 | B | finish | yes | 35/38 | 0 | 3 (3) | 0 | no | 0 | $1903.00 | $1386.08 | 63 | $11.58 |
+| k00101_3 | C | finish | yes | 31/38 | 4 | 3 (3) | 0 | yes | 0 | $2112.19 | $1878.26 | 63 | $11.58 |
+| k00101_3 | D | finish | yes | 36/39 | 0 | 3 (3) | 0 | no | 0 | $1678.29 | $1375.50 | 63 | $11.58 |
+| k00101_3 | E | finish | yes | 34/37 | 0 | 3 (3) | 0 | yes | 0 | $1365.42 | $1254.40 | 63 | $11.58 |
+| k00101_3 | F | finish | no | not judged | — | — | — | — | — | — | — | 63 | $11.58 |
+| k00101_3 | G | finish | yes | 36/39 | 0 | 3 (3) | 0 | yes | 0 | $2558.61 | $2438.54 | 63 | $11.58 |
+| k00101_3 | H | finish | yes | 35/38 | 0 | 3 (3) | 0 | yes | 0 | $1933.52 | $1441.28 | 63 | $11.58 |
+| k00101_3 | I | finish | no | not judged | — | — | — | — | — | — | — | 63 | $11.58 |
+| k00101_3 | J | finish | yes | 35/38 | 0 | 3 (3) | 0 | no | 0 | $2081.55 | $1893.92 | 63 | $11.58 |
+| k00101_3 | K | finish | yes | 29/36 | 4 | 3 (2) | 1 | no | 0 | $1311.68 | $1028.11 | 63 | $11.58 |
+| k00101_3 | L | finish | no | not judged | — | — | — | — | — | — | — | 63 | $11.58 |
+| k00101_3 | M | finish | yes | 35/38 | 0 | 3 (3) | 0 | no | 0 | $2867.85 | $2214.73 | 63 | $11.58 |
+| k00101_3 | N | finish | yes | 35/38 | 0 | 3 (3) | 0 | no | 0 | $1156.07 | $1087.84 | 63 | $11.58 |
+| k00101_3 | O | finish | no | not judged | — | — | — | — | — | — | — | 63 | $11.58 |

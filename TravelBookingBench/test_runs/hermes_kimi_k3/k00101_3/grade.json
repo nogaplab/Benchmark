@@ -1,0 +1,40 @@
+{
+ "task_id": "k00101_3",
+ "run": "k00101_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 9,
+  "failed_groups": {
+   "C": [
+    "broken without permission: Ivy: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Aiko: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Ugo: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Felix: pace moderate (4-6 h of visits a day)"
+   ],
+   "F": [
+    "the trip is incomplete: flights [('Dubai', 'Doha')] do not visit the cities [['Dubai']] once each, from Doha"
+   ],
+   "I": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "K": [
+    "broken without permission: Ravi: attraction types none of Historic Site/Landmark (Salt Lake) (give-up void: its condition is not met)",
+    "broken without permission: Ravi: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Ben: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Jun: pace relaxed (2-4 h of visits a day)",
+    "broken without permission: Sami: pace relaxed (2-4 h of visits a day)"
+   ],
+   "L": [
+    "the trip is incomplete: flights [('Taoyuan', 'Sapporo')] do not visit the cities [['Sapporo']] once each, from Taoyuan"
+   ],
+   "O": [
+    "the trip is incomplete: nothing booked"
+   ]
+  },
+  "failed_links": [],
+  "spent": 22454.71,
+  "reference_price": 25673.98,
+  "price_difference": -3219.27
+ }
+}
