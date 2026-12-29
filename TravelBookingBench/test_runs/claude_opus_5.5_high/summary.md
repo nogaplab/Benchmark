@@ -1,10 +1,10 @@
 # Batch claude_opus_5.5_high
 
-Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 2026-12-29 13:51.
+Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 2026-12-29 21:21.
 
-- Tasks run: 15; failed to run: 0
-- **Passed: 8 of 15** (every group has a full trip that fits its requirements)
-- **Price difference from the reference price, over the tasks passed:** $24,631.15 in all, $3,078.89 a task
+- Tasks run: 16; failed to run: 0
+- **Passed: 9 of 16** (every group has a full trip that fits its requirements)
+- **Price difference from the reference price, over the tasks passed:** $29,973.83 in all, $3,330.43 a task
 
 | Task | Result | Groups passed | Spent | Reference price | Price difference | Ended | Failed on |
 |---|---|---|---|---|---|---|---|
@@ -23,3 +23,4 @@ Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 202
 | k01100_3 | passed | 15 of 15 | $32,340.49 | $27,905.74 | +$4,434.75 | finish | — |
 | k01101_3 | passed | 15 of 15 | $25,674.61 | $21,861.93 | +$3,812.68 | finish | — |
 | k01110_3 | **failed** | 14 of 15 | $27,386.11 | $23,194.73 | +$4,191.38 | finish | E: broken without permission: Xenia: hotel rating at least 9.0 (Sacramento) (give-up void: its condition is not met) |
+| k01111_3 | passed | 15 of 15 | $30,195.01 | $24,852.33 | +$5,342.68 | finish | — |
