@@ -75,4 +75,4 @@ Both links are met. There are no take-back chains and no clash in this task.
 - C +$341.69: the lost code, a visit at $226.68, and a fee of $24.94.
 - N +$243.12: a car at $495.79 in place of $282.98.
 
-Ten groups are within $110 of their reference; E is $86.80 below it. Twelve of the 14 groups with trips are in their reference hotel. Cancellation fees: $288.21 in all, $133.29 of them for I.
+Ten groups are within $110 of their reference; E is $86.80 below it. Thirteen of the 14 groups with trips are in their reference hotel. Cancellation fees: $288.21 in all, $133.29 of them for I.
