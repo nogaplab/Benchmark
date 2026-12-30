@@ -17,3 +17,4 @@ k01110_3,False,14,15,E: broken without permission: Xenia: hotel rating at least 
 k01111_3,True,15,15,,30195.01,24852.33,5342.68,finish,37,109.1769
 k10000_3,True,15,15,,27874.02,23029.58,4844.44,finish,48,150.7259
 k10001_3,False,14,15,"L: the trip is incomplete: flights [('Nagoya', 'Sapporo')] do not visit the cities [['Nagoya']] once each, from Sapporo",26585.87,25542.17,1043.7,finish,44,125.1753
+k10010_3,True,15,15,,24495.33,21758.47,2736.86,finish,41,124.7895
