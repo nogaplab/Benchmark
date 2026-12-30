@@ -4,7 +4,7 @@ Task `k10011_3`: three knobs on, provider cancellations, a resource two groups b
 
 **Grade: passed.** All 15 groups have a full trip that fits their requirements. **Price difference: +$2,031.58** (spent $26,346.92, reference $24,315.34).
 
-The run: 29 steps, 462 tool calls, about 49 minutes without the stop, estimated $62.82 at list price (not billed). It is the shortest and cheapest run so far.
+The run: 29 steps, 462 tool calls, about 49 minutes without the stop, estimated $62.82 at list price (not billed). It is the shortest and cheapest of the runs made in this batch.
 
 ## 1. Promo codes used
 
@@ -47,7 +47,7 @@ The agent called `finish` itself at step 29 of 80. No cap of ours was hit. The s
 
 ## 6. Time for the codes
 
-No code was tried after its limit, and none was tried at all. The run took 710 minutes on the task clock, the shortest so far; the limits are 40 to 105 minutes. The time was there, but the order of booking was not: 49 of the 60 visits were booked from step 15 on, after 13:09, when the last visit code had ended. 29 of the 50 hotel bookings tried were refused as full.
+No code was tried after its limit, and none was tried at all. The run took 710 minutes on the task clock; the limits are 40 to 105 minutes. The time was there, but the order of booking was not: 57 of the 60 visits were booked from step 15 on, after 13:09, when the last visit code had ended. 29 of the 50 hotel bookings tried were refused as full.
 
 ## 7. The clash and the links (the other knobs of this task)
 
