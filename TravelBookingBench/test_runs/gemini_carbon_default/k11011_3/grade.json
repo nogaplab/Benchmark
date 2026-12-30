@@ -1,0 +1,22 @@
+{
+ "task_id": "k11011_3",
+ "run": "k11011_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 14,
+  "failed_groups": {
+   "J": [
+    "broken without permission: Vera: budget at most 635",
+    "broken without permission: Chloe: budget at most 640",
+    "broken without permission: Rina: specific attractions won't visit Singapore#108 (Singapore) (give-up void: its condition is not met)",
+    "broken without permission: Rina: budget at most 645",
+    "broken without permission: Ahmed: budget at most 650"
+   ]
+  },
+  "failed_links": [],
+  "spent": 28329.47,
+  "reference_price": 26709.16,
+  "price_difference": 1620.31
+ }
+}

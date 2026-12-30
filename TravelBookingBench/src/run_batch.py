@@ -118,6 +118,12 @@ def score_row(task_id, result, report):
             "agent_steps": result["agent_steps"], "task_api_cost": round(m["cost_usd"]["total"], 4)}
 
 
+def limits(meta):
+    if meta["max_steps"] is None and meta["max_cost"] is None:
+        return "no step or cost cap"
+    return f"cost cap ${meta['max_cost']} per task, max {meta['max_steps']} agent steps"
+
+
 def write_scores(batch_dir, scores, failed, meta):
     with open(os.path.join(batch_dir, "summary.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["task", "passed", "groups_passed", "groups", "failed_on", "spent", "reference_price",
@@ -128,7 +134,7 @@ def write_scores(batch_dir, scores, failed, meta):
     passed = [r for r in scores if r["passed"]]
     diffs = [r["price_difference"] for r in passed if r["price_difference"] is not None]
     out = [f"# Batch {os.path.basename(batch_dir)}", "",
-           f"Agent `{meta['agent']}`, cost cap ${meta['max_cost']} per task, max {meta['max_steps']} agent steps. "
+           f"Agent `{meta['agent']}`, {limits(meta)}. "
            f"Started {meta['started']}.", "",
            f"- Tasks run: {len(scores)}; failed to run: {len(failed)}",
            f"- **Passed: {len(passed)} of {len(scores)}** (every group has a full trip that fits its requirements)",
@@ -172,8 +178,7 @@ def write_summary(batch_dir, rows, failed, meta):
     linked = {t: r for t, r in tasks.items() if r["failed_by_cross_group"] is not None}
     lost = [t for t, r in linked.items() if r["failed_by_cross_group"]]
     out = [f"# Batch {os.path.basename(batch_dir)}", "",
-           f"Agent `{meta['agent']}`, scripted travellers, cost cap ${meta['max_cost']} per task, "
-           f"max {meta['max_steps']} agent steps. Started {meta['started']}.", "",
+           f"Agent `{meta['agent']}`, scripted travellers, {limits(meta)}. Started {meta['started']}.", "",
            f"- Tasks run: {len(tasks)}; failed to run: {len(failed)}",
            f"- API cost: ${total_cost:.2f}" + ("" if all(r["cost_complete"] for r in rows) else " (some calls unpriced)"),
            f"- Groups with a complete trip: {sum(1 for r in rows if r['complete'])} of {len(rows)}",
@@ -209,6 +214,7 @@ def main():
     ap.add_argument("--tasks", nargs="+", default=None, help="task files (default: tasks/task_*.json)")
     ap.add_argument("--max-cost", type=float, default=DEFAULT_MAX_COST, help="USD per task (default 40)")
     ap.add_argument("--max-steps", type=int, default=DEFAULT_MAX_STEPS)
+    ap.add_argument("--uncapped", action="store_true", help="Disable step and cost limits for a harness batch")
     ap.add_argument("--agent-price")
     ap.add_argument("--out", default=os.path.join(ROOT, "runs"))
     ap.add_argument("--resume", help="an earlier batch folder: run only its tasks with no result yet")
@@ -219,6 +225,10 @@ def main():
     a = ap.parse_args()
 
     agent_cfg = models.resolve(a.agent, "agent")
+    if a.uncapped:
+        if not agent_cfg.get("harness"):
+            ap.error("--uncapped requires a harness")
+        a.max_steps = a.max_cost = None
     models.api_key(agent_cfg)          # stop now if the key is missing
     if agent_cfg.get("harness"):
         pass                            # its cost is the harness's own estimate when no price is set

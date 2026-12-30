@@ -1,0 +1,18 @@
+{
+ "task_id": "k11100_3",
+ "run": "k11100_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 14,
+  "failed_groups": {
+   "B": [
+    "broken without permission: Vera: attraction rating at least 4.3 (London) (give-up void: its condition is not met)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 26851.06,
+  "reference_price": 25791.86,
+  "price_difference": 1059.2
+ }
+}

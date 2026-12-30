@@ -4,7 +4,7 @@
 set -e
 : > /tmp/allow
 for h in $(echo "$ALLOW" | tr ',' ' '); do
-  echo "^$(echo "$h" | sed 's/\./\./g')\$" >> /tmp/allow
+  echo "^$(echo "$h" | sed 's/\./[.]/g')\$" >> /tmp/allow
 done
 chmod 644 /tmp/allow
 socat TCP-LISTEN:8800,fork,reuseaddr TCP:host.docker.internal:"${MCP_PORT}" &

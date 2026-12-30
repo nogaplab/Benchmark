@@ -1,0 +1,60 @@
+{
+ "task_id": "k10111_3",
+ "run": "k10111_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 0,
+  "failed_groups": {
+   "A": [
+    "the trip is incomplete: flights [] do not visit the cities [['Dubai']] once each, from Doha"
+   ],
+   "B": [
+    "the trip is incomplete: flights [] do not visit the cities [['Dubai']] once each, from Kuwait City"
+   ],
+   "C": [
+    "the trip is incomplete: flights [('Denver', 'Salt Lake')] do not visit the cities [['Salt Lake']] once each, from Denver"
+   ],
+   "D": [
+    "the trip is incomplete: flights [] do not visit the cities [['Dubai']] once each, from Muscat"
+   ],
+   "E": [
+    "the trip is incomplete: flights [] do not visit the cities [['Sapporo']] once each, from Sendai"
+   ],
+   "F": [
+    "the trip is incomplete: flights [] do not visit the cities [['Dubai']] once each, from Muscat"
+   ],
+   "G": [
+    "the trip is incomplete: flights [] do not visit the cities [['Salt Lake']] once each, from Denver"
+   ],
+   "H": [
+    "the trip is incomplete: flights [] do not visit the cities [['Salt Lake']] once each, from Las Vegas"
+   ],
+   "I": [
+    "the trip is incomplete: flights [] do not visit the cities [['Sapporo']] once each, from Nagoya"
+   ],
+   "J": [
+    "the trip is incomplete: flights [('Denver', 'Salt Lake')] do not visit the cities [['Salt Lake']] once each, from Denver"
+   ],
+   "K": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "L": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "M": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "N": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "O": [
+    "the trip is incomplete: flights [] do not visit the cities [['Dubai']] once each, from Muscat"
+   ]
+  },
+  "failed_links": [],
+  "spent": 6868.09,
+  "reference_price": 24496.41,
+  "price_difference": -17628.32
+ }
+}

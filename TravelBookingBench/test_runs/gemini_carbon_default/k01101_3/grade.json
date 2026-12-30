@@ -1,0 +1,14 @@
+{
+ "task_id": "k01101_3",
+ "run": "k01101_3",
+ "score": {
+  "passed": true,
+  "groups": 15,
+  "groups_passed": 15,
+  "failed_groups": {},
+  "failed_links": [],
+  "spent": 23169.88,
+  "reference_price": 21861.93,
+  "price_difference": 1307.95
+ }
+}

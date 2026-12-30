@@ -1,0 +1,21 @@
+hermes-gemini-4-carbon, 32 tasks, no step or dollar cap, full reports in test_runs/gemini_carbon_default
+Started 2 workers. Original active: True
+Traceback (most recent call last):
+  File "/workspace/Benchmark/TravelBookingBench/src/run_gemini_carbon.py", line 56, in <module>
+    main()
+  File "/workspace/Benchmark/TravelBookingBench/src/run_gemini_carbon.py", line 51, in main
+    return carbon_workers.coordinate(OUTPUT, prior)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/Benchmark/TravelBookingBench/src/carbon_workers.py", line 108, in coordinate
+    if any(c.returncode for c in children):
+    ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/Benchmark/TravelBookingBench/src/carbon_workers.py", line 81, in summarize
+    # Keep any legacy runner reservation warning out of the final report.
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/Benchmark/TravelBookingBench/src/run_batch.py", line 91, in summary_rows
+    for g in report["groups"]:
+             ~~~~~~^^^^^^^^^^
+KeyError: 'groups'
+hermes-gemini-4-carbon, 32 tasks, no step or dollar cap, full reports in test_runs/gemini_carbon_default
+Started 3 workers. Original active: False
+Consolidated 32 results.

@@ -1,0 +1,19 @@
+{
+ "task_id": "k10001_3",
+ "run": "k10001_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 14,
+  "failed_groups": {
+   "L": [
+    "broken without permission: Rina: budget at most 480",
+    "broken without permission: Sami: attraction rating at least 4.3 (Nagoya) (give-up void: its condition is not met)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 26563.2,
+  "reference_price": 25542.17,
+  "price_difference": 1021.03
+ }
+}

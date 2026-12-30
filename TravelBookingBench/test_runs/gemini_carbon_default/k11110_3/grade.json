@@ -1,0 +1,24 @@
+{
+ "task_id": "k11110_3",
+ "run": "k11110_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 13,
+  "failed_groups": {
+   "G": [
+    "broken without permission: Boris: specific attractions won't visit Bangkok#30 (Bangkok) (give-up void: its condition is not met)"
+   ],
+   "I": [
+    "broken without permission: Xenia: budget at most 650",
+    "broken without permission: Pedro: budget at most 655",
+    "broken without permission: Nico: budget at most 660",
+    "broken without permission: Rina: budget at most 665"
+   ]
+  },
+  "failed_links": [],
+  "spent": 27085.16,
+  "reference_price": 23897.53,
+  "price_difference": 3187.63
+ }
+}

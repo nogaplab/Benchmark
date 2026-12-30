@@ -11,7 +11,7 @@ COPY extra-ca.crt /tmp/extra-ca.crt
 RUN if [ -s /tmp/extra-ca.crt ]; then export PIP_CERT=/tmp/extra-ca.crt; fi; \
     pip install --no-cache-dir --disable-pip-version-check "hermes-agent[mcp]==${CLI_VERSION}"
 RUN useradd -m -s /bin/bash agent && mkdir /work && chown agent:agent /work
-COPY tbb_hermes.py /opt/tbb_hermes.py
+COPY --chmod=0644 tbb_hermes.py /opt/tbb_hermes.py
 USER agent
 WORKDIR /work
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1

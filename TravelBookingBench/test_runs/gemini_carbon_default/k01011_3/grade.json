@@ -1,0 +1,18 @@
+{
+ "task_id": "k01011_3",
+ "run": "k01011_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 14,
+  "failed_groups": {
+   "H": [
+    "broken without permission: Tess: car services must have First-class car (Singapore) (give-up void: its condition is not met)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 33582.19,
+  "reference_price": 28777.18,
+  "price_difference": 4805.01
+ }
+}

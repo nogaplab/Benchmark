@@ -1,0 +1,22 @@
+{
+ "task_id": "k01001_3",
+ "run": "k01001_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 14,
+  "failed_groups": {
+   "D": [
+    "broken without permission: Grace: budget at most 315",
+    "broken without permission: Bea: budget at most 320",
+    "broken without permission: Henrik: budget at most 325",
+    "broken without permission: Lars: flight times not before 20:15 (Sacramento→Las Vegas) (give-up void: its condition is not met)",
+    "broken without permission: Lars: budget at most 330"
+   ]
+  },
+  "failed_links": [],
+  "spent": 28713.89,
+  "reference_price": 26488.94,
+  "price_difference": 2224.95
+ }
+}

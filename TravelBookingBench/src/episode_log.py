@@ -325,13 +325,16 @@ def render_markdown(events):
     meter = s["llm"]
     groups = [g["id"] for g in start.get("groups", [])]
     tc, bk = s["tool_calls"], s["bookings"]
+    steps, cost = start.get("max_steps"), start.get("max_cost")
+    limits = "No step or cost cap" if steps is None and cost is None else (
+        f"max {steps} steps · max cost {_usd(cost) if cost is not None else 'none'}")
     out = [f"# Episode {s['task_id']}", ""]
 
     out += [_table(["", ""], [
         ["Agent model", f"`{s['agent_model']}`"],
         ["Started", s["started_at"]],
         ["Ended", f"**{s['end_reason']}** after {s['agent_steps']} agent steps, {_clock(s['wall_time_s'])}"],
-        ["Limits", f"max {start.get('max_steps')} steps · max cost {_usd(start.get('max_cost')) if start.get('max_cost') is not None else 'none'}"],
+        ["Limits", limits],
         ["API cost", f"**total {_usd(s['cost_usd']['total'])}**" + ("" if s["cost_usd"]["complete"] else " (incomplete: some calls had no price)")],
         ["Agent calls", _cost_line(meter, "agent")],
         ["Agent context at its largest", f"{_k(s['agent_context']['peak_input_tokens'])} tokens · "

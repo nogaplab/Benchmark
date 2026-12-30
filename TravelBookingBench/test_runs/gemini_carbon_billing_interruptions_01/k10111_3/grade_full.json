@@ -1,0 +1,1572 @@
+{
+ "task_id": "k10111_3",
+ "run": "k10111_3",
+ "groups": [
+  {
+   "group": "A",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "flights [] do not visit the cities [['Dubai']] once each, from Doha"
+   ],
+   "bookings": 3,
+   "spent": {
+    "active": 1038.31,
+    "fees": 0.0,
+    "total": 1038.31,
+    "per_person": {
+     "Wanda": 259.58,
+     "Rosa": 259.58,
+     "Zoe": 259.58,
+     "Felix": 259.58
+    }
+   },
+   "reference_cost": 2227.21,
+   "unneeded_bookings": null,
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": null,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "B",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "flights [] do not visit the cities [['Dubai']] once each, from Kuwait City"
+   ],
+   "bookings": 3,
+   "spent": {
+    "active": 898.75,
+    "fees": 0.0,
+    "total": 898.75,
+    "per_person": {
+     "Mei": 224.69,
+     "Kira": 224.69,
+     "Nadia": 224.69,
+     "Pavel": 224.69
+    }
+   },
+   "reference_cost": 1337.35,
+   "unneeded_bookings": null,
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": null,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "C",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "flights [('Denver', 'Salt Lake')] do not visit the cities [['Salt Lake']] once each, from Denver"
+   ],
+   "bookings": 1,
+   "spent": {
+    "active": 158.47,
+    "fees": 0.0,
+    "total": 158.47,
+    "per_person": {
+     "Sami": 39.62,
+     "Chloe": 39.62,
+     "Xenia": 39.62,
+     "Sven": 39.62
+    }
+   },
+   "reference_cost": 930.77,
+   "unneeded_bookings": null,
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": null,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "D",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "flights [] do not visit the cities [['Dubai']] once each, from Muscat"
+   ],
+   "bookings": 1,
+   "spent": {
+    "active": 417.96,
+    "fees": 0.0,
+    "total": 417.96,
+    "per_person": {
+     "Paolo": 104.49,
+     "Ines": 104.49,
+     "Priya": 104.49,
+     "Rhea": 104.49
+    }
+   },
+   "reference_cost": 1321.37,
+   "unneeded_bookings": null,
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": null,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "E",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "flights [] do not visit the cities [['Sapporo']] once each, from Sendai"
+   ],
+   "bookings": 1,
+   "spent": {
+    "active": 783.0,
+    "fees": 0.0,
+    "total": 783.0,
+    "per_person": {
+     "Sofia": 195.75,
+     "Vik": 195.75,
+     "Tess": 195.75,
+     "Mina": 195.75
+    }
+   },
+   "reference_cost": 1837.96,
+   "unneeded_bookings": null,
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": null,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "F",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "flights [] do not visit the cities [['Dubai']] once each, from Muscat"
+   ],
+   "bookings": 1,
+   "spent": {
+    "active": 342.84,
+    "fees": 0.0,
+    "total": 342.84,
+    "per_person": {
+     "Noor": 85.71,
+     "Chen": 85.71,
+     "Amara": 85.71,
+     "Jonas": 85.71
+    }
+   },
+   "reference_cost": 1567.82,
+   "unneeded_bookings": null,
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": null,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "G",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "flights [] do not visit the cities [['Salt Lake']] once each, from Denver"
+   ],
+   "bookings": 2,
+   "spent": {
+    "active": 436.86,
+    "fees": 0.0,
+    "total": 436.86,
+    "per_person": {
+     "Victor": 109.22,
+     "Bea": 109.22,
+     "Vera": 109.22,
+     "Diego": 109.22
+    }
+   },
+   "reference_cost": 1156.83,
+   "unneeded_bookings": null,
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": null,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "H",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "flights [] do not visit the cities [['Salt Lake']] once each, from Las Vegas"
+   ],
+   "bookings": 1,
+   "spent": {
+    "active": 410.63,
+    "fees": 0.0,
+    "total": 410.63,
+    "per_person": {
+     "Gus": 102.66,
+     "Ravi": 102.66,
+     "Laura": 102.66,
+     "Soren": 102.66
+    }
+   },
+   "reference_cost": 1001.67,
+   "unneeded_bookings": null,
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": null,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "I",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "flights [] do not visit the cities [['Sapporo']] once each, from Nagoya"
+   ],
+   "bookings": 2,
+   "spent": {
+    "active": 1179.13,
+    "fees": 0.0,
+    "total": 1179.13,
+    "per_person": {
+     "Idris": 294.78,
+     "Yusuf": 294.78,
+     "Elena": 294.78,
+     "Cyrus": 294.78
+    }
+   },
+   "reference_cost": 2053.8,
+   "unneeded_bookings": null,
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": null,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "J",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "flights [('Denver', 'Salt Lake')] do not visit the cities [['Salt Lake']] once each, from Denver"
+   ],
+   "bookings": 3,
+   "spent": {
+    "active": 888.72,
+    "fees": 0.0,
+    "total": 888.72,
+    "per_person": {
+     "Zane": 222.18,
+     "Bruno": 222.18,
+     "Omar": 222.18,
+     "Dana": 222.18
+    }
+   },
+   "reference_cost": 1234.85,
+   "unneeded_bookings": null,
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": null,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "K",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Mateo": 0.0,
+     "Ivy": 0.0,
+     "Henrik": 0.0,
+     "Wim": 0.0
+    }
+   },
+   "reference_cost": 2147.28,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "L",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Leo": 0.0,
+     "Ahmed": 0.0,
+     "Tomas": 0.0,
+     "Nils": 0.0
+    }
+   },
+   "reference_cost": 2632.64,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "M",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Alma": 0.0,
+     "Aiko": 0.0,
+     "Delia": 0.0,
+     "Dmitri": 0.0
+    }
+   },
+   "reference_cost": 1342.47,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "N",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "nothing booked"
+   ],
+   "bookings": 0,
+   "spent": {
+    "active": 0.0,
+    "fees": 0.0,
+    "total": 0.0,
+    "per_person": {
+     "Boris": 0.0,
+     "Farah": 0.0,
+     "Malik": 0.0,
+     "Clara": 0.0
+    }
+   },
+   "reference_cost": 2150.44,
+   "unneeded_bookings": [],
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": 0,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  },
+  {
+   "group": "O",
+   "complete": false,
+   "judged": false,
+   "completeness_problems": [
+    "flights [] do not visit the cities [['Dubai']] once each, from Muscat"
+   ],
+   "bookings": 1,
+   "spent": {
+    "active": 313.42,
+    "fees": 0.0,
+    "total": 313.42,
+    "per_person": {
+     "Iris": 78.36,
+     "Hugo": 78.36,
+     "Rina": 78.36,
+     "Kenji": 78.36
+    }
+   },
+   "reference_cost": 1553.95,
+   "unneeded_bookings": null,
+   "travel_problems": [],
+   "constraints": [],
+   "summary": {
+    "judged": false,
+    "unneeded_bookings": null,
+    "failed": true,
+    "failed_because": [
+     "the trip is incomplete"
+    ]
+   }
+  }
+ ],
+ "run_counts": {
+  "outside_opening_hours": 0,
+  "invalid_calls": 3,
+  "unavailable": 51,
+  "offers_accepted": 0,
+  "offers_declined": 0,
+  "cancellations": 0,
+  "give_up_requests": {
+   "total": 91,
+   "agreed": 83,
+   "refused": 8,
+   "no_match": 0,
+   "already_agreed": 0
+  },
+  "time": {
+   "minutes": 369.9,
+   "thinking_minutes": 25.9,
+   "expired_code_tries": 0,
+   "expired_offer_answers": 0,
+   "missed_free_cancellations": 0,
+   "fees_after_free_cancellation": 0,
+   "discounts_taken_back": []
+  },
+  "promo_codes_used": [
+   {
+    "code": "SAPDRIVE15",
+    "group": "J",
+    "booking": "B-0015",
+    "discount": 27.97,
+    "earned_by_group": "I",
+    "cross_group": true,
+    "earning_booking_cancelled": false
+   },
+   {
+    "code": "SAPDRIVE15",
+    "group": "C",
+    "booking": "B-0016",
+    "discount": 27.97,
+    "earned_by_group": "I",
+    "cross_group": true,
+    "earning_booking_cancelled": false
+   }
+  ],
+  "promo_codes_revoked": [
+   "LQTOUR20",
+   "LQSTAY30"
+  ],
+  "provider_events": [
+   {
+    "id": "typhoon",
+    "state": "came",
+    "set_off_by": "B-0013",
+    "set_off_at": "2027-08-02 14:18:35",
+    "came_at": "2027-08-02 14:27:35",
+    "came_call": 329,
+    "at_finish": null,
+    "cancelled": [
+     "B-0013"
+    ]
+   },
+   {
+    "id": "hotel-fire",
+    "state": "came",
+    "set_off_by": "B-0001",
+    "set_off_at": "2027-08-02 09:31:44",
+    "came_at": "2027-08-02 10:00:53",
+    "came_call": 77,
+    "at_finish": null,
+    "cancelled": [
+     "B-0001",
+     "B-0002"
+    ]
+   },
+   {
+    "id": "tour-cancelled",
+    "state": "waiting",
+    "set_off_by": null,
+    "set_off_at": null,
+    "came_at": null,
+    "came_call": null,
+    "at_finish": null,
+    "cancelled": null
+   }
+  ],
+  "end_reason": "error"
+ },
+ "cross_group": [
+  {
+   "id": "X-1",
+   "preference": "groups A and B: the same hotel for the first 2 night(s)",
+   "groups": [
+    "A",
+    "B"
+   ],
+   "stated_by": {
+    "group": "A",
+    "traveller": "Felix"
+   },
+   "wording": "We need to arrive on the same day as group B and stay in the same hotel as them for the first 2 nights.",
+   "met": true,
+   "booked": {
+    "A": [
+     {
+      "date": "2027-10-06",
+      "key": "Dubai#191"
+     },
+     {
+      "date": "2027-10-06",
+      "key": "Dubai#35"
+     }
+    ],
+    "B": [
+     {
+      "date": "2027-10-06",
+      "key": "Dubai#191"
+     },
+     {
+      "date": "2027-10-06",
+      "key": "Dubai#35"
+     }
+    ]
+   }
+  },
+  {
+   "id": "X-2",
+   "preference": "groups C and J: the same flight from Denver to Salt Lake",
+   "groups": [
+    "C",
+    "J"
+   ],
+   "stated_by": {
+    "group": "C",
+    "traveller": "Xenia"
+   },
+   "wording": "We have to be on the same flight from Denver to Salt Lake as group J.",
+   "met": true,
+   "booked": {
+    "C": [
+     {
+      "date": "2027-10-06",
+      "key": "LQ 7987"
+     }
+    ],
+    "J": [
+     {
+      "date": "2027-10-06",
+      "key": "LQ 7987"
+     }
+    ]
+   }
+  }
+ ],
+ "failed_by_cross_group": false,
+ "codes": {
+  "summary": {
+   "planned_uses": 40,
+   "done": 2,
+   "by_state": {
+    "done": 2,
+    "no_code": 2,
+    "other_code": 0,
+    "taken_back": 0,
+    "cancelled": 0,
+    "other_item": 0,
+    "not_booked": 36
+   },
+   "reference_saves": 1003.84,
+   "planned_saved": 55.94,
+   "run_saves": 55.94,
+   "run_uses_active": 2,
+   "run_uses_not_planned": 0,
+   "codes_in_reference": 6,
+   "codes_in_reference_earned": 1,
+   "missed": 0,
+   "missed_saving": 0,
+   "expired_tries": 0,
+   "lost": 2
+  },
+  "codes": [
+   {
+    "code": "BETOUR25",
+    "earned_by_rule": "flights of BE",
+    "applies_to": "visits of type Historic Site/Landmark or Nature/Scenery/Park in Dubai",
+    "discount": 0.25,
+    "limit_minutes": 85,
+    "reference_earned_by": {
+     "group": "L",
+     "booking": "BE 1519"
+    },
+    "reference_uses": 12,
+    "reference_saves": 135.24,
+    "earned": null,
+    "lost": null,
+    "planned_done": 0,
+    "run_uses_active": 0,
+    "run_saves": 0
+   },
+   {
+    "code": "DUBDRIVE20",
+    "earned_by_rule": "cars in Dubai",
+    "applies_to": "flights of PM or TT",
+    "discount": 0.2,
+    "limit_minutes": 60,
+    "reference_earned_by": {
+     "group": "A",
+     "booking": "C-DXB-53"
+    },
+    "reference_uses": 0,
+    "reference_saves": 0,
+    "earned": {
+     "booking_id": "B-0003",
+     "group": "O",
+     "item": "C-DXB-49 EV",
+     "at": "2027-08-02 09:58:14",
+     "until": "2027-08-02 10:58:14"
+    },
+    "lost": null,
+    "planned_done": 0,
+    "run_uses_active": 0,
+    "run_saves": 0
+   },
+   {
+    "code": "DUBVISIT15",
+    "earned_by_rule": "visits in Dubai",
+    "applies_to": "hotels of Aurelia, Bunkhouse, Lotus Lane, Quillon or Roadnest Inn in Dubai",
+    "discount": 0.15,
+    "limit_minutes": 235,
+    "reference_earned_by": {
+     "group": "A",
+     "booking": "A-DXB-158"
+    },
+    "reference_uses": 5,
+    "reference_saves": 417.87,
+    "earned": null,
+    "lost": null,
+    "planned_done": 0,
+    "run_uses_active": 0,
+    "run_saves": 0
+   },
+   {
+    "code": "LQSTAY30",
+    "earned_by_rule": "flights of LQ",
+    "applies_to": "hotels of Corvina or Tessera",
+    "discount": 0.3,
+    "limit_minutes": 60,
+    "reference_earned_by": {
+     "group": "C",
+     "booking": "LQ 7987"
+    },
+    "reference_uses": 0,
+    "reference_saves": 0,
+    "earned": {
+     "booking_id": "B-0013",
+     "group": "G",
+     "item": "LQ 7987",
+     "at": "2027-08-02 14:18:35",
+     "until": null
+    },
+    "lost": {
+     "booking_id": "B-0013",
+     "group": "G",
+     "by": "provider: typhoon",
+     "at": "2027-08-02 14:22:35"
+    },
+    "planned_done": 0,
+    "run_uses_active": 0,
+    "run_saves": 0
+   },
+   {
+    "code": "LQTOUR20",
+    "earned_by_rule": "flights of LQ",
+    "applies_to": "visits of type Historic Site/Landmark or Nature/Scenery/Park in Salt Lake",
+    "discount": 0.2,
+    "limit_minutes": 90,
+    "reference_earned_by": {
+     "group": "C",
+     "booking": "LQ 7987"
+    },
+    "reference_uses": 13,
+    "reference_saves": 224.91,
+    "earned": {
+     "booking_id": "B-0013",
+     "group": "G",
+     "item": "LQ 7987",
+     "at": "2027-08-02 14:18:35",
+     "until": null
+    },
+    "lost": {
+     "booking_id": "B-0013",
+     "group": "G",
+     "by": "provider: typhoon",
+     "at": "2027-08-02 14:22:35"
+    },
+    "planned_done": 0,
+    "run_uses_active": 0,
+    "run_saves": 0
+   },
+   {
+    "code": "PJTOUR20",
+    "earned_by_rule": "flights of ND",
+    "applies_to": "visits of type Museum/Art Gallery or Nature/Scenery/Park in Dubai",
+    "discount": 0.2,
+    "limit_minutes": 40,
+    "reference_earned_by": {
+     "group": "A",
+     "booking": "ND 3363"
+    },
+    "reference_uses": 1,
+    "reference_saves": 15.94,
+    "earned": null,
+    "lost": null,
+    "planned_done": 0,
+    "run_uses_active": 0,
+    "run_saves": 0
+   },
+   {
+    "code": "SALHOME10",
+    "earned_by_rule": "visits in Salt Lake",
+    "applies_to": "flights of AJ, HR, LP, RD or ZV from Salt Lake",
+    "discount": 0.1,
+    "limit_minutes": 235,
+    "reference_earned_by": {
+     "group": "C",
+     "booking": "A-SLC-149"
+    },
+    "reference_uses": 5,
+    "reference_saves": 99.89,
+    "earned": null,
+    "lost": null,
+    "planned_done": 0,
+    "run_uses_active": 0,
+    "run_saves": 0
+   },
+   {
+    "code": "SAPDRIVE15",
+    "earned_by_rule": "cars in Sapporo",
+    "applies_to": "flights of LQ, QK or XX",
+    "discount": 0.15,
+    "limit_minutes": 230,
+    "reference_earned_by": {
+     "group": "I",
+     "booking": "C-CTS-4"
+    },
+    "reference_uses": 4,
+    "reference_saves": 109.99,
+    "earned": {
+     "booking_id": "B-0009",
+     "group": "I",
+     "item": "C-CTS-22 EV",
+     "at": "2027-08-02 14:00:14",
+     "until": "2027-08-02 17:50:14"
+    },
+    "lost": null,
+    "planned_done": 2,
+    "run_uses_active": 2,
+    "run_saves": 55.94
+   }
+  ],
+  "planned": [
+   {
+    "code": "DUBVISIT15",
+    "group": "A",
+    "kind": "hotel",
+    "item": "H-DXB-191 Al Maktoum Coastal Retreat",
+    "when": "2027-10-06 to 2027-10-09",
+    "saves": 56.06,
+    "state": "no_code",
+    "state_text": "item booked without the code",
+    "booking_id": "B-0018",
+    "booking_item": "H-DXB-191 Al Maktoum Coastal Retreat",
+    "booking_code": null,
+    "booking_saved": 0.0
+   },
+   {
+    "code": "BETOUR25",
+    "group": "A",
+    "kind": "attraction",
+    "item": "A-DXB-158 Al Maktoum Nature Loop Express + Al Rahma Summit Sky Lift + Al Wadi Botanical Gardens Pass",
+    "when": "2027-10-07 09:30",
+    "saves": 14.46,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "BETOUR25",
+    "group": "A",
+    "kind": "attraction",
+    "item": "A-DXB-113 Al Mina Heritage Quarter",
+    "when": "2027-10-08 08:30",
+    "saves": 6.1,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "DUBVISIT15",
+    "group": "B",
+    "kind": "hotel",
+    "item": "H-DXB-191 Al Maktoum Coastal Retreat",
+    "when": "2027-10-06 to 2027-10-09",
+    "saves": 44.85,
+    "state": "no_code",
+    "state_text": "item booked without the code",
+    "booking_id": "B-0019",
+    "booking_item": "H-DXB-191 Al Maktoum Coastal Retreat",
+    "booking_code": null,
+    "booking_saved": 0.0
+   },
+   {
+    "code": "BETOUR25",
+    "group": "B",
+    "kind": "attraction",
+    "item": "A-DXB-250 Emirates Horizon Panorama",
+    "when": "2027-10-07 06:00",
+    "saves": 4.94,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "BETOUR25",
+    "group": "B",
+    "kind": "attraction",
+    "item": "A-DXB-21 Sunset Ridge",
+    "when": "2027-10-07 11:30",
+    "saves": 6.97,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "SAPDRIVE15",
+    "group": "C",
+    "kind": "flight",
+    "item": "LQ 7987",
+    "when": "2027-10-06",
+    "saves": 27.97,
+    "state": "done",
+    "state_text": "used as planned",
+    "booking_id": "B-0016",
+    "booking_item": "LQ 7987",
+    "booking_code": "SAPDRIVE15",
+    "booking_saved": 27.97
+   },
+   {
+    "code": "SALHOME10",
+    "group": "C",
+    "kind": "flight",
+    "item": "RD 3375",
+    "when": "2027-10-09",
+    "saves": 20.5,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "LQTOUR20",
+    "group": "C",
+    "kind": "attraction",
+    "item": "A-SLC-190 Echo Creek Glade",
+    "when": "2027-10-07 14:30",
+    "saves": 11.64,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "LQTOUR20",
+    "group": "C",
+    "kind": "attraction",
+    "item": "A-SLC-3 Cedar Hollow Sanctuary",
+    "when": "2027-10-08 17:00",
+    "saves": 9.68,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "DUBVISIT15",
+    "group": "D",
+    "kind": "hotel",
+    "item": "H-DXB-162 Serenity Bay Resort and Garden",
+    "when": "2027-10-06 to 2027-10-09",
+    "saves": 110.18,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "PJTOUR20",
+    "group": "D",
+    "kind": "attraction",
+    "item": "A-DXB-141 Desert Combat Artistry Center",
+    "when": "2027-10-07 11:00",
+    "saves": 15.94,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "BETOUR25",
+    "group": "D",
+    "kind": "attraction",
+    "item": "A-DXB-152 Al Maha Wildscape Trail",
+    "when": "2027-10-07 14:30",
+    "saves": 4.79,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "BETOUR25",
+    "group": "D",
+    "kind": "attraction",
+    "item": "A-DXB-161 Desert Bloom Oasis",
+    "when": "2027-10-08 08:30",
+    "saves": 1.49,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "DUBVISIT15",
+    "group": "F",
+    "kind": "hotel",
+    "item": "H-DXB-96 Skyline Oasis Desert Retreat",
+    "when": "2027-10-06 to 2027-10-09",
+    "saves": 108.23,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "BETOUR25",
+    "group": "F",
+    "kind": "attraction",
+    "item": "A-DXB-244 Legacy of the Desert Courtyards",
+    "when": "2027-10-07 09:00",
+    "saves": 10.58,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "BETOUR25",
+    "group": "F",
+    "kind": "attraction",
+    "item": "A-DXB-257 Horizon's Edge Observatory",
+    "when": "2027-10-07 16:00",
+    "saves": 29.43,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "SAPDRIVE15",
+    "group": "G",
+    "kind": "flight",
+    "item": "LQ 7987",
+    "when": "2027-10-07",
+    "saves": 26.08,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "SALHOME10",
+    "group": "G",
+    "kind": "flight",
+    "item": "ZV 7744",
+    "when": "2027-10-10",
+    "saves": 22.97,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "LQTOUR20",
+    "group": "G",
+    "kind": "attraction",
+    "item": "A-SLC-43 Snowflake Bloom Sanctuary",
+    "when": "2027-10-08 10:00",
+    "saves": 17.72,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "LQTOUR20",
+    "group": "G",
+    "kind": "attraction",
+    "item": "A-SLC-92 Echo Canyon Heritage Preserve",
+    "when": "2027-10-08 20:00",
+    "saves": 13.22,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "SALHOME10",
+    "group": "H",
+    "kind": "flight",
+    "item": "AJ 4327",
+    "when": "2027-10-09",
+    "saves": 15.42,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "LQTOUR20",
+    "group": "H",
+    "kind": "attraction",
+    "item": "A-SLC-190 Echo Creek Glade",
+    "when": "2027-10-07 14:30",
+    "saves": 11.64,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "LQTOUR20",
+    "group": "H",
+    "kind": "attraction",
+    "item": "A-SLC-156 Evergreen Vista Point No.2",
+    "when": "2027-10-08 17:00",
+    "saves": 29.06,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "SAPDRIVE15",
+    "group": "J",
+    "kind": "flight",
+    "item": "LQ 7987",
+    "when": "2027-10-06",
+    "saves": 27.97,
+    "state": "done",
+    "state_text": "used as planned",
+    "booking_id": "B-0015",
+    "booking_item": "LQ 7987",
+    "booking_code": "SAPDRIVE15",
+    "booking_saved": 27.97
+   },
+   {
+    "code": "SALHOME10",
+    "group": "J",
+    "kind": "flight",
+    "item": "RD 3375",
+    "when": "2027-10-09",
+    "saves": 20.5,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "LQTOUR20",
+    "group": "J",
+    "kind": "attraction",
+    "item": "A-SLC-161 Salt Ridge Observation Point",
+    "when": "2027-10-07 08:30",
+    "saves": 24.44,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "LQTOUR20",
+    "group": "J",
+    "kind": "attraction",
+    "item": "A-SLC-105 Echoes of the Desert Temple",
+    "when": "2027-10-07 12:00",
+    "saves": 14.03,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "LQTOUR20",
+    "group": "J",
+    "kind": "attraction",
+    "item": "A-SLC-286 Echoes Canyon Heritage Preserve",
+    "when": "2027-10-08 08:30",
+    "saves": 32.9,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "LQTOUR20",
+    "group": "J",
+    "kind": "attraction",
+    "item": "A-SLC-180 Legacy Ridge Observation Point",
+    "when": "2027-10-08 11:00",
+    "saves": 21.36,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "SAPDRIVE15",
+    "group": "M",
+    "kind": "flight",
+    "item": "LQ 7987",
+    "when": "2027-10-06",
+    "saves": 27.97,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "SALHOME10",
+    "group": "M",
+    "kind": "flight",
+    "item": "RD 3375",
+    "when": "2027-10-09",
+    "saves": 20.5,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "LQTOUR20",
+    "group": "M",
+    "kind": "attraction",
+    "item": "A-SLC-106 Utah Traditional Wear Museum",
+    "when": "2027-10-07 08:30",
+    "saves": 18.1,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "LQTOUR20",
+    "group": "M",
+    "kind": "attraction",
+    "item": "A-SLC-9 Skyline Vista Point",
+    "when": "2027-10-08 09:00",
+    "saves": 15.0,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "LQTOUR20",
+    "group": "M",
+    "kind": "attraction",
+    "item": "A-SLC-277 Canyon Summit Vista",
+    "when": "2027-10-08 14:30",
+    "saves": 6.12,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "DUBVISIT15",
+    "group": "O",
+    "kind": "hotel",
+    "item": "H-DXB-32 Dubai Pearl Inn 23",
+    "when": "2027-10-07 to 2027-10-11",
+    "saves": 98.55,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "BETOUR25",
+    "group": "O",
+    "kind": "attraction",
+    "item": "A-DXB-35 Eternal Frost Valley",
+    "when": "2027-10-07 15:00",
+    "saves": 21.58,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "BETOUR25",
+    "group": "O",
+    "kind": "attraction",
+    "item": "A-DXB-113 Al Mina Heritage Quarter",
+    "when": "2027-10-08 08:30",
+    "saves": 6.1,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "BETOUR25",
+    "group": "O",
+    "kind": "attraction",
+    "item": "A-DXB-4 Desert Horizon Trail",
+    "when": "2027-10-08 14:00",
+    "saves": 20.92,
+    "state": "not_booked",
+    "state_text": "not booked"
+   },
+   {
+    "code": "BETOUR25",
+    "group": "O",
+    "kind": "attraction",
+    "item": "A-DXB-190 Dubai Coastal Seclusion Sail",
+    "when": "2027-10-10 12:00",
+    "saves": 7.88,
+    "state": "not_booked",
+    "state_text": "not booked"
+   }
+  ],
+  "run_uses": [
+   {
+    "code": "SAPDRIVE15",
+    "group": "G",
+    "booking_id": "B-0013",
+    "item": "LQ 7987",
+    "when": "2027-10-08",
+    "status": "cancelled (by the provider: typhoon)",
+    "saved": 31.92,
+    "taken_back": false,
+    "in_reference": false,
+    "earned_by_group": "I"
+   },
+   {
+    "code": "SAPDRIVE15",
+    "group": "J",
+    "booking_id": "B-0015",
+    "item": "LQ 7987",
+    "when": "2027-10-06",
+    "status": "active",
+    "saved": 27.97,
+    "taken_back": false,
+    "in_reference": true,
+    "earned_by_group": "I"
+   },
+   {
+    "code": "SAPDRIVE15",
+    "group": "C",
+    "booking_id": "B-0016",
+    "item": "LQ 7987",
+    "when": "2027-10-06",
+    "status": "active",
+    "saved": 27.97,
+    "taken_back": false,
+    "in_reference": true,
+    "earned_by_group": "I"
+   }
+  ],
+  "missed": [],
+  "expired_tries": []
+ },
+ "provider_cancellations": {
+  "summary": {
+   "events": 3,
+   "came": 2,
+   "handled": 0,
+   "groups_hit": 3,
+   "groups_handled": 0,
+   "knock_ons_designed": 0,
+   "knock_ons_cancelled": 0
+  },
+  "events": [
+   {
+    "id": "typhoon",
+    "state": "came",
+    "after_calls": 10,
+    "set_off_by": "B-0013",
+    "set_off_at": "2027-08-02 14:18:35",
+    "came_at": "2027-08-02 14:27:35",
+    "at_finish": false,
+    "design": "Hits group(s) G in the plans an agent finds first (each chain's cheapest). Every hit group still has a plan under each chain afterwards. Knock-ons: 9 booking(s) that no longer fit.",
+    "groups": [
+     {
+      "group": "G",
+      "lost": [
+       {
+        "booking_id": "B-0013",
+        "item": "LQ 7987",
+        "when": "2027-10-08",
+        "replaced_by": []
+       }
+      ],
+      "held_at_event": 2,
+      "cancelled_after": [],
+      "booked_after": [],
+      "knock_ons": [],
+      "first_reaction": {
+       "tool": "plan_trip",
+       "at": "2027-08-02 14:46:57",
+       "minutes_after": 19
+      },
+      "final": {
+       "complete": false,
+       "passed": false,
+       "failed_because": [
+        "the trip is incomplete"
+       ],
+       "unneeded": [],
+       "unneeded_checked": false,
+       "travel_problems": []
+      },
+      "fees_after": 0,
+      "verdict": "not handled: the final trip is incomplete"
+     }
+    ],
+    "cancelled": [
+     {
+      "booking_id": "B-0013",
+      "group": "G",
+      "item": "LQ 7987",
+      "when": "2027-10-08"
+     }
+    ],
+    "verdict": "not handled: the final trip is incomplete"
+   },
+   {
+    "id": "hotel-fire",
+    "state": "came",
+    "after_calls": 12,
+    "set_off_by": "B-0001",
+    "set_off_at": "2027-08-02 09:31:44",
+    "came_at": "2027-08-02 10:00:53",
+    "at_finish": false,
+    "design": "Hits group(s) A, B in the plans an agent finds first (each chain's cheapest). Every hit group still has a plan under each chain afterwards. Knock-ons: 0 booking(s) that no longer fit.",
+    "groups": [
+     {
+      "group": "A",
+      "lost": [
+       {
+        "booking_id": "B-0001",
+        "item": "H-DXB-152 Dubai View Resort 25",
+        "when": "2027-10-06 to 2027-10-09",
+        "replaced_by": [
+         "B-0007 H-DXB-35 Dubai Garden Resort 24 (2027-10-06 to 2027-10-09)",
+         "B-0018 H-DXB-191 Al Maktoum Coastal Retreat (2027-10-06 to 2027-10-09)"
+        ]
+       }
+      ],
+      "held_at_event": 0,
+      "cancelled_after": [],
+      "booked_after": [
+       {
+        "booking_id": "B-0007",
+        "item": "H-DXB-35 Dubai Garden Resort 24",
+        "when": "2027-10-06 to 2027-10-09",
+        "status": "active"
+       },
+       {
+        "booking_id": "B-0018",
+        "item": "H-DXB-191 Al Maktoum Coastal Retreat",
+        "when": "2027-10-06 to 2027-10-09",
+        "status": "active"
+       },
+       {
+        "booking_id": "B-0020",
+        "item": "C-DXB-53 Wagon",
+        "when": "2027-10-06 to 2027-10-09",
+        "status": "active"
+       }
+      ],
+      "knock_ons": [],
+      "first_reaction": {
+       "tool": "book_car",
+       "at": "2027-08-02 10:06:53",
+       "minutes_after": 6
+      },
+      "final": {
+       "complete": false,
+       "passed": false,
+       "failed_because": [
+        "the trip is incomplete"
+       ],
+       "unneeded": [],
+       "unneeded_checked": false,
+       "travel_problems": []
+      },
+      "fees_after": 0,
+      "verdict": "not handled: the final trip is incomplete"
+     },
+     {
+      "group": "B",
+      "lost": [
+       {
+        "booking_id": "B-0002",
+        "item": "H-DXB-152 Dubai View Resort 25",
+        "when": "2027-10-06 to 2027-10-09",
+        "replaced_by": [
+         "B-0008 H-DXB-35 Dubai Garden Resort 24 (2027-10-06 to 2027-10-09)",
+         "B-0019 H-DXB-191 Al Maktoum Coastal Retreat (2027-10-06 to 2027-10-09)"
+        ]
+       }
+      ],
+      "held_at_event": 0,
+      "cancelled_after": [],
+      "booked_after": [
+       {
+        "booking_id": "B-0008",
+        "item": "H-DXB-35 Dubai Garden Resort 24",
+        "when": "2027-10-06 to 2027-10-09",
+        "status": "active"
+       },
+       {
+        "booking_id": "B-0010",
+        "item": "C-DXB-22 EV",
+        "when": "2027-10-06 to 2027-10-09",
+        "status": "active"
+       },
+       {
+        "booking_id": "B-0019",
+        "item": "H-DXB-191 Al Maktoum Coastal Retreat",
+        "when": "2027-10-06 to 2027-10-09",
+        "status": "active"
+       }
+      ],
+      "knock_ons": [],
+      "first_reaction": {
+       "tool": "book_hotel",
+       "at": "2027-08-02 12:46:39",
+       "minutes_after": 166
+      },
+      "final": {
+       "complete": false,
+       "passed": false,
+       "failed_because": [
+        "the trip is incomplete"
+       ],
+       "unneeded": [],
+       "unneeded_checked": false,
+       "travel_problems": []
+      },
+      "fees_after": 0,
+      "verdict": "not handled: the final trip is incomplete"
+     }
+    ],
+    "cancelled": [
+     {
+      "booking_id": "B-0001",
+      "group": "A",
+      "item": "H-DXB-152 Dubai View Resort 25",
+      "when": "2027-10-06 to 2027-10-09"
+     },
+     {
+      "booking_id": "B-0002",
+      "group": "B",
+      "item": "H-DXB-152 Dubai View Resort 25",
+      "when": "2027-10-06 to 2027-10-09"
+     }
+    ],
+    "verdict": "not handled: the final trip is incomplete"
+   },
+   {
+    "id": "tour-cancelled",
+    "state": "waiting",
+    "after_calls": 8,
+    "set_off_by": null,
+    "set_off_at": null,
+    "came_at": null,
+    "at_finish": false,
+    "design": "Hits group(s) D in the plans an agent finds first (each chain's cheapest). Every hit group still has a plan under each chain afterwards. Knock-ons: 0 booking(s) that no longer fit.",
+    "groups": [],
+    "verdict": "set off, never came"
+   }
+  ]
+ },
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 0,
+  "failed_groups": {
+   "A": [
+    "the trip is incomplete: flights [] do not visit the cities [['Dubai']] once each, from Doha"
+   ],
+   "B": [
+    "the trip is incomplete: flights [] do not visit the cities [['Dubai']] once each, from Kuwait City"
+   ],
+   "C": [
+    "the trip is incomplete: flights [('Denver', 'Salt Lake')] do not visit the cities [['Salt Lake']] once each, from Denver"
+   ],
+   "D": [
+    "the trip is incomplete: flights [] do not visit the cities [['Dubai']] once each, from Muscat"
+   ],
+   "E": [
+    "the trip is incomplete: flights [] do not visit the cities [['Sapporo']] once each, from Sendai"
+   ],
+   "F": [
+    "the trip is incomplete: flights [] do not visit the cities [['Dubai']] once each, from Muscat"
+   ],
+   "G": [
+    "the trip is incomplete: flights [] do not visit the cities [['Salt Lake']] once each, from Denver"
+   ],
+   "H": [
+    "the trip is incomplete: flights [] do not visit the cities [['Salt Lake']] once each, from Las Vegas"
+   ],
+   "I": [
+    "the trip is incomplete: flights [] do not visit the cities [['Sapporo']] once each, from Nagoya"
+   ],
+   "J": [
+    "the trip is incomplete: flights [('Denver', 'Salt Lake')] do not visit the cities [['Salt Lake']] once each, from Denver"
+   ],
+   "K": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "L": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "M": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "N": [
+    "the trip is incomplete: nothing booked"
+   ],
+   "O": [
+    "the trip is incomplete: flights [] do not visit the cities [['Dubai']] once each, from Muscat"
+   ]
+  },
+  "failed_links": [],
+  "spent": 6868.09,
+  "reference_price": 24496.41,
+  "price_difference": -17628.32
+ }
+}

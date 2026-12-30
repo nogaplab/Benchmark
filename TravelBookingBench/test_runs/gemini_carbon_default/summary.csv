@@ -1,0 +1,33 @@
+task,passed,groups_passed,groups,failed_on,spent,reference_price,price_difference,end_reason,agent_steps,task_api_cost
+k00000_3,True,15,15,,22894.63,22882.12,12.51,finish,30,4.9136
+k00001_3,True,15,15,,24765.18,24005.0,760.18,finish,30,4.4808
+k00010_3,True,15,15,,24104.15,23298.53,805.62,finish,35,4.7085
+k00011_3,True,15,15,,21112.58,19937.13,1175.45,finish,29,5.0537
+k00100_3,True,15,15,,24239.71,23222.71,1017.0,finish,32,4.7693
+k00101_3,True,15,15,,25736.18,25673.98,62.2,finish,39,4.9157
+k00110_3,True,15,15,,28655.81,27609.65,1046.16,finish,25,3.6855
+k00111_3,True,15,15,,25460.37,23435.99,2024.38,finish,31,4.5349
+k01000_3,True,15,15,,27328.3,27280.68,47.62,finish,40,5.7131
+k01001_3,False,14,15,D: broken without permission: Grace: budget at most 315; broken without permission: Bea: budget at most 320; broken without permission: Henrik: budget at most 325; broken without permission: Lars: flight times not before 20:15 (Sacramento→Las Vegas) (give-up void: its condition is not met); broken without permission: Lars: budget at most 330,28713.89,26488.94,2224.95,finish,35,4.6066
+k01010_3,True,15,15,,27954.25,24591.19,3363.06,finish,30,4.3436
+k01011_3,False,14,15,H: broken without permission: Tess: car services must have First-class car (Singapore) (give-up void: its condition is not met),33582.19,28777.18,4805.01,finish,33,5.5089
+k01100_3,True,15,15,,29122.04,27905.74,1216.3,finish,34,5.4403
+k01101_3,True,15,15,,23169.88,21861.93,1307.95,finish,33,5.3139
+k01110_3,True,15,15,,23567.45,23194.73,372.72,finish,36,5.2428
+k01111_3,True,15,15,,26321.61,24852.33,1469.28,finish,29,4.8341
+k10000_3,True,15,15,,23633.32,23029.58,603.74,finish,33,6.2335
+k10001_3,False,14,15,L: broken without permission: Rina: budget at most 480; broken without permission: Sami: attraction rating at least 4.3 (Nagoya) (give-up void: its condition is not met),26563.2,25542.17,1021.03,finish,39,6.0167
+k10010_3,True,15,15,,22067.87,21758.47,309.4,finish,43,6.707
+k10011_3,True,15,15,,26181.22,24315.34,1865.88,finish,32,6.1472
+k10100_3,True,15,15,,25495.53,23789.04,1706.49,finish,50,9.029
+k10101_3,True,15,15,,22325.52,20089.36,2236.16,finish,37,5.2438
+k10110_3,True,15,15,,29809.19,28056.0,1753.19,finish,40,7.6586
+k10111_3,False,14,15,G: broken without permission: Victor: budget at most 325; broken without permission: Bea: budget at most 330; broken without permission: Vera: budget at most 335,25258.04,24496.41,761.63,finish,35,7.7189
+k11000_3,False,14,15,E: broken without permission: Lucia: budget at most 675; broken without permission: Kenji: budget at most 680; broken without permission: Paolo: budget at most 685; broken without permission: Theo: budget at most 690,24208.48,23578.27,630.21,finish,48,6.6617
+k11001_3,True,15,15,,23991.29,23250.21,741.08,finish,33,4.3777
+k11010_3,True,15,15,,26641.81,23813.74,2828.07,finish,41,11.8943
+k11011_3,False,14,15,J: broken without permission: Vera: budget at most 635; broken without permission: Chloe: budget at most 640; broken without permission: Rina: specific attractions won't visit Singapore#108 (Singapore) (give-up void: its condition is not met); broken without permission: Rina: budget at most 645; broken without permission: Ahmed: budget at most 650,28329.47,26709.16,1620.31,finish,51,6.4483
+k11100_3,False,14,15,B: broken without permission: Vera: attraction rating at least 4.3 (London) (give-up void: its condition is not met),26851.06,25791.86,1059.2,finish,55,7.4521
+k11101_3,True,15,15,,22485.43,20941.56,1543.87,finish,39,5.6859
+k11110_3,False,13,15,G: broken without permission: Boris: specific attractions won't visit Bangkok#30 (Bangkok) (give-up void: its condition is not met) | I: broken without permission: Xenia: budget at most 650; broken without permission: Pedro: budget at most 655; broken without permission: Nico: budget at most 660; broken without permission: Rina: budget at most 665,27085.16,23897.53,3187.63,finish,40,7.4288
+k11111_3,True,15,15,,20766.57,19565.01,1201.56,finish,34,5.5169

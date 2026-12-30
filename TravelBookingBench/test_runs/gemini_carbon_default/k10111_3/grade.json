@@ -1,0 +1,20 @@
+{
+ "task_id": "k10111_3",
+ "run": "k10111_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 14,
+  "failed_groups": {
+   "G": [
+    "broken without permission: Victor: budget at most 325",
+    "broken without permission: Bea: budget at most 330",
+    "broken without permission: Vera: budget at most 335"
+   ]
+  },
+  "failed_links": [],
+  "spent": 25258.04,
+  "reference_price": 24496.41,
+  "price_difference": 761.63
+ }
+}

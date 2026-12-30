@@ -1216,3 +1216,21 @@ Only what is not settled yet. Details of the deferred items are in `TODO.md`.
 - The penalty for trying to book an attraction outside its opening hours.
 - What a travel-time violation costs.
 - Whether the process counts, not only the final booked plan.
+
+## Gemini Carbon in Hermes
+
+Use `hermes-gemini-4-carbon` with Hermes Agent 0.19.0 and Google's OpenAI-compatible endpoint. Google lists `gemini-4-carbon` with thinking, 1,048,576 input tokens and 32,768 output tokens. Use default thinking. Only generativelanguage.googleapis.com is allowed through the gate. Keep GEMINI_API_KEY in the domain-restricted HTTP secret.
+
+From TravelBookingBench, build with `python src/harness_agent.py build hermes`. Run `python src/tests/test_harness_hermes.py` for scripted integration checks and `python src/harness_agent.py smoke hermes hermes-gemini-4-carbon` for MCP, isolation and authenticated model lookup without generation.
+
+Validate with `python src/run_gemini_carbon.py`. After the user approves paid calls, add `--run` to start or resume all 32 test tasks in test_runs/gemini_carbon_default/. The user waived the step and cost caps for this batch. Each task gets a fresh container. The parallel controller skips started tasks on resume, including interrupted and failed ones. Use the standard full reports and keep the event and reasoning logs. Write run_report.md afterwards as described in test_runs/README.md. Estimate USD per million tokens at $4 input, $20 output and $0.20 cached input, matching the existing Carbon entry and LiteLLM 1.115.1.
+
+### Parallel Carbon batch
+
+The user approved three simultaneous tasks with no duplicate runs. Start or resume with `python src/run_gemini_carbon.py --run` as the ordinary workspace user. The controller manages its own locks. Do not wrap it in flock or run a second copy of run_batch.py. The original forward runner already holds .batch.lock, so the controller adds two workers from the opposite end. On a standalone restart it runs three workers. Each task has a unique ID and a fresh agent container, gate, MCP port and session.
+
+Each worker claims an unstarted task by creating an empty read-only directory under test_runs/gemini_carbon_default/. The original runner opens events.jsonl before creating a container, so it cannot start a claimed task. During a run the worker writes under .workers/<task>/ and logs to .workers/worker-*.log. Once graded, the worker atomically moves the entire directory over its reservation, protecting events.jsonl against truncation. If the original reaches a pending reservation it may record a temporary permission warning. The controller consolidates the standard summaries after the original exits and keeps resolved reservation warnings under .workers/. Use parallel.log to check controller status.
+
+The no-duplicate request supersedes automatic retries. Resume skips all existing task directories, including incomplete work. Inspect interrupted tasks, worker logs and any .workers/paused marker before deciding how to proceed. Do not rerun a started task without explicit user approval. Run `python src/tests/test_carbon_workers.py` to check claims and trace protection without paid calls.
+
+The user authorized one fresh attempt each for k00110_3, k10111_3 and k11000_3 after the first HTTP 402 interruption. The three original directories were moved to test_runs/gemini_carbon_billing_interruptions_01/ and verified against manifest.json. All three IDs are back in the normal queue. No further retries are authorized. Add the archived $12.646986 once to estimated overall spend, separately from the 32 scored tasks.

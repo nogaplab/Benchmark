@@ -527,12 +527,19 @@ def _docker(*args, check=True, **kw):
 def host_proxy():
     """(host, port) of the proxy this computer must use for https, or None. Read from HTTPS_PROXY."""
     url = urllib.parse.urlsplit(os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or "")
-    return (url.hostname, url.port or 80) if url.hostname else None
+    if not url.hostname:
+        return None
+    # Docker may not share the host's DNS for the upstream proxy.
+    try:
+        host = socket.gethostbyname(url.hostname)
+    except socket.gaierror:
+        host = url.hostname
+    return host, url.port or 80
 
 
 def host_ca():
     """The certificates that proxy needs (SSL_CERT_FILE), or None: only on a computer with a proxy."""
-    path = os.environ.get("SSL_CERT_FILE")
+    path = os.environ.get("SSL_CERT_FILE") or os.environ.get("CODEX_PROXY_CERT")
     return path if host_proxy() and path and os.path.exists(path) else None
 
 
@@ -599,7 +606,14 @@ class DockerSandbox:
         if upstream and upstream[0] in ("127.0.0.1", "localhost", "::1"):
             self.relay = _Relay(upstream)
             upstream = ("host.docker.internal", self.relay.port)
-        _docker("run", "-d", "--rm", "--name", self.gate, "--add-host", "host.docker.internal:host-gateway",
+        gateway = "host-gateway"
+        if upstream and not self.relay and os.environ.get("CODEX_PROXY_CERT"):
+            # Cloud Docker's bridge gateway doesn't reach the workspace MCP listener.
+            # Ask the kernel for the local interface facing the upstream, without sending data.
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as route:
+                route.connect(upstream)
+                gateway = route.getsockname()[0]
+        _docker("run", "-d", "--rm", "--name", self.gate, "--add-host", f"host.docker.internal:{gateway}",
                 *(["-e", f"UPSTREAM={upstream[0]}:{upstream[1]}"] if upstream else []), "-e", f"MCP_PORT={self.mcp_port}", "-e", "ALLOW=" + ",".join(self.harness.allow_hosts), GATE_IMAGE)
         self.started.append(("container", self.gate))
         _docker("network", "connect", self.net, self.gate)
@@ -645,7 +659,11 @@ def _build(image, folder, *more):
             if ca:
                 with open(ca, "rb") as src:
                     f.write(src.read())
-        if host_proxy():
+        if upstream := host_proxy():
+            parsed = urllib.parse.urlsplit(proxy)
+            if upstream[0] != parsed.hostname:
+                auth, sep, _ = parsed.netloc.rpartition("@")
+                proxy = parsed._replace(netloc=f"{auth}{sep}{upstream[0]}:{upstream[1]}").geturl()
             more += ("--network", "host", "--build-arg", f"HTTPS_PROXY={proxy}", "--build-arg", f"https_proxy={proxy}")
         _docker("build", "-t", image, *more, ctx, check=True)
 
@@ -896,7 +914,7 @@ class HarnessRun:
         log.event("step_end", **_state(env, log))
         if env.finished:
             self._stop("finish")
-        elif self.steps >= self.max_steps:
+        elif self.max_steps is not None and self.steps >= self.max_steps:
             self._stop("max_steps")
         elif self.max_cost is not None and log.meter.cost() >= self.max_cost:
             self._stop("max_cost")
@@ -1084,13 +1102,17 @@ def run_harness_episode(task, cfg, kb=None, max_steps=DEFAULT_MAX_STEPS, max_cos
     return HarnessRun(task, cfg, kb, log, agent_price, joint_planner, local, thinking).run(max_steps, max_cost)
 
 
-def smoke(harness):
+def smoke(harness, model=None):
     """Start the gate and the agent's container as an episode does, with a tool server of one tool, and check
     without any model call: the CLI is there, the tool server answers through the gate, the model's API host is
     reachable through the proxy, another host is not, and the CLI lists the tool server. No login is needed."""
     from mcp_http import ToolServer
     cfg = {"model": "-", "name": harness}
-    if harness == "hermes":             # one harness for several makers: check the way to each of them
+    if model:
+        cfg = models.resolve(model)
+        if cfg.get("harness") != harness:
+            raise SystemExit("Model and harness do not match")
+    elif harness == "hermes":             # one harness for several makers: check the way to each of them
         reg = models.registry()
         mine = [models.resolve(n, reg=reg) for n in reg["models"] if models.resolve(n, reg=reg).get("harness") == harness]
         cfg = {**mine[0], "allow_hosts": sorted({x for c in mine for x in c["allow_hosts"]})}
@@ -1122,6 +1144,19 @@ def smoke(harness):
         sh("the tool server answers through the gate",
            f"curl -sf -m 20 -H 'Content-Type: application/json' -H 'Authorization: Bearer {key}' -d '{body}' {box.mcp_url} | grep -q pong")
         sh("without the key it refuses", f"curl -sf -m 20 -H 'Content-Type: application/json' -d '{body}' {box.mcp_url}", want=False)
+        if model == "hermes-gemini-4-carbon":
+            # Exercise the same bearer auth as chat completions, without generating tokens.
+            probe = """import os, json, sys, urllib.request
+from importlib.metadata import version
+assert version('hermes-agent') == '0.19.0'
+req = urllib.request.Request(sys.argv[1] + 'models/' + sys.argv[2],
+    headers={'Authorization': 'Bearer ' + os.environ['GEMINI_API_KEY']})
+with urllib.request.urlopen(req, timeout=30) as response:
+    assert json.load(response)['id'] == 'models/' + sys.argv[2]
+"""
+            p = subprocess.run(box.exec_args(["python", "-c", probe, cfg["base_url"], cfg["model"]]), capture_output=True)
+            ok &= p.returncode == 0
+            print(("ok   " if not p.returncode else "FAIL ") + f"Hermes 0.19.0 and authenticated {cfg['model']} lookup")
         for host in h.allow_hosts:
             sh(f"{host} is reachable through the gate", f"curl -s -m 30 -o /dev/null https://{host}/")
         sh("another host is blocked (example.com)", "curl -s -m 20 -o /dev/null https://example.com/", want=False)
@@ -1141,7 +1176,7 @@ def main(argv):
         build_images(argv[1], argv[2] if len(argv) > 2 else None)
         return 0
     if len(argv) >= 2 and argv[0] == "smoke":
-        return smoke(argv[1])
+        return smoke(argv[1], argv[2] if len(argv) > 2 else None)
     print(__doc__)
     return 1
 

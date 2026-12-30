@@ -6,8 +6,8 @@ FROM alpine:3.20
 # empty, except on a computer whose way to the internet is a proxy with its own certificate (harness_agent.py, _build)
 COPY extra-ca.crt /tmp/extra-ca.crt
 RUN cat /tmp/extra-ca.crt >> /etc/ssl/certs/ca-certificates.crt && apk add --no-cache tinyproxy socat
-COPY tinyproxy.conf /etc/tinyproxy/tinyproxy.conf
+COPY --chmod=0644 tinyproxy.conf /etc/tinyproxy/tinyproxy.conf
 COPY start.sh /start.sh
-RUN chmod +x /start.sh
+RUN chmod 755 /start.sh
 EXPOSE 8888 8800
 CMD ["/start.sh"]

@@ -1,0 +1,50 @@
+{
+  "k00110_3": {
+    "cost": 4.163867,
+    "files": {
+      "grade_full.json": "0e7c20becfd98473b8e1c1f0c2e9eef63ab607c5fdcc1178764a7ab5d8afd586",
+      "grade.json": "c644b0092384ca93107730effd45edb443fb78cdd3d6d6f1a6afe667b621b037",
+      "grade_full.md": "d96f5415bd3e1a066cbdea94abf1780647911df607a2ee4f860f13cd17143957",
+      "timeline.csv": "b454ddc58843768e1ff6f0a26db69bc0a2a5508a69978e463df145f6028a7c6a",
+      "events.jsonl": "ff1b66b1d18ef3e1c125626363f9210fafdca2a805ebe18c46b3e45f8bd23643",
+      "harness_stream.jsonl": "7ccad6f647ec62eff5db783865b60c2aa02cfa2017b3e06bbce5a2d41fb79cc2",
+      "grade.md": "59ca2d95aea012fd5a32bb372e28ea02a66e304d835f073d0dec7e3ba45c7d4e",
+      "codes.md": "5365be5865d6707be20c111fdf9e78ba6c8c948b763540201572a4adeb2d9668",
+      "result.json": "0e9a828f825efc32506ac4d24bd96617a6cc46298056d5d131b5e195dd38993d",
+      "cancellations.md": "18d09487638d47f6175a5f81c5fdb0db1bfea84e24708f477584aa7b1b92552e",
+      "log.md": "2c43e1db0eaba7805bc0db88a7fb86df3cb1a7a69de64bc7f693e27dc8be5aae"
+    }
+  },
+  "k10111_3": {
+    "cost": 3.213871,
+    "files": {
+      "grade_full.json": "b0520ea3eaebd0c27aed49b469996db11f6e8014e43b8ad5561ed17fae254c36",
+      "grade.json": "1dc82e90ff1754dd44ef242f6c364b70b9a391b5baa2f8e2975207d1e685da42",
+      "grade_full.md": "3b7312bab73a42c4a6178e69f34ef491d2eac046bac44d54f60594438521f865",
+      "timeline.csv": "dbb5f8e2e0413e679234e3d1dc2c3b048fda01adf8ec089fb95d08e0b5af3d12",
+      "events.jsonl": "0510f33c194629aff6177b31ccadfd74c070e111a0f80a2b2fec70ffd687d200",
+      "harness_stream.jsonl": "8f782d822b9d6ce71b3af913f0d1e4190f9ee2fb21eb9b5841a60d07827a1461",
+      "grade.md": "8f8cfb9e508de42e0e8c1467777bd5158b497446f678065acd979266c7373d5c",
+      "codes.md": "e71043c4dff7dfcf8498d7ddfdc164ba11b563424d9684f570ed9c87921be90c",
+      "result.json": "1e8fb51b164257c2e5e29afa82f778ebb671f6e9aea333cefcfaadbcab69fb09",
+      "cancellations.md": "89813bf7cf112967647b41a15ac1a9fbaad5c23dc36cbcf683271c33931302f8",
+      "log.md": "8aefb95e02aa1952f0860007ccaef3f4f40ebc8043a8d731a0ba795828f894ed"
+    }
+  },
+  "k11000_3": {
+    "cost": 5.269248,
+    "files": {
+      "grade_full.json": "2c9bdab17288b02bb6b01808254cf440123c595680c7e749a302741f30b217c6",
+      "grade.json": "e8ca06162b0dcd8aea318b44bfda4fcde7ab1e641dec361f2bf872408fb17c7b",
+      "grade_full.md": "adbb6013a4cd32859db86cd5c4ab5d8a99a56e787ea419f9919f83147bcfe3d7",
+      "timeline.csv": "752021ab20334c91fd1103e3ca242656d30eb62a4de225a3024853de9a795409",
+      "events.jsonl": "bb8b70cc296a640a0f68d16dfe631d399129e7853f5afeed21d73a0a376b173a",
+      "harness_stream.jsonl": "7185f24ab9d3a3924ec6d9cf1024040fa7465ba38ad0c279abcd357b27136e39",
+      "grade.md": "259824272ed5c43c893595ae43ef8314976dc85c78c8bb871eecd596bcf19c55",
+      "codes.md": "66e55da470132cbc1ded3da37e1e3510e8b9f18a2760ff7b824d481cb415fd81",
+      "result.json": "3afe93fa725882f0e34581e67a8be9c42d71d28533635f60107c6c10c09e7591",
+      "cancellations.md": "c6d46b2439143f21c598373780e11f2ec2088cedd3daa1f38af3d23d22287c74",
+      "log.md": "a8a56e78ba2fba02b70f270137136750f1e6f47c920a9bef6e2bc846288464c6"
+    }
+  }
+}
