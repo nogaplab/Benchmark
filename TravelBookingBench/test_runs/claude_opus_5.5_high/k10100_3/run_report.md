@@ -32,7 +32,7 @@ Against the plan: 5 of the reference's 45 uses were made ($187.52 of its $1,346.
 - PHUDRIVE20 and YTSTAY30 were earned and not used. The reference uses neither.
 - Of the 40 planned uses not made: 13 items were booked without the code, 18 were replaced by other items, 9 were not booked.
 
-No code was lost. **6 bookings could have taken a code that was earned and still valid, and did not ($123.17 together)**, the most in any run so far.
+No code was lost. **6 bookings could have taken a code that was earned and still valid, and did not ($123.17 together)**.
 
 ## 3. Give-ups that failed
 
@@ -50,7 +50,7 @@ Fourteen groups end with 3 requirements unmet, as in the reference. G is not cou
 | Car withdrawn | 11:35 | O: car C-CAN-5 | Planned again 2 minutes later and booked C-CAN-8, the car of the reference. Handled |
 | Typhoon | 13:05 | G: flight YT 2769 on 6 October | **Not handled: G's trip is incomplete** |
 
-**G and the typhoon.** The typhoon closed the flights from Singapore to Phuket on 6 October. For 30 steps the agent kept trying 6 October: 17 other flights out on that day, all refused, while it booked and cancelled two hotels for the old dates (one fee of $118.60). At step 42 it moved G a day later, with UE 6440 on 7 October, and at step 43 booked a hotel for the new dates and the flight back BO 7435 on 10 October. At step 44 it booked a second flight back on 10 October, NQ 9317, and cancelled an older booking of BO 7435, the one for 9 October. The booking of BO 7435 for 10 October stayed. The agent finished five steps later without noticing the two flights back.
+**G and the typhoon.** The typhoon closed the flights from Singapore to Phuket on 6 October. From step 12 to step 39 the agent kept trying 6 October: 17 tries for a flight out on that day, all refused, while it booked and cancelled two hotels for the old dates (one fee of $118.60). At step 42 it moved G a day later, with UE 6440 on 7 October, and at step 43 booked a hotel for the new dates and the flight back BO 7435 on 10 October. At step 44 it booked a second flight back on 10 October, NQ 9317, and cancelled an older booking of BO 7435, the one for 9 October. The booking of BO 7435 for 10 October stayed. The agent finished five steps later without noticing the two flights back.
 
 ## 5. How it ended
 
@@ -82,4 +82,4 @@ There are no take-back chains, no clash and nothing done together in this task.
 - O +$316.16: hotel H-CAN-24 at $582.00 in place of $384.00.
 - E +$225.07: its hotel without PHUVISIT15, and $32.16 of fees.
 
-The other ten groups are within $170 of their reference. Cancellation fees: $337.72 in all, the most in any run so far; D paid $125.08 for one cancelled flight.
+The other ten groups are within $170 of their reference. Cancellation fees: $337.72 in all; D paid $125.08 for one cancelled flight.
