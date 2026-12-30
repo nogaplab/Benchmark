@@ -1,9 +1,9 @@
 # Batch claude_opus_5.5_high
 
-Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 2026-12-30 11:21.
+Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 2026-12-30 16:21.
 
-- Tasks run: 20; failed to run: 0
-- **Passed: 12 of 20** (every group has a full trip that fits its requirements)
+- Tasks run: 21; failed to run: 0
+- **Passed: 12 of 21** (every group has a full trip that fits its requirements)
 - **Price difference from the reference price, over the tasks passed:** $39,586.71 in all, $3,298.89 a task
 
 | Task | Result | Groups passed | Spent | Reference price | Price difference | Ended | Failed on |
@@ -28,3 +28,4 @@ Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 202
 | k10001_3 | **failed** | 14 of 15 | $26,585.87 | $25,542.17 | +$1,043.70 | finish | L: the trip is incomplete: flights [('Nagoya', 'Sapporo')] do not visit the cities [['Nagoya']] once each, from Sapporo |
 | k10010_3 | passed | 15 of 15 | $24,495.33 | $21,758.47 | +$2,736.86 | finish | — |
 | k10011_3 | passed | 15 of 15 | $26,346.92 | $24,315.34 | +$2,031.58 | finish | — |
+| k10100_3 | **failed** | 14 of 15 | $27,338.46 | $23,789.04 | +$3,549.42 | finish | G: the trip is incomplete: flights [('Singapore', 'Phuket'), ('Phuket', 'Singapore'), ('Phuket', 'Singapore')] do not visit the cities [['Phuket']] once each, from Singapore |
