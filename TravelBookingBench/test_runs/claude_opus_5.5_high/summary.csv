@@ -1,2 +1,3 @@
 task,passed,groups_passed,groups,failed_on,spent,reference_price,price_difference,end_reason,agent_steps,task_api_cost
 k10111_3,False,14,15,"N: the trip is incomplete: the trip lasts 5 days, not 4",28017.93,24496.41,3521.52,finish,45,125.7582
+k11000_3,False,14,15,"E: the trip is incomplete: flights [('Guangzhou', 'Chengdu')] do not visit the cities [['Guangzhou']] once each, from Chengdu",23683.76,23578.27,105.49,finish,31,72.3402
