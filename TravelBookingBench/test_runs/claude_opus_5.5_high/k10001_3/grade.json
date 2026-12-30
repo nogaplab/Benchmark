@@ -1,0 +1,18 @@
+{
+ "task_id": "k10001_3",
+ "run": "k10001_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 14,
+  "failed_groups": {
+   "L": [
+    "the trip is incomplete: flights [('Nagoya', 'Sapporo')] do not visit the cities [['Nagoya']] once each, from Sapporo"
+   ]
+  },
+  "failed_links": [],
+  "spent": 26585.87,
+  "reference_price": 25542.17,
+  "price_difference": 1043.7
+ }
+}

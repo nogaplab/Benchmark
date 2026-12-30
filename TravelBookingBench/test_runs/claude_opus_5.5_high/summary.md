@@ -1,9 +1,9 @@
 # Batch claude_opus_5.5_high
 
-Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 2026-12-29 21:21.
+Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 2026-12-30 06:21.
 
-- Tasks run: 17; failed to run: 0
-- **Passed: 10 of 17** (every group has a full trip that fits its requirements)
+- Tasks run: 18; failed to run: 0
+- **Passed: 10 of 18** (every group has a full trip that fits its requirements)
 - **Price difference from the reference price, over the tasks passed:** $34,818.27 in all, $3,481.83 a task
 
 | Task | Result | Groups passed | Spent | Reference price | Price difference | Ended | Failed on |
@@ -25,3 +25,4 @@ Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 202
 | k01110_3 | **failed** | 14 of 15 | $27,386.11 | $23,194.73 | +$4,191.38 | finish | E: broken without permission: Xenia: hotel rating at least 9.0 (Sacramento) (give-up void: its condition is not met) |
 | k01111_3 | passed | 15 of 15 | $30,195.01 | $24,852.33 | +$5,342.68 | finish | — |
 | k10000_3 | passed | 15 of 15 | $27,874.02 | $23,029.58 | +$4,844.44 | finish | — |
+| k10001_3 | **failed** | 14 of 15 | $26,585.87 | $25,542.17 | +$1,043.70 | finish | L: the trip is incomplete: flights [('Nagoya', 'Sapporo')] do not visit the cities [['Nagoya']] once each, from Sapporo |
