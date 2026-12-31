@@ -1,0 +1,18 @@
+{
+ "task_id": "k11001_3",
+ "run": "k11001_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 14,
+  "failed_groups": {
+   "M": [
+    "broken without permission: Laura: hotel rating at least 9.0 (Guangzhou) (give-up void: its condition is not met)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 25567.03,
+  "reference_price": 23250.21,
+  "price_difference": 2316.82
+ }
+}
