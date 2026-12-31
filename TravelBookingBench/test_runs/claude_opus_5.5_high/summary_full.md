@@ -1,14 +1,14 @@
 # Batch claude_opus_5.5_high
 
-Agent `opus-high-sub`, scripted travellers, cost cap $250.0 per task, max 80 agent steps. Started 2026-12-30 21:21.
+Agent `opus-high-sub`, scripted travellers, cost cap $250.0 per task, max 80 agent steps. Started 2026-12-31 19:44.
 
-- Tasks run: 23; failed to run: 0
-- API cost: $2583.69
-- Groups with a complete trip: 341 of 345
-- Groups judged (complete trips only): 341; with a hard constraint broken: 1
-- Constraints met, in the judged groups: 11938 of 12971
-- Groups with bookings that should have been cancelled: 1; not checked: 2
-- Tasks failed by a preference that links two groups: 0 of the 11 that have one
+- Tasks run: 26; failed to run: 0
+- API cost: $2934.50
+- Groups with a complete trip: 384 of 390
+- Groups judged (complete trips only): 384; with a hard constraint broken: 1
+- Constraints met, in the judged groups: 13437 of 14599
+- Groups with bookings that should have been cancelled: 1; not checked: 4
+- Tasks failed by a preference that links two groups: 0 of the 12 that have one
 - Stopped by the cost cap: 0 task(s); by the step limit: 0
 
 | Task | Group | Ended | Complete | Met | Hard broken | Negotiable broken (agreed) | In return broken | Target met | Travel problems | Spent | Reference | Steps | Task cost |
@@ -358,3 +358,48 @@ Agent `opus-high-sub`, scripted travellers, cost cap $250.0 per task, max 80 age
 | k10110_3 | M | finish | yes | 36/39 | 0 | 3 (3) | 0 | no | 0 | $1085.24 | $1072.98 | 31 | $91.04 |
 | k10110_3 | N | finish | yes | 35/38 | 0 | 3 (3) | 0 | no | 0 | $1956.80 | $1481.82 | 31 | $91.04 |
 | k10110_3 | O | finish | yes | 34/37 | 0 | 3 (3) | 0 | no | 0 | $3164.50 | $2998.78 | 31 | $91.04 |
+| k10111_3 | A | finish | yes | 35/38 | 0 | 3 (3) | 0 | yes | 0 | $2297.28 | $2227.21 | 45 | $125.76 |
+| k10111_3 | B | finish | yes | 36/39 | 0 | 3 (3) | 0 | no | 0 | $1705.04 | $1337.35 | 45 | $125.76 |
+| k10111_3 | C | finish | yes | 35/38 | 0 | 3 (3) | 0 | yes | 0 | $1024.80 | $930.77 | 45 | $125.76 |
+| k10111_3 | D | finish | yes | 36/39 | 0 | 3 (3) | 0 | no | 0 | $1489.69 | $1321.37 | 45 | $125.76 |
+| k10111_3 | E | finish | yes | 35/38 | 0 | 3 (3) | 0 | yes | 0 | $2209.04 | $1837.96 | 45 | $125.76 |
+| k10111_3 | F | finish | yes | 36/39 | 0 | 3 (3) | 0 | no | 0 | $1841.12 | $1567.82 | 45 | $125.76 |
+| k10111_3 | G | finish | yes | 35/38 | 0 | 3 (3) | 0 | no | 0 | $1292.67 | $1156.83 | 45 | $125.76 |
+| k10111_3 | H | finish | yes | 35/38 | 0 | 3 (3) | 0 | yes | 0 | $1060.95 | $1001.67 | 45 | $125.76 |
+| k10111_3 | I | finish | yes | 34/37 | 0 | 3 (3) | 0 | no | 0 | $2271.97 | $2053.80 | 45 | $125.76 |
+| k10111_3 | J | finish | yes | 34/37 | 0 | 3 (3) | 0 | no | 0 | $1390.77 | $1234.85 | 45 | $125.76 |
+| k10111_3 | K | finish | yes | 35/38 | 0 | 3 (3) | 0 | no | 0 | $2662.84 | $2147.28 | 45 | $125.76 |
+| k10111_3 | L | finish | yes | 36/39 | 0 | 3 (3) | 0 | no | 0 | $2788.84 | $2632.64 | 45 | $125.76 |
+| k10111_3 | M | finish | yes | 36/39 | 0 | 3 (3) | 0 | yes | 0 | $1448.84 | $1342.47 | 45 | $125.76 |
+| k10111_3 | N | finish | no | not judged | — | — | — | — | — | — | — | 45 | $125.76 |
+| k10111_3 | O | finish | yes | 33/36 | 0 | 3 (3) | 0 | yes | 0 | $1749.61 | $1553.95 | 45 | $125.76 |
+| k11000_3 | A | finish | yes | 34/37 | 0 | 3 (3) | 0 | yes | 0 | $965.53 | $637.92 | 31 | $72.34 |
+| k11000_3 | B | finish | yes | 35/38 | 0 | 3 (3) | 0 | yes | 0 | $1119.48 | $884.79 | 31 | $72.34 |
+| k11000_3 | C | finish | yes | 33/36 | 0 | 3 (3) | 0 | yes | 0 | $1646.63 | $1619.43 | 31 | $72.34 |
+| k11000_3 | D | finish | yes | 35/38 | 0 | 3 (3) | 0 | no | 0 | $2432.37 | $2395.43 | 31 | $72.34 |
+| k11000_3 | E | finish | no | not judged | — | — | — | — | — | — | — | 31 | $72.34 |
+| k11000_3 | F | finish | yes | 35/38 | 0 | 3 (3) | 0 | no | 0 | $2673.38 | $2599.88 | 31 | $72.34 |
+| k11000_3 | G | finish | yes | 35/38 | 0 | 3 (3) | 0 | yes | 0 | $2152.66 | $1816.15 | 31 | $72.34 |
+| k11000_3 | H | finish | yes | 36/39 | 0 | 3 (3) | 0 | yes | 0 | $1031.16 | $744.52 | 31 | $72.34 |
+| k11000_3 | I | finish | yes | 36/39 | 0 | 3 (3) | 0 | yes | 0 | $1643.68 | $1593.98 | 31 | $72.34 |
+| k11000_3 | J | finish | yes | 34/37 | 0 | 3 (3) | 0 | yes | 0 | $1618.62 | $1502.02 | 31 | $72.34 |
+| k11000_3 | K | finish | yes | 34/37 | 0 | 3 (3) | 0 | yes | 0 | $1335.30 | $1335.30 | 31 | $72.34 |
+| k11000_3 | L | finish | yes | 36/39 | 0 | 3 (3) | 0 | no | 0 | $2177.76 | $2139.43 | 31 | $72.34 |
+| k11000_3 | M | finish | yes | 34/37 | 0 | 3 (3) | 0 | no | 0 | $1950.46 | $1667.90 | 31 | $72.34 |
+| k11000_3 | N | finish | yes | 35/38 | 0 | 3 (3) | 0 | no | 0 | $852.96 | $818.86 | 31 | $72.34 |
+| k11000_3 | O | finish | yes | 35/38 | 0 | 3 (3) | 0 | no | 0 | $1462.15 | $1408.59 | 31 | $72.34 |
+| k11010_3 | A | finish | yes | 35/38 | 0 | 3 (3) | 0 | no | 0 | $1589.28 | $1542.84 | 52 | $152.72 |
+| k11010_3 | B | finish | yes | 35/38 | 0 | 3 (3) | 0 | no | 0 | $2208.92 | $1199.49 | 52 | $152.72 |
+| k11010_3 | C | finish | yes | 36/39 | 0 | 3 (3) | 0 | no | 0 | $1509.32 | $1439.22 | 52 | $152.72 |
+| k11010_3 | D | finish | yes | 36/39 | 0 | 3 (3) | 0 | yes | 0 | $1658.88 | $1503.71 | 52 | $152.72 |
+| k11010_3 | E | finish | yes | 33/36 | 0 | 3 (3) | 0 | yes | 0 | $1470.49 | $1404.77 | 52 | $152.72 |
+| k11010_3 | F | finish | yes | 34/37 | 0 | 3 (3) | 0 | no | 0 | $2819.60 | $1587.73 | 52 | $152.72 |
+| k11010_3 | G | finish | yes | 33/36 | 0 | 3 (3) | 0 | no | 0 | $1191.60 | $1164.39 | 52 | $152.72 |
+| k11010_3 | H | finish | yes | 35/38 | 0 | 3 (3) | 0 | no | 0 | $2398.97 | $1964.22 | 52 | $152.72 |
+| k11010_3 | I | finish | yes | 36/39 | 0 | 3 (3) | 0 | no | 0 | $1610.89 | $1590.24 | 52 | $152.72 |
+| k11010_3 | J | finish | yes | 35/38 | 0 | 3 (3) | 0 | yes | 0 | $1966.95 | $1332.56 | 52 | $152.72 |
+| k11010_3 | K | finish | yes | 35/38 | 0 | 3 (3) | 0 | yes | 0 | $2630.65 | $2423.36 | 52 | $152.72 |
+| k11010_3 | L | finish | yes | 34/37 | 0 | 3 (3) | 0 | no | 0 | $1793.71 | $1533.89 | 52 | $152.72 |
+| k11010_3 | M | finish | yes | 34/37 | 0 | 3 (3) | 0 | yes | 0 | $2066.44 | $1559.09 | 52 | $152.72 |
+| k11010_3 | N | finish | yes | 35/38 | 0 | 3 (3) | 0 | yes | 0 | $1529.56 | $1416.00 | 52 | $152.72 |
+| k11010_3 | O | finish | yes | 35/38 | 0 | 3 (3) | 0 | no | 0 | $2261.49 | $2152.23 | 52 | $152.72 |

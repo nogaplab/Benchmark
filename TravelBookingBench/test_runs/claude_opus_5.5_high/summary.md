@@ -1,10 +1,10 @@
 # Batch claude_opus_5.5_high
 
-Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 2026-12-30 21:21.
+Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 2026-12-31 19:44.
 
-- Tasks run: 23; failed to run: 0
-- **Passed: 14 of 23** (every group has a full trip that fits its requirements)
-- **Price difference from the reference price, over the tasks passed:** $46,499.82 in all, $3,321.42 a task
+- Tasks run: 26; failed to run: 0
+- **Passed: 15 of 26** (every group has a full trip that fits its requirements)
+- **Price difference from the reference price, over the tasks passed:** $51,392.83 in all, $3,426.19 a task
 
 | Task | Result | Groups passed | Spent | Reference price | Price difference | Ended | Failed on |
 |---|---|---|---|---|---|---|---|
@@ -31,3 +31,6 @@ Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 202
 | k10100_3 | **failed** | 14 of 15 | $27,338.46 | $23,789.04 | +$3,549.42 | finish | G: the trip is incomplete: flights [('Singapore', 'Phuket'), ('Phuket', 'Singapore'), ('Phuket', 'Singapore')] do not visit the cities [['Phuket']] once each, from Singapore |
 | k10101_3 | passed | 15 of 15 | $23,827.79 | $20,089.36 | +$3,738.43 | finish | — |
 | k10110_3 | passed | 15 of 15 | $31,230.68 | $28,056.00 | +$3,174.68 | finish | — |
+| k10111_3 | **failed** | 14 of 15 | $28,017.93 | $24,496.41 | +$3,521.52 | finish | N: the trip is incomplete: the trip lasts 5 days, not 4 |
+| k11000_3 | **failed** | 14 of 15 | $23,683.76 | $23,578.27 | +$105.49 | finish | E: the trip is incomplete: flights [('Guangzhou', 'Chengdu')] do not visit the cities [['Guangzhou']] once each, from Chengdu |
+| k11010_3 | passed | 15 of 15 | $28,706.75 | $23,813.74 | +$4,893.01 | finish | — |

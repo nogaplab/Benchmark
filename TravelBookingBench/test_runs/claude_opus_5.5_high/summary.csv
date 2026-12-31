@@ -22,3 +22,6 @@ k10011_3,True,15,15,,26346.92,24315.34,2031.58,finish,29,62.8215
 k10100_3,False,14,15,"G: the trip is incomplete: flights [('Singapore', 'Phuket'), ('Phuket', 'Singapore'), ('Phuket', 'Singapore')] do not visit the cities [['Phuket']] once each, from Singapore",27338.46,23789.04,3549.42,finish,49,162.9503
 k10101_3,True,15,15,,23827.79,20089.36,3738.43,finish,47,140.9111
 k10110_3,True,15,15,,31230.68,28056.0,3174.68,finish,31,91.0445
+k10111_3,False,14,15,"N: the trip is incomplete: the trip lasts 5 days, not 4",28017.93,24496.41,3521.52,finish,45,125.7582
+k11000_3,False,14,15,"E: the trip is incomplete: flights [('Guangzhou', 'Chengdu')] do not visit the cities [['Guangzhou']] once each, from Chengdu",23683.76,23578.27,105.49,finish,31,72.3402
+k11010_3,True,15,15,,28706.75,23813.74,4893.01,finish,52,152.715
