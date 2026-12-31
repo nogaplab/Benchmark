@@ -1,0 +1,18 @@
+{
+ "task_id": "k11000_3",
+ "run": "k11000_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 14,
+  "failed_groups": {
+   "E": [
+    "the trip is incomplete: flights [('Guangzhou', 'Chengdu')] do not visit the cities [['Guangzhou']] once each, from Chengdu"
+   ]
+  },
+  "failed_links": [],
+  "spent": 23683.76,
+  "reference_price": 23578.27,
+  "price_difference": 105.49
+ }
+}
