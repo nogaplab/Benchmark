@@ -76,4 +76,4 @@ No code was tried after its limit. The run took 1,007 minutes on the task clock;
 - L +$259.82: hotel $90 dearer and dearer visits.
 - K +$207.29: another hotel.
 
-The other eight groups are within $160 of their reference. Seven groups are in their reference hotel. Cancellation fees: $437.40 in all.
+The other eight groups are within $160 of their reference. Six groups are in their reference hotel. Cancellation fees: $437.40 in all.
