@@ -26,3 +26,4 @@ k10111_3,False,14,15,"N: the trip is incomplete: the trip lasts 5 days, not 4",2
 k11000_3,False,14,15,"E: the trip is incomplete: flights [('Guangzhou', 'Chengdu')] do not visit the cities [['Guangzhou']] once each, from Chengdu",23683.76,23578.27,105.49,finish,31,72.3402
 k11010_3,True,15,15,,28706.75,23813.74,4893.01,finish,52,152.715
 k11011_3,True,15,15,,31610.13,26709.16,4900.97,finish,39,108.7535
+k11100_3,False,12,15,"A: the trip is incomplete: the trip lasts 4 days, not 5 | C: broken without permission: Grace: attraction facilities must have Parking (Bangkok) (give-up void: its condition is not met) | I: the trip is incomplete: the trip lasts 3 days, not 4",31601.33,25791.86,5809.47,finish,66,246.072

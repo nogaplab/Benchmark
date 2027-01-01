@@ -1,0 +1,24 @@
+{
+ "task_id": "k11100_3",
+ "run": "k11100_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 12,
+  "failed_groups": {
+   "A": [
+    "the trip is incomplete: the trip lasts 4 days, not 5"
+   ],
+   "C": [
+    "broken without permission: Grace: attraction facilities must have Parking (Bangkok) (give-up void: its condition is not met)"
+   ],
+   "I": [
+    "the trip is incomplete: the trip lasts 3 days, not 4"
+   ]
+  },
+  "failed_links": [],
+  "spent": 31601.33,
+  "reference_price": 25791.86,
+  "price_difference": 5809.47
+ }
+}
