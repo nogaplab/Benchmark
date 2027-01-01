@@ -39,7 +39,7 @@ No booking missed a code that was earned and still valid.
 
 ## 3. Give-ups that failed
 
-143 requests: 115 agreed, 27 refused, 1 already agreed. 25 of the refusals were hard requirements (a car, eight; theme parks, six; budgets, five; hotel features, three; must-visits, two; a flight time); one was a condition set in return for an earlier give-up, and one a negotiable requirement.
+143 requests: 115 agreed, 27 refused, 1 already agreed. Nearly all the refusals were hard requirements (a car, eight; theme parks, six; budgets, five; hotels, four; must-visits, two; a flight time); one was a condition set in return for an earlier give-up, and one a negotiable requirement.
 
 **One give-up is void**: Grace's, in group C, described above. C ends with 4 requirements unmet where the reference has 3. The other groups with a full trip have 3, as in the reference.
 
@@ -82,6 +82,6 @@ No code was tried after its limit. The run took 1,333 minutes on the task clock;
 - G +$631.14: hotel $520 dearer.
 - F +$401.55: a flight out $372 dearer.
 - M +$303.27: hotel $208 dearer and dearer visits, a car $219 cheaper.
-- K +$258.42 and N +$249.41: another hotel for N, dearer items for K.
+- K +$258.42 and N +$249.41.
 
-The other seven groups are within $165 of their reference; I is $169.12 under it, with its shorter trip. Six groups are in their reference hotel. Cancellation fees: $301.64 in all.
+The other seven groups are within $165 of their reference; I is $169.12 under it, with its shorter trip. Five groups are in their reference hotel, and C has its reference hotel and a second one. Cancellation fees: $301.64 in all.
