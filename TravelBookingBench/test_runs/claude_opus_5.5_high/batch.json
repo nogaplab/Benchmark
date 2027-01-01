@@ -3,7 +3,7 @@
  "users": "scripted",
  "max_cost": 250.0,
  "max_steps": 80,
- "started": "2027-01-01 00:47",
+ "started": "2027-01-01 05:48",
  "tasks": [
   "test_tasks/k00000_3/k00000_3.json",
   "test_tasks/k00001_3/k00001_3.json",
@@ -31,6 +31,7 @@
   "test_tasks/k10111_3/k10111_3.json",
   "test_tasks/k11000_3/k11000_3.json",
   "test_tasks/k11010_3/k11010_3.json",
-  "test_tasks/k11011_3/k11011_3.json"
+  "test_tasks/k11011_3/k11011_3.json",
+  "test_tasks/k11100_3/k11100_3.json"
  ]
 }
