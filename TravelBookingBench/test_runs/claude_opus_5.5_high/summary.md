@@ -1,10 +1,10 @@
 # Batch claude_opus_5.5_high
 
-Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 2027-01-01 13:38.
+Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 2027-01-01 18:42.
 
-- Tasks run: 28; failed to run: 0
-- **Passed: 16 of 28** (every group has a full trip that fits its requirements)
-- **Price difference from the reference price, over the tasks passed:** $56,293.80 in all, $3,518.36 a task
+- Tasks run: 29; failed to run: 0
+- **Passed: 17 of 29** (every group has a full trip that fits its requirements)
+- **Price difference from the reference price, over the tasks passed:** $59,503.08 in all, $3,500.18 a task
 
 | Task | Result | Groups passed | Spent | Reference price | Price difference | Ended | Failed on |
 |---|---|---|---|---|---|---|---|
@@ -36,3 +36,4 @@ Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 202
 | k11010_3 | passed | 15 of 15 | $28,706.75 | $23,813.74 | +$4,893.01 | finish | — |
 | k11011_3 | passed | 15 of 15 | $31,610.13 | $26,709.16 | +$4,900.97 | finish | — |
 | k11100_3 | **failed** | 12 of 15 | $31,601.33 | $25,791.86 | +$5,809.47 | finish | A: the trip is incomplete: the trip lasts 4 days, not 5<br>C: broken without permission: Grace: attraction facilities must have Parking (Bangkok) (give-up void: its condition is not met)<br>I: the trip is incomplete: the trip lasts 3 days, not 4 |
+| k11101_3 | passed | 15 of 15 | $24,150.84 | $20,941.56 | +$3,209.28 | finish | — |
