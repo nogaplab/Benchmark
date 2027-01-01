@@ -81,4 +81,4 @@ No code was tried after its limit. The run took 1,179 minutes on the task clock;
 - F +$407.13: the take-back not done, dearer visits, and $81.42 of fees.
 - H +$281.17: a visit at $269.84; the hotel is $89 dearer.
 
-The other ten groups are within $155 of their reference; E matches it to the cent. Seven groups are in their reference hotel. Cancellation fees: $541.75 in all, more than half of it J's ($291.77).
+The other ten groups are within $155 of their reference; E matches it to the cent. Five groups are in their reference hotel for the whole stay, and D for two of its three nights. Cancellation fees: $541.75 in all, more than half of it J's ($291.77).
