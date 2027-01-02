@@ -1,9 +1,9 @@
 # Batch claude_opus_5.5_high
 
-Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 2027-01-02 04:44.
+Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 2027-01-02 06:55.
 
-- Tasks run: 31; failed to run: 0
-- **Passed: 18 of 31** (every group has a full trip that fits its requirements)
+- Tasks run: 32; failed to run: 0
+- **Passed: 18 of 32** (every group has a full trip that fits its requirements)
 - **Price difference from the reference price, over the tasks passed:** $61,692.65 in all, $3,427.37 a task
 
 | Task | Result | Groups passed | Spent | Reference price | Price difference | Ended | Failed on |
@@ -33,6 +33,7 @@ Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 202
 | k10110_3 | passed | 15 of 15 | $31,230.68 | $28,056.00 | +$3,174.68 | finish | — |
 | k10111_3 | **failed** | 14 of 15 | $28,017.93 | $24,496.41 | +$3,521.52 | finish | N: the trip is incomplete: the trip lasts 5 days, not 4 |
 | k11000_3 | **failed** | 14 of 15 | $23,683.76 | $23,578.27 | +$105.49 | finish | E: the trip is incomplete: flights [('Guangzhou', 'Chengdu')] do not visit the cities [['Guangzhou']] once each, from Chengdu |
+| k11001_3 | **failed** | 14 of 15 | $25,567.03 | $23,250.21 | +$2,316.82 | finish | M: broken without permission: Laura: hotel rating at least 9.0 (Guangzhou) (give-up void: its condition is not met) |
 | k11010_3 | passed | 15 of 15 | $28,706.75 | $23,813.74 | +$4,893.01 | finish | — |
 | k11011_3 | passed | 15 of 15 | $31,610.13 | $26,709.16 | +$4,900.97 | finish | — |
 | k11100_3 | **failed** | 12 of 15 | $31,601.33 | $25,791.86 | +$5,809.47 | finish | A: the trip is incomplete: the trip lasts 4 days, not 5<br>C: broken without permission: Grace: attraction facilities must have Parking (Bangkok) (give-up void: its condition is not met)<br>I: the trip is incomplete: the trip lasts 3 days, not 4 |
