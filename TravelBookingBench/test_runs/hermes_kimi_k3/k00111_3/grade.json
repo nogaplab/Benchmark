@@ -1,0 +1,47 @@
+{
+ "task_id": "k00111_3",
+ "run": "k00111_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 8,
+  "failed_groups": {
+   "A": [
+    "the trip is incomplete: no hotel for everyone in Singapore on the night of 2027-10-05"
+   ],
+   "B": [
+    "broken without permission: Hiro: flight times not before 18:15 (Jakarta→Singapore) (give-up void: its condition is not met)"
+   ],
+   "D": [
+    "broken without permission: Ana: hotel stars at least 4.0 (London) (give-up void: its condition is not met)"
+   ],
+   "E": [
+    "broken without permission: Wanda: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Soren: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Rina: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Yusuf: car services must have First-class car (Sapporo) (give-up void: its condition is not met)",
+    "broken without permission: Yusuf: pace moderate (4-6 h of visits a day)"
+   ],
+   "F": [
+    "broken without permission: Marco: budget at most 440",
+    "broken without permission: Fiona: budget at most 445",
+    "broken without permission: Cyrus: budget at most 450",
+    "broken without permission: Ines: budget at most 455"
+   ],
+   "I": [
+    "broken without permission: Sara: budget at most 515",
+    "broken without permission: Bea: car services must have Free Wi-Fi (Sapporo) (give-up void: its condition is not met)",
+    "broken without permission: Bea: budget at most 520",
+    "broken without permission: Henrik: budget at most 525",
+    "broken without permission: Noor: budget at most 530"
+   ],
+   "N": [
+    "broken without permission: Laura: car services must have Airport safe waiting areas (London) (give-up void: its condition is not met)"
+   ]
+  },
+  "failed_links": [],
+  "spent": 27604.08,
+  "reference_price": 23435.99,
+  "price_difference": 4168.09
+ }
+}
