@@ -1,0 +1,24 @@
+{
+ "task_id": "k11110_3",
+ "run": "k11110_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 13,
+  "failed_groups": {
+   "D": [
+    "broken without permission: Vik: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Sami: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Nils: pace moderate (4-6 h of visits a day)",
+    "broken without permission: Tomas: pace moderate (4-6 h of visits a day)"
+   ],
+   "I": [
+    "the trip is incomplete: flights [('Bangkok', 'Ho Chi Minh')] do not visit the cities [['Bangkok']] once each, from Ho Chi Minh"
+   ]
+  },
+  "failed_links": [],
+  "spent": 26714.88,
+  "reference_price": 23897.53,
+  "price_difference": 2817.35
+ }
+}
