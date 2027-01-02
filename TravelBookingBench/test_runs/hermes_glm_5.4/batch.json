@@ -1,10 +1,10 @@
 {
  "agent": "hermes-glm-5.4-plan",
  "users": "scripted",
- "max_cost": 50.0,
+ "max_cost": 1000000.0,
  "max_steps": 1000000,
- "started": "2026-12-29 05:20",
+ "started": "2027-01-02 11:54",
  "tasks": [
-  "test_tasks/k00001_3/k00001_3.json"
+  "test_tasks/k00100_3/k00100_3.json"
  ]
 }
