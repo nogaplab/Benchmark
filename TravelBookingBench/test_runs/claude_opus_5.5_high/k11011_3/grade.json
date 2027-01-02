@@ -1,0 +1,18 @@
+{
+ "task_id": "k11011_3",
+ "run": "k11011_3",
+ "score": {
+  "passed": false,
+  "groups": 15,
+  "groups_passed": 14,
+  "failed_groups": {
+   "J": [
+    "the trip is incomplete: flights [('Singapore', 'Denpasar')] do not visit the cities [['Singapore']] once each, from Denpasar"
+   ]
+  },
+  "failed_links": [],
+  "spent": 28928.67,
+  "reference_price": 26709.16,
+  "price_difference": 2219.51
+ }
+}
