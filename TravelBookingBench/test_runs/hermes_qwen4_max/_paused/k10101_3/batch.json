@@ -1,0 +1,10 @@
+{
+ "agent": "hermes-qwen4-max",
+ "users": "scripted",
+ "max_cost": 250.0,
+ "max_steps": 1000000,
+ "started": "2027-01-02 12:02",
+ "tasks": [
+  "test_tasks/k10101_3/k10101_3.json"
+ ]
+}
