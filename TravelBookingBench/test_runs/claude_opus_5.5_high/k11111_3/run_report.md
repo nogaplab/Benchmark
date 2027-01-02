@@ -13,7 +13,7 @@ The run: 37 steps, 603 tool calls, about 128 minutes, estimated $111.45 at list 
 | Code | Earned by | Uses active at the end | Used by |
 |---|---|---|---|
 | BANVISIT15 (hotels of three chains in Bangkok) | H, a visit | 2 ($204.73) | other groups (C, J) |
-| KHTOUR20 (visits of two types in Bangkok) | C, flight KH 5275 | 3 ($25.31) | C itself and other groups |
+| KHTOUR20 (visits of two types in Bangkok) | C, flight KH 5275 | 3 ($25.31) | C itself and other groups (J, K) |
 | DUBHOME10 (flights of five airlines from Dubai) | L, a visit | 1 ($20.29) | another group (B) |
 
 Against the plan: 6 of the reference's 41 uses were made ($250.33 of its $990.06).
