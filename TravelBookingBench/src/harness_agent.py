@@ -28,6 +28,13 @@ The log gets the same events as run_episode's (agent_turn, tool_call, reminder, 
 result.json and grading work as before. agent_turn also has the harness's own calls (harness_calls), whose results
 are in harness_call events. The CLI's raw stream is kept as harness_stream.jsonl in the run folder.
 
+A stopped Hermes run goes on where it was (user, 2027-01-02), as SavedReplies does for the plain loop. Class RunTape
+keeps, in the run folder's saved_run.jsonl, every answer of the model's API and the time of every step. Started again
+with the same folder, the run is played again from the start: Hermes gets the saved answers, without a call to the
+model (tbb_hermes.py, "The tape"), and the clock the saved times, so the benchmark and the conversation come back to
+the same state; then it goes on live. The reply that was being written at the stop is asked for again. If anything
+differs (other prompt, task or code), the run ends with the error "saved run differs".
+
 Cost: tokens per message from the stream; priced from model_prices.json if the model is there, else each CLI run's
 own total (Claude Code's estimate at API list prices) is added when the run ends.
 
@@ -44,6 +51,8 @@ Login in the container: CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`, on t
 environment or in src/.env; or ANTHROPIC_API_KEY with auth_env set to it in models.json.
 """
 
+import gzip
+import hashlib
 import json
 import os
 import secrets
@@ -463,13 +472,18 @@ class HermesHarness(Harness):
                     "key_env": self.auth_env, "effort": self.effort, "max_tokens": c.get("max_tokens"),
                     "toolsets": list(self.toolsets), "server": SERVER, "prompt_file": f"{self.home}/tbb_prompt.md",
                     "history_file": f"{self.home}/tbb_history.json", "over_text": ENV_TEXT["episode_over"],
-                    "limit_waits": c.get("limit_waits")}
+                    "limit_waits": c.get("limit_waits"), "tape_file": f"{self.home}/tbb_tape.jsonl",
+                    "tape_wait": c.get("tape_wait")}
         return {f"{self.home}/config.yaml": json.dumps(config, indent=1),       # JSON is YAML
                 f"{self.home}/tbb.json": json.dumps(settings, indent=1),
                 f"{self.home}/tbb_prompt.md": prompt_extra.strip() + "\n"}
 
     def container_env(self):
         return [self.auth_env] if self.auth_env else []
+
+    def put(self, name, text, sandbox):
+        """A file in Hermes's home, written while the container is up."""
+        sandbox.write(f"{self.home}/{name}", text)
 
     smoke_cmd = ["hermes", "mcp", "test", SERVER]
 
@@ -664,6 +678,76 @@ def build_images(harness="claude-code", version=None):
 
 
 # ---------------------------------------------------------------------------------------------------- the episode
+class RunTape:
+    """saved_run.jsonl of a run folder (see the top of this file). One line per thing saved, each with the number of
+    the CLI run it belongs to ("cli_run"): tape_run and tape_reply as tbb_hermes.py prints them; turn (the time since
+    the last benchmark call, for a reply or for the end of a CLI run); own_result (what a tool of Hermes gave);
+    result (a digest of what a benchmark call gave, to check); waited (at the usage limit)."""
+    FILE, STOPS = "saved_run.jsonl", "before_stops"
+
+    def __init__(self, run_dir):
+        self.path, self.saved, self.cli_run = os.path.join(run_dir, self.FILE) if run_dir else None, [], 0
+        if self.path and os.path.exists(self.path):
+            with open(self.path, "rb") as f:
+                data = f.read()
+            whole = data[:data.rfind(b"\n") + 1]            # a last line cut off by the stop is dropped
+            if len(whole) < len(data):
+                with open(self.path, "wb") as f:
+                    f.write(whole)
+            self.saved = [json.loads(line) for line in whole.decode("utf-8").splitlines()]
+        self.turns = [d for d in self.saved if d["type"] == "turn"]
+        self.results = {d["id"]: d["digest"] for d in self.saved if d["type"] == "result"}
+        self.replies = sum(d["type"] == "tape_reply" for d in self.saved)
+        self.waited = [d["seconds"] for d in self.saved if d["type"] == "waited"]
+        self.played = 0
+
+    @classmethod
+    def keep_old(cls, run_dir):
+        """Before a stopped run starts again: its log and stream so far, in before_stops/N/, since both are written anew."""
+        if not os.path.exists(os.path.join(run_dir, cls.FILE)):
+            return
+        folder = os.path.join(run_dir, cls.STOPS)
+        n = len(os.listdir(folder)) + 1 if os.path.isdir(folder) else 1
+        for name in ("events.jsonl", "harness_stream.jsonl"):
+            if os.path.exists(os.path.join(run_dir, name)):
+                os.makedirs(os.path.join(folder, str(n)), exist_ok=True)
+                with open(os.path.join(run_dir, name), "rb") as f, gzip.open(os.path.join(folder, str(n), name + ".gz"), "wb") as g:
+                    shutil.copyfileobj(f, g)
+
+    @classmethod
+    def drop(cls, run_dir):
+        """After a run that ended by itself: its log and stream have everything, so what was kept for a stop goes."""
+        if os.path.exists(os.path.join(run_dir, cls.FILE)):
+            os.remove(os.path.join(run_dir, cls.FILE))
+        shutil.rmtree(os.path.join(run_dir, cls.STOPS), ignore_errors=True)
+
+    def add(self, **d):
+        if self.path:
+            with open(self.path, "a", encoding="utf-8", newline="\n") as f:
+                f.write(json.dumps({"cli_run": self.cli_run, **d}, ensure_ascii=False) + "\n")
+                f.flush()
+                os.fsync(f.fileno())
+
+    def text(self):
+        """The saved part of the current CLI run, for the container."""
+        return "".join(json.dumps(d, ensure_ascii=False) + "\n" for d in self.saved if d["cli_run"] == self.cli_run)
+
+    def elapsed(self, real, key=None, seconds=None):
+        """The seconds since the last benchmark call: the saved ones while the run is played again, else the real ones."""
+        if self.played < len(self.turns):
+            d = self.turns[self.played]
+            self.played += 1
+            if d.get("key") != key or d["cli_run"] != self.cli_run:
+                raise RuntimeError(f"saved run differs at reply {self.played}")
+            return d["elapsed"]
+        self.add(type="turn", key=key, seconds=seconds, elapsed=real)
+        return real
+
+
+def _digest(text):
+    return hashlib.sha256((text or "").encode("utf-8")).hexdigest()[:20]
+
+
 def _canon(args):
     return json.dumps(args or {}, sort_keys=True, ensure_ascii=False)
 
@@ -693,6 +777,17 @@ class HarnessRun:
         self.served = set()                 # tool-use ids whose call the tool server has answered (calls without ids)
         self.proc = None
         self.max_steps = self.max_cost = None
+        self.tape = RunTape(log.run_dir if hasattr(self.harness, "put") else None)
+        self.tape_own = {d["id"] for d in self.tape.saved if d["type"] == "own_result"}
+        self.replies = {}                   # message id -> (its key on the tape, its seconds)
+
+    def _elapsed(self, mid=None):
+        """The seconds since self.mark (RunTape.elapsed); the mark is set so that a live reply that follows counts on."""
+        now = time.perf_counter()
+        key, seconds = self.replies.pop(mid, (None, None))
+        elapsed = self.tape.elapsed(now - self.mark, key, seconds)
+        self.mark = now - elapsed
+        return elapsed
 
     # ----------------------------------------------------------- MCP side (server threads)
     def _find(self, name, args=None):
@@ -788,6 +883,7 @@ class HarnessRun:
         elif kind == "waiting":         # at the maker's usage limit: not the agent's time (user, 2026-12-22, for Claude)
             self.mark += ev[1]
             self.log.event("harness_waiting", seconds=ev[1], error=ev[2])
+            self.tape.add(type="waited", seconds=ev[1])
             print(f"[{time.strftime('%H:%M')}] usage limit: waited {ev[1]:.0f} s, trying again ({str(ev[2])[:160]})", flush=True)
         elif kind == "delta":
             _, mid, parent, usage, stop_reason = ev
@@ -808,8 +904,16 @@ class HarnessRun:
                 name, inp, step = self.own_calls.pop(tuid)
                 text = content if isinstance(content, str) else "\n".join(
                     c.get("text", "") for c in content or [] if isinstance(c, dict))
+                if self.tape.path and tuid not in self.tape_own:
+                    self.tape.add(type="own_result", id=tuid, text=text)
                 self.log.event("harness_call", call_id=tuid, name=name, arguments=inp, called_in_step=step,
                                result=text[:HARNESS_RESULT_CHARS], result_chars=len(text), parent_tool_use_id=parent)
+            elif self.tape.path and isinstance(content, str) and not self.stopping:
+                saved = self.tape.results.get(tuid)
+                if saved is None:
+                    self.tape.add(type="result", id=tuid, digest=_digest(content))
+                elif saved != _digest(content):
+                    raise RuntimeError(f"saved run differs: another result of the call {tuid}")
         self.cond.notify_all()
 
     def _msg(self, mid, parent):
@@ -876,8 +980,8 @@ class HarnessRun:
         for c in own:
             self.own_calls[c["id"]] = (c["name"], c["arguments"], self.steps)
         text_only = parent is None and not bench and not own
+        seconds = self._elapsed(mid)
         if bench or text_only:
-            seconds = time.perf_counter() - self.mark
             thinking = env.think(self.thinking(seconds) if self.thinking else seconds)
             meter["reply_seconds"] = thinking["seconds"]
             log.event("agent_turn", **fields, clock=thinking)
@@ -909,8 +1013,11 @@ class HarnessRun:
     # ----------------------------------------------------------- the CLI runs
     def _one_run(self, prompt, session, mcp_url, key, sandbox, stream_file):
         self.harness.new_run()
+        self.tape.cli_run += 1
         args = self.harness.args(mcp_url, key, self.system_prompt + CLI_DATE_NOTE, session)
         work = None
+        if self.tape.path:
+            self.harness.put("tbb_tape.jsonl", self.tape.text(), sandbox)
         if sandbox:
             args, cwd, env = sandbox.exec_args(args), None, None
         else:
@@ -925,13 +1032,20 @@ class HarnessRun:
             self.proc.stdin.write(prompt)
             self.proc.stdin.close()
             for line in self.proc.stdout:
-                if stream_file:
-                    stream_file.write(line)
-                    stream_file.flush()
                 try:
                     d = json.loads(line)
                 except json.JSONDecodeError:
+                    d = None
+                if isinstance(d, dict) and str(d.get("type")).startswith("tape_"):      # kept for a stop, not a part of the log
+                    self.tape.add(**d)
                     continue
+                if stream_file:
+                    stream_file.write(line)
+                    stream_file.flush()
+                if d is None:
+                    continue
+                if isinstance(d, dict) and d.get("type") == "message" and d.get("key"):
+                    self.replies[d["id"]] = (d["key"], d.get("seconds"))
                 with self.cond:
                     for ev in self.harness.parse(d):
                         if ev[0] == "result":
@@ -1015,6 +1129,10 @@ class HarnessRun:
                       harness={"name": self.harness.name, "model": self.cfg["model"], "effort": self.cfg.get("effort"),
                                "container": None if self.local else self.harness.image,
                                "check_mode_no_container": self.local, "version": self.harness.version()})
+            if self.tape.saved:
+                log.event("harness_resumed", saved_replies=self.tape.replies, saved_steps=sum(bool(d.get("key")) for d in self.tape.turns),
+                          waits_before=len(self.tape.waited), waited_before=round(sum(self.tape.waited), 1))
+                print(f"{self.task['task_id']}: going on after {self.tape.replies} saved replies", flush=True)
             prompt, session = self.opening, None
             self.mark = time.perf_counter()
             while not self.stopping:
@@ -1032,7 +1150,7 @@ class HarnessRun:
                         break
                     session = result.get("session_id") or session
                     if self.reminder is None:       # the run ended without a message of text only (cut short)
-                        env.think(time.perf_counter() - self.mark)
+                        env.think(self._elapsed())
                         self.reminder = env.respond(AGENT_VIEW["text_outside_tools"])
                         log.event("reminder", text=self.reminder)
                         self.mark = time.perf_counter()

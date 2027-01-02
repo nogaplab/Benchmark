@@ -16,7 +16,8 @@ Usage:
   --resume with the batch folder runs the tasks that have no result yet or ended in an error.
 - A run can be stopped at any moment and goes on where it was (user, 2026-12-27): every reply is saved in
   the run folder (replies.jsonl, llm.SavedReplies), and --resume replays them and continues live. A run that
-  ends in an error is tried again from there, up to --retries times. Not for harness agents.
+  ends in an error is tried again from there, up to --retries times. Hermes too, in its own way (saved_run.jsonl,
+  harness_agent.RunTape; user, 2027-01-02). Not for the other harnesses.
 - Every task gets its own run folder inside the batch folder (log.md, events.jsonl, timeline.csv,
   result.json, grade.md, grade.json). The batch folder gets summary.csv and summary.md: one row per
   task with the grade (user, 2026-12-21): passed or failed, what failed, and the price difference from
@@ -64,6 +65,9 @@ def priced(cfg, override):
 def run_one(task_path, run_dir, agent_cfg, a, kb):
     with open(task_path, encoding="utf-8") as f:
         task = json.load(f)
+    if agent_cfg.get("harness"):
+        from harness_agent import RunTape
+        RunTape.keep_old(run_dir)           # of a stopped run that goes on
     log = EpisodeLogger(run_dir, live=not a.quiet)
     price = load_price(agent_cfg["model"], a.agent_price or agent_cfg.get("price"))
     try:
@@ -81,6 +85,8 @@ def run_one(task_path, run_dir, agent_cfg, a, kb):
         log.close()
     with open(os.path.join(run_dir, "result.json"), "w", encoding="utf-8") as f:
         json.dump({k: v for k, v in result.items() if k != "log"}, f, ensure_ascii=False, indent=1, default=str)
+    if agent_cfg.get("harness") and result["end_reason"] != "error":
+        RunTape.drop(run_dir)
     report = grade(run_dir, task_path, kb, full=a.full)
     return result, report
 
@@ -253,8 +259,8 @@ def main():
         print(f"[{i}/{len(paths)}] {task_id}: running")
         try:
             result, report = run_one(path, run_dir, agent_cfg, a, kb)
-            for n in range(0 if agent_cfg.get("harness") else a.retries):
-                if result["end_reason"] != "error" or "saved run differs" in result["error"]:
+            for n in range(a.retries if agent_cfg.get("harness") in (None, "hermes") else 0):
+                if result["end_reason"] != "error" or "saved run differs" in (result["error"] or ""):
                     break
                 print(f"{task_id}: {result['error'][:200]}; going on from the same step in {a.retry_minutes:g} min", flush=True)
                 time.sleep(a.retry_minutes * 60)
