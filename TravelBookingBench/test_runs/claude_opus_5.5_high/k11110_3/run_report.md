@@ -19,7 +19,7 @@ The run: 47 steps, 638 tool calls, about 172 minutes, estimated $159.87 at list 
 |---|---|---|---|
 | DUBVISIT15 (hotels of five chains in Dubai) | B, a visit | 1 ($82.35) | B itself |
 | CDTOUR25 (visits of two types in Sacramento) | F, flight CD 5794 | 3 ($53.27) | another group (J) |
-| BANHOME10 (flights of seven airlines from Bangkok) | A, a visit | 3 ($50.27) | A itself and other groups |
+| BANHOME10 (flights of seven airlines from Bangkok) | A, a visit | 3 ($50.27) | other groups (I, N, O) |
 
 Against the plan: 4 of the reference's 48 uses were made ($149.46 of its $1,310.36); 3 active uses are not in the reference.
 
@@ -28,9 +28,9 @@ Against the plan: 4 of the reference's 48 uses were made ($149.46 of its $1,310.
 - **DUBVISIT15** (5 hotel uses, $602.90, the largest saving in the reference): 1 of 5, at step 18. It was earned at step 16; most Dubai hotels were booked before or without it.
 - **BJTOUR25** (visits in Bangkok, 21 uses, $320.36): 0 uses. It was earned only at step 22, by another group than planned, after the Bangkok visits were booked.
 - **CDTOUR25**: 1 of 14 ($150.47 planned), and 2 other uses, all at step 13.
-- **SACDRIVE15** (3 uses, $133.57): **lost by the agent**, who cancelled the car that earned it after using the code on two flights.
+- **SACDRIVE15** (3 uses, $133.57): **lost by the agent**, who cancelled the car that earned it. It had been used on two flights, G's and I's, and the typhoon cancelled both.
 - **BANHOME10**: 2 of 5 ($103.06 planned).
-- EPTOUR20 and EPSTAY30 were lost when the agent cancelled the flight that earned them; four discounts were taken back ($46.18 in all, with SACDRIVE15's). DUBDRIVE20 was earned and not used. The reference uses none of the three.
+- EPTOUR20 and EPSTAY30 were lost when the agent cancelled the flight that earned them; three discounts on visits were taken back ($46.18). DUBDRIVE20 was earned and not used. The reference uses none of the three.
 - Of the 44 planned uses not made: 18 items were booked without the code, 15 were replaced by other items, 11 were not booked (most of them group I's).
 
 6 bookings could have taken a code that was earned and still valid, and did not ($48.08 together).
