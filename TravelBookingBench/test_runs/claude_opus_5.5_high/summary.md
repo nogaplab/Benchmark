@@ -1,10 +1,10 @@
 # Batch claude_opus_5.5_high
 
-Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 2027-01-01 23:43.
+Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 2027-01-02 04:44.
 
-- Tasks run: 30; failed to run: 0
-- **Passed: 17 of 30** (every group has a full trip that fits its requirements)
-- **Price difference from the reference price, over the tasks passed:** $59,503.08 in all, $3,500.18 a task
+- Tasks run: 31; failed to run: 0
+- **Passed: 18 of 31** (every group has a full trip that fits its requirements)
+- **Price difference from the reference price, over the tasks passed:** $61,692.65 in all, $3,427.37 a task
 
 | Task | Result | Groups passed | Spent | Reference price | Price difference | Ended | Failed on |
 |---|---|---|---|---|---|---|---|
@@ -38,3 +38,4 @@ Agent `opus-high-sub`, cost cap $250.0 per task, max 80 agent steps. Started 202
 | k11100_3 | **failed** | 12 of 15 | $31,601.33 | $25,791.86 | +$5,809.47 | finish | A: the trip is incomplete: the trip lasts 4 days, not 5<br>C: broken without permission: Grace: attraction facilities must have Parking (Bangkok) (give-up void: its condition is not met)<br>I: the trip is incomplete: the trip lasts 3 days, not 4 |
 | k11101_3 | passed | 15 of 15 | $24,150.84 | $20,941.56 | +$3,209.28 | finish | — |
 | k11110_3 | **failed** | 13 of 15 | $26,714.88 | $23,897.53 | +$2,817.35 | finish | D: broken without permission: Vik: pace moderate (4-6 h of visits a day); broken without permission: Sami: pace moderate (4-6 h of visits a day); broken without permission: Nils: pace moderate (4-6 h of visits a day); broken without permission: Tomas: pace moderate (4-6 h of visits a day)<br>I: the trip is incomplete: flights [('Bangkok', 'Ho Chi Minh')] do not visit the cities [['Bangkok']] once each, from Ho Chi Minh |
+| k11111_3 | passed | 15 of 15 | $21,754.58 | $19,565.01 | +$2,189.57 | finish | — |
